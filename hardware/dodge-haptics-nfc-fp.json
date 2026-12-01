@@ -1,0 +1,1717 @@
+{
+  "schema_version": 1,
+  "subsystem": "haptics-nfc-fp",
+  "device": {
+    "hardware": "OnePlus 13 PJZ110 (CN)",
+    "codename": "dodge",
+    "soc": "SM8750",
+    "firmware_model": "CPH2653",
+    "firmware_build": "CPH2653_16.0.1.304(EX01)"
+  },
+  "scope": {
+    "runtime": "Previously captured Android FDT from this handset.",
+    "vendor_boot": "All base DTBs in the captured DTB section, including other Qualcomm families.",
+    "dtbo": "All raw overlay entries. Fragment paths refer to unmerged trees and status is local.",
+    "register_addresses": "The address field is bus-local. Physical addresses are emitted only when the FDT supplies a complete translation to the root.",
+    "hardware_tested": false
+  },
+  "provenance": {
+    "sources": {
+      "manifest.json": {
+        "bytes": 23620,
+        "sha256": "62fe4901e8d84274f3accecf7fd34ca15fddcc615775ce176811e855317e8751",
+        "kind": "backup_manifest"
+      },
+      "device-tree.dtb": {
+        "bytes": 1633053,
+        "sha256": "f961f2596c31c51b8db5be7b9e680aa35c86b71694820a7b5844f9829a3e7d11",
+        "kind": "captured_android_runtime_fdt"
+      },
+      "vendor_boot_a.img": {
+        "bytes": 100663296,
+        "sha256": "87aad891ae5061e6d1abb8573024d8f59a177bf8367d9e4ef7c79a6e474be1d7",
+        "kind": "android_vendor_boot_partition"
+      },
+      "dtbo_a.img": {
+        "bytes": 25165824,
+        "sha256": "1ec30c849b55f7f43301d6ba441bdbfca9425eab786dffec453f701fe1555ff1",
+        "kind": "android_dtbo_partition"
+      },
+      "hardware/cph2653.json": {
+        "bytes": 29623,
+        "sha256": "a6ba327f896d5c5451fb7e63f8daf2625220d5b4e032d8d77065d9f5d511ea39",
+        "kind": "existing_inventory"
+      }
+    },
+    "fdt_inputs": {
+      "device-tree.dtb": {
+        "trees": [
+          {
+            "index": 0,
+            "offset_bytes": 0,
+            "bytes": 1633053,
+            "sha256": "f961f2596c31c51b8db5be7b9e680aa35c86b71694820a7b5844f9829a3e7d11",
+            "node_count": 5727,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ]
+          }
+        ]
+      },
+      "vendor_boot_a.img": {
+        "header_version": 4,
+        "page_bytes": 4096,
+        "header_bytes": 2128,
+        "vendor_ramdisk_bytes": 17965415,
+        "dtb_section_bytes": 6821291,
+        "dtb_load_address": "0x1f00000",
+        "trees": [
+          {
+            "index": 0,
+            "offset_bytes": 17973248,
+            "bytes": 445590,
+            "sha256": "289edd26101484d7ab50936a3e3b88d7d27c30e609a151f705716ebdf817ccc2",
+            "node_count": 3095,
+            "model": [
+              "Qualcomm Technologies, Inc. Kera SoC"
+            ],
+            "compatible": [
+              "qcom,kera"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x293",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 1,
+            "offset_bytes": 18418838,
+            "bytes": 445310,
+            "sha256": "61143f335e66c527b5c1adb1e0271b569c3ee8e5158fd8183a6d05e5987bf41b",
+            "node_count": 3094,
+            "model": [
+              "Qualcomm Technologies, Inc. KeraP SoC"
+            ],
+            "compatible": [
+              "qcom,kerap"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x2ae",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 2,
+            "offset_bytes": 18864148,
+            "bytes": 557314,
+            "sha256": "579cc960a08f087fd6bb22ebef78fd1cb32ceb50336e81f825e426f78c1a10a5",
+            "node_count": 3890,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun Alt. Thermal Profile v2 SoC"
+            ],
+            "compatible": [
+              "qcom,sun"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000"
+            ]
+          },
+          {
+            "index": 3,
+            "offset_bytes": 19421462,
+            "bytes": 549453,
+            "sha256": "3a67ac72f4c3c3edc46843ad2b52826e49c8fa64bbcacbdd7a63b1e6e8a197df",
+            "node_count": 3831,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun Alt. Thermal Profile SoC"
+            ],
+            "compatible": [
+              "qcom,sun"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 4,
+            "offset_bytes": 19970915,
+            "bytes": 558125,
+            "sha256": "9a4982e61633e5660feff577f1517f33152794d0a515d819b3804362d84e54d3",
+            "node_count": 3892,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun v2 SoC"
+            ],
+            "compatible": [
+              "qcom,sun"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x26a",
+              "0x20000"
+            ]
+          },
+          {
+            "index": 5,
+            "offset_bytes": 20529040,
+            "bytes": 550260,
+            "sha256": "59f49c440d32eb7a396405eca8edf0809d012d62cf1643cc5ba9cd6d17eeeff4",
+            "node_count": 3833,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun SoC"
+            ],
+            "compatible": [
+              "qcom,sun"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x26a",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 6,
+            "offset_bytes": 21079300,
+            "bytes": 552918,
+            "sha256": "d50d75e050ddf5fcfd6ee4e6ea3ed8e5e1b0eb1922bf19d83ce3f4ab00e15d8d",
+            "node_count": 3878,
+            "model": [
+              "Qualcomm Technologies, Inc. SunP v2 Alt. Thermal Profile SoC"
+            ],
+            "compatible": [
+              "qcom,sunp"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100027f",
+              "0x20000"
+            ]
+          },
+          {
+            "index": 7,
+            "offset_bytes": 21632218,
+            "bytes": 545053,
+            "sha256": "70276d5397dc14e0b7a49d159ff911aa5f9459506c5f34a2edb7a6ef9b650576",
+            "node_count": 3819,
+            "model": [
+              "Qualcomm Technologies, Inc. SunP Alt. Thermal Profile SoC"
+            ],
+            "compatible": [
+              "qcom,sunp"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100027f",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 8,
+            "offset_bytes": 22177271,
+            "bytes": 553725,
+            "sha256": "99c4aba5861b8c3b8cc53bfd0c5a95b9203c34a8b6edaac36ce9cd2d21580ef2",
+            "node_count": 3880,
+            "model": [
+              "Qualcomm Technologies, Inc. SunP v2 SoC"
+            ],
+            "compatible": [
+              "qcom,sunp"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x27f",
+              "0x20000"
+            ]
+          },
+          {
+            "index": 9,
+            "offset_bytes": 22730996,
+            "bytes": 545864,
+            "sha256": "f562b28d103bc907cb267a5ec842e400b774a22fbc902c83abd58e2d1c03d7ed",
+            "node_count": 3821,
+            "model": [
+              "Qualcomm Technologies, Inc. SunP SoC"
+            ],
+            "compatible": [
+              "qcom,sunp"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x27f",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 10,
+            "offset_bytes": 23276860,
+            "bytes": 507361,
+            "sha256": "7540aa0c249481aaad0797f49eee76602c4c58dfc1f5f98a929128ed0003596b",
+            "node_count": 3385,
+            "model": [
+              "Qualcomm Technologies, Inc. Tuna SoC"
+            ],
+            "compatible": [
+              "qcom,tuna"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x28f",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 11,
+            "offset_bytes": 23784221,
+            "bytes": 507201,
+            "sha256": "440b733594aeaf51f08027ab4088182de1c5a3fe753554fb387c4586a7d987f8",
+            "node_count": 3384,
+            "model": [
+              "Qualcomm Technologies, Inc. Tuna 7 SoC"
+            ],
+            "compatible": [
+              "qcom,tuna"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x2a9",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 12,
+            "offset_bytes": 24291422,
+            "bytes": 503117,
+            "sha256": "7870cd6dfbb462a58d77edc0d173ea185977ef5163cbe35bb3d907df2390de2b",
+            "node_count": 3374,
+            "model": [
+              "Qualcomm Technologies, Inc. TunaP SoC"
+            ],
+            "compatible": [
+              "qcom,tunap"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x2b6",
+              "0x10000"
+            ]
+          }
+        ]
+      },
+      "dtbo_a.img": {
+        "table_version": 0,
+        "table_bytes": 7730425,
+        "page_bytes": 4096,
+        "trees": [
+          {
+            "index": 0,
+            "offset_bytes": 224,
+            "bytes": 1288606,
+            "sha256": "68c0b07ef649799b447e608f4c8c7ef013efb1b7d0ff938b6e96d4c9f73348e7",
+            "node_count": 2991,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge T0"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 1,
+            "offset_bytes": 1288830,
+            "bytes": 1284007,
+            "sha256": "9586656d95cae9c22baf0420b80e5a4afcc7a86097e6120d846d36ac131b5a82",
+            "node_count": 2988,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge T0"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 2,
+            "offset_bytes": 2572837,
+            "bytes": 1284116,
+            "sha256": "9f54b09e4c7accb9b05ecd797053eb3f9346d1b2d1806b2a10e9b7c5c8f68d40",
+            "node_count": 2991,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge T0"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "offset_bytes": 3856953,
+            "bytes": 1288723,
+            "sha256": "2a37c62550d11cf0c3211324dc85936d39c888adb11a9ec26ce52d65e0c12dc2",
+            "node_count": 2994,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge T0"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "offset_bytes": 5145676,
+            "bytes": 1294718,
+            "sha256": "33c39cd37b1729cc8fd0699220e2f92dc549d88bf9e95065d67d5c09f3c9b071",
+            "node_count": 3013,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 5,
+            "offset_bytes": 6440394,
+            "bytes": 1290031,
+            "sha256": "9985194c3eb532df91550087a97175d17cd6ddc7c9bc7696625c4516e3b0f47e",
+            "node_count": 3009,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "alert_slider_note": "The enabled AK09970 Hall binding has an IRQ and separate up, mid and down thresholds. The evidence supports magnetic three-position detection.",
+  "fingerprint_note": "The enabled oplus,fp_spi glue describes GPIO and power. The product spec identifies ultrasonic sensing. The capture supplies no exact sensor part number or SPI bus address for this glue.",
+  "product_controls_spec": "https://www.oneplus.com/global/13/specs",
+  "components": {
+    "haptics": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "qcom,(?:hv-haptics|pmih010x-swr-haptics)|oplus,haptic-feedback|swr_haptics@\\w+|(?:[\\w-]+,)?(?:aw86\\d{3}\\w*|richtap|aac[-_]haptics)(?:@\\w+)?",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/qcom,spmi@c42d000/qcom,pmih010x@7/qcom,hv-haptics@f000",
+          "compatible": [
+            "qcom,hv-haptics"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0xf000"
+            },
+            {
+              "address": "0xf100"
+            },
+            {
+              "address": "0xf200"
+            }
+          ],
+          "interrupt_controller": "/soc/qcom,spmi@c42d000",
+          "properties": {
+            "interrupt-names": "fifo-empty",
+            "interrupts": [
+              7,
+              240,
+              1,
+              1
+            ],
+            "nvmem-names": "hap_cfg_sdam",
+            "qcom,brake-mode": 0,
+            "qcom,lra-period-us": 7692
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/wsa2-macro@6AA0000/wsa2_swr_master/swr_haptics@f0170220",
+          "compatible": [
+            "qcom,pmih010x-swr-haptics"
+          ],
+          "status": "ok",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x3f0170220"
+            }
+          ],
+          "properties": {
+            "swr-slave-supply": 1860
+          },
+          "references": {
+            "swr-slave-supply": [
+              {
+                "provider": "/soc/qcom,spmi@c42d000/qcom,pmih010x@7/qcom,hv-haptics@f000/qcom,hap-swr-slave-reg",
+                "args": [],
+                "regulator": "hap-swr-slave-reg"
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/feedback_fb",
+          "compatible": [
+            "oplus,haptic-feedback"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@10/__overlay__/qcom,pmih010x@7/qcom,hv-haptics@f000",
+            "compatible": [
+              "qcom,hv-haptics"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/swr_haptics@f0170220",
+            "compatible": [
+              "qcom,pmih010x-swr-haptics"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/swr_haptics@f0170220",
+            "compatible": [
+              "qcom,pmih010x-swr-haptics"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/swr_haptics@f0170220",
+            "compatible": [
+              "qcom,pmih010x-swr-haptics"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/swr_haptics@f0170220",
+            "compatible": [
+              "qcom,pmih010x-swr-haptics"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/swr_haptics@f0170220",
+            "compatible": [
+              "qcom,pmih010x-swr-haptics"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@48/__overlay__/feedback_fb",
+            "compatible": [
+              "oplus,haptic-feedback"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    "external_i2c_haptic_driver": {
+      "observed_in_captured_dtb": false,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "(?:[\\w-]+,)?(?:aw86\\d{3}\\w*|richtap(?:[-_]haptics)?|aac[-_]haptics|drv26\\d{2})(?:@\\w+)?",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [],
+      "firmware_matches": {
+        "vendor_boot_a.img": [],
+        "dtbo_a.img": []
+      }
+    },
+    "nfc": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "qcom,sn-nci|oplus-nfc-chipset|nq@\\w+|(?:nxp,)?sn220t(?:@\\w+)?|(?:[\\w-]+,)?(?:pn[567]\\d{2}|st21\\w+)(?:@\\w+)?",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/qcom,qupv3_1_geni_se@ac0000/i2c@a80000/nq@28",
+          "compatible": [
+            "qcom,sn-nci"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x28"
+            }
+          ],
+          "interrupt_controller": "/soc/pinctrl@f000000",
+          "properties": {
+            "interrupt-names": "nfc_irq",
+            "interrupt-parent": 38,
+            "interrupts": [
+              75,
+              0
+            ],
+            "nxp,sn-vbat": [
+              38,
+              174,
+              0
+            ],
+            "pinctrl-0": [
+              1769,
+              1770
+            ],
+            "pinctrl-1": [
+              1771,
+              1772
+            ],
+            "pinctrl-names": [
+              "nfc_active",
+              "nfc_suspend"
+            ],
+            "qcom,sn-clkreq": [
+              38,
+              35,
+              0
+            ],
+            "qcom,sn-irq": [
+              38,
+              75,
+              0
+            ],
+            "qcom,sn-szone": "enable",
+            "qcom,sn-ven": [
+              38,
+              34,
+              0
+            ]
+          },
+          "references": {
+            "interrupt-parent": [
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": []
+              }
+            ],
+            "nxp,sn-vbat": [
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": [
+                  174,
+                  0
+                ],
+                "pin": 174,
+                "flags": "0x0"
+              }
+            ],
+            "pinctrl-0": [
+              {
+                "provider": "/soc/pinctrl@f000000/nfc/nfc_int_active",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/nfc/nfc_enable_active",
+                "args": []
+              }
+            ],
+            "pinctrl-1": [
+              {
+                "provider": "/soc/pinctrl@f000000/nfc/nfc_int_suspend",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/nfc/nfc_enable_suspend",
+                "args": []
+              }
+            ],
+            "qcom,sn-clkreq": [
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": [
+                  35,
+                  0
+                ],
+                "pin": 35,
+                "flags": "0x0"
+              }
+            ],
+            "qcom,sn-irq": [
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": [
+                  75,
+                  0
+                ],
+                "pin": 75,
+                "flags": "0x0"
+              }
+            ],
+            "qcom,sn-ven": [
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": [
+                  34,
+                  0
+                ],
+                "pin": 34,
+                "flags": "0x0"
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/nfc_chipset",
+          "compatible": [
+            "oplus-nfc-chipset"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "chipset-23821": "SN220T"
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@79/__overlay__/nfc_chipset",
+            "compatible": [
+              "oplus-nfc-chipset"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1,
+              2,
+              5
+            ]
+          },
+          {
+            "path": "/fragment@80/__overlay__/nfc_chipset",
+            "compatible": [
+              "oplus-nfc-chipset"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              3,
+              4
+            ]
+          },
+          {
+            "path": "/fragment@81/__overlay__/nq@28",
+            "compatible": [
+              "qcom,sn-nci"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1,
+              2,
+              5
+            ]
+          },
+          {
+            "path": "/fragment@82/__overlay__/nq@28",
+            "compatible": [
+              "qcom,sn-nci"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "fingerprint": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "oplus,fp_spi|fingerprint[_-]dev|(?:[\\w-]+,)?(?:goodix[-_,]fp|qbt[-_]fingerprint|qbt[-_]handler)(?:@\\w+)?",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/pinctrl@f000000/fingerprint_dev",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/qcom,qbt_handler",
+          "compatible": [
+            "qcom,qbt-handler"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/fingerprint_dev",
+          "compatible": [
+            "oplus,fp_spi"
+          ],
+          "status": "ok",
+          "enabled_in_runtime_tree": true,
+          "interrupt_controller": "/soc/pinctrl@f000000",
+          "properties": {
+            "interrupt-parent": 38,
+            "interrupts": [
+              99,
+              0
+            ],
+            "ldo-config": [
+              3008000,
+              3008000,
+              150000
+            ],
+            "ldo-supply": 1674,
+            "notify_tpinfo_flag": 1,
+            "pinctrl-0": [
+              1704,
+              1705
+            ],
+            "pinctrl-names": "default",
+            "power-mode": 2,
+            "power-num": 1,
+            "uff,gpio_irq": [
+              38,
+              99,
+              1
+            ],
+            "uff,gpio_reset": [
+              38,
+              78,
+              0
+            ]
+          },
+          "references": {
+            "interrupt-parent": [
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": []
+              }
+            ],
+            "ldo-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldob9/regulator-pm-humu-l9",
+                "args": [],
+                "regulator": "pm_humu_l9",
+                "min_microvolt": 2960000,
+                "max_microvolt": 3104000
+              }
+            ],
+            "pinctrl-0": [
+              {
+                "provider": "/soc/pinctrl@f000000/fingerprint_dev/fp_irq_gpio_default",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/fingerprint_dev/fp_reset_gpio_default",
+                "args": []
+              }
+            ],
+            "uff,gpio_irq": [
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": [
+                  99,
+                  1
+                ],
+                "pin": 99,
+                "flags": "0x1"
+              }
+            ],
+            "uff,gpio_reset": [
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": [
+                  78,
+                  0
+                ],
+                "pin": 78,
+                "flags": "0x0"
+              }
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/soc/qcom,qbt_handler",
+            "compatible": [
+              "qcom,qbt-handler"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@46/__overlay__/fingerprint_dev",
+            "compatible": [
+              "oplus,fp_spi"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "path": "/fragment@47/__overlay__/fingerprint_dev",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    "fingerprint_chip_identity": {
+      "observed_in_captured_dtb": false,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "(?:[\\w-]+,)?(?:goodix[-_,]fingerprint|gf\\d{4}\\w*|qbt\\d{3}\\w*|ultrasonic[-_]fingerprint)(?:@\\w+)?",
+        "property_name_fullmatch_regex": "(?:chip-name|qcom,chipset|fingerprint-part-number)",
+        "property_text_search_regex": "\\b(?:gf\\d{4}\\w*|qbt\\d{3}\\w*)\\b",
+        "path_search_regex": null
+      },
+      "runtime_nodes": [],
+      "firmware_matches": {
+        "vendor_boot_a.img": [],
+        "dtbo_a.img": []
+      }
+    },
+    "fingerprint_power_sources": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "power_source_\\d+",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": "/fingerprint[_-]dev/"
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/fingerprint_dev/power_source_1",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "delay-time": 0,
+            "power-mode": 2,
+            "power-name": "gpio-power",
+            "poweron-level": 1
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@46/__overlay__/fingerprint_dev/power_source_1",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    "alert_slider_hall": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "oplus,dhall-ak09970|magnachip@10",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/qcom,qupv3_i2c_geni_se@9c0000/i2c@9a4000/magnachip@10",
+          "compatible": [
+            "oplus,dhall-ak09970"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x10"
+            }
+          ],
+          "properties": {
+            "default_position_xtolen": [
+              4000,
+              5000
+            ],
+            "dhall,irq-gpio": [
+              38,
+              97,
+              8200
+            ],
+            "interf_down_tolen": [
+              3000,
+              3000,
+              3700,
+              3700
+            ],
+            "interf_mid_tolen": [
+              3000,
+              3000,
+              3000,
+              3000
+            ],
+            "interf_up_tolen": [
+              3700,
+              3700,
+              3000,
+              3000
+            ],
+            "interrups": [
+              97,
+              2
+            ],
+            "interrupt-parent": 38,
+            "new_posupdate_support": true,
+            "pinctrl-0": 1763,
+            "pinctrl-names": "hall_interrupt_input",
+            "position_judge_tolen": [
+              4000,
+              5000
+            ],
+            "threeaxis_hall_support": true,
+            "vcc_1v8-supply": 1023
+          },
+          "references": {
+            "dhall,irq-gpio": [
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": [
+                  97,
+                  8200
+                ],
+                "pin": 97,
+                "flags": "0x2008"
+              }
+            ],
+            "interrupt-parent": [
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": []
+              }
+            ],
+            "pinctrl-0": [
+              {
+                "provider": "/soc/pinctrl@f000000/pmx_hall_interrupt_input/hall_interrupt_input",
+                "args": []
+              }
+            ],
+            "vcc_1v8-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldob1/regulator-pm-humu-l1",
+                "args": [],
+                "regulator": "pm_humu_l1",
+                "min_microvolt": 1800000,
+                "max_microvolt": 1800000
+              }
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@75/__overlay__/magnachip@10",
+            "compatible": [
+              "oplus,dhall-ak09970"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1,
+              2,
+              5
+            ]
+          },
+          {
+            "path": "/fragment@76/__overlay__/magnachip@10",
+            "compatible": [
+              "oplus,dhall-ak09970"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "discrete_tristate_gpio_switch": {
+      "observed_in_captured_dtb": false,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "(?:[\\w-]+,)?(?:tri[-_]?state(?:[-_](?:key|switch|slider))?|tri[-_]?key|three[-_]key|alert[-_]slider|gpio[-_]switch)(?:@\\w+)?",
+        "property_name_fullmatch_regex": "(?:[\\w-]+,)?(?:alert[-_]slider|tri[-_]key|tristate[-_]key|hall[-_](?:up|down))[-_]gpios?",
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [],
+      "firmware_matches": {
+        "vendor_boot_a.img": [],
+        "dtbo_a.img": []
+      }
+    },
+    "buttons": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "gpio[-_]keys|vol(?:ume)?[-_](?:up|down)|pwrkey|resin|pon_hlos@\\w+|qcom,pm\\w+-(?:pwrkey|resin)",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300",
+          "compatible": [
+            "qcom,pm8998-pon"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x1300",
+              "name": "pon_hlos"
+            },
+            {
+              "address": "0x800",
+              "name": "pon_pbs"
+            }
+          ],
+          "properties": {
+            "reg-names": [
+              "pon_hlos",
+              "pon_pbs"
+            ]
+          }
+        },
+        {
+          "path": "/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/pwrkey",
+          "compatible": [
+            "qcom,pmk8350-pwrkey"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "interrupt_controller": "/soc/qcom,spmi@c42d000",
+          "properties": {
+            "interrupts": [
+              0,
+              19,
+              7,
+              3
+            ],
+            "linux,code": 116
+          }
+        },
+        {
+          "path": "/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/resin",
+          "compatible": [
+            "qcom,pmk8350-resin"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "interrupt_controller": "/soc/qcom,spmi@c42d000",
+          "properties": {
+            "interrupts": [
+              0,
+              19,
+              6,
+              3
+            ],
+            "linux,code": 115
+          }
+        },
+        {
+          "path": "/soc/gpio_keys",
+          "compatible": [
+            "gpio-keys"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "label": "gpio-keys",
+            "pinctrl-0": 1697,
+            "pinctrl-names": "default"
+          },
+          "references": {
+            "pinctrl-0": [
+              {
+                "provider": "/soc/qcom,spmi@c42d000/qcom,pm8550@1/pinctrl@8800/key_vol_down/key_vol_down_default",
+                "args": []
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/gpio_keys/vol_down",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "debounce-interval": 32,
+            "gpio-key,wakeup": true,
+            "gpios": [
+              1675,
+              6,
+              1
+            ],
+            "label": "volume_down",
+            "linux,can-disable": true,
+            "linux,code": 114,
+            "linux,input-type": 1
+          },
+          "references": {
+            "gpios": [
+              {
+                "provider": "/soc/qcom,spmi@c42d000/qcom,pm8550@1/pinctrl@8800",
+                "args": [
+                  6,
+                  1
+                ],
+                "pin": 6,
+                "flags": "0x1"
+              }
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/soc/gpio_key",
+            "compatible": [
+              "gpio-keys"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/gpio_key/vol_up",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300",
+            "compatible": [
+              "qcom,pm8998-pon"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/pwrkey",
+            "compatible": [
+              "qcom,pmk8350-pwrkey"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,spmi@c42d000/qcom,pmk8550@0/pon_hlos@1300/resin",
+            "compatible": [
+              "qcom,pmk8350-resin"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          }
+        ],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@12/__overlay__/qcom,pmk8550@0/pon_hlos@1300",
+            "compatible": [
+              "qcom,pm8998-pon"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "path": "/fragment@12/__overlay__/qcom,pmk8550@0/pon_hlos@1300/pwrkey",
+            "compatible": [
+              "qcom,pmk8350-pwrkey"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "path": "/fragment@12/__overlay__/qcom,pmk8550@0/pon_hlos@1300/resin",
+            "compatible": [
+              "qcom,pmk8350-resin"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "path": "/fragment@19/__overlay__/gpio_keys",
+            "compatible": [
+              "gpio-keys"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "path": "/fragment@19/__overlay__/gpio_keys/vol_down",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

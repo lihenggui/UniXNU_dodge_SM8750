@@ -1,0 +1,5944 @@
+{
+  "schema_version": 1,
+  "subsystem": "audio",
+  "device": {
+    "hardware": "OnePlus 13 PJZ110 (CN)",
+    "codename": "dodge",
+    "soc": "SM8750",
+    "firmware_model": "CPH2653",
+    "firmware_build": "CPH2653_16.0.1.304(EX01)"
+  },
+  "scope": {
+    "runtime": "Previously captured Android FDT from this handset.",
+    "vendor_boot": "All base DTBs in the captured DTB section, including other Qualcomm families.",
+    "dtbo": "All raw overlay entries. Fragment paths refer to unmerged trees and status is local.",
+    "register_addresses": "The address field is bus-local. Physical addresses are emitted only when the FDT supplies a complete translation to the root.",
+    "hardware_tested": false
+  },
+  "provenance": {
+    "sources": {
+      "manifest.json": {
+        "bytes": 23620,
+        "sha256": "62fe4901e8d84274f3accecf7fd34ca15fddcc615775ce176811e855317e8751",
+        "kind": "backup_manifest"
+      },
+      "device-tree.dtb": {
+        "bytes": 1633053,
+        "sha256": "f961f2596c31c51b8db5be7b9e680aa35c86b71694820a7b5844f9829a3e7d11",
+        "kind": "captured_android_runtime_fdt"
+      },
+      "vendor_boot_a.img": {
+        "bytes": 100663296,
+        "sha256": "87aad891ae5061e6d1abb8573024d8f59a177bf8367d9e4ef7c79a6e474be1d7",
+        "kind": "android_vendor_boot_partition"
+      },
+      "dtbo_a.img": {
+        "bytes": 25165824,
+        "sha256": "1ec30c849b55f7f43301d6ba441bdbfca9425eab786dffec453f701fe1555ff1",
+        "kind": "android_dtbo_partition"
+      },
+      "hardware/cph2653.json": {
+        "bytes": 29623,
+        "sha256": "a6ba327f896d5c5451fb7e63f8daf2625220d5b4e032d8d77065d9f5d511ea39",
+        "kind": "existing_inventory"
+      }
+    },
+    "fdt_inputs": {
+      "device-tree.dtb": {
+        "trees": [
+          {
+            "index": 0,
+            "offset_bytes": 0,
+            "bytes": 1633053,
+            "sha256": "f961f2596c31c51b8db5be7b9e680aa35c86b71694820a7b5844f9829a3e7d11",
+            "node_count": 5727,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ]
+          }
+        ]
+      },
+      "vendor_boot_a.img": {
+        "header_version": 4,
+        "page_bytes": 4096,
+        "header_bytes": 2128,
+        "vendor_ramdisk_bytes": 17965415,
+        "dtb_section_bytes": 6821291,
+        "dtb_load_address": "0x1f00000",
+        "trees": [
+          {
+            "index": 0,
+            "offset_bytes": 17973248,
+            "bytes": 445590,
+            "sha256": "289edd26101484d7ab50936a3e3b88d7d27c30e609a151f705716ebdf817ccc2",
+            "node_count": 3095,
+            "model": [
+              "Qualcomm Technologies, Inc. Kera SoC"
+            ],
+            "compatible": [
+              "qcom,kera"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x293",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 1,
+            "offset_bytes": 18418838,
+            "bytes": 445310,
+            "sha256": "61143f335e66c527b5c1adb1e0271b569c3ee8e5158fd8183a6d05e5987bf41b",
+            "node_count": 3094,
+            "model": [
+              "Qualcomm Technologies, Inc. KeraP SoC"
+            ],
+            "compatible": [
+              "qcom,kerap"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x2ae",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 2,
+            "offset_bytes": 18864148,
+            "bytes": 557314,
+            "sha256": "579cc960a08f087fd6bb22ebef78fd1cb32ceb50336e81f825e426f78c1a10a5",
+            "node_count": 3890,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun Alt. Thermal Profile v2 SoC"
+            ],
+            "compatible": [
+              "qcom,sun"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000"
+            ]
+          },
+          {
+            "index": 3,
+            "offset_bytes": 19421462,
+            "bytes": 549453,
+            "sha256": "3a67ac72f4c3c3edc46843ad2b52826e49c8fa64bbcacbdd7a63b1e6e8a197df",
+            "node_count": 3831,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun Alt. Thermal Profile SoC"
+            ],
+            "compatible": [
+              "qcom,sun"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 4,
+            "offset_bytes": 19970915,
+            "bytes": 558125,
+            "sha256": "9a4982e61633e5660feff577f1517f33152794d0a515d819b3804362d84e54d3",
+            "node_count": 3892,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun v2 SoC"
+            ],
+            "compatible": [
+              "qcom,sun"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x26a",
+              "0x20000"
+            ]
+          },
+          {
+            "index": 5,
+            "offset_bytes": 20529040,
+            "bytes": 550260,
+            "sha256": "59f49c440d32eb7a396405eca8edf0809d012d62cf1643cc5ba9cd6d17eeeff4",
+            "node_count": 3833,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun SoC"
+            ],
+            "compatible": [
+              "qcom,sun"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x26a",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 6,
+            "offset_bytes": 21079300,
+            "bytes": 552918,
+            "sha256": "d50d75e050ddf5fcfd6ee4e6ea3ed8e5e1b0eb1922bf19d83ce3f4ab00e15d8d",
+            "node_count": 3878,
+            "model": [
+              "Qualcomm Technologies, Inc. SunP v2 Alt. Thermal Profile SoC"
+            ],
+            "compatible": [
+              "qcom,sunp"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100027f",
+              "0x20000"
+            ]
+          },
+          {
+            "index": 7,
+            "offset_bytes": 21632218,
+            "bytes": 545053,
+            "sha256": "70276d5397dc14e0b7a49d159ff911aa5f9459506c5f34a2edb7a6ef9b650576",
+            "node_count": 3819,
+            "model": [
+              "Qualcomm Technologies, Inc. SunP Alt. Thermal Profile SoC"
+            ],
+            "compatible": [
+              "qcom,sunp"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100027f",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 8,
+            "offset_bytes": 22177271,
+            "bytes": 553725,
+            "sha256": "99c4aba5861b8c3b8cc53bfd0c5a95b9203c34a8b6edaac36ce9cd2d21580ef2",
+            "node_count": 3880,
+            "model": [
+              "Qualcomm Technologies, Inc. SunP v2 SoC"
+            ],
+            "compatible": [
+              "qcom,sunp"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x27f",
+              "0x20000"
+            ]
+          },
+          {
+            "index": 9,
+            "offset_bytes": 22730996,
+            "bytes": 545864,
+            "sha256": "f562b28d103bc907cb267a5ec842e400b774a22fbc902c83abd58e2d1c03d7ed",
+            "node_count": 3821,
+            "model": [
+              "Qualcomm Technologies, Inc. SunP SoC"
+            ],
+            "compatible": [
+              "qcom,sunp"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x27f",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 10,
+            "offset_bytes": 23276860,
+            "bytes": 507361,
+            "sha256": "7540aa0c249481aaad0797f49eee76602c4c58dfc1f5f98a929128ed0003596b",
+            "node_count": 3385,
+            "model": [
+              "Qualcomm Technologies, Inc. Tuna SoC"
+            ],
+            "compatible": [
+              "qcom,tuna"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x28f",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 11,
+            "offset_bytes": 23784221,
+            "bytes": 507201,
+            "sha256": "440b733594aeaf51f08027ab4088182de1c5a3fe753554fb387c4586a7d987f8",
+            "node_count": 3384,
+            "model": [
+              "Qualcomm Technologies, Inc. Tuna 7 SoC"
+            ],
+            "compatible": [
+              "qcom,tuna"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x2a9",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 12,
+            "offset_bytes": 24291422,
+            "bytes": 503117,
+            "sha256": "7870cd6dfbb462a58d77edc0d173ea185977ef5163cbe35bb3d907df2390de2b",
+            "node_count": 3374,
+            "model": [
+              "Qualcomm Technologies, Inc. TunaP SoC"
+            ],
+            "compatible": [
+              "qcom,tunap"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x2b6",
+              "0x10000"
+            ]
+          }
+        ]
+      },
+      "dtbo_a.img": {
+        "table_version": 0,
+        "table_bytes": 7730425,
+        "page_bytes": 4096,
+        "trees": [
+          {
+            "index": 0,
+            "offset_bytes": 224,
+            "bytes": 1288606,
+            "sha256": "68c0b07ef649799b447e608f4c8c7ef013efb1b7d0ff938b6e96d4c9f73348e7",
+            "node_count": 2991,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge T0"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 1,
+            "offset_bytes": 1288830,
+            "bytes": 1284007,
+            "sha256": "9586656d95cae9c22baf0420b80e5a4afcc7a86097e6120d846d36ac131b5a82",
+            "node_count": 2988,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge T0"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 2,
+            "offset_bytes": 2572837,
+            "bytes": 1284116,
+            "sha256": "9f54b09e4c7accb9b05ecd797053eb3f9346d1b2d1806b2a10e9b7c5c8f68d40",
+            "node_count": 2991,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge T0"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "offset_bytes": 3856953,
+            "bytes": 1288723,
+            "sha256": "2a37c62550d11cf0c3211324dc85936d39c888adb11a9ec26ce52d65e0c12dc2",
+            "node_count": 2994,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge T0"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "offset_bytes": 5145676,
+            "bytes": 1294718,
+            "sha256": "33c39cd37b1729cc8fd0699220e2f92dc549d88bf9e95065d67d5c09f3c9b071",
+            "node_count": 3013,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 5,
+            "offset_bytes": 6440394,
+            "bytes": 1290031,
+            "sha256": "9985194c3eb532df91550087a97175d17cd6ddc7c9bc7696625c4516e3b0f47e",
+            "node_count": 3009,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "microphone_routing": {
+    "digital_mic_inputs": [
+      "Digital Mic0",
+      "Digital Mic1",
+      "Digital Mic2",
+      "Digital Mic3"
+    ],
+    "digital_mic_count_in_routing": 4,
+    "source": "/soc/spf_core_platform/sound/qcom,audio-routing",
+    "product_audio_spec": "https://www.oneplus.com/cn/13/specs",
+    "scope": "Logical routes. Physical microphone placement is unspecified."
+  },
+  "speaker_notes": "I2C SmartPA addresses 0x34 and 0x35 use sound-channel 0 and 1 respectively. The captured routing gives no top/bottom assignment.",
+  "components": {
+    "adsp_lpass": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "remoteproc-adsp@\\w+|qcom,sun-adsp-pas|qcom,adsp-(?:loader|notify)|spf_core_platform|qcom,lpass-cdc(?:-[\\w-]+)?|qcom,audio-(?:ref-clk|prm|pkt)|qcom,gpr|qcom,spf_core|qcom,adsp_qrtr|qcom,glinkpkt-[\\w-]+-lpass|glink-edge",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": "adsp|lpass|spf_core_platform"
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/qcom,glinkpkt/qcom,glinkpkt-ctrl-lpass",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "qcom,glinkpkt-ch-name": "LOOPBACK_CTL_LPASS",
+            "qcom,glinkpkt-dev-name": "glink_pkt_ctrl_lpass"
+          }
+        },
+        {
+          "path": "/soc/qcom,glinkpkt/qcom,glinkpkt-data-lpass",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "qcom,glinkpkt-ch-name": "LOOPBACK_DATA_LPASS",
+            "qcom,glinkpkt-dev-name": "glink_pkt_data_lpass"
+          }
+        },
+        {
+          "path": "/soc/remoteproc-adsp@03000000",
+          "compatible": [
+            "qcom,sun-adsp-pas"
+          ],
+          "status": "ok",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x3000000",
+              "bytes": 65536,
+              "name": "cx",
+              "physical": "0x3000000"
+            }
+          ],
+          "properties": {
+            "clock-names": "xo",
+            "clocks": [
+              53,
+              0
+            ],
+            "cx-supply": 141,
+            "firmware-name": [
+              "adsp.mdt",
+              "adsp_dtb.mdt"
+            ],
+            "interconnect-names": [
+              "rproc_ddr",
+              "crypto_ddr"
+            ],
+            "interrupt-names": [
+              "wdog",
+              "fatal",
+              "handover",
+              "ready",
+              "stop-ack",
+              "shutdown-ack"
+            ],
+            "interrupts-extended": [
+              37,
+              6,
+              1,
+              146,
+              0,
+              0,
+              146,
+              2,
+              0,
+              146,
+              1,
+              0,
+              146,
+              3,
+              0,
+              146,
+              7,
+              0
+            ],
+            "memory-region": [
+              144,
+              145
+            ],
+            "mx-supply": 142,
+            "qcom,qmp": 36,
+            "qcom,smem-state-names": "stop",
+            "qcom,smem-states": [
+              147,
+              0
+            ],
+            "reg-names": [
+              "cx",
+              "mx"
+            ]
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/clock-controller",
+                "args": [
+                  0
+                ]
+              }
+            ],
+            "cx-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-lcxlvl/regulator-pm-v8i-s5-level",
+                "args": [],
+                "regulator": "pm_v8i_s5_level",
+                "min_microvolt": 16,
+                "max_microvolt": 65535
+              }
+            ],
+            "interrupts-extended": [
+              {
+                "provider": "/soc/interrupt-controller@b220000",
+                "args": [
+                  6,
+                  1
+                ]
+              },
+              {
+                "provider": "/soc/qcom,smp2p-adsp/slave-kernel",
+                "args": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/qcom,smp2p-adsp/slave-kernel",
+                "args": [
+                  2,
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/qcom,smp2p-adsp/slave-kernel",
+                "args": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/qcom,smp2p-adsp/slave-kernel",
+                "args": [
+                  3,
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/qcom,smp2p-adsp/slave-kernel",
+                "args": [
+                  7,
+                  0
+                ]
+              }
+            ],
+            "memory-region": [
+              {
+                "provider": "/reserved-memory/adspslpi_region@9ee00000",
+                "args": []
+              },
+              {
+                "provider": "/reserved-memory/q6_adsp_dtb_region@9ed80000",
+                "args": []
+              }
+            ],
+            "mx-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-lmxlvl/regulator-pm-v6j-l3-level",
+                "args": [],
+                "regulator": "pm_v6j_l3_level",
+                "min_microvolt": 16,
+                "max_microvolt": 65535
+              }
+            ],
+            "qcom,qmp": [
+              {
+                "provider": "/soc/power-controller@c300000",
+                "args": []
+              }
+            ],
+            "qcom,smem-states": [
+              {
+                "provider": "/soc/qcom,smp2p-adsp/master-kernel",
+                "args": [
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/remoteproc-adsp@03000000/glink-edge",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "interrupt_controller": "/soc/qcom,ipcc@406000",
+          "properties": {
+            "interrupt-parent": 32,
+            "interrupts": [
+              3,
+              0,
+              1
+            ],
+            "label": "adsp",
+            "mbox-names": "adsp_smem",
+            "mboxes": [
+              32,
+              3,
+              0
+            ],
+            "qcom,glink-label": "lpass",
+            "qcom,remote-pid": 2,
+            "transport": "smem"
+          },
+          "references": {
+            "interrupt-parent": [
+              {
+                "provider": "/soc/qcom,ipcc@406000",
+                "args": []
+              }
+            ],
+            "mboxes": [
+              {
+                "provider": "/soc/qcom,ipcc@406000",
+                "args": [
+                  3,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/remoteproc-adsp@03000000/glink-edge/qcom,adsp_qrtr",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "qcom,glink-channels": "IPCRTR"
+          }
+        },
+        {
+          "path": "/soc/remoteproc-adsp@03000000/glink-edge/qcom,gpr",
+          "compatible": [
+            "qcom,gpr"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg_cells": [
+            2
+          ],
+          "properties": {
+            "qcom,glink-channels": "adsp_apps"
+          }
+        },
+        {
+          "path": "/soc/remoteproc-adsp@03000000/glink-edge/qcom,gpr/spf_core",
+          "compatible": [
+            "qcom,spf_core"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg_cells": [
+            3
+          ]
+        },
+        {
+          "path": "/soc/remoteproc-adsp@03000000/glink-edge/qcom,gpr/audio-pkt",
+          "compatible": [
+            "qcom,audio-pkt"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg_cells": [
+            23
+          ],
+          "properties": {
+            "qcom,audiopkt-ch-name": "apr_audio_svc"
+          }
+        },
+        {
+          "path": "/soc/qcom,msm-adsp-loader",
+          "compatible": [
+            "qcom,adsp-loader"
+          ],
+          "status": "ok",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/qcom,msm-adsp-notify",
+          "compatible": [
+            "qcom,adsp-notify"
+          ],
+          "status": "ok",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/spf_core_platform",
+          "compatible": [
+            "qcom,spf-core-platform"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc",
+          "compatible": [
+            "qcom,lpass-cdc"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "#address-cells": 1,
+            "#size-cells": 1,
+            "clock-names": [
+              "lpass_core_hw_vote",
+              "lpass_audio_hw_vote"
+            ],
+            "clocks": [
+              1592,
+              0,
+              1593,
+              0
+            ]
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/vote_lpass_core_hw",
+                "args": [
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/vote_lpass_audio_hw",
+                "args": [
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/lpass-cdc-clk-rsc-mngr",
+          "compatible": [
+            "qcom,lpass-cdc-clk-rsc-mngr"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "clock-names": [
+              "tx_core_clk",
+              "rx_core_clk",
+              "rx_tx_core_clk",
+              "va_core_clk",
+              "wsa2_core_clk",
+              "wsa2_tx_core_clk"
+            ],
+            "clocks": [
+              2229,
+              0,
+              2230,
+              0,
+              2233,
+              0,
+              2236,
+              0,
+              2232,
+              0,
+              2235,
+              0
+            ]
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/tx_core_clk",
+                "args": [
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/rx_core_clk",
+                "args": [
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/rx_core_tx_clk",
+                "args": [
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/va_core_clk",
+                "args": [
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/wsa2_core_clk",
+                "args": [
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/wsa2_core_tx_clk",
+                "args": [
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/va-macro@7660000",
+          "compatible": [
+            "qcom,lpass-cdc-va-macro"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x7660000",
+              "bytes": 0
+            }
+          ],
+          "properties": {
+            "clock-names": "lpass_audio_hw_vote",
+            "clocks": [
+              1593,
+              0
+            ],
+            "qcom,is-used-swr-gpio": 1,
+            "qcom,va-swr-gpios": 2237
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/vote_lpass_audio_hw",
+                "args": [
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/tx-macro@6AE0000",
+          "compatible": [
+            "qcom,lpass-cdc-tx-macro"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x6ae0000",
+              "bytes": 0
+            }
+          ],
+          "properties": {
+            "qcom,is-used-swr-gpio": 0
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/rx-macro@6AC0000",
+          "compatible": [
+            "qcom,lpass-cdc-rx-macro"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x6ac0000",
+              "bytes": 0
+            }
+          ],
+          "properties": {
+            "clock-names": "rx_mclk2_2x_clk",
+            "clocks": [
+              2239,
+              0
+            ],
+            "qcom,rx-swr-gpios": 2238
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/rx_mclk2_2x_clk",
+                "args": [
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/wsa-macro@6B00000",
+          "compatible": [
+            "qcom,lpass-cdc-wsa-macro"
+          ],
+          "status": "disabled",
+          "enabled_in_runtime_tree": false,
+          "reg": [
+            {
+              "address": "0x6b00000",
+              "bytes": 0
+            }
+          ],
+          "properties": {
+            "qcom,thermal-max-state": 11,
+            "qcom,wsa-swr-gpios": 2240
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/wsa2-macro@6AA0000",
+          "compatible": [
+            "qcom,lpass-cdc-wsa2-macro"
+          ],
+          "status": "ok",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x6aa0000",
+              "bytes": 0
+            }
+          ],
+          "properties": {
+            "qcom,thermal-max-state": 11,
+            "qcom,wsa2-swr-gpios": 2244
+          }
+        },
+        {
+          "path": "/soc/vote_lpass_core_hw",
+          "compatible": [
+            "qcom,audio-ref-clk"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "#clock-cells": 1,
+            "qcom,codec-ext-clk-src": 9
+          },
+          "references": {
+            "qcom,codec-ext-clk-src": [
+              {
+                "provider": "/soc/psci/cpu-pd3",
+                "args": []
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/vote_lpass_audio_hw",
+          "compatible": [
+            "qcom,audio-ref-clk"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "#clock-cells": 1,
+            "qcom,codec-ext-clk-src": 11
+          },
+          "references": {
+            "qcom,codec-ext-clk-src": [
+              {
+                "provider": "/soc/psci/cpu-pd5",
+                "args": []
+              }
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/soc/qcom,glinkpkt/qcom,glinkpkt-ctrl-lpass",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,glinkpkt/qcom,glinkpkt-data-lpass",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,msm-adsp-loader",
+            "compatible": [
+              "qcom,adsp-loader"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,msm-adsp-notify",
+            "compatible": [
+              "qcom,adsp-notify"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/remoteproc-adsp@03000000",
+            "compatible": [
+              "qcom,kera-adsp-pas"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1
+            ]
+          },
+          {
+            "path": "/soc/remoteproc-adsp@03000000",
+            "compatible": [
+              "qcom,sun-adsp-pas"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "path": "/soc/remoteproc-adsp@03000000",
+            "compatible": [
+              "qcom,tuna-adsp-pas"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/remoteproc-adsp@03000000/glink-edge",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/remoteproc-adsp@03000000/glink-edge/qcom,adsp_qrtr",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/remoteproc-adsp@03000000/glink-edge/qcom,gpr",
+            "compatible": [
+              "qcom,gpr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/remoteproc-adsp@03000000/glink-edge/qcom,gpr/audio-pkt",
+            "compatible": [
+              "qcom,audio-pkt"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/remoteproc-adsp@03000000/glink-edge/qcom,gpr/spf_core",
+            "compatible": [
+              "qcom,spf_core"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/spf_core_platform",
+            "compatible": [
+              "qcom,spf-core-platform"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/spf_core_platform/lpass-cdc",
+            "compatible": [
+              "qcom,lpass-cdc"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/spf_core_platform/lpass-cdc/lpass-cdc-clk-rsc-mngr",
+            "compatible": [
+              "qcom,lpass-cdc-clk-rsc-mngr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/vote_lpass_audio_hw",
+            "compatible": [
+              "qcom,audio-ref-clk"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/vote_lpass_core_hw",
+            "compatible": [
+              "qcom,audio-ref-clk"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          }
+        ],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@127/__overlay__/lpass-cdc-clk-rsc-mngr",
+            "compatible": [
+              "qcom,lpass-cdc-clk-rsc-mngr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/lpass-cdc-clk-rsc-mngr",
+            "compatible": [
+              "qcom,lpass-cdc-clk-rsc-mngr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/lpass-cdc-clk-rsc-mngr",
+            "compatible": [
+              "qcom,lpass-cdc-clk-rsc-mngr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/lpass-cdc-clk-rsc-mngr",
+            "compatible": [
+              "qcom,lpass-cdc-clk-rsc-mngr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/lpass-cdc-clk-rsc-mngr",
+            "compatible": [
+              "qcom,lpass-cdc-clk-rsc-mngr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "soundwire": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "qcom,(?:swr-mstr|lpass-bt-swr|btfmswr_slave|wcd939x[\\w_-]*|wsa88\\w+|pmih010x-swr-haptics)|[\\w-]+_swr_m(?:aster|str)",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/qcom,qupv3_1_geni_se@ac0000/i2c@a8c000/wcd939x_i2c@e",
+          "compatible": [
+            "qcom,wcd939x-i2c"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0xe"
+            }
+          ],
+          "interrupt_controller": "/soc/qcom,spmi@c42d000",
+          "properties": {
+            "interrupt-names": "usb_wcd",
+            "interrupt-parent": 137,
+            "interrupts": [
+              0,
+              182,
+              1,
+              3
+            ],
+            "nvmem-cell-names": "usb_mode",
+            "vdd-usb-cp-supply": 672
+          },
+          "references": {
+            "interrupt-parent": [
+              {
+                "provider": "/soc/qcom,spmi@c42d000",
+                "args": []
+              }
+            ],
+            "vdd-usb-cp-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldob15/regulator-pm-humu-l15",
+                "args": [],
+                "regulator": "pm_humu_l15",
+                "min_microvolt": 1800000,
+                "max_microvolt": 1800000
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/va-macro@7660000/va_swr_master",
+          "compatible": [
+            "qcom,swr-mstr"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "interrupt_controller": "/soc/interrupt-controller@16000000",
+          "properties": {
+            "#address-cells": 2,
+            "#size-cells": 0,
+            "clock-names": [
+              "lpass_core_hw_vote",
+              "lpass_audio_hw_vote"
+            ],
+            "clocks": [
+              1592,
+              0,
+              1593,
+              0
+            ],
+            "interrupt-names": [
+              "swr_master_irq",
+              "swr_wake_irq"
+            ],
+            "interrupts": [
+              0,
+              761,
+              4,
+              0,
+              785,
+              4
+            ],
+            "qcom,swr-clock-stop-mode0": 1,
+            "qcom,swr-mstr-irq-wakeup-capable": 1,
+            "qcom,swr-num-dev": 5,
+            "qcom,swr-num-ports": 5,
+            "qcom,swr-port-mapping": [
+              1,
+              45,
+              3,
+              2,
+              46,
+              1,
+              2,
+              47,
+              2,
+              2,
+              48,
+              4,
+              2,
+              49,
+              8,
+              3,
+              50,
+              1,
+              3,
+              51,
+              2,
+              3,
+              52,
+              4,
+              3,
+              53,
+              8,
+              4,
+              54,
+              1,
+              4,
+              55,
+              2,
+              4,
+              56,
+              4,
+              4,
+              57,
+              8,
+              5,
+              58,
+              3
+            ],
+            "qcom,swr-wakeup-required": 1
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/vote_lpass_core_hw",
+                "args": [
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/vote_lpass_audio_hw",
+                "args": [
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/va-macro@7660000/va_swr_master/wcd939x-tx-slave",
+          "compatible": [
+            "qcom,wcd939x-slave"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0xe01170223"
+            }
+          ]
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/rx-macro@6AC0000/rx_swr_master",
+          "compatible": [
+            "qcom,swr-mstr"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "interrupt_controller": "/soc/interrupt-controller@16000000",
+          "properties": {
+            "#address-cells": 2,
+            "#size-cells": 0,
+            "clock-names": [
+              "lpass_core_hw_vote",
+              "lpass_audio_hw_vote"
+            ],
+            "clocks": [
+              1592,
+              0,
+              1593,
+              0
+            ],
+            "interrupt-names": "swr_master_irq",
+            "interrupts": [
+              0,
+              155,
+              4
+            ],
+            "qcom,swr-clock-stop-mode0": 1,
+            "qcom,swr-num-dev": 1,
+            "qcom,swr-num-ports": 12,
+            "qcom,swr-port-mapping": [
+              1,
+              14,
+              1,
+              1,
+              15,
+              2,
+              2,
+              18,
+              3,
+              3,
+              16,
+              1,
+              3,
+              17,
+              2,
+              4,
+              19,
+              1,
+              5,
+              20,
+              1,
+              5,
+              21,
+              2,
+              6,
+              22,
+              1,
+              7,
+              23,
+              3,
+              8,
+              24,
+              3,
+              9,
+              59,
+              1,
+              9,
+              60,
+              2,
+              10,
+              26,
+              3,
+              11,
+              27,
+              3,
+              12,
+              28,
+              3
+            ]
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/vote_lpass_core_hw",
+                "args": [
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/vote_lpass_audio_hw",
+                "args": [
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/rx-macro@6AC0000/rx_swr_master/wcd939x-rx-slave",
+          "compatible": [
+            "qcom,wcd939x-slave"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0xe01170224"
+            }
+          ]
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/wsa-macro@6B00000/wsa_swr_master",
+          "compatible": [
+            "qcom,swr-mstr"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": false,
+          "interrupt_controller": "/soc/interrupt-controller@16000000",
+          "properties": {
+            "#address-cells": 2,
+            "#size-cells": 0,
+            "clock-names": [
+              "lpass_core_hw_vote",
+              "lpass_audio_hw_vote"
+            ],
+            "clocks": [
+              1592,
+              0,
+              1593,
+              0
+            ],
+            "interrupt-names": "swr_master_irq",
+            "interrupts": [
+              0,
+              170,
+              4
+            ],
+            "qcom,swr-clock-stop-mode0": 1,
+            "qcom,swr-num-dev": 2,
+            "qcom,swr-num-ports": 13,
+            "qcom,swr-port-mapping": [
+              1,
+              1,
+              1,
+              2,
+              2,
+              15,
+              3,
+              3,
+              3,
+              4,
+              4,
+              1,
+              5,
+              5,
+              15,
+              6,
+              6,
+              3,
+              7,
+              7,
+              3,
+              8,
+              8,
+              3,
+              9,
+              9,
+              3,
+              10,
+              10,
+              3,
+              11,
+              11,
+              3,
+              12,
+              12,
+              3,
+              13,
+              13,
+              3
+            ]
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/vote_lpass_core_hw",
+                "args": [
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/vote_lpass_audio_hw",
+                "args": [
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170220",
+          "compatible": [
+            "qcom,wsa884x"
+          ],
+          "status": "disabled",
+          "enabled_in_runtime_tree": false,
+          "reg": [
+            {
+              "address": "0x402170220"
+            }
+          ],
+          "properties": {
+            "cdc-vdd-1p8-supply": 672,
+            "qcom,swr-wsa-port-params": [
+              1,
+              0,
+              3,
+              0,
+              5,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              1,
+              0,
+              3,
+              0,
+              5,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              1,
+              0,
+              3,
+              0,
+              5,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              1,
+              0,
+              3,
+              0,
+              5,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0
+            ]
+          },
+          "references": {
+            "cdc-vdd-1p8-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldob15/regulator-pm-humu-l15",
+                "args": [],
+                "regulator": "pm_humu_l15",
+                "min_microvolt": 1800000,
+                "max_microvolt": 1800000
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170221",
+          "compatible": [
+            "qcom,wsa884x"
+          ],
+          "status": "disabled",
+          "enabled_in_runtime_tree": false,
+          "reg": [
+            {
+              "address": "0x402170221"
+            }
+          ],
+          "properties": {
+            "cdc-vdd-1p8-supply": 672,
+            "qcom,swr-wsa-port-params": [
+              2,
+              0,
+              4,
+              0,
+              21,
+              0,
+              9,
+              0,
+              13,
+              0,
+              25,
+              0,
+              2,
+              0,
+              4,
+              0,
+              21,
+              0,
+              9,
+              0,
+              13,
+              0,
+              25,
+              0,
+              2,
+              0,
+              4,
+              0,
+              21,
+              0,
+              9,
+              0,
+              13,
+              0,
+              25,
+              0,
+              2,
+              0,
+              4,
+              0,
+              21,
+              0,
+              9,
+              0,
+              13,
+              0,
+              25,
+              0
+            ]
+          },
+          "references": {
+            "cdc-vdd-1p8-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldob15/regulator-pm-humu-l15",
+                "args": [],
+                "regulator": "pm_humu_l15",
+                "min_microvolt": 1800000,
+                "max_microvolt": 1800000
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/wsa-macro@6B00000/wsa_swr_master/wsa883x@02170221",
+          "compatible": [
+            "qcom,wsa883x"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": false,
+          "reg": [
+            {
+              "address": "0x202170221"
+            }
+          ],
+          "properties": {
+            "cdc-vdd-1p8-supply": 672
+          },
+          "references": {
+            "cdc-vdd-1p8-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldob15/regulator-pm-humu-l15",
+                "args": [],
+                "regulator": "pm_humu_l15",
+                "min_microvolt": 1800000,
+                "max_microvolt": 1800000
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/wsa-macro@6B00000/wsa_swr_master/wsa883x@02170222",
+          "compatible": [
+            "qcom,wsa883x"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": false,
+          "reg": [
+            {
+              "address": "0x202170222"
+            }
+          ],
+          "properties": {
+            "cdc-vdd-1p8-supply": 672
+          },
+          "references": {
+            "cdc-vdd-1p8-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldob15/regulator-pm-humu-l15",
+                "args": [],
+                "regulator": "pm_humu_l15",
+                "min_microvolt": 1800000,
+                "max_microvolt": 1800000
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/wsa2-macro@6AA0000/wsa2_swr_master",
+          "compatible": [
+            "qcom,swr-mstr"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "interrupt_controller": "/soc/interrupt-controller@16000000",
+          "properties": {
+            "#address-cells": 2,
+            "#size-cells": 0,
+            "clock-names": [
+              "lpass_core_hw_vote",
+              "lpass_audio_hw_vote"
+            ],
+            "clocks": [
+              1592,
+              0,
+              1593,
+              0
+            ],
+            "interrupt-names": "swr_master_irq",
+            "interrupts": [
+              0,
+              171,
+              4
+            ],
+            "qcom,swr-clock-stop-mode0": 1,
+            "qcom,swr-num-dev": 1,
+            "qcom,swr-num-ports": 13,
+            "qcom,swr-port-mapping": [
+              1,
+              1,
+              1,
+              2,
+              2,
+              15,
+              3,
+              3,
+              3,
+              4,
+              4,
+              1,
+              5,
+              5,
+              15,
+              6,
+              6,
+              3,
+              7,
+              7,
+              3,
+              8,
+              8,
+              1,
+              9,
+              9,
+              1,
+              10,
+              10,
+              3,
+              11,
+              11,
+              3,
+              12,
+              12,
+              3,
+              13,
+              13,
+              3
+            ]
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/vote_lpass_core_hw",
+                "args": [
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/vote_lpass_audio_hw",
+                "args": [
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170220",
+          "compatible": [
+            "qcom,wsa884x_2"
+          ],
+          "status": "disabled",
+          "enabled_in_runtime_tree": false,
+          "reg": [
+            {
+              "address": "0x402170220"
+            }
+          ],
+          "properties": {
+            "cdc-vdd-1p8-supply": 672,
+            "qcom,swr-wsa-port-params": [
+              1,
+              0,
+              3,
+              0,
+              5,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              1,
+              0,
+              3,
+              0,
+              5,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              1,
+              0,
+              3,
+              0,
+              5,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              1,
+              0,
+              3,
+              0,
+              5,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0
+            ]
+          },
+          "references": {
+            "cdc-vdd-1p8-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldob15/regulator-pm-humu-l15",
+                "args": [],
+                "regulator": "pm_humu_l15",
+                "min_microvolt": 1800000,
+                "max_microvolt": 1800000
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170221",
+          "compatible": [
+            "qcom,wsa884x_2"
+          ],
+          "status": "disabled",
+          "enabled_in_runtime_tree": false,
+          "reg": [
+            {
+              "address": "0x402170221"
+            }
+          ],
+          "properties": {
+            "cdc-vdd-1p8-supply": 672,
+            "qcom,swr-wsa-port-params": [
+              2,
+              0,
+              4,
+              0,
+              21,
+              0,
+              9,
+              0,
+              13,
+              0,
+              25,
+              0,
+              2,
+              0,
+              4,
+              0,
+              21,
+              0,
+              9,
+              0,
+              13,
+              0,
+              25,
+              0,
+              2,
+              0,
+              4,
+              0,
+              21,
+              0,
+              9,
+              0,
+              13,
+              0,
+              25,
+              0,
+              2,
+              0,
+              4,
+              0,
+              21,
+              0,
+              9,
+              0,
+              13,
+              0,
+              25,
+              0
+            ]
+          },
+          "references": {
+            "cdc-vdd-1p8-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldob15/regulator-pm-humu-l15",
+                "args": [],
+                "regulator": "pm_humu_l15",
+                "min_microvolt": 1800000,
+                "max_microvolt": 1800000
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/wsa2-macro@6AA0000/wsa2_swr_master/swr_haptics@f0170220",
+          "compatible": [
+            "qcom,pmih010x-swr-haptics"
+          ],
+          "status": "ok",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x3f0170220"
+            }
+          ],
+          "properties": {
+            "swr-slave-supply": 1860
+          },
+          "references": {
+            "swr-slave-supply": [
+              {
+                "provider": "/soc/qcom,spmi@c42d000/qcom,pmih010x@7/qcom,hv-haptics@f000/qcom,hap-swr-slave-reg",
+                "args": [],
+                "regulator": "hap-swr-slave-reg"
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/wsa2-macro@6AA0000/wsa2_swr_master/wsa883x@02170221",
+          "compatible": [
+            "qcom,wsa883x_2"
+          ],
+          "status": "disabled",
+          "enabled_in_runtime_tree": false,
+          "reg": [
+            {
+              "address": "0x202170221"
+            }
+          ],
+          "properties": {
+            "cdc-vdd-1p8-supply": 672
+          },
+          "references": {
+            "cdc-vdd-1p8-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldob15/regulator-pm-humu-l15",
+                "args": [],
+                "regulator": "pm_humu_l15",
+                "min_microvolt": 1800000,
+                "max_microvolt": 1800000
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/wsa2-macro@6AA0000/wsa2_swr_master/wsa883x@02170222",
+          "compatible": [
+            "qcom,wsa883x"
+          ],
+          "status": "disabled",
+          "enabled_in_runtime_tree": false,
+          "reg": [
+            {
+              "address": "0x202170222"
+            }
+          ],
+          "properties": {
+            "cdc-vdd-1p8-supply": 672
+          },
+          "references": {
+            "cdc-vdd-1p8-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldob15/regulator-pm-humu-l15",
+                "args": [],
+                "regulator": "pm_humu_l15",
+                "min_microvolt": 1800000,
+                "max_microvolt": 1800000
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/wcd939x-codec",
+          "compatible": [
+            "qcom,wcd939x-codec"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "cdc-vdd-buck-supply": 672,
+            "cdc-vdd-mic-bias-supply": 1035,
+            "cdc-vdd-px-supply": 1057,
+            "cdc-vdd-rx-supply": 672,
+            "cdc-vdd-tx-supply": 672,
+            "qcom,swr-tx-port-params": [
+              0,
+              1,
+              0,
+              2,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              2,
+              0,
+              1,
+              0,
+              2,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ]
+          },
+          "references": {
+            "cdc-vdd-buck-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldob15/regulator-pm-humu-l15",
+                "args": [],
+                "regulator": "pm_humu_l15",
+                "min_microvolt": 1800000,
+                "max_microvolt": 1800000
+              }
+            ],
+            "cdc-vdd-mic-bias-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-bobb1/regulator-pm-humu-bob1",
+                "args": [],
+                "regulator": "pm_humu_bob1",
+                "min_microvolt": 3008000,
+                "max_microvolt": 4000000
+              }
+            ],
+            "cdc-vdd-px-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldoi2/regulator-pm-v8i-l2",
+                "args": [],
+                "regulator": "pm_v8i_l2",
+                "min_microvolt": 1200000,
+                "max_microvolt": 1200000
+              }
+            ],
+            "cdc-vdd-rx-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldob15/regulator-pm-humu-l15",
+                "args": [],
+                "regulator": "pm_humu_l15",
+                "min_microvolt": 1800000,
+                "max_microvolt": 1800000
+              }
+            ],
+            "cdc-vdd-tx-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldob15/regulator-pm-humu-l15",
+                "args": [],
+                "regulator": "pm_humu_l15",
+                "min_microvolt": 1800000,
+                "max_microvolt": 1800000
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass_bt_swr@6CA0000",
+          "compatible": [
+            "qcom,lpass-bt-swr"
+          ],
+          "status": "ok",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "clock-names": [
+              "bt_swr_mclk_clk",
+              "bt_swr_mclk_clk_2x",
+              "lpass_core_hw_vote",
+              "lpass_audio_hw_vote"
+            ],
+            "clocks": [
+              2249,
+              0,
+              2250,
+              0,
+              1592,
+              0,
+              1593,
+              0
+            ],
+            "qcom,bt-swr-gpios": 2251
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/bt_swr_mclk_clk",
+                "args": [
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/bt_swr_mclk_clk_2x",
+                "args": [
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/vote_lpass_core_hw",
+                "args": [
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/vote_lpass_audio_hw",
+                "args": [
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass_bt_swr@6CA0000/bt_swr_mstr",
+          "compatible": [
+            "qcom,swr-mstr"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "interrupt_controller": "/soc/interrupt-controller@16000000",
+          "properties": {
+            "clock-names": [
+              "lpass_core_hw_vote",
+              "lpass_audio_hw_vote"
+            ],
+            "clocks": [
+              1592,
+              0,
+              1593,
+              0
+            ],
+            "interrupt-names": "swr_master_irq",
+            "interrupts": [
+              0,
+              138,
+              4
+            ],
+            "qcom,swr-num-dev": 1,
+            "qcom,swr-num-ports": 7,
+            "qcom,swr-port-mapping": [
+              1,
+              101,
+              3,
+              2,
+              103,
+              3,
+              3,
+              105,
+              3,
+              5,
+              102,
+              3,
+              6,
+              104,
+              3,
+              7,
+              106,
+              3,
+              8,
+              107,
+              3
+            ]
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/vote_lpass_core_hw",
+                "args": [
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/vote_lpass_audio_hw",
+                "args": [
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass_bt_swr@6CA0000/bt_swr_mstr/btswr-slave",
+          "compatible": [
+            "qcom,btfmswr_slave"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg_cells": [
+            2,
+            135725600
+          ]
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/soc/qcom,qupv3_1_geni_se@ac0000/i2c@a8c000/wcd939x_i2c@e",
+            "compatible": [
+              "qcom,wcd939x-i2c"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1
+            ]
+          },
+          {
+            "path": "/soc/qcom,qupv3_1_geni_se@ac0000/i2c@a8c000/wcd939x_i2c@e",
+            "compatible": [
+              "qcom,wcd939x-i2c"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              11
+            ]
+          },
+          {
+            "path": "/soc/qcom,qupv3_1_geni_se@ac0000/i2c@a8c000/wcd939x_i2c@e",
+            "compatible": [
+              "qcom,wcd939x-i2c"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              12
+            ]
+          },
+          {
+            "path": "/soc/spf_core_platform/lpass-cdc/rx-macro@6AC0000/rx_swr_master",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/spf_core_platform/lpass-cdc/va-macro@7660000/va_swr_master",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/spf_core_platform/lpass-cdc/wsa-macro@6B00000/wsa_swr_master",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/spf_core_platform/lpass-cdc/wsa2-macro@6AA0000/wsa2_swr_master",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "path": "/soc/spf_core_platform/lpass_bt_swr@6CA0000",
+            "compatible": [
+              "qcom,lpass-bt-swr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/spf_core_platform/lpass_bt_swr@6CA0000/bt_swr_mstr",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          }
+        ],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@123/__overlay__/btswr-slave",
+            "compatible": [
+              "qcom,btfmswr_slave"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@124/__overlay__/btswr-slave",
+            "compatible": [
+              "qcom,btfmswr_slave"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@125/__overlay__/btswr-slave",
+            "compatible": [
+              "qcom,btfmswr_slave"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/btswr-slave",
+            "compatible": [
+              "qcom,btfmswr_slave"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/rx-macro@6AC0000/rx_swr_master",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/rx-macro@6AC0000/rx_swr_master/wcd939x-rx-slave",
+            "compatible": [
+              "qcom,wcd939x-slave"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/va-macro@7660000/va_swr_master",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/va-macro@7660000/va_swr_master/wcd939x-tx-slave",
+            "compatible": [
+              "qcom,wcd939x-slave"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/wcd939x-codec",
+            "compatible": [
+              "qcom,wcd939x-codec"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/wsa-macro@6B00000/wsa_swr_master",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa883x@02170221",
+            "compatible": [
+              "qcom,wsa883x"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa883x@02170222",
+            "compatible": [
+              "qcom,wsa883x"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170220",
+            "compatible": [
+              "qcom,wsa884x"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170221",
+            "compatible": [
+              "qcom,wsa884x"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/swr_haptics@f0170220",
+            "compatible": [
+              "qcom,pmih010x-swr-haptics"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa883x@02170221",
+            "compatible": [
+              "qcom,wsa883x_2"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa883x@02170222",
+            "compatible": [
+              "qcom,wsa883x"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170220",
+            "compatible": [
+              "qcom,wsa884x_2"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170221",
+            "compatible": [
+              "qcom,wsa884x_2"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/rx-macro@6AC0000/rx_swr_master",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/rx-macro@6AC0000/rx_swr_master/wcd939x-rx-slave",
+            "compatible": [
+              "qcom,wcd939x-slave"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/va-macro@7660000/va_swr_master",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/va-macro@7660000/va_swr_master/wcd939x-tx-slave",
+            "compatible": [
+              "qcom,wcd939x-slave"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/wcd939x-codec",
+            "compatible": [
+              "qcom,wcd939x-codec"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/wsa-macro@6B00000/wsa_swr_master",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa883x@02170221",
+            "compatible": [
+              "qcom,wsa883x"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa883x@02170222",
+            "compatible": [
+              "qcom,wsa883x"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170220",
+            "compatible": [
+              "qcom,wsa884x"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170221",
+            "compatible": [
+              "qcom,wsa884x"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/swr_haptics@f0170220",
+            "compatible": [
+              "qcom,pmih010x-swr-haptics"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa883x@02170221",
+            "compatible": [
+              "qcom,wsa883x_2"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa883x@02170222",
+            "compatible": [
+              "qcom,wsa883x"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170220",
+            "compatible": [
+              "qcom,wsa884x_2"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170221",
+            "compatible": [
+              "qcom,wsa884x_2"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/btswr-slave",
+            "compatible": [
+              "qcom,btfmswr_slave"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/rx-macro@6AC0000/rx_swr_master",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/rx-macro@6AC0000/rx_swr_master/wcd939x-rx-slave",
+            "compatible": [
+              "qcom,wcd939x-slave"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/va-macro@7660000/va_swr_master",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/va-macro@7660000/va_swr_master/wcd939x-tx-slave",
+            "compatible": [
+              "qcom,wcd939x-slave"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/wcd939x-codec",
+            "compatible": [
+              "qcom,wcd939x-codec"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/wsa-macro@6B00000/wsa_swr_master",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa883x@02170221",
+            "compatible": [
+              "qcom,wsa883x"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa883x@02170222",
+            "compatible": [
+              "qcom,wsa883x"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170220",
+            "compatible": [
+              "qcom,wsa884x"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170221",
+            "compatible": [
+              "qcom,wsa884x"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/swr_haptics@f0170220",
+            "compatible": [
+              "qcom,pmih010x-swr-haptics"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa883x@02170221",
+            "compatible": [
+              "qcom,wsa883x_2"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa883x@02170222",
+            "compatible": [
+              "qcom,wsa883x"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170220",
+            "compatible": [
+              "qcom,wsa884x_2"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170221",
+            "compatible": [
+              "qcom,wsa884x_2"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/rx-macro@6AC0000/rx_swr_master",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/rx-macro@6AC0000/rx_swr_master/wcd939x-rx-slave",
+            "compatible": [
+              "qcom,wcd939x-slave"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/va-macro@7660000/va_swr_master",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/va-macro@7660000/va_swr_master/wcd939x-tx-slave",
+            "compatible": [
+              "qcom,wcd939x-slave"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/wcd939x-codec",
+            "compatible": [
+              "qcom,wcd939x-codec"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/wsa-macro@6B00000/wsa_swr_master",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa883x@02170221",
+            "compatible": [
+              "qcom,wsa883x"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa883x@02170222",
+            "compatible": [
+              "qcom,wsa883x"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170220",
+            "compatible": [
+              "qcom,wsa884x"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170221",
+            "compatible": [
+              "qcom,wsa884x"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/swr_haptics@f0170220",
+            "compatible": [
+              "qcom,pmih010x-swr-haptics"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa883x@02170221",
+            "compatible": [
+              "qcom,wsa883x_2"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa883x@02170222",
+            "compatible": [
+              "qcom,wsa883x"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170220",
+            "compatible": [
+              "qcom,wsa884x_2"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170221",
+            "compatible": [
+              "qcom,wsa884x_2"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/rx-macro@6AC0000/rx_swr_master",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/rx-macro@6AC0000/rx_swr_master/wcd939x-rx-slave",
+            "compatible": [
+              "qcom,wcd939x-slave"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/va-macro@7660000/va_swr_master",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/va-macro@7660000/va_swr_master/wcd939x-tx-slave",
+            "compatible": [
+              "qcom,wcd939x-slave"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/wcd939x-codec",
+            "compatible": [
+              "qcom,wcd939x-codec"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/wsa-macro@6B00000/wsa_swr_master",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa883x@02170221",
+            "compatible": [
+              "qcom,wsa883x"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa883x@02170222",
+            "compatible": [
+              "qcom,wsa883x"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170220",
+            "compatible": [
+              "qcom,wsa884x"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170221",
+            "compatible": [
+              "qcom,wsa884x"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/swr_haptics@f0170220",
+            "compatible": [
+              "qcom,pmih010x-swr-haptics"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa883x@02170221",
+            "compatible": [
+              "qcom,wsa883x_2"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa883x@02170222",
+            "compatible": [
+              "qcom,wsa883x"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170220",
+            "compatible": [
+              "qcom,wsa884x_2"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170221",
+            "compatible": [
+              "qcom,wsa884x_2"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@135/__overlay__",
+            "compatible": [
+              "qcom,swr-mstr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "speaker_smart_pas": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "awinic,aw882xx_smartpa|aw882xx_smartpa@\\w+",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/qcom,qupv3_i2c_geni_se@9c0000/i2c@990000/aw882xx_smartpa@34",
+          "compatible": [
+            "awinic,aw882xx_smartpa"
+          ],
+          "status": "okay",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x34"
+            }
+          ],
+          "properties": {
+            "f0-enable": 1,
+            "monitor-mode": "hal_monitor",
+            "reset-gpio": [
+              38,
+              2,
+              0
+            ],
+            "sound-channel": 0,
+            "sync-load": 1
+          },
+          "references": {
+            "reset-gpio": [
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": [
+                  2,
+                  0
+                ],
+                "pin": 2,
+                "flags": "0x0"
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/qcom,qupv3_i2c_geni_se@9c0000/i2c@990000/aw882xx_smartpa@35",
+          "compatible": [
+            "awinic,aw882xx_smartpa"
+          ],
+          "status": "okay",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x35"
+            }
+          ],
+          "properties": {
+            "f0-enable": 1,
+            "monitor-mode": "hal_monitor",
+            "reset-gpio": [
+              38,
+              164,
+              0
+            ],
+            "sound-channel": 1,
+            "sync-load": 1
+          },
+          "references": {
+            "reset-gpio": [
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": [
+                  164,
+                  0
+                ],
+                "pin": 164,
+                "flags": "0x0"
+              }
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@139/__overlay__/aw882xx_smartpa@34",
+            "compatible": [
+              "awinic,aw882xx_smartpa"
+            ],
+            "status": "okay",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@139/__overlay__/aw882xx_smartpa@35",
+            "compatible": [
+              "awinic,aw882xx_smartpa"
+            ],
+            "status": "okay",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@140/__overlay__/aw882xx_smartpa@34",
+            "compatible": [
+              "awinic,aw882xx_smartpa"
+            ],
+            "status": "okay",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@140/__overlay__/aw882xx_smartpa@35",
+            "compatible": [
+              "awinic,aw882xx_smartpa"
+            ],
+            "status": "okay",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@141/__overlay__/aw882xx_smartpa@34",
+            "compatible": [
+              "awinic,aw882xx_smartpa"
+            ],
+            "status": "okay",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@141/__overlay__/aw882xx_smartpa@35",
+            "compatible": [
+              "awinic,aw882xx_smartpa"
+            ],
+            "status": "okay",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@143/__overlay__/aw882xx_smartpa@34",
+            "compatible": [
+              "awinic,aw882xx_smartpa"
+            ],
+            "status": "okay",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@143/__overlay__/aw882xx_smartpa@35",
+            "compatible": [
+              "awinic,aw882xx_smartpa"
+            ],
+            "status": "okay",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@145/__overlay__/aw882xx_smartpa@34",
+            "compatible": [
+              "awinic,aw882xx_smartpa"
+            ],
+            "status": "okay",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@145/__overlay__/aw882xx_smartpa@35",
+            "compatible": [
+              "awinic,aw882xx_smartpa"
+            ],
+            "status": "okay",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "speaker_top_bottom_assignment": {
+      "observed_in_captured_dtb": false,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "(?:top|bottom)[_-]?(?:speaker|spk|smartpa)(?:@\\w+)?",
+        "property_name_fullmatch_regex": "(?:label|sound-name-prefix|speaker-position)",
+        "property_text_search_regex": "(?:top|bottom)",
+        "path_search_regex": null
+      },
+      "runtime_nodes": [],
+      "firmware_matches": {
+        "vendor_boot_a.img": [],
+        "dtbo_a.img": []
+      }
+    },
+    "sound_card": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "sound|qcom,sun-asoc-snd",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/spf_core_platform/sound",
+          "compatible": [
+            "qcom,sun-asoc-snd"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "asoc-codec": [
+              1594,
+              1601,
+              2255,
+              2256
+            ],
+            "asoc-codec-names": [
+              "msm-stub-codec.1",
+              "lpass-cdc",
+              "wcd939x_codec",
+              "swr-haptics"
+            ],
+            "clock-names": "lpass_audio_hw_vote",
+            "clocks": [
+              1593,
+              0
+            ],
+            "qcom,audio-routing": [
+              "AMIC1",
+              "Analog Mic1",
+              "AMIC1",
+              "MIC BIAS1",
+              "AMIC2",
+              "Analog Mic2",
+              "AMIC2",
+              "MIC BIAS2",
+              "AMIC3",
+              "Analog Mic3",
+              "AMIC3",
+              "MIC BIAS4",
+              "AMIC4",
+              "Analog Mic4",
+              "AMIC4",
+              "MIC BIAS3",
+              "AMIC5",
+              "Analog Mic5",
+              "AMIC5",
+              "MIC BIAS1",
+              "VA AMIC1",
+              "Analog Mic1",
+              "VA AMIC1",
+              "VA MIC BIAS1",
+              "VA AMIC2",
+              "Analog Mic2",
+              "VA AMIC2",
+              "VA MIC BIAS2",
+              "VA AMIC3",
+              "Analog Mic3",
+              "VA AMIC3",
+              "VA MIC BIAS4",
+              "VA AMIC4",
+              "Analog Mic4",
+              "VA AMIC4",
+              "VA MIC BIAS3",
+              "VA AMIC5",
+              "Analog Mic5",
+              "VA AMIC5",
+              "VA MIC BIAS1",
+              "TX DMIC0",
+              "Digital Mic0",
+              "TX DMIC0",
+              "MIC BIAS3",
+              "TX DMIC1",
+              "Digital Mic1",
+              "TX DMIC1",
+              "MIC BIAS3",
+              "TX DMIC2",
+              "Digital Mic2",
+              "TX DMIC2",
+              "MIC BIAS1",
+              "TX DMIC3",
+              "Digital Mic3",
+              "TX DMIC3",
+              "MIC BIAS1",
+              "IN1_HPHL",
+              "HPHL_OUT",
+              "IN2_HPHR",
+              "HPHR_OUT",
+              "IN3_EAR",
+              "AUX_OUT",
+              "HAP_IN",
+              "WSA2_HAPT OUT",
+              "RX_TX DEC0_INP",
+              "TX DEC0 MUX",
+              "RX_TX DEC1_INP",
+              "TX DEC1 MUX",
+              "RX_TX DEC2_INP",
+              "TX DEC2 MUX",
+              "RX_TX DEC3_INP",
+              "TX DEC3 MUX",
+              "TX SWR_INPUT",
+              "WCD_TX_OUTPUT",
+              "VA SWR_INPUT",
+              "VA_SWR_CLK",
+              "VA SWR_INPUT",
+              "WCD_TX_OUTPUT",
+              "VA_AIF1 CAP",
+              "VA_SWR_CLK",
+              "VA_AIF2 CAP",
+              "VA_SWR_CLK",
+              "VA_AIF3 CAP",
+              "VA_SWR_CLK",
+              "VA DMIC0",
+              "Digital Mic0",
+              "VA DMIC1",
+              "Digital Mic1",
+              "VA DMIC2",
+              "Digital Mic2",
+              "VA DMIC3",
+              "Digital Mic3",
+              "VA DMIC0",
+              "VA MIC BIAS3",
+              "VA DMIC1",
+              "VA MIC BIAS3",
+              "VA DMIC2",
+              "VA MIC BIAS1",
+              "VA DMIC3",
+              "VA MIC BIAS1"
+            ],
+            "qcom,cdc-dmic01-gpios": 2252,
+            "qcom,cdc-dmic23-gpios": 2253,
+            "qcom,cdc-dmic45-gpios": 2254,
+            "qcom,model": "sun-mtp-snd-card",
+            "qcom,sec-mi2s-gpios": 2257,
+            "qcom,wcn-bt": 1,
+            "qcom,wcn-bt-ext": 1
+          },
+          "references": {
+            "asoc-codec": [
+              {
+                "provider": "/soc/qcom,msm-stub-codec",
+                "args": []
+              },
+              {
+                "provider": "/soc/spf_core_platform/lpass-cdc",
+                "args": []
+              },
+              {
+                "provider": "/soc/spf_core_platform/lpass-cdc/wcd939x-codec",
+                "args": []
+              },
+              {
+                "provider": "/soc/spf_core_platform/lpass-cdc/wsa2-macro@6AA0000/wsa2_swr_master/swr_haptics@f0170220",
+                "args": []
+              }
+            ],
+            "clocks": [
+              {
+                "provider": "/soc/vote_lpass_audio_hw",
+                "args": [
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/soc/spf_core_platform/sound",
+            "compatible": [
+              "qcom,sun-asoc-snd"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          }
+        ],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@130/__overlay__/sound",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/sound",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/sound",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@134/__overlay__/sound",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@136/__overlay__/sound",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "mic_mux": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "cdc_dmic\\d\\d_pinctrl|dmic\\d\\d_(?:clk|data)_(?:active|sleep)|qcom,wcd-mb[1-4]-reg",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic01_clk_active",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic01_clk_sleep",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic01_data_active",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic01_data_sleep",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic23_clk_active",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic23_clk_sleep",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic23_data_active",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic23_data_sleep",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic45_clk_active",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic45_clk_sleep",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic45_data_active",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic45_data_sleep",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic67_clk_active",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic67_clk_sleep",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic67_data_active",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic67_data_sleep",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/wcd939x-codec/qcom,wcd-mb1-reg",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "regulator-name": "wcd-mb1-reg"
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/wcd939x-codec/qcom,wcd-mb2-reg",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "regulator-name": "wcd-mb2-reg"
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/wcd939x-codec/qcom,wcd-mb3-reg",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "regulator-name": "wcd-mb3-reg"
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass-cdc/wcd939x-codec/qcom,wcd-mb4-reg",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "regulator-name": "wcd-mb4-reg"
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/cdc_dmic01_pinctrl",
+          "compatible": [
+            "qcom,msm-cdc-pinctrl"
+          ],
+          "status": "disabled",
+          "enabled_in_runtime_tree": false,
+          "properties": {
+            "#gpio-cells": 0,
+            "pinctrl-0": [
+              2324,
+              2325
+            ],
+            "pinctrl-1": [
+              2326,
+              2327
+            ],
+            "pinctrl-names": [
+              "aud_active",
+              "aud_sleep"
+            ],
+            "qcom,lpi-gpios": true
+          },
+          "references": {
+            "pinctrl-0": [
+              {
+                "provider": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic01_clk_active",
+                "args": []
+              },
+              {
+                "provider": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic01_data_active",
+                "args": []
+              }
+            ],
+            "pinctrl-1": [
+              {
+                "provider": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic01_clk_sleep",
+                "args": []
+              },
+              {
+                "provider": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic01_data_sleep",
+                "args": []
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/cdc_dmic23_pinctrl",
+          "compatible": [
+            "qcom,msm-cdc-pinctrl"
+          ],
+          "status": "disabled",
+          "enabled_in_runtime_tree": false,
+          "properties": {
+            "#gpio-cells": 0,
+            "pinctrl-0": [
+              2328,
+              2329
+            ],
+            "pinctrl-1": [
+              2330,
+              2331
+            ],
+            "pinctrl-names": [
+              "aud_active",
+              "aud_sleep"
+            ],
+            "qcom,lpi-gpios": true
+          },
+          "references": {
+            "pinctrl-0": [
+              {
+                "provider": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic23_clk_active",
+                "args": []
+              },
+              {
+                "provider": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic23_data_active",
+                "args": []
+              }
+            ],
+            "pinctrl-1": [
+              {
+                "provider": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic23_clk_sleep",
+                "args": []
+              },
+              {
+                "provider": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic23_data_sleep",
+                "args": []
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/cdc_dmic45_pinctrl",
+          "compatible": [
+            "qcom,msm-cdc-pinctrl"
+          ],
+          "status": "disabled",
+          "enabled_in_runtime_tree": false,
+          "properties": {
+            "#gpio-cells": 0,
+            "pinctrl-0": [
+              2332,
+              2333
+            ],
+            "pinctrl-1": [
+              2334,
+              2335
+            ],
+            "pinctrl-names": [
+              "aud_active",
+              "aud_sleep"
+            ],
+            "qcom,lpi-gpios": true
+          },
+          "references": {
+            "pinctrl-0": [
+              {
+                "provider": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic45_clk_active",
+                "args": []
+              },
+              {
+                "provider": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic45_data_active",
+                "args": []
+              }
+            ],
+            "pinctrl-1": [
+              {
+                "provider": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic45_clk_sleep",
+                "args": []
+              },
+              {
+                "provider": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic45_data_sleep",
+                "args": []
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/cdc_dmic67_pinctrl",
+          "compatible": [
+            "qcom,msm-cdc-pinctrl"
+          ],
+          "status": "disabled",
+          "enabled_in_runtime_tree": false,
+          "properties": {
+            "#gpio-cells": 0,
+            "pinctrl-0": [
+              2336,
+              2337
+            ],
+            "pinctrl-1": [
+              2338,
+              2339
+            ],
+            "pinctrl-names": [
+              "aud_active",
+              "aud_sleep"
+            ],
+            "qcom,lpi-gpios": true
+          },
+          "references": {
+            "pinctrl-0": [
+              {
+                "provider": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic67_clk_active",
+                "args": []
+              },
+              {
+                "provider": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic67_data_active",
+                "args": []
+              }
+            ],
+            "pinctrl-1": [
+              {
+                "provider": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic67_clk_sleep",
+                "args": []
+              },
+              {
+                "provider": "/soc/spf_core_platform/lpi_pinctrl@07760000/dmic67_data_sleep",
+                "args": []
+              }
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@126/__overlay__/dmic01_clk_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@126/__overlay__/dmic01_clk_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@126/__overlay__/dmic01_data_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@126/__overlay__/dmic01_data_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@126/__overlay__/dmic23_clk_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@126/__overlay__/dmic23_clk_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@126/__overlay__/dmic23_data_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@126/__overlay__/dmic23_data_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@126/__overlay__/dmic45_clk_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@126/__overlay__/dmic45_clk_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@126/__overlay__/dmic45_data_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@126/__overlay__/dmic45_data_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@126/__overlay__/dmic67_clk_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@126/__overlay__/dmic67_clk_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@126/__overlay__/dmic67_data_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@126/__overlay__/dmic67_data_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/dmic01_clk_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/dmic01_clk_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/dmic01_data_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/dmic01_data_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/dmic23_clk_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/dmic23_clk_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/dmic23_data_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/dmic23_data_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/dmic45_clk_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/dmic45_clk_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/dmic45_data_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/dmic45_data_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/dmic67_clk_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/dmic67_clk_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/dmic67_data_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/dmic67_data_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/wcd939x-codec/qcom,wcd-mb1-reg",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/wcd939x-codec/qcom,wcd-mb2-reg",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/wcd939x-codec/qcom,wcd-mb3-reg",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/wcd939x-codec/qcom,wcd-mb4-reg",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/dmic01_clk_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/dmic01_clk_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/dmic01_data_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/dmic01_data_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/dmic23_clk_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/dmic23_clk_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/dmic23_data_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/dmic23_data_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/dmic45_clk_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/dmic45_clk_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/dmic45_data_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/dmic45_data_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/dmic67_clk_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/dmic67_clk_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/dmic67_data_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/dmic67_data_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/wcd939x-codec/qcom,wcd-mb1-reg",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/wcd939x-codec/qcom,wcd-mb2-reg",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/wcd939x-codec/qcom,wcd-mb3-reg",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/wcd939x-codec/qcom,wcd-mb4-reg",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/wcd939x-codec/qcom,wcd-mb1-reg",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/wcd939x-codec/qcom,wcd-mb2-reg",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/wcd939x-codec/qcom,wcd-mb3-reg",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/wcd939x-codec/qcom,wcd-mb4-reg",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__/cdc_dmic01_pinctrl",
+            "compatible": [
+              "qcom,msm-cdc-pinctrl"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__/cdc_dmic23_pinctrl",
+            "compatible": [
+              "qcom,msm-cdc-pinctrl"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__/cdc_dmic45_pinctrl",
+            "compatible": [
+              "qcom,msm-cdc-pinctrl"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__/cdc_dmic67_pinctrl",
+            "compatible": [
+              "qcom,msm-cdc-pinctrl"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__/dmic01_clk_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__/dmic01_clk_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__/dmic01_data_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__/dmic01_data_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__/dmic23_clk_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__/dmic23_clk_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__/dmic23_data_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__/dmic23_data_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__/dmic45_clk_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__/dmic45_clk_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__/dmic45_data_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__/dmic45_data_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__/dmic67_clk_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__/dmic67_clk_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__/dmic67_data_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@130/__overlay__/dmic67_data_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/cdc_dmic01_pinctrl",
+            "compatible": [
+              "qcom,msm-cdc-pinctrl"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/cdc_dmic23_pinctrl",
+            "compatible": [
+              "qcom,msm-cdc-pinctrl"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/cdc_dmic45_pinctrl",
+            "compatible": [
+              "qcom,msm-cdc-pinctrl"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/cdc_dmic67_pinctrl",
+            "compatible": [
+              "qcom,msm-cdc-pinctrl"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/wcd939x-codec/qcom,wcd-mb1-reg",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/wcd939x-codec/qcom,wcd-mb2-reg",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/wcd939x-codec/qcom,wcd-mb3-reg",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@131/__overlay__/wcd939x-codec/qcom,wcd-mb4-reg",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/cdc_dmic01_pinctrl",
+            "compatible": [
+              "qcom,msm-cdc-pinctrl"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/cdc_dmic23_pinctrl",
+            "compatible": [
+              "qcom,msm-cdc-pinctrl"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/cdc_dmic45_pinctrl",
+            "compatible": [
+              "qcom,msm-cdc-pinctrl"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/cdc_dmic67_pinctrl",
+            "compatible": [
+              "qcom,msm-cdc-pinctrl"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/dmic01_clk_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/dmic01_clk_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/dmic01_data_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/dmic01_data_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/dmic23_clk_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/dmic23_clk_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/dmic23_data_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/dmic23_data_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/dmic45_clk_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/dmic45_clk_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/dmic45_data_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/dmic45_data_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/dmic67_clk_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/dmic67_clk_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/dmic67_data_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@132/__overlay__/dmic67_data_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/wcd939x-codec/qcom,wcd-mb1-reg",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/wcd939x-codec/qcom,wcd-mb2-reg",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/wcd939x-codec/qcom,wcd-mb3-reg",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@133/__overlay__/wcd939x-codec/qcom,wcd-mb4-reg",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@134/__overlay__/cdc_dmic01_pinctrl",
+            "compatible": [
+              "qcom,msm-cdc-pinctrl"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@134/__overlay__/cdc_dmic23_pinctrl",
+            "compatible": [
+              "qcom,msm-cdc-pinctrl"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@134/__overlay__/cdc_dmic45_pinctrl",
+            "compatible": [
+              "qcom,msm-cdc-pinctrl"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@134/__overlay__/cdc_dmic67_pinctrl",
+            "compatible": [
+              "qcom,msm-cdc-pinctrl"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@136/__overlay__/cdc_dmic01_pinctrl",
+            "compatible": [
+              "qcom,msm-cdc-pinctrl"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@136/__overlay__/cdc_dmic23_pinctrl",
+            "compatible": [
+              "qcom,msm-cdc-pinctrl"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@136/__overlay__/cdc_dmic45_pinctrl",
+            "compatible": [
+              "qcom,msm-cdc-pinctrl"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          },
+          {
+            "path": "/fragment@136/__overlay__/cdc_dmic67_pinctrl",
+            "compatible": [
+              "qcom,msm-cdc-pinctrl"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

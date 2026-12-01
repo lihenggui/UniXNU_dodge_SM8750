@@ -1,0 +1,5640 @@
+{
+  "schema_version": 1,
+  "subsystem": "platform-memory",
+  "device": {
+    "hardware": "OnePlus 13 PJZ110 (CN)",
+    "codename": "dodge",
+    "soc": "SM8750",
+    "firmware_model": "CPH2653",
+    "firmware_build": "CPH2653_16.0.1.304(EX01)"
+  },
+  "scope": {
+    "runtime": "Previously captured Android FDT from this handset.",
+    "vendor_boot": "All base DTBs in the captured DTB section, including other Qualcomm families.",
+    "dtbo": "All raw overlay entries. Fragment paths refer to unmerged trees and status is local.",
+    "register_addresses": "The address field is bus-local. Physical addresses are emitted only when the FDT supplies a complete translation to the root.",
+    "hardware_tested": false
+  },
+  "provenance": {
+    "sources": {
+      "manifest.json": {
+        "bytes": 23620,
+        "sha256": "62fe4901e8d84274f3accecf7fd34ca15fddcc615775ce176811e855317e8751",
+        "kind": "backup_manifest"
+      },
+      "device-tree.dtb": {
+        "bytes": 1633053,
+        "sha256": "f961f2596c31c51b8db5be7b9e680aa35c86b71694820a7b5844f9829a3e7d11",
+        "kind": "captured_android_runtime_fdt"
+      },
+      "vendor_boot_a.img": {
+        "bytes": 100663296,
+        "sha256": "87aad891ae5061e6d1abb8573024d8f59a177bf8367d9e4ef7c79a6e474be1d7",
+        "kind": "android_vendor_boot_partition"
+      },
+      "dtbo_a.img": {
+        "bytes": 25165824,
+        "sha256": "1ec30c849b55f7f43301d6ba441bdbfca9425eab786dffec453f701fe1555ff1",
+        "kind": "android_dtbo_partition"
+      },
+      "hardware/cph2653.json": {
+        "bytes": 29623,
+        "sha256": "a6ba327f896d5c5451fb7e63f8daf2625220d5b4e032d8d77065d9f5d511ea39",
+        "kind": "existing_inventory"
+      },
+      "boot_a.img": {
+        "bytes": 100663296,
+        "sha256": "73fa61b7d08764cdd48d79d8633aba6aaa110ae6f161cf6f3c350c548da6ab81",
+        "kind": "android_boot_partition"
+      },
+      "cdt.img": {
+        "bytes": 131072,
+        "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+        "kind": "cdt_partition"
+      },
+      "ocdt.img": {
+        "bytes": 131072,
+        "sha256": "eb44d8424005dbb8be917b5774e2d3839cb2c648bbe061ec2f2af40968107152",
+        "kind": "ocdt_partition"
+      }
+    },
+    "fdt_inputs": {
+      "device-tree.dtb": {
+        "trees": [
+          {
+            "index": 0,
+            "offset_bytes": 0,
+            "bytes": 1633053,
+            "sha256": "f961f2596c31c51b8db5be7b9e680aa35c86b71694820a7b5844f9829a3e7d11",
+            "node_count": 5727,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ]
+          }
+        ]
+      },
+      "vendor_boot_a.img": {
+        "header_version": 4,
+        "page_bytes": 4096,
+        "header_bytes": 2128,
+        "vendor_ramdisk_bytes": 17965415,
+        "dtb_section_bytes": 6821291,
+        "dtb_load_address": "0x1f00000",
+        "trees": [
+          {
+            "index": 0,
+            "offset_bytes": 17973248,
+            "bytes": 445590,
+            "sha256": "289edd26101484d7ab50936a3e3b88d7d27c30e609a151f705716ebdf817ccc2",
+            "node_count": 3095,
+            "model": [
+              "Qualcomm Technologies, Inc. Kera SoC"
+            ],
+            "compatible": [
+              "qcom,kera"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x293",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 1,
+            "offset_bytes": 18418838,
+            "bytes": 445310,
+            "sha256": "61143f335e66c527b5c1adb1e0271b569c3ee8e5158fd8183a6d05e5987bf41b",
+            "node_count": 3094,
+            "model": [
+              "Qualcomm Technologies, Inc. KeraP SoC"
+            ],
+            "compatible": [
+              "qcom,kerap"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x2ae",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 2,
+            "offset_bytes": 18864148,
+            "bytes": 557314,
+            "sha256": "579cc960a08f087fd6bb22ebef78fd1cb32ceb50336e81f825e426f78c1a10a5",
+            "node_count": 3890,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun Alt. Thermal Profile v2 SoC"
+            ],
+            "compatible": [
+              "qcom,sun"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000"
+            ]
+          },
+          {
+            "index": 3,
+            "offset_bytes": 19421462,
+            "bytes": 549453,
+            "sha256": "3a67ac72f4c3c3edc46843ad2b52826e49c8fa64bbcacbdd7a63b1e6e8a197df",
+            "node_count": 3831,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun Alt. Thermal Profile SoC"
+            ],
+            "compatible": [
+              "qcom,sun"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 4,
+            "offset_bytes": 19970915,
+            "bytes": 558125,
+            "sha256": "9a4982e61633e5660feff577f1517f33152794d0a515d819b3804362d84e54d3",
+            "node_count": 3892,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun v2 SoC"
+            ],
+            "compatible": [
+              "qcom,sun"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x26a",
+              "0x20000"
+            ]
+          },
+          {
+            "index": 5,
+            "offset_bytes": 20529040,
+            "bytes": 550260,
+            "sha256": "59f49c440d32eb7a396405eca8edf0809d012d62cf1643cc5ba9cd6d17eeeff4",
+            "node_count": 3833,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun SoC"
+            ],
+            "compatible": [
+              "qcom,sun"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x26a",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 6,
+            "offset_bytes": 21079300,
+            "bytes": 552918,
+            "sha256": "d50d75e050ddf5fcfd6ee4e6ea3ed8e5e1b0eb1922bf19d83ce3f4ab00e15d8d",
+            "node_count": 3878,
+            "model": [
+              "Qualcomm Technologies, Inc. SunP v2 Alt. Thermal Profile SoC"
+            ],
+            "compatible": [
+              "qcom,sunp"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100027f",
+              "0x20000"
+            ]
+          },
+          {
+            "index": 7,
+            "offset_bytes": 21632218,
+            "bytes": 545053,
+            "sha256": "70276d5397dc14e0b7a49d159ff911aa5f9459506c5f34a2edb7a6ef9b650576",
+            "node_count": 3819,
+            "model": [
+              "Qualcomm Technologies, Inc. SunP Alt. Thermal Profile SoC"
+            ],
+            "compatible": [
+              "qcom,sunp"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100027f",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 8,
+            "offset_bytes": 22177271,
+            "bytes": 553725,
+            "sha256": "99c4aba5861b8c3b8cc53bfd0c5a95b9203c34a8b6edaac36ce9cd2d21580ef2",
+            "node_count": 3880,
+            "model": [
+              "Qualcomm Technologies, Inc. SunP v2 SoC"
+            ],
+            "compatible": [
+              "qcom,sunp"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x27f",
+              "0x20000"
+            ]
+          },
+          {
+            "index": 9,
+            "offset_bytes": 22730996,
+            "bytes": 545864,
+            "sha256": "f562b28d103bc907cb267a5ec842e400b774a22fbc902c83abd58e2d1c03d7ed",
+            "node_count": 3821,
+            "model": [
+              "Qualcomm Technologies, Inc. SunP SoC"
+            ],
+            "compatible": [
+              "qcom,sunp"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x27f",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 10,
+            "offset_bytes": 23276860,
+            "bytes": 507361,
+            "sha256": "7540aa0c249481aaad0797f49eee76602c4c58dfc1f5f98a929128ed0003596b",
+            "node_count": 3385,
+            "model": [
+              "Qualcomm Technologies, Inc. Tuna SoC"
+            ],
+            "compatible": [
+              "qcom,tuna"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x28f",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 11,
+            "offset_bytes": 23784221,
+            "bytes": 507201,
+            "sha256": "440b733594aeaf51f08027ab4088182de1c5a3fe753554fb387c4586a7d987f8",
+            "node_count": 3384,
+            "model": [
+              "Qualcomm Technologies, Inc. Tuna 7 SoC"
+            ],
+            "compatible": [
+              "qcom,tuna"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x2a9",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 12,
+            "offset_bytes": 24291422,
+            "bytes": 503117,
+            "sha256": "7870cd6dfbb462a58d77edc0d173ea185977ef5163cbe35bb3d907df2390de2b",
+            "node_count": 3374,
+            "model": [
+              "Qualcomm Technologies, Inc. TunaP SoC"
+            ],
+            "compatible": [
+              "qcom,tunap"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x2b6",
+              "0x10000"
+            ]
+          }
+        ]
+      },
+      "dtbo_a.img": {
+        "table_version": 0,
+        "table_bytes": 7730425,
+        "page_bytes": 4096,
+        "trees": [
+          {
+            "index": 0,
+            "offset_bytes": 224,
+            "bytes": 1288606,
+            "sha256": "68c0b07ef649799b447e608f4c8c7ef013efb1b7d0ff938b6e96d4c9f73348e7",
+            "node_count": 2991,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge T0"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 1,
+            "offset_bytes": 1288830,
+            "bytes": 1284007,
+            "sha256": "9586656d95cae9c22baf0420b80e5a4afcc7a86097e6120d846d36ac131b5a82",
+            "node_count": 2988,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge T0"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 2,
+            "offset_bytes": 2572837,
+            "bytes": 1284116,
+            "sha256": "9f54b09e4c7accb9b05ecd797053eb3f9346d1b2d1806b2a10e9b7c5c8f68d40",
+            "node_count": 2991,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge T0"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "offset_bytes": 3856953,
+            "bytes": 1288723,
+            "sha256": "2a37c62550d11cf0c3211324dc85936d39c888adb11a9ec26ce52d65e0c12dc2",
+            "node_count": 2994,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge T0"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "offset_bytes": 5145676,
+            "bytes": 1294718,
+            "sha256": "33c39cd37b1729cc8fd0699220e2f92dc549d88bf9e95065d67d5c09f3c9b071",
+            "node_count": 3013,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 5,
+            "offset_bytes": 6440394,
+            "bytes": 1290031,
+            "sha256": "9985194c3eb532df91550087a97175d17cd6ddc7c9bc7696625c4516e3b0f47e",
+            "node_count": 3009,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dram": {
+    "installed_bytes": 25769803776,
+    "installed_gib": 24,
+    "bootargs_ddr_info_capacity_gib": 24,
+    "bootloader_ddr_banks": [
+      {
+        "property": "region0",
+        "start": "0x80000000",
+        "end_exclusive": "0x100000000",
+        "bytes": 2147483648,
+        "remaining_vendor_cells": [
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x400"
+        ]
+      },
+      {
+        "property": "region1",
+        "start": "0x880000000",
+        "end_exclusive": "0xa00000000",
+        "bytes": 6442450944,
+        "remaining_vendor_cells": [
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x2",
+          "0x0",
+          "0x400"
+        ]
+      },
+      {
+        "property": "region2",
+        "start": "0xa00000000",
+        "end_exclusive": "0xe00000000",
+        "bytes": 17179869184,
+        "remaining_vendor_cells": [
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x8",
+          "0x0",
+          "0x800"
+        ]
+      }
+    ],
+    "memory_node_ddr_device_type": 8,
+    "runtime_memory_reg_entries": [
+      {
+        "start": "0x81960000",
+        "end_exclusive": "0x81a00000",
+        "bytes": 655360
+      },
+      {
+        "start": "0x81a40000",
+        "end_exclusive": "0x81c00000",
+        "bytes": 1835008
+      },
+      {
+        "start": "0x81cf4000",
+        "end_exclusive": "0x81d00000",
+        "bytes": 49152
+      },
+      {
+        "start": "0x82460000",
+        "end_exclusive": "0x824a0000",
+        "bytes": 262144
+      },
+      {
+        "start": "0xbe360000",
+        "end_exclusive": "0xd4e23000",
+        "bytes": 380383232
+      },
+      {
+        "start": "0xd5100000",
+        "end_exclusive": "0xd8000000",
+        "bytes": 49283072
+      },
+      {
+        "start": "0xd8600000",
+        "end_exclusive": "0xd8600000",
+        "bytes": 0
+      },
+      {
+        "start": "0xe3720000",
+        "end_exclusive": "0xff800000",
+        "bytes": 470679552
+      },
+      {
+        "start": "0x880000000",
+        "end_exclusive": "0x8af2fc000",
+        "bytes": 791658496
+      },
+      {
+        "start": "0x8b0000000",
+        "end_exclusive": "0x8b1500000",
+        "bytes": 22020096
+      },
+      {
+        "start": "0xa00000000",
+        "end_exclusive": "0xe00000000",
+        "bytes": 17179869184
+      },
+      {
+        "start": "0x8c0000000",
+        "end_exclusive": "0xa00000000",
+        "bytes": 5368709120
+      },
+      {
+        "start": "0x82800000",
+        "end_exclusive": "0x84a00000",
+        "bytes": 35651584
+      },
+      {
+        "start": "0x89d80000",
+        "end_exclusive": "0x8ba00000",
+        "bytes": 29884416
+      },
+      {
+        "start": "0xa3e80000",
+        "end_exclusive": "0xb8000000",
+        "bytes": 337117184
+      },
+      {
+        "start": "0xb81c0000",
+        "end_exclusive": "0xbd930000",
+        "bytes": 91684864
+      }
+    ],
+    "runtime_memory_reg_total_bytes": 24759742464,
+    "runtime_memory_reg_total_gib": 23.059307098388672,
+    "installed_bytes_outside_memory_reg": 1010061312,
+    "holes_inside_ddr_banks": [
+      {
+        "start": "0x80000000",
+        "end_exclusive": "0x81960000",
+        "bytes": 26607616,
+        "overlapping_enabled_static_reservations": [
+          "/reserved-memory/gunyah_hyp_region@80000000",
+          "/reserved-memory/cpucp_pdp_region@81200000"
+        ]
+      },
+      {
+        "start": "0x81a00000",
+        "end_exclusive": "0x81a40000",
+        "bytes": 262144,
+        "overlapping_enabled_static_reservations": [
+          "/reserved-memory/xbl_dtlog_region@81a00000"
+        ]
+      },
+      {
+        "start": "0x81c00000",
+        "end_exclusive": "0x81cf4000",
+        "bytes": 999424,
+        "overlapping_enabled_static_reservations": [
+          "/reserved-memory/aop_image_region@81c00000",
+          "/reserved-memory/aop_cmd_db_region@81c60000",
+          "/reserved-memory/aop_tme_uefi_merged_region@81c80000",
+          "/reserved-memory/botloader_mem@0x81CE4000"
+        ]
+      },
+      {
+        "start": "0x81d00000",
+        "end_exclusive": "0x82460000",
+        "bytes": 7733248,
+        "overlapping_enabled_static_reservations": [
+          "/reserved-memory/smem_region@81d00000",
+          "/reserved-memory/pdp_ns_shared_region@81f00000",
+          "/reserved-memory/cpucp_scandump_region@82000000",
+          "/reserved-memory/adsp_mhi_region@82380000",
+          "/reserved-memory/soccp_sdi_region@823a0000",
+          "/reserved-memory/pmic_minii_dump_region@823e0000"
+        ]
+      },
+      {
+        "start": "0x824a0000",
+        "end_exclusive": "0x82800000",
+        "bytes": 3538944,
+        "overlapping_enabled_static_reservations": [
+          "/reserved-memory/pvm_fw_region@824a0000",
+          "/reserved-memory/global_sync_region@82600000",
+          "/reserved-memory/tz_stat_region@82700000"
+        ]
+      },
+      {
+        "start": "0x84a00000",
+        "end_exclusive": "0x89d80000",
+        "bytes": 87556096,
+        "overlapping_enabled_static_reservations": [
+          "/reserved-memory/dsm_partition_1_region@84a00000",
+          "/reserved-memory/dsm_partition_2_region@89300000"
+        ]
+      },
+      {
+        "start": "0x8ba00000",
+        "end_exclusive": "0xa3e80000",
+        "bytes": 407371776,
+        "overlapping_enabled_static_reservations": [
+          "/reserved-memory/mpss_region@8ba00000",
+          "/reserved-memory/q6_mpss_dtb_region@9b000000",
+          "/reserved-memory/ipa_fw_region@9b080000",
+          "/reserved-memory/ipa_gsi_region@9b090000",
+          "/reserved-memory/gpu_microcode_region@9b09a000",
+          "/reserved-memory/lost_reg_mem",
+          "/reserved-memory/spss_region_region@9b0a0000",
+          "/reserved-memory/spu_secure_shared_memory_region@9b280000",
+          "/reserved-memory/spu_secure_shared_memory_region@9b2c0000",
+          "/reserved-memory/camera_region@9b300000",
+          "/reserved-memory/camera_2_region@9bb00000",
+          "/reserved-memory/video_region@9c300000",
+          "/reserved-memory/cvp_region@9cb00000",
+          "/reserved-memory/cdsp_region@9d200000",
+          "/reserved-memory/q6_cdsp_dtb_region@9eb00000",
+          "/reserved-memory/lost_reg_mem2",
+          "/reserved-memory/soccp_region@9ec00000",
+          "/reserved-memory/q6_adsp_dtb_region@9ed80000",
+          "/reserved-memory/adspslpi_region@9ee00000"
+        ]
+      },
+      {
+        "start": "0xb8000000",
+        "end_exclusive": "0xb81c0000",
+        "bytes": 1835008,
+        "overlapping_enabled_static_reservations": [
+          "/reserved-memory/xbl_ramdump_region@b8000000"
+        ]
+      },
+      {
+        "start": "0xbd930000",
+        "end_exclusive": "0xbe360000",
+        "bytes": 10682368,
+        "overlapping_enabled_static_reservations": [
+          "/reserved-memory/gunyah_hyp_region1@bd930000"
+        ]
+      },
+      {
+        "start": "0xd4e23000",
+        "end_exclusive": "0xd5100000",
+        "bytes": 3002368,
+        "overlapping_enabled_static_reservations": [
+          "/reserved-memory/hwfence-shmem"
+        ]
+      },
+      {
+        "start": "0xd8000000",
+        "end_exclusive": "0xe3720000",
+        "bytes": 192020480,
+        "overlapping_enabled_static_reservations": [
+          "/reserved-memory/tz_merged_region@d8000000"
+        ]
+      },
+      {
+        "start": "0xff800000",
+        "end_exclusive": "0x100000000",
+        "bytes": 8388608,
+        "overlapping_enabled_static_reservations": [
+          "/reserved-memory/llcc_lpi_region@ff800000"
+        ]
+      },
+      {
+        "start": "0x8af2fc000",
+        "end_exclusive": "0x8b0000000",
+        "bytes": 13647872,
+        "overlapping_enabled_static_reservations": []
+      },
+      {
+        "start": "0x8b1500000",
+        "end_exclusive": "0x8c0000000",
+        "bytes": 246415360,
+        "overlapping_enabled_static_reservations": []
+      }
+    ],
+    "reserved_memory_nodes": [
+      {
+        "path": "/reserved-memory/gunyah_hyp_region@80000000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x80000000",
+            "bytes": 18874368,
+            "physical": "0x80000000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/cpucp_pdp_region@81200000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x81200000",
+            "bytes": 2097152,
+            "physical": "0x81200000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/xbl_dtlog_region@81a00000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x81a00000",
+            "bytes": 262144,
+            "physical": "0x81a00000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/aop_image_region@81c00000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x81c00000",
+            "bytes": 393216,
+            "physical": "0x81c00000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/aop_cmd_db_region@81c60000",
+        "compatible": [
+          "qcom,cmd-db"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x81c60000",
+            "bytes": 131072,
+            "physical": "0x81c60000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/sp_region",
+        "compatible": [
+          "shared-dma-pool"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "alignment": [
+            0,
+            4194304
+          ],
+          "alloc-ranges": [
+            0,
+            0,
+            0,
+            4294967295
+          ],
+          "reusable": true,
+          "size": [
+            0,
+            16777216
+          ]
+        }
+      },
+      {
+        "path": "/reserved-memory/qseecom_region",
+        "compatible": [
+          "shared-dma-pool"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "alignment": [
+            0,
+            4194304
+          ],
+          "alloc-ranges": [
+            0,
+            0,
+            0,
+            4294967295
+          ],
+          "reusable": true,
+          "size": [
+            0,
+            20971520
+          ]
+        }
+      },
+      {
+        "path": "/reserved-memory/qseecom_ta_region",
+        "compatible": [
+          "shared-dma-pool"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "alignment": [
+            0,
+            4194304
+          ],
+          "alloc-ranges": [
+            0,
+            0,
+            0,
+            4294967295
+          ],
+          "reusable": true,
+          "size": [
+            0,
+            33554432
+          ]
+        }
+      },
+      {
+        "path": "/reserved-memory/aop_tme_uefi_merged_region@81c80000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x81c80000",
+            "bytes": 475136,
+            "physical": "0x81c80000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/smem_region@81d00000",
+        "compatible": [
+          "qcom,smem"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x81d00000",
+            "bytes": 2097152,
+            "physical": "0x81d00000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/pdp_ns_shared_region@81f00000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x81f00000",
+            "bytes": 1048576,
+            "physical": "0x81f00000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/cpucp_scandump_region@82000000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x82000000",
+            "bytes": 3670016,
+            "physical": "0x82000000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/adsp_mhi_region@82380000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x82380000",
+            "bytes": 131072,
+            "physical": "0x82380000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/soccp_sdi_region@823a0000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x823a0000",
+            "bytes": 262144,
+            "physical": "0x823a0000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/pmic_minii_dump_region@823e0000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x823e0000",
+            "bytes": 524288,
+            "physical": "0x823e0000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/pvm_fw_region@824a0000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x824a0000",
+            "bytes": 1048576,
+            "physical": "0x824a0000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/global_sync_region@82600000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x82600000",
+            "bytes": 1048576,
+            "physical": "0x82600000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/tz_stat_region@82700000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x82700000",
+            "bytes": 1048576,
+            "physical": "0x82700000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/qdss_apps_region@82800000",
+        "compatible": [
+          "shared-dma-pool"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x82800000",
+            "bytes": 33554432,
+            "physical": "0x82800000"
+          }
+        ],
+        "properties": {
+          "reusable": true
+        }
+      },
+      {
+        "path": "/reserved-memory/dsm_partition_1_region@84a00000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x84a00000",
+            "bytes": 76546048,
+            "physical": "0x84a00000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/dsm_partition_2_region@89300000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x89300000",
+            "bytes": 11010048,
+            "physical": "0x89300000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/mpss_region@8ba00000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x8ba00000",
+            "bytes": 257949696,
+            "physical": "0x8ba00000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/q6_mpss_dtb_region@9b000000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x9b000000",
+            "bytes": 524288,
+            "physical": "0x9b000000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/ipa_fw_region@9b080000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x9b080000",
+            "bytes": 65536,
+            "physical": "0x9b080000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/ipa_gsi_region@9b090000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x9b090000",
+            "bytes": 40960,
+            "physical": "0x9b090000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/gpu_microcode_region@9b09a000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x9b09a000",
+            "bytes": 8192,
+            "physical": "0x9b09a000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/lost_reg_mem",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x9b09c000",
+            "bytes": 16384,
+            "physical": "0x9b09c000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/spss_region_region@9b0a0000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x9b0a0000",
+            "bytes": 1966080,
+            "physical": "0x9b0a0000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/spu_secure_shared_memory_region@9b280000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x9b280000",
+            "bytes": 262144,
+            "physical": "0x9b280000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/spu_secure_shared_memory_region@9b2c0000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x9b2c0000",
+            "bytes": 262144,
+            "physical": "0x9b2c0000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/camera_region@9b300000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x9b300000",
+            "bytes": 8388608,
+            "physical": "0x9b300000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/camera_2_region@9bb00000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x9bb00000",
+            "bytes": 8388608,
+            "physical": "0x9bb00000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/video_region@9c300000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x9c300000",
+            "bytes": 8388608,
+            "physical": "0x9c300000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/cvp_region@9cb00000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x9cb00000",
+            "bytes": 7340032,
+            "physical": "0x9cb00000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/cdsp_region@9d200000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x9d200000",
+            "bytes": 26214400,
+            "physical": "0x9d200000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/q6_cdsp_dtb_region@9eb00000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x9eb00000",
+            "bytes": 524288,
+            "physical": "0x9eb00000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/lost_reg_mem2",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x9eb80000",
+            "bytes": 524288,
+            "physical": "0x9eb80000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/soccp_region@9ec00000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x9ec00000",
+            "bytes": 1572864,
+            "physical": "0x9ec00000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/q6_adsp_dtb_region@9ed80000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x9ed80000",
+            "bytes": 524288,
+            "physical": "0x9ed80000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/adspslpi_region@9ee00000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x9ee00000",
+            "bytes": 84410368,
+            "physical": "0x9ee00000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/xbl_ramdump_region@b8000000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0xb8000000",
+            "bytes": 1835008,
+            "physical": "0xb8000000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/gunyah_hyp_region1@bd930000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0xbd930000",
+            "bytes": 8388608,
+            "physical": "0xbd930000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/hwfence-shmem",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0xd4e23000",
+            "bytes": 3002368,
+            "physical": "0xd4e23000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/tz_merged_region@d8000000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0xd8000000",
+            "bytes": 6291456,
+            "physical": "0xd8000000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/trust_ui_vm_region@f3800000",
+        "compatible": [
+          "shared-dma-pool"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0xf3800000",
+            "bytes": 71303168,
+            "physical": "0xf3800000"
+          }
+        ],
+        "properties": {
+          "alignment": [
+            0,
+            4194304
+          ],
+          "reusable": true
+        }
+      },
+      {
+        "path": "/reserved-memory/oem_vm_region@f7c00000",
+        "compatible": [
+          "shared-dma-pool"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0xf7c00000",
+            "bytes": 79691776,
+            "physical": "0xf7c00000"
+          }
+        ],
+        "properties": {
+          "alignment": [
+            0,
+            4194304
+          ],
+          "reusable": true
+        }
+      },
+      {
+        "path": "/reserved-memory/vm_comm_mem_region",
+        "compatible": [
+          "shared-dma-pool"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "alignment": [
+            0,
+            4194304
+          ],
+          "alloc-ranges": [
+            0,
+            0,
+            0,
+            4294967295
+          ],
+          "reusable": true,
+          "size": [
+            0,
+            8388608
+          ]
+        }
+      },
+      {
+        "path": "/reserved-memory/llcc_lpi_region@ff800000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0xff800000",
+            "bytes": 8388608,
+            "physical": "0xff800000"
+          }
+        ],
+        "properties": {
+          "no-map": true
+        }
+      },
+      {
+        "path": "/reserved-memory/linux,cma",
+        "compatible": [
+          "shared-dma-pool"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "alignment": [
+            0,
+            4194304
+          ],
+          "alloc-ranges": [
+            0,
+            0,
+            0,
+            4294967295
+          ],
+          "linux,cma-default": true,
+          "reusable": true,
+          "size": [
+            0,
+            37748736
+          ]
+        }
+      },
+      {
+        "path": "/reserved-memory/cdsp_eva_region",
+        "compatible": [
+          "shared-dma-pool"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "alignment": [
+            0,
+            4194304
+          ],
+          "alloc-ranges": [
+            0,
+            0,
+            0,
+            4294967295
+          ],
+          "reusable": true,
+          "size": [
+            0,
+            4194304
+          ]
+        }
+      },
+      {
+        "path": "/reserved-memory/adsp_heap_region",
+        "compatible": [
+          "shared-dma-pool"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "alignment": [
+            0,
+            4194304
+          ],
+          "alloc-ranges": [
+            0,
+            0,
+            0,
+            4294967295
+          ],
+          "reusable": true,
+          "size": [
+            0,
+            12582912
+          ]
+        }
+      },
+      {
+        "path": "/reserved-memory/non_secure_display_region",
+        "compatible": [
+          "shared-dma-pool"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "alignment": [
+            0,
+            4194304
+          ],
+          "alloc-ranges": [
+            0,
+            0,
+            0,
+            4294967295
+          ],
+          "reusable": true,
+          "size": [
+            0,
+            209715200
+          ]
+        }
+      },
+      {
+        "path": "/reserved-memory/debug_kinfo_region",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "alloc-ranges": [
+            0,
+            0,
+            4294967295,
+            4294967295
+          ],
+          "no-map": true,
+          "size": [
+            0,
+            4096
+          ]
+        }
+      },
+      {
+        "path": "/reserved-memory/va_md_mem_region",
+        "compatible": [
+          "shared-dma-pool"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "alloc-ranges": [
+            0,
+            0,
+            0,
+            4294967295
+          ],
+          "reusable": true,
+          "size": [
+            0,
+            16777216
+          ]
+        }
+      },
+      {
+        "path": "/reserved-memory/ramoops-region",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "alloc-ranges": [
+            1,
+            0,
+            4294967294,
+            4294967295
+          ],
+          "no-map": true,
+          "size": [
+            0,
+            2359296
+          ]
+        }
+      },
+      {
+        "path": "/reserved-memory/qmc_dma_region",
+        "compatible": [
+          "shared-dma-pool"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "alignment": [
+            0,
+            4194304
+          ],
+          "alloc-ranges": [
+            0,
+            0,
+            0,
+            4294967295
+          ],
+          "reusable": true,
+          "size": [
+            0,
+            16777216
+          ]
+        }
+      },
+      {
+        "path": "/reserved-memory/secure_cdsp_region",
+        "compatible": [
+          "shared-dma-pool"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "alignment": [
+            0,
+            4194304
+          ],
+          "alloc-ranges": [
+            0,
+            0,
+            0,
+            4294967295
+          ],
+          "reusable": true,
+          "size": [
+            0,
+            75497472
+          ]
+        }
+      },
+      {
+        "path": "/reserved-memory/dump_mem_region",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "alloc-ranges": [
+            1,
+            0,
+            4294967294,
+            4294967295
+          ],
+          "size": [
+            0,
+            94371840
+          ]
+        }
+      },
+      {
+        "path": "/reserved-memory/botloader_mem@0x81CE4000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x81ce4000",
+            "bytes": 65536,
+            "physical": "0x81ce4000"
+          }
+        ],
+        "properties": {
+          "label": "bootloader_log_mem"
+        }
+      },
+      {
+        "path": "/reserved-memory/device_info_mem@0xA4F00000",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0xa4f00000",
+            "bytes": 32768,
+            "physical": "0xa4f00000"
+          }
+        ],
+        "properties": {
+          "label": "dump_device_info_mem"
+        }
+      },
+      {
+        "path": "/reserved-memory/splash_region",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0xfc800000",
+            "bytes": 45088768,
+            "physical": "0xfc800000"
+          }
+        ],
+        "properties": {
+          "label": "cont_splash_region"
+        }
+      },
+      {
+        "path": "/reserved-memory/demura_region_0",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x0",
+            "bytes": 0,
+            "physical": "0x0"
+          }
+        ],
+        "properties": {
+          "label": "demura hfc region 0"
+        }
+      },
+      {
+        "path": "/reserved-memory/demura_region_1",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x0",
+            "bytes": 0,
+            "physical": "0x0"
+          }
+        ],
+        "properties": {
+          "label": "demura hfc region 1"
+        }
+      },
+      {
+        "path": "/reserved-memory/cnss_wlan_region",
+        "compatible": [
+          "shared-dma-pool"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "alignment": [
+            0,
+            4194304
+          ],
+          "alloc-ranges": [
+            0,
+            0,
+            0,
+            4294967295
+          ],
+          "reusable": true,
+          "size": [
+            0,
+            33554432
+          ]
+        }
+      }
+    ],
+    "fdt_header_reservations": [],
+    "capacity_skus_from_oneplus_cn": {
+      "gib": [
+        12,
+        16,
+        24
+      ],
+      "url": "https://www.oneplus.com/cn/13/specs"
+    },
+    "notes": "The first four cells in each bootloader /ddr-regions record encode base and size. The map sum agrees with the DDR capacity field in /chosen/bootargs. Some static reservations overlap /memory entries, so this sum is a DT map total and may differ from OS-usable memory."
+  },
+  "cpu_topology": {
+    "clusters": [
+      {
+        "path": "/cpus/cpu-map/cluster0",
+        "core_count": 6,
+        "cpu_paths": [
+          "/cpus/cpu@0",
+          "/cpus/cpu@100",
+          "/cpus/cpu@200",
+          "/cpus/cpu@300",
+          "/cpus/cpu@400",
+          "/cpus/cpu@500"
+        ],
+        "core_class_inferred_from_topology": "Oryon-M (performance)"
+      },
+      {
+        "path": "/cpus/cpu-map/cluster1",
+        "core_count": 2,
+        "cpu_paths": [
+          "/cpus/cpu@10000",
+          "/cpus/cpu@10100"
+        ],
+        "core_class_inferred_from_topology": "Oryon-L (prime)"
+      }
+    ],
+    "cpus": [
+      {
+        "mpidr": "0x0",
+        "path": "/cpus/cpu@0",
+        "compatible": [
+          "arm,armv8"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x0"
+          }
+        ],
+        "properties": {
+          "capacity-dmips-mhz": 1792,
+          "clocks": [
+            6,
+            0
+          ],
+          "device_type": "cpu",
+          "dynamic-power-coefficient": 238,
+          "enable-method": "psci",
+          "next-level-cache": 5,
+          "power-domain-names": "psci",
+          "power-domains": 4
+        },
+        "references": {
+          "clocks": [
+            {
+              "provider": "/soc/qcom,scmi/protocol@13",
+              "args": [
+                0
+              ]
+            }
+          ],
+          "next-level-cache": [
+            {
+              "provider": "/cpus/cpu@0/l2-cache",
+              "args": []
+            }
+          ],
+          "power-domains": [
+            {
+              "provider": "/soc/psci/cpu-pd0",
+              "args": []
+            }
+          ]
+        }
+      },
+      {
+        "mpidr": "0x100",
+        "path": "/cpus/cpu@100",
+        "compatible": [
+          "arm,armv8"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x100"
+          }
+        ],
+        "properties": {
+          "capacity-dmips-mhz": 1792,
+          "clocks": [
+            6,
+            0
+          ],
+          "device_type": "cpu",
+          "dynamic-power-coefficient": 238,
+          "enable-method": "psci",
+          "next-level-cache": 5,
+          "power-domain-names": "psci",
+          "power-domains": 7
+        },
+        "references": {
+          "clocks": [
+            {
+              "provider": "/soc/qcom,scmi/protocol@13",
+              "args": [
+                0
+              ]
+            }
+          ],
+          "next-level-cache": [
+            {
+              "provider": "/cpus/cpu@0/l2-cache",
+              "args": []
+            }
+          ],
+          "power-domains": [
+            {
+              "provider": "/soc/psci/cpu-pd1",
+              "args": []
+            }
+          ]
+        }
+      },
+      {
+        "mpidr": "0x200",
+        "path": "/cpus/cpu@200",
+        "compatible": [
+          "arm,armv8"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x200"
+          }
+        ],
+        "properties": {
+          "capacity-dmips-mhz": 1792,
+          "clocks": [
+            6,
+            0
+          ],
+          "device_type": "cpu",
+          "dynamic-power-coefficient": 238,
+          "enable-method": "psci",
+          "next-level-cache": 5,
+          "power-domain-names": "psci",
+          "power-domains": 8
+        },
+        "references": {
+          "clocks": [
+            {
+              "provider": "/soc/qcom,scmi/protocol@13",
+              "args": [
+                0
+              ]
+            }
+          ],
+          "next-level-cache": [
+            {
+              "provider": "/cpus/cpu@0/l2-cache",
+              "args": []
+            }
+          ],
+          "power-domains": [
+            {
+              "provider": "/soc/psci/cpu-pd2",
+              "args": []
+            }
+          ]
+        }
+      },
+      {
+        "mpidr": "0x300",
+        "path": "/cpus/cpu@300",
+        "compatible": [
+          "arm,armv8"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x300"
+          }
+        ],
+        "properties": {
+          "capacity-dmips-mhz": 1792,
+          "clocks": [
+            6,
+            0
+          ],
+          "device_type": "cpu",
+          "dynamic-power-coefficient": 238,
+          "enable-method": "psci",
+          "next-level-cache": 5,
+          "power-domain-names": "psci",
+          "power-domains": 9
+        },
+        "references": {
+          "clocks": [
+            {
+              "provider": "/soc/qcom,scmi/protocol@13",
+              "args": [
+                0
+              ]
+            }
+          ],
+          "next-level-cache": [
+            {
+              "provider": "/cpus/cpu@0/l2-cache",
+              "args": []
+            }
+          ],
+          "power-domains": [
+            {
+              "provider": "/soc/psci/cpu-pd3",
+              "args": []
+            }
+          ]
+        }
+      },
+      {
+        "mpidr": "0x400",
+        "path": "/cpus/cpu@400",
+        "compatible": [
+          "arm,armv8"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x400"
+          }
+        ],
+        "properties": {
+          "capacity-dmips-mhz": 1792,
+          "clocks": [
+            6,
+            0
+          ],
+          "device_type": "cpu",
+          "dynamic-power-coefficient": 238,
+          "enable-method": "psci",
+          "next-level-cache": 5,
+          "power-domain-names": "psci",
+          "power-domains": 10
+        },
+        "references": {
+          "clocks": [
+            {
+              "provider": "/soc/qcom,scmi/protocol@13",
+              "args": [
+                0
+              ]
+            }
+          ],
+          "next-level-cache": [
+            {
+              "provider": "/cpus/cpu@0/l2-cache",
+              "args": []
+            }
+          ],
+          "power-domains": [
+            {
+              "provider": "/soc/psci/cpu-pd4",
+              "args": []
+            }
+          ]
+        }
+      },
+      {
+        "mpidr": "0x500",
+        "path": "/cpus/cpu@500",
+        "compatible": [
+          "arm,armv8"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x500"
+          }
+        ],
+        "properties": {
+          "capacity-dmips-mhz": 1792,
+          "clocks": [
+            6,
+            0
+          ],
+          "device_type": "cpu",
+          "dynamic-power-coefficient": 238,
+          "enable-method": "psci",
+          "next-level-cache": 5,
+          "power-domain-names": "psci",
+          "power-domains": 11
+        },
+        "references": {
+          "clocks": [
+            {
+              "provider": "/soc/qcom,scmi/protocol@13",
+              "args": [
+                0
+              ]
+            }
+          ],
+          "next-level-cache": [
+            {
+              "provider": "/cpus/cpu@0/l2-cache",
+              "args": []
+            }
+          ],
+          "power-domains": [
+            {
+              "provider": "/soc/psci/cpu-pd5",
+              "args": []
+            }
+          ]
+        }
+      },
+      {
+        "mpidr": "0x10000",
+        "path": "/cpus/cpu@10000",
+        "compatible": [
+          "arm,armv8"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x10000"
+          }
+        ],
+        "properties": {
+          "capacity-dmips-mhz": 1894,
+          "clocks": [
+            6,
+            1
+          ],
+          "device_type": "cpu",
+          "dynamic-power-coefficient": 588,
+          "enable-method": "psci",
+          "next-level-cache": 14,
+          "power-domain-names": "psci",
+          "power-domains": 13
+        },
+        "references": {
+          "clocks": [
+            {
+              "provider": "/soc/qcom,scmi/protocol@13",
+              "args": [
+                1
+              ]
+            }
+          ],
+          "next-level-cache": [
+            {
+              "provider": "/cpus/cpu@10000/l2-cache",
+              "args": []
+            }
+          ],
+          "power-domains": [
+            {
+              "provider": "/soc/psci/cpu-pd6",
+              "args": []
+            }
+          ]
+        }
+      },
+      {
+        "mpidr": "0x10100",
+        "path": "/cpus/cpu@10100",
+        "compatible": [
+          "arm,armv8"
+        ],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "reg": [
+          {
+            "address": "0x10100"
+          }
+        ],
+        "properties": {
+          "capacity-dmips-mhz": 1894,
+          "clocks": [
+            6,
+            1
+          ],
+          "device_type": "cpu",
+          "dynamic-power-coefficient": 588,
+          "enable-method": "psci",
+          "next-level-cache": 14,
+          "power-domain-names": "psci",
+          "power-domains": 15
+        },
+        "references": {
+          "clocks": [
+            {
+              "provider": "/soc/qcom,scmi/protocol@13",
+              "args": [
+                1
+              ]
+            }
+          ],
+          "next-level-cache": [
+            {
+              "provider": "/cpus/cpu@10000/l2-cache",
+              "args": []
+            }
+          ],
+          "power-domains": [
+            {
+              "provider": "/soc/psci/cpu-pd7",
+              "args": []
+            }
+          ]
+        }
+      }
+    ],
+    "vendor_context_url": "https://www.qualcomm.com/snapdragon/news/qualcomm-oryon-cpu--discover-the-power-behind-snapdragon-8-elite",
+    "core_class_basis": "Cluster sizes and capacity-dmips-mhz. Runtime CPU compatible is arm,armv8."
+  },
+  "source_observations": {
+    "boot_a.img": {
+      "android_boot_header_version": 4,
+      "embedded_empty_fdts": [
+        {
+          "index": 0,
+          "offset_bytes": 34152064,
+          "bytes": 72,
+          "sha256": "4ee48e5ae650ede0b5a3548a1fd60e8aea0e71750ea43f8276ceafcd7cb091e0",
+          "node_count": 1,
+          "model": [],
+          "compatible": [],
+          "qcom,board-id": [],
+          "qcom,msm-id": []
+        }
+      ]
+    },
+    "cdt.img": {
+      "all_zero": true,
+      "validated_capacity_gib": null
+    },
+    "ocdt.img": {
+      "fourcc": "TDCO",
+      "contains_standard_cdt_magic": false,
+      "validated_capacity_gib": null,
+      "note": "OEM payload with no validated DDR-bank or capacity record."
+    }
+  },
+  "components": {
+    "memory_map": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "memory(?:@\\w+)?|ddr-regions",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/ddr-regions",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/memory",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x81960000",
+              "bytes": 655360,
+              "physical": "0x81960000"
+            },
+            {
+              "address": "0x81a40000",
+              "bytes": 1835008,
+              "physical": "0x81a40000"
+            },
+            {
+              "address": "0x81cf4000",
+              "bytes": 49152,
+              "physical": "0x81cf4000"
+            },
+            {
+              "address": "0x82460000",
+              "bytes": 262144,
+              "physical": "0x82460000"
+            },
+            {
+              "address": "0xbe360000",
+              "bytes": 380383232,
+              "physical": "0xbe360000"
+            },
+            {
+              "address": "0xd5100000",
+              "bytes": 49283072,
+              "physical": "0xd5100000"
+            },
+            {
+              "address": "0xd8600000",
+              "bytes": 0,
+              "physical": "0xd8600000"
+            },
+            {
+              "address": "0xe3720000",
+              "bytes": 470679552,
+              "physical": "0xe3720000"
+            },
+            {
+              "address": "0x880000000",
+              "bytes": 791658496,
+              "physical": "0x880000000"
+            },
+            {
+              "address": "0x8b0000000",
+              "bytes": 22020096,
+              "physical": "0x8b0000000"
+            },
+            {
+              "address": "0xa00000000",
+              "bytes": 17179869184,
+              "physical": "0xa00000000"
+            },
+            {
+              "address": "0x8c0000000",
+              "bytes": 5368709120,
+              "physical": "0x8c0000000"
+            },
+            {
+              "address": "0x82800000",
+              "bytes": 35651584,
+              "physical": "0x82800000"
+            },
+            {
+              "address": "0x89d80000",
+              "bytes": 29884416,
+              "physical": "0x89d80000"
+            },
+            {
+              "address": "0xa3e80000",
+              "bytes": 337117184,
+              "physical": "0xa3e80000"
+            },
+            {
+              "address": "0xb81c0000",
+              "bytes": 91684864,
+              "physical": "0xb81c0000"
+            }
+          ],
+          "properties": {
+            "device_type": "memory"
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/ddr-regions",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/memory",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          }
+        ],
+        "dtbo_a.img": []
+      }
+    },
+    "gic": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "arm,gic-v3(?:-its)?",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/interrupt-controller@16000000",
+          "compatible": [
+            "arm,gic-v3"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x16000000",
+              "bytes": 65536,
+              "physical": "0x16000000"
+            },
+            {
+              "address": "0x16080000",
+              "bytes": 2097152,
+              "physical": "0x16080000"
+            }
+          ],
+          "interrupt_controller": "/soc/interrupt-controller@16000000",
+          "properties": {
+            "#address-cells": 1,
+            "#interrupt-cells": 3,
+            "#redistributor-regions": 1,
+            "#size-cells": 1,
+            "interrupt-controller": true,
+            "interrupts": [
+              1,
+              9,
+              4
+            ],
+            "ranges": true,
+            "redistributor-stride": [
+              0,
+              262144
+            ]
+          }
+        },
+        {
+          "path": "/soc/interrupt-controller@16000000/msi-controller@0x16040000",
+          "compatible": [
+            "arm,gic-v3-its"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x16040000",
+              "bytes": 131072,
+              "physical": "0x16040000"
+            }
+          ],
+          "properties": {
+            "msi-controller": true
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/soc/interrupt-controller@16000000",
+            "compatible": [
+              "arm,gic-v3"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "path": "/soc/interrupt-controller@16000000/msi-controller@0x16040000",
+            "compatible": [
+              "arm,gic-v3-its"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "path": "/soc/interrupt-controller@17100000",
+            "compatible": [
+              "arm,gic-v3"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/interrupt-controller@17100000/msi-controller@0x17140000",
+            "compatible": [
+              "arm,gic-v3-its"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/interrupt-controller@17100000/msi-controller@17140000",
+            "compatible": [
+              "arm,gic-v3-its"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1
+            ]
+          }
+        ],
+        "dtbo_a.img": []
+      }
+    },
+    "psci_timer": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "psci|arm,psci(?:-[0-9.]+)?|arm,armv8-timer",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/psci",
+          "compatible": [
+            "arm,psci-1.0"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "method": "smc"
+          }
+        },
+        {
+          "path": "/soc/timer",
+          "compatible": [
+            "arm,armv8-timer"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "interrupt_controller": "/soc/interrupt-controller@16000000",
+          "properties": {
+            "clock-frequency": 19200000,
+            "interrupts": [
+              1,
+              13,
+              65288,
+              1,
+              14,
+              65288,
+              1,
+              11,
+              65288,
+              1,
+              10,
+              65288
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/soc/psci",
+            "compatible": [
+              "arm,psci-1.0"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/timer",
+            "compatible": [
+              "arm,armv8-timer"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          }
+        ],
+        "dtbo_a.img": []
+      }
+    },
+    "smem_glink_ipcc": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "(?:qcom,)?(?:smem|smem[-_]mailbox|glink|glinkpkt|glink-edge|smp2p-(?:modem|adsp|cdsp)|sun-ipcc|ipcc@\\w+)",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/reserved-memory/smem_region@81d00000",
+          "compatible": [
+            "qcom,smem"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x81d00000",
+              "bytes": 2097152,
+              "physical": "0x81d00000"
+            }
+          ],
+          "properties": {
+            "hwlocks": [
+              24,
+              3
+            ],
+            "no-map": true
+          }
+        },
+        {
+          "path": "/soc/qcom,ipcc@406000",
+          "compatible": [
+            "qcom,ipcc"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x406000",
+              "bytes": 4096,
+              "physical": "0x406000"
+            }
+          ],
+          "interrupt_controller": "/soc/interrupt-controller@16000000",
+          "properties": {
+            "#interrupt-cells": 3,
+            "#mbox-cells": 2,
+            "interrupts": [
+              0,
+              229,
+              4
+            ]
+          }
+        },
+        {
+          "path": "/soc/qcom,smp2p-adsp",
+          "compatible": [
+            "qcom,smp2p"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "interrupt_controller": "/soc/qcom,ipcc@406000",
+          "properties": {
+            "interrupt-parent": 32,
+            "interrupts": [
+              3,
+              2,
+              1
+            ],
+            "mboxes": [
+              32,
+              3,
+              2
+            ],
+            "qcom,remote-pid": 2,
+            "qcom,smem": [
+              443,
+              429
+            ]
+          },
+          "references": {
+            "interrupt-parent": [
+              {
+                "provider": "/soc/qcom,ipcc@406000",
+                "args": []
+              }
+            ],
+            "mboxes": [
+              {
+                "provider": "/soc/qcom,ipcc@406000",
+                "args": [
+                  3,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/qcom,smp2p-cdsp",
+          "compatible": [
+            "qcom,smp2p"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "interrupt_controller": "/soc/qcom,ipcc@406000",
+          "properties": {
+            "interrupt-parent": 32,
+            "interrupts": [
+              6,
+              2,
+              1
+            ],
+            "mboxes": [
+              32,
+              6,
+              2
+            ],
+            "qcom,remote-pid": 5,
+            "qcom,smem": [
+              94,
+              432
+            ]
+          },
+          "references": {
+            "interrupt-parent": [
+              {
+                "provider": "/soc/qcom,ipcc@406000",
+                "args": []
+              }
+            ],
+            "mboxes": [
+              {
+                "provider": "/soc/qcom,ipcc@406000",
+                "args": [
+                  6,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/qcom,smp2p-modem",
+          "compatible": [
+            "qcom,smp2p"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "interrupt_controller": "/soc/qcom,ipcc@406000",
+          "properties": {
+            "interrupt-parent": 32,
+            "interrupts": [
+              2,
+              2,
+              1
+            ],
+            "mboxes": [
+              32,
+              2,
+              2
+            ],
+            "qcom,remote-pid": 1,
+            "qcom,smem": [
+              435,
+              428
+            ]
+          },
+          "references": {
+            "interrupt-parent": [
+              {
+                "provider": "/soc/qcom,ipcc@406000",
+                "args": []
+              }
+            ],
+            "mboxes": [
+              {
+                "provider": "/soc/qcom,ipcc@406000",
+                "args": [
+                  2,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/qcom,glinkpkt",
+          "compatible": [
+            "qcom,glinkpkt"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/qcom,glink",
+          "compatible": [
+            "qcom,glink"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/remoteproc-spss@1880000/glink-edge",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg_cells": [
+            25710600,
+            8,
+            25710608,
+            4
+          ],
+          "interrupt_controller": "/soc/qcom,ipcc@406000",
+          "properties": {
+            "interrupt-parent": 32,
+            "interrupts": [
+              16,
+              0,
+              1
+            ],
+            "label": "spss",
+            "mbox-names": "spss_spss",
+            "mboxes": [
+              32,
+              16,
+              0
+            ],
+            "qcom,glink-label": "spss",
+            "qcom,remote-pid": 8,
+            "reg-names": [
+              "qcom,spss-addr",
+              "qcom,spss-size"
+            ]
+          },
+          "references": {
+            "interrupt-parent": [
+              {
+                "provider": "/soc/qcom,ipcc@406000",
+                "args": []
+              }
+            ],
+            "mboxes": [
+              {
+                "provider": "/soc/qcom,ipcc@406000",
+                "args": [
+                  16,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/remoteproc-adsp@03000000/glink-edge",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "interrupt_controller": "/soc/qcom,ipcc@406000",
+          "properties": {
+            "interrupt-parent": 32,
+            "interrupts": [
+              3,
+              0,
+              1
+            ],
+            "label": "adsp",
+            "mbox-names": "adsp_smem",
+            "mboxes": [
+              32,
+              3,
+              0
+            ],
+            "qcom,glink-label": "lpass",
+            "qcom,remote-pid": 2,
+            "transport": "smem"
+          },
+          "references": {
+            "interrupt-parent": [
+              {
+                "provider": "/soc/qcom,ipcc@406000",
+                "args": []
+              }
+            ],
+            "mboxes": [
+              {
+                "provider": "/soc/qcom,ipcc@406000",
+                "args": [
+                  3,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/remoteproc-mss@04080000/glink-edge",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "interrupt_controller": "/soc/qcom,ipcc@406000",
+          "properties": {
+            "interrupt-parent": 32,
+            "interrupts": [
+              2,
+              0,
+              1
+            ],
+            "label": "modem",
+            "mbox-names": "mpss_smem",
+            "mboxes": [
+              32,
+              2,
+              0
+            ],
+            "qcom,glink-label": "mpss",
+            "qcom,remote-pid": 1,
+            "transport": "smem"
+          },
+          "references": {
+            "interrupt-parent": [
+              {
+                "provider": "/soc/qcom,ipcc@406000",
+                "args": []
+              }
+            ],
+            "mboxes": [
+              {
+                "provider": "/soc/qcom,ipcc@406000",
+                "args": [
+                  2,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/remoteproc-cdsp@32300000/glink-edge",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "interrupt_controller": "/soc/qcom,ipcc@406000",
+          "properties": {
+            "interrupt-parent": 32,
+            "interrupts": [
+              6,
+              0,
+              1
+            ],
+            "label": "cdsp",
+            "mbox-names": "cdsp_smem",
+            "mboxes": [
+              32,
+              6,
+              0
+            ],
+            "qcom,glink-label": "cdsp",
+            "qcom,remote-pid": 5,
+            "transport": "smem"
+          },
+          "references": {
+            "interrupt-parent": [
+              {
+                "provider": "/soc/qcom,ipcc@406000",
+                "args": []
+              }
+            ],
+            "mboxes": [
+              {
+                "provider": "/soc/qcom,ipcc@406000",
+                "args": [
+                  6,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/smem_mailbox",
+          "compatible": [
+            "qcom,smem_mailbox"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "interrupt-names": [
+              "smem-mailbox-smp2p-1-in",
+              "smem-mailbox-smp2p-2-in",
+              "smem-mailbox-smp2p-3-in",
+              "smem-mailbox-smp2p-4-in"
+            ],
+            "interrupts-extended": [
+              900,
+              0,
+              0,
+              900,
+              1,
+              0,
+              900,
+              2,
+              0,
+              900,
+              3,
+              0
+            ],
+            "qcom,smem-state-names": "smem-mailbox-smp2p-out",
+            "qcom,smem-states": [
+              899,
+              0
+            ]
+          },
+          "references": {
+            "interrupts-extended": [
+              {
+                "provider": "/soc/qcom,smp2p-modem/qcom,smp2p-smem-mailbox-1-in",
+                "args": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/qcom,smp2p-modem/qcom,smp2p-smem-mailbox-1-in",
+                "args": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/qcom,smp2p-modem/qcom,smp2p-smem-mailbox-1-in",
+                "args": [
+                  2,
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/qcom,smp2p-modem/qcom,smp2p-smem-mailbox-1-in",
+                "args": [
+                  3,
+                  0
+                ]
+              }
+            ],
+            "qcom,smem-states": [
+              {
+                "provider": "/soc/qcom,smp2p-modem/qcom,smp2p-smem-mailbox-1-out",
+                "args": [
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/reserved-memory/smem_region@81d00000",
+            "compatible": [
+              "qcom,smem"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,glink",
+            "compatible": [
+              "qcom,glink"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,glinkpkt",
+            "compatible": [
+              "qcom,glinkpkt"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,ipcc@406000",
+            "compatible": [
+              "qcom,ipcc"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,smp2p-adsp",
+            "compatible": [
+              "qcom,smp2p"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,smp2p-cdsp",
+            "compatible": [
+              "qcom,smp2p"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,smp2p-modem",
+            "compatible": [
+              "qcom,smp2p"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/remoteproc-adsp@03000000/glink-edge",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/remoteproc-cdsp@32300000/glink-edge",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/remoteproc-mss@04080000/glink-edge",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/remoteproc-spss@1880000/glink-edge",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "path": "/soc/remoteproc-wpss@97000000/glink-edge",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/smem_mailbox",
+            "compatible": [
+              "qcom,smem_mailbox"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2,
+              3,
+              4,
+              5,
+              10
+            ]
+          }
+        ],
+        "dtbo_a.img": []
+      }
+    },
+    "rpmh_cmd_db": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "qcom,(?:rpmh-rsc|cmd-db)|drv@\\d+",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/reserved-memory/aop_cmd_db_region@81c60000",
+          "compatible": [
+            "qcom,cmd-db"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x81c60000",
+              "bytes": 131072,
+              "physical": "0x81c60000"
+            }
+          ],
+          "properties": {
+            "no-map": true
+          }
+        },
+        {
+          "path": "/soc/rsc@16500000",
+          "compatible": [
+            "qcom,rpmh-rsc"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x16500000",
+              "bytes": 65536,
+              "name": "drv-0",
+              "physical": "0x16500000"
+            },
+            {
+              "address": "0x16510000",
+              "bytes": 65536,
+              "name": "drv-1",
+              "physical": "0x16510000"
+            },
+            {
+              "address": "0x16520000",
+              "bytes": 65536,
+              "name": "drv-2",
+              "physical": "0x16520000"
+            }
+          ],
+          "interrupt_controller": "/soc/interrupt-controller@16000000",
+          "properties": {
+            "interrupts": [
+              0,
+              3,
+              4,
+              0,
+              4,
+              4,
+              0,
+              5,
+              4
+            ],
+            "label": "apps_rsc",
+            "power-domains": 27,
+            "reg-names": [
+              "drv-0",
+              "drv-1",
+              "drv-2"
+            ]
+          },
+          "references": {
+            "power-domains": [
+              {
+                "provider": "/soc/psci/cluster-pd2",
+                "args": []
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/rsc@16500000/drv@2",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "qcom,drv-id": 2,
+            "qcom,tcs-offset": 3328
+          }
+        },
+        {
+          "path": "/soc/rsc@adc8000",
+          "compatible": [
+            "qcom,rpmh-rsc"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0xadc8000",
+              "bytes": 4096,
+              "name": "drv-0",
+              "physical": "0xadc8000"
+            },
+            {
+              "address": "0xadc9000",
+              "bytes": 4096,
+              "name": "drv-1",
+              "physical": "0xadc9000"
+            },
+            {
+              "address": "0xadca000",
+              "bytes": 4096,
+              "name": "drv-2",
+              "physical": "0xadca000"
+            }
+          ],
+          "interrupt_controller": "/soc/interrupt-controller@16000000",
+          "properties": {
+            "clocks": [
+              65,
+              51
+            ],
+            "interrupts": [
+              0,
+              368,
+              4,
+              0,
+              369,
+              4,
+              0,
+              370,
+              4
+            ],
+            "label": "cam_rsc",
+            "qcom,hw-channel": true,
+            "reg-names": [
+              "drv-0",
+              "drv-1",
+              "drv-2"
+            ]
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/clock-controller@ade0000",
+                "args": [
+                  51
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/rsc@adc8000/drv@0",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "qcom,drv-id": 0,
+            "qcom,tcs-offset": 1312
+          }
+        },
+        {
+          "path": "/soc/rsc@adc8000/drv@1",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "qcom,drv-id": 1,
+            "qcom,tcs-offset": 1312
+          }
+        },
+        {
+          "path": "/soc/rsc@adc8000/drv@2",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "qcom,drv-id": 2,
+            "qcom,tcs-offset": 1312
+          }
+        },
+        {
+          "path": "/soc/rsc@af20000",
+          "compatible": [
+            "qcom,rpmh-rsc"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0xaf20000",
+              "bytes": 4096,
+              "name": "drv-0",
+              "physical": "0xaf20000"
+            }
+          ],
+          "interrupt_controller": "/soc/interrupt-controller@16000000",
+          "properties": {
+            "clocks": [
+              66,
+              76
+            ],
+            "interrupts": [
+              0,
+              129,
+              4
+            ],
+            "label": "disp_rsc",
+            "reg-names": "drv-0"
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/clock-controller@af00000",
+                "args": [
+                  76
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/rsc@af20000/drv@0",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "qcom,drv-id": 0,
+            "qcom,tcs-offset": 1312
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/reserved-memory/aop_cmd_db_region@81c60000",
+            "compatible": [
+              "qcom,cmd-db"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/rsc@16500000",
+            "compatible": [
+              "qcom,rpmh-rsc"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "path": "/soc/rsc@16500000/drv@2",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "path": "/soc/rsc@17a00000",
+            "compatible": [
+              "qcom,rpmh-rsc"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/rsc@17a00000/drv@2",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/rsc@adc8000",
+            "compatible": [
+              "qcom,rpmh-rsc"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/rsc@adc8000/drv@0",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/rsc@adc8000/drv@1",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/rsc@adc8000/drv@2",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/rsc@af20000",
+            "compatible": [
+              "qcom,rpmh-rsc"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/rsc@af20000/drv@0",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          }
+        ],
+        "dtbo_a.img": []
+      }
+    },
+    "spmi": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "qcom,spmi-pmic-arb(?:-debug)?",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/qcom,spmi@c42d000",
+          "compatible": [
+            "qcom,spmi-pmic-arb"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0xc42d000",
+              "bytes": 16384,
+              "name": "cnfg",
+              "physical": "0xc42d000"
+            },
+            {
+              "address": "0xc400000",
+              "bytes": 12288,
+              "name": "core",
+              "physical": "0xc400000"
+            },
+            {
+              "address": "0xc500000",
+              "bytes": 4194304,
+              "name": "chnls",
+              "physical": "0xc500000"
+            },
+            {
+              "address": "0xc440000",
+              "bytes": 524288,
+              "name": "obsrvr",
+              "physical": "0xc440000"
+            },
+            {
+              "address": "0xc4c0000",
+              "bytes": 65536,
+              "name": "intr",
+              "physical": "0xc4c0000"
+            }
+          ],
+          "properties": {
+            "#address-cells": 2,
+            "#interrupt-cells": 4,
+            "#size-cells": 0,
+            "cell-index": 0,
+            "interrupt-names": "periph_irq",
+            "interrupts-extended": [
+              37,
+              1,
+              4
+            ],
+            "reg-names": [
+              "cnfg",
+              "core",
+              "chnls",
+              "obsrvr",
+              "intr"
+            ]
+          },
+          "references": {
+            "interrupts-extended": [
+              {
+                "provider": "/soc/interrupt-controller@b220000",
+                "args": [
+                  1,
+                  4
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/qcom,spmi@c432000",
+          "compatible": [
+            "qcom,spmi-pmic-arb"
+          ],
+          "status": "disabled",
+          "enabled_in_runtime_tree": false,
+          "reg": [
+            {
+              "address": "0xc432000",
+              "bytes": 16384,
+              "name": "cnfg",
+              "physical": "0xc432000"
+            },
+            {
+              "address": "0xc400000",
+              "bytes": 12288,
+              "name": "core",
+              "physical": "0xc400000"
+            },
+            {
+              "address": "0xc500000",
+              "bytes": 4194304,
+              "name": "chnls",
+              "physical": "0xc500000"
+            },
+            {
+              "address": "0xc440000",
+              "bytes": 524288,
+              "name": "obsrvr",
+              "physical": "0xc440000"
+            },
+            {
+              "address": "0xc4d0000",
+              "bytes": 65536,
+              "name": "intr",
+              "physical": "0xc4d0000"
+            }
+          ],
+          "properties": {
+            "#address-cells": 2,
+            "#interrupt-cells": 4,
+            "#size-cells": 0,
+            "cell-index": 0,
+            "depends-on-supply": 137,
+            "interrupt-names": "periph_irq",
+            "interrupts-extended": [
+              37,
+              3,
+              4
+            ],
+            "reg-names": [
+              "cnfg",
+              "core",
+              "chnls",
+              "obsrvr",
+              "intr"
+            ]
+          },
+          "references": {
+            "depends-on-supply": [
+              {
+                "provider": "/soc/qcom,spmi@c42d000",
+                "args": []
+              }
+            ],
+            "interrupts-extended": [
+              {
+                "provider": "/soc/interrupt-controller@b220000",
+                "args": [
+                  3,
+                  4
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spmi-debug@10b14000",
+          "compatible": [
+            "qcom,spmi-pmic-arb-debug"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x10b14000",
+              "bytes": 96,
+              "name": "core",
+              "physical": "0x10b14000"
+            },
+            {
+              "address": "0x221c8784",
+              "bytes": 4,
+              "name": "fuse",
+              "physical": "0x221c8784"
+            }
+          ],
+          "properties": {
+            "#address-cells": 2,
+            "#size-cells": 0,
+            "clock-names": "core_clk",
+            "clocks": 36,
+            "depends-on-supply": 137,
+            "depends-on2-supply": 138,
+            "reg-names": [
+              "core",
+              "fuse"
+            ]
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/power-controller@c300000",
+                "args": []
+              }
+            ],
+            "depends-on-supply": [
+              {
+                "provider": "/soc/qcom,spmi@c42d000",
+                "args": []
+              }
+            ],
+            "depends-on2-supply": [
+              {
+                "provider": "/soc/qcom,pmic_glink_log/qcom,pmic_glink_debug/spmi@0/qcom,pmih010x-debug@7",
+                "args": []
+              }
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/soc/qcom,spmi-debug@10b14000",
+            "compatible": [
+              "qcom,spmi-pmic-arb-debug"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,spmi@c42d000",
+            "compatible": [
+              "qcom,spmi-pmic-arb"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,spmi@c432000",
+            "compatible": [
+              "qcom,spmi-pmic-arb"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/spmi-debug@10b14000",
+            "compatible": [
+              "qcom,spmi-pmic-arb-debug"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        ],
+        "dtbo_a.img": []
+      }
+    },
+    "tlmm": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "qcom,(?:sunp?|sm8750)-tlmm",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/pinctrl@f000000",
+          "compatible": [
+            "qcom,sun-tlmm"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0xf000000",
+              "bytes": 2105344,
+              "physical": "0xf000000"
+            }
+          ],
+          "interrupt_controller": "/soc/interrupt-controller@16000000",
+          "properties": {
+            "#gpio-cells": 2,
+            "#interrupt-cells": 2,
+            "gpio-controller": true,
+            "interrupt-controller": true,
+            "interrupts": [
+              0,
+              208,
+              4
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/soc/pinctrl@f000000",
+            "compatible": [
+              "qcom,sun-tlmm"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        ],
+        "dtbo_a.img": []
+      }
+    },
+    "rtc": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "qcom,pm\\w+-rtc|rtc@\\w+",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/qcom,spmi@c42d000/qcom,pmk8550@0/rtc@6100",
+          "compatible": [
+            "qcom,pmk8350-rtc"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x6100",
+              "name": "rtc"
+            },
+            {
+              "address": "0x6200",
+              "name": "alarm"
+            }
+          ],
+          "interrupt_controller": "/soc/qcom,spmi@c42d000",
+          "properties": {
+            "interrupts": [
+              0,
+              98,
+              1,
+              1
+            ],
+            "reg-names": [
+              "rtc",
+              "alarm"
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/soc/qcom,spmi@c42d000/qcom,pmk8550@0/rtc@6100",
+            "compatible": [
+              "qcom,pmk8350-rtc"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          }
+        ],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@12/__overlay__/qcom,pmk8550@0/rtc@6100",
+            "compatible": [
+              "qcom,pmk8350-rtc"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    "smmu": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "(?:qcom,qsmmu-v500|qcom,qsmmuv500-tbu|qcom,qtb500|arm,smmu-v[23])",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/kgsl-smmu@3da0000",
+          "compatible": [
+            "qcom,qsmmu-v500",
+            "qcom,adreno-smmu"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x3da0000",
+              "bytes": 262144,
+              "physical": "0x3da0000"
+            }
+          ],
+          "interrupt_controller": "/soc/interrupt-controller@16000000",
+          "properties": {
+            "#address-cells": 1,
+            "#global-interrupts": 1,
+            "#iommu-cells": 2,
+            "#size-cells": 1,
+            "clock-names": "gpu_cc_hlos1_vote_gpu_smmu",
+            "clocks": [
+              82,
+              17
+            ],
+            "dma-coherent": true,
+            "interrupts": [
+              0,
+              674,
+              4,
+              0,
+              678,
+              4,
+              0,
+              679,
+              4,
+              0,
+              680,
+              4,
+              0,
+              681,
+              4,
+              0,
+              682,
+              4,
+              0,
+              683,
+              4,
+              0,
+              684,
+              4,
+              0,
+              685,
+              4,
+              0,
+              686,
+              4,
+              0,
+              687,
+              4,
+              0,
+              688,
+              4,
+              0,
+              422,
+              4,
+              0,
+              476,
+              4,
+              0,
+              574,
+              4,
+              0,
+              575,
+              4,
+              0,
+              576,
+              4,
+              0,
+              577,
+              4,
+              0,
+              660,
+              4,
+              0,
+              662,
+              4,
+              0,
+              665,
+              4,
+              0,
+              666,
+              4,
+              0,
+              667,
+              4,
+              0,
+              669,
+              4,
+              0,
+              670,
+              4,
+              0,
+              700,
+              4
+            ],
+            "power-domains": [
+              82,
+              1
+            ],
+            "qcom,use-3-lvl-tables": true,
+            "ranges": true
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/clock-controller@3d90000",
+                "args": [
+                  17
+                ]
+              }
+            ],
+            "power-domains": [
+              {
+                "provider": "/soc/clock-controller@3d90000",
+                "args": [
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/kgsl-smmu@3da0000/gpu_qtb@3de8000",
+          "compatible": [
+            "qcom,qsmmuv500-tbu",
+            "qcom,qtb500"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x3de8000",
+              "bytes": 4096,
+              "physical": "0x3de8000"
+            }
+          ],
+          "properties": {
+            "qcom,iova-width": 49,
+            "qcom,num-qtb-ports": 2,
+            "qcom,stream-id-range": [
+              0,
+              1024
+            ]
+          }
+        },
+        {
+          "path": "/soc/apps-smmu@15000000",
+          "compatible": [
+            "qcom,qsmmu-v500"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x15000000",
+              "bytes": 1048576,
+              "physical": "0x15000000"
+            }
+          ],
+          "interrupt_controller": "/soc/interrupt-controller@16000000",
+          "properties": {
+            "#address-cells": 1,
+            "#global-interrupts": 1,
+            "#iommu-cells": 2,
+            "#size-cells": 1,
+            "dma-coherent": true,
+            "interrupts": [
+              0,
+              65,
+              4,
+              0,
+              97,
+              4,
+              0,
+              98,
+              4,
+              0,
+              99,
+              4,
+              0,
+              100,
+              4,
+              0,
+              101,
+              4,
+              0,
+              102,
+              4,
+              0,
+              103,
+              4,
+              0,
+              104,
+              4,
+              0,
+              105,
+              4,
+              0,
+              106,
+              4,
+              0,
+              107,
+              4,
+              0,
+              108,
+              4,
+              0,
+              109,
+              4,
+              0,
+              110,
+              4,
+              0,
+              111,
+              4,
+              0,
+              112,
+              4,
+              0,
+              113,
+              4,
+              0,
+              114,
+              4,
+              0,
+              115,
+              4,
+              0,
+              116,
+              4,
+              0,
+              117,
+              4,
+              0,
+              118,
+              4,
+              0,
+              181,
+              4,
+              0,
+              182,
+              4,
+              0,
+              183,
+              4,
+              0,
+              184,
+              4,
+              0,
+              185,
+              4,
+              0,
+              186,
+              4,
+              0,
+              187,
+              4,
+              0,
+              188,
+              4,
+              0,
+              189,
+              4,
+              0,
+              190,
+              4,
+              0,
+              191,
+              4,
+              0,
+              192,
+              4,
+              0,
+              315,
+              4,
+              0,
+              316,
+              4,
+              0,
+              317,
+              4,
+              0,
+              318,
+              4,
+              0,
+              319,
+              4,
+              0,
+              320,
+              4,
+              0,
+              321,
+              4,
+              0,
+              322,
+              4,
+              0,
+              323,
+              4,
+              0,
+              324,
+              4,
+              0,
+              325,
+              4,
+              0,
+              326,
+              4,
+              0,
+              327,
+              4,
+              0,
+              328,
+              4,
+              0,
+              329,
+              4,
+              0,
+              330,
+              4,
+              0,
+              331,
+              4,
+              0,
+              332,
+              4,
+              0,
+              333,
+              4,
+              0,
+              334,
+              4,
+              0,
+              335,
+              4,
+              0,
+              336,
+              4,
+              0,
+              337,
+              4,
+              0,
+              338,
+              4,
+              0,
+              339,
+              4,
+              0,
+              340,
+              4,
+              0,
+              341,
+              4,
+              0,
+              342,
+              4,
+              0,
+              343,
+              4,
+              0,
+              344,
+              4,
+              0,
+              345,
+              4,
+              0,
+              395,
+              4,
+              0,
+              396,
+              4,
+              0,
+              397,
+              4,
+              0,
+              398,
+              4,
+              0,
+              399,
+              4,
+              0,
+              400,
+              4,
+              0,
+              401,
+              4,
+              0,
+              402,
+              4,
+              0,
+              403,
+              4,
+              0,
+              404,
+              4,
+              0,
+              405,
+              4,
+              0,
+              406,
+              4,
+              0,
+              407,
+              4,
+              0,
+              408,
+              4,
+              0,
+              409,
+              4,
+              0,
+              418,
+              4,
+              0,
+              419,
+              4,
+              0,
+              412,
+              4,
+              0,
+              421,
+              4,
+              0,
+              707,
+              4,
+              0,
+              423,
+              4,
+              0,
+              424,
+              4,
+              0,
+              425,
+              4,
+              0,
+              690,
+              4,
+              0,
+              691,
+              4,
+              0,
+              692,
+              4,
+              0,
+              693,
+              4,
+              0,
+              694,
+              4,
+              0,
+              695,
+              4,
+              0,
+              696,
+              4,
+              0,
+              697,
+              4,
+              0,
+              410,
+              4,
+              0,
+              488,
+              4,
+              0,
+              489,
+              4,
+              0,
+              490,
+              4,
+              0,
+              491,
+              4,
+              0,
+              492,
+              4,
+              0,
+              493,
+              4,
+              0,
+              494,
+              4,
+              0,
+              495,
+              4,
+              0,
+              496,
+              4,
+              0,
+              497,
+              4,
+              0,
+              498,
+              4,
+              0,
+              499,
+              4,
+              0,
+              500,
+              4,
+              0,
+              501,
+              4,
+              0,
+              502,
+              4
+            ],
+            "qcom,handoff-smrs": [
+              2048,
+              2
+            ],
+            "qcom,use-3-lvl-tables": true,
+            "ranges": true
+          }
+        },
+        {
+          "path": "/soc/apps-smmu@15000000/anoc_1_qtb@16f2000",
+          "compatible": [
+            "qcom,qsmmuv500-tbu",
+            "qcom,qtb500"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x16f2000",
+              "bytes": 4096,
+              "physical": "0x16f2000"
+            }
+          ],
+          "properties": {
+            "qcom,iova-width": 36,
+            "qcom,num-qtb-ports": 1,
+            "qcom,stream-id-range": [
+              0,
+              1024
+            ]
+          }
+        },
+        {
+          "path": "/soc/apps-smmu@15000000/anoc_2_qtb@171b000",
+          "compatible": [
+            "qcom,qsmmuv500-tbu",
+            "qcom,qtb500"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x171b000",
+              "bytes": 4096,
+              "physical": "0x171b000"
+            }
+          ],
+          "properties": {
+            "qcom,iova-width": 36,
+            "qcom,num-qtb-ports": 1,
+            "qcom,stream-id-range": [
+              1024,
+              1024
+            ]
+          }
+        },
+        {
+          "path": "/soc/apps-smmu@15000000/cam_hf_qtb@17d2000",
+          "compatible": [
+            "qcom,qsmmuv500-tbu",
+            "qcom,qtb500"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x17d2000",
+              "bytes": 4096,
+              "physical": "0x17d2000"
+            }
+          ],
+          "properties": {
+            "qcom,iova-width": 36,
+            "qcom,num-qtb-ports": 2,
+            "qcom,stream-id-range": [
+              7168,
+              1024
+            ]
+          }
+        },
+        {
+          "path": "/soc/apps-smmu@15000000/nsp_qtb@7d3000",
+          "compatible": [
+            "qcom,qsmmuv500-tbu",
+            "qcom,qtb500"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x7d3000",
+              "bytes": 4096,
+              "physical": "0x7d3000"
+            }
+          ],
+          "properties": {
+            "qcom,iova-width": 32,
+            "qcom,num-qtb-ports": 2,
+            "qcom,stream-id-range": [
+              3072,
+              1024
+            ]
+          }
+        },
+        {
+          "path": "/soc/apps-smmu@15000000/lpass_qtb@7b3000",
+          "compatible": [
+            "qcom,qsmmuv500-tbu",
+            "qcom,qtb500"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x7b3000",
+              "bytes": 4096,
+              "physical": "0x7b3000"
+            }
+          ],
+          "properties": {
+            "qcom,iova-width": 32,
+            "qcom,num-qtb-ports": 1,
+            "qcom,stream-id-range": [
+              4096,
+              1024
+            ]
+          }
+        },
+        {
+          "path": "/soc/apps-smmu@15000000/pcie_qtb@16cd000",
+          "compatible": [
+            "qcom,qsmmuv500-tbu",
+            "qcom,qtb500"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x16cd000",
+              "bytes": 4096,
+              "physical": "0x16cd000"
+            }
+          ],
+          "properties": {
+            "qcom,iova-width": 32,
+            "qcom,num-qtb-ports": 1,
+            "qcom,stream-id-range": [
+              5120,
+              1024
+            ]
+          }
+        },
+        {
+          "path": "/soc/apps-smmu@15000000/sf_qtb@17d1000",
+          "compatible": [
+            "qcom,qsmmuv500-tbu",
+            "qcom,qtb500"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x17d1000",
+              "bytes": 4096,
+              "physical": "0x17d1000"
+            }
+          ],
+          "properties": {
+            "qcom,iova-width": 32,
+            "qcom,num-qtb-ports": 2,
+            "qcom,stream-id-range": [
+              6144,
+              1024
+            ]
+          }
+        },
+        {
+          "path": "/soc/apps-smmu@15000000/mdp_hf_qtb@17d0000",
+          "compatible": [
+            "qcom,qsmmuv500-tbu",
+            "qcom,qtb500"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x17d0000",
+              "bytes": 4096,
+              "physical": "0x17d0000"
+            }
+          ],
+          "properties": {
+            "qcom,iova-width": 32,
+            "qcom,num-qtb-ports": 2,
+            "qcom,stream-id-range": [
+              2048,
+              1024
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/soc/apps-smmu@15000000",
+            "compatible": [
+              "qcom,qsmmu-v500"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/apps-smmu@15000000/anoc_1_qtb@16f2000",
+            "compatible": [
+              "qcom,qsmmuv500-tbu",
+              "qcom,qtb500"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/apps-smmu@15000000/anoc_2_qtb@171b000",
+            "compatible": [
+              "qcom,qsmmuv500-tbu",
+              "qcom,qtb500"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/apps-smmu@15000000/cam_hf_qtb@17d2000",
+            "compatible": [
+              "qcom,qsmmuv500-tbu",
+              "qcom,qtb500"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "path": "/soc/apps-smmu@15000000/cam_hf_qtb@17f7000",
+            "compatible": [
+              "qcom,qsmmuv500-tbu",
+              "qcom,qtb500"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/apps-smmu@15000000/lpass_qtb@7b3000",
+            "compatible": [
+              "qcom,qsmmuv500-tbu",
+              "qcom,qtb500"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/apps-smmu@15000000/mdp_hf_qtb@17d0000",
+            "compatible": [
+              "qcom,qsmmuv500-tbu",
+              "qcom,qtb500"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "path": "/soc/apps-smmu@15000000/mdp_hf_qtb@17f6000",
+            "compatible": [
+              "qcom,qsmmuv500-tbu",
+              "qcom,qtb500"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/apps-smmu@15000000/nsp_qtb@7d3000",
+            "compatible": [
+              "qcom,qsmmuv500-tbu",
+              "qcom,qtb500"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/apps-smmu@15000000/pcie_qtb@16cd000",
+            "compatible": [
+              "qcom,qsmmuv500-tbu",
+              "qcom,qtb500"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/apps-smmu@15000000/sf_qtb@17b7000",
+            "compatible": [
+              "qcom,qsmmuv500-tbu",
+              "qcom,qtb500"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/apps-smmu@15000000/sf_qtb@17d1000",
+            "compatible": [
+              "qcom,qsmmuv500-tbu",
+              "qcom,qtb500"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "path": "/soc/kgsl-smmu@3da0000",
+            "compatible": [
+              "qcom,qsmmu-v500",
+              "qcom,adreno-smmu"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/kgsl-smmu@3da0000/gpu_qtb@03de8000",
+            "compatible": [
+              "qcom,qsmmuv500-tbu",
+              "qcom,qtb500"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1
+            ]
+          },
+          {
+            "path": "/soc/kgsl-smmu@3da0000/gpu_qtb@3de8000",
+            "compatible": [
+              "qcom,qsmmuv500-tbu",
+              "qcom,qtb500"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          }
+        ],
+        "dtbo_a.img": []
+      }
+    }
+  }
+}

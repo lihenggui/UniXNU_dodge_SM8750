@@ -1,0 +1,2288 @@
+{
+  "schema_version": 1,
+  "subsystem": "usb",
+  "device": {
+    "hardware": "OnePlus 13 PJZ110 (CN)",
+    "codename": "dodge",
+    "soc": "SM8750",
+    "firmware_model": "CPH2653",
+    "firmware_build": "CPH2653_16.0.1.304(EX01)"
+  },
+  "scope": {
+    "runtime": "Previously captured Android FDT from this handset.",
+    "vendor_boot": "All base DTBs in the captured DTB section, including other Qualcomm families.",
+    "dtbo": "All raw overlay entries. Fragment paths refer to unmerged trees and status is local.",
+    "register_addresses": "The address field is bus-local. Physical addresses are emitted only when the FDT supplies a complete translation to the root.",
+    "hardware_tested": false
+  },
+  "provenance": {
+    "sources": {
+      "manifest.json": {
+        "bytes": 23620,
+        "sha256": "62fe4901e8d84274f3accecf7fd34ca15fddcc615775ce176811e855317e8751",
+        "kind": "backup_manifest"
+      },
+      "device-tree.dtb": {
+        "bytes": 1633053,
+        "sha256": "f961f2596c31c51b8db5be7b9e680aa35c86b71694820a7b5844f9829a3e7d11",
+        "kind": "captured_android_runtime_fdt"
+      },
+      "vendor_boot_a.img": {
+        "bytes": 100663296,
+        "sha256": "87aad891ae5061e6d1abb8573024d8f59a177bf8367d9e4ef7c79a6e474be1d7",
+        "kind": "android_vendor_boot_partition"
+      },
+      "dtbo_a.img": {
+        "bytes": 25165824,
+        "sha256": "1ec30c849b55f7f43301d6ba441bdbfca9425eab786dffec453f701fe1555ff1",
+        "kind": "android_dtbo_partition"
+      },
+      "hardware/cph2653.json": {
+        "bytes": 29623,
+        "sha256": "a6ba327f896d5c5451fb7e63f8daf2625220d5b4e032d8d77065d9f5d511ea39",
+        "kind": "existing_inventory"
+      }
+    },
+    "fdt_inputs": {
+      "device-tree.dtb": {
+        "trees": [
+          {
+            "index": 0,
+            "offset_bytes": 0,
+            "bytes": 1633053,
+            "sha256": "f961f2596c31c51b8db5be7b9e680aa35c86b71694820a7b5844f9829a3e7d11",
+            "node_count": 5727,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ]
+          }
+        ]
+      },
+      "vendor_boot_a.img": {
+        "header_version": 4,
+        "page_bytes": 4096,
+        "header_bytes": 2128,
+        "vendor_ramdisk_bytes": 17965415,
+        "dtb_section_bytes": 6821291,
+        "dtb_load_address": "0x1f00000",
+        "trees": [
+          {
+            "index": 0,
+            "offset_bytes": 17973248,
+            "bytes": 445590,
+            "sha256": "289edd26101484d7ab50936a3e3b88d7d27c30e609a151f705716ebdf817ccc2",
+            "node_count": 3095,
+            "model": [
+              "Qualcomm Technologies, Inc. Kera SoC"
+            ],
+            "compatible": [
+              "qcom,kera"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x293",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 1,
+            "offset_bytes": 18418838,
+            "bytes": 445310,
+            "sha256": "61143f335e66c527b5c1adb1e0271b569c3ee8e5158fd8183a6d05e5987bf41b",
+            "node_count": 3094,
+            "model": [
+              "Qualcomm Technologies, Inc. KeraP SoC"
+            ],
+            "compatible": [
+              "qcom,kerap"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x2ae",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 2,
+            "offset_bytes": 18864148,
+            "bytes": 557314,
+            "sha256": "579cc960a08f087fd6bb22ebef78fd1cb32ceb50336e81f825e426f78c1a10a5",
+            "node_count": 3890,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun Alt. Thermal Profile v2 SoC"
+            ],
+            "compatible": [
+              "qcom,sun"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000"
+            ]
+          },
+          {
+            "index": 3,
+            "offset_bytes": 19421462,
+            "bytes": 549453,
+            "sha256": "3a67ac72f4c3c3edc46843ad2b52826e49c8fa64bbcacbdd7a63b1e6e8a197df",
+            "node_count": 3831,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun Alt. Thermal Profile SoC"
+            ],
+            "compatible": [
+              "qcom,sun"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 4,
+            "offset_bytes": 19970915,
+            "bytes": 558125,
+            "sha256": "9a4982e61633e5660feff577f1517f33152794d0a515d819b3804362d84e54d3",
+            "node_count": 3892,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun v2 SoC"
+            ],
+            "compatible": [
+              "qcom,sun"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x26a",
+              "0x20000"
+            ]
+          },
+          {
+            "index": 5,
+            "offset_bytes": 20529040,
+            "bytes": 550260,
+            "sha256": "59f49c440d32eb7a396405eca8edf0809d012d62cf1643cc5ba9cd6d17eeeff4",
+            "node_count": 3833,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun SoC"
+            ],
+            "compatible": [
+              "qcom,sun"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x26a",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 6,
+            "offset_bytes": 21079300,
+            "bytes": 552918,
+            "sha256": "d50d75e050ddf5fcfd6ee4e6ea3ed8e5e1b0eb1922bf19d83ce3f4ab00e15d8d",
+            "node_count": 3878,
+            "model": [
+              "Qualcomm Technologies, Inc. SunP v2 Alt. Thermal Profile SoC"
+            ],
+            "compatible": [
+              "qcom,sunp"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100027f",
+              "0x20000"
+            ]
+          },
+          {
+            "index": 7,
+            "offset_bytes": 21632218,
+            "bytes": 545053,
+            "sha256": "70276d5397dc14e0b7a49d159ff911aa5f9459506c5f34a2edb7a6ef9b650576",
+            "node_count": 3819,
+            "model": [
+              "Qualcomm Technologies, Inc. SunP Alt. Thermal Profile SoC"
+            ],
+            "compatible": [
+              "qcom,sunp"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100027f",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 8,
+            "offset_bytes": 22177271,
+            "bytes": 553725,
+            "sha256": "99c4aba5861b8c3b8cc53bfd0c5a95b9203c34a8b6edaac36ce9cd2d21580ef2",
+            "node_count": 3880,
+            "model": [
+              "Qualcomm Technologies, Inc. SunP v2 SoC"
+            ],
+            "compatible": [
+              "qcom,sunp"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x27f",
+              "0x20000"
+            ]
+          },
+          {
+            "index": 9,
+            "offset_bytes": 22730996,
+            "bytes": 545864,
+            "sha256": "f562b28d103bc907cb267a5ec842e400b774a22fbc902c83abd58e2d1c03d7ed",
+            "node_count": 3821,
+            "model": [
+              "Qualcomm Technologies, Inc. SunP SoC"
+            ],
+            "compatible": [
+              "qcom,sunp"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x27f",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 10,
+            "offset_bytes": 23276860,
+            "bytes": 507361,
+            "sha256": "7540aa0c249481aaad0797f49eee76602c4c58dfc1f5f98a929128ed0003596b",
+            "node_count": 3385,
+            "model": [
+              "Qualcomm Technologies, Inc. Tuna SoC"
+            ],
+            "compatible": [
+              "qcom,tuna"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x28f",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 11,
+            "offset_bytes": 23784221,
+            "bytes": 507201,
+            "sha256": "440b733594aeaf51f08027ab4088182de1c5a3fe753554fb387c4586a7d987f8",
+            "node_count": 3384,
+            "model": [
+              "Qualcomm Technologies, Inc. Tuna 7 SoC"
+            ],
+            "compatible": [
+              "qcom,tuna"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x2a9",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 12,
+            "offset_bytes": 24291422,
+            "bytes": 503117,
+            "sha256": "7870cd6dfbb462a58d77edc0d173ea185977ef5163cbe35bb3d907df2390de2b",
+            "node_count": 3374,
+            "model": [
+              "Qualcomm Technologies, Inc. TunaP SoC"
+            ],
+            "compatible": [
+              "qcom,tunap"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x2b6",
+              "0x10000"
+            ]
+          }
+        ]
+      },
+      "dtbo_a.img": {
+        "table_version": 0,
+        "table_bytes": 7730425,
+        "page_bytes": 4096,
+        "trees": [
+          {
+            "index": 0,
+            "offset_bytes": 224,
+            "bytes": 1288606,
+            "sha256": "68c0b07ef649799b447e608f4c8c7ef013efb1b7d0ff938b6e96d4c9f73348e7",
+            "node_count": 2991,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge T0"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 1,
+            "offset_bytes": 1288830,
+            "bytes": 1284007,
+            "sha256": "9586656d95cae9c22baf0420b80e5a4afcc7a86097e6120d846d36ac131b5a82",
+            "node_count": 2988,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge T0"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 2,
+            "offset_bytes": 2572837,
+            "bytes": 1284116,
+            "sha256": "9f54b09e4c7accb9b05ecd797053eb3f9346d1b2d1806b2a10e9b7c5c8f68d40",
+            "node_count": 2991,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge T0"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "offset_bytes": 3856953,
+            "bytes": 1288723,
+            "sha256": "2a37c62550d11cf0c3211324dc85936d39c888adb11a9ec26ce52d65e0c12dc2",
+            "node_count": 2994,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge T0"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "offset_bytes": 5145676,
+            "bytes": 1294718,
+            "sha256": "33c39cd37b1729cc8fd0699220e2f92dc549d88bf9e95065d67d5c09f3c9b071",
+            "node_count": 3013,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 5,
+            "offset_bytes": 6440394,
+            "bytes": 1290031,
+            "sha256": "9985194c3eb532df91550087a97175d17cd6ddc7c9bc7696625c4516e3b0f47e",
+            "node_count": 3009,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "connector_control": "UCSI and DP Alt Mode are exposed through PMIC GLINK. The Type-C connector graph links to the Qualcomm DWC3 wrapper.",
+  "components": {
+    "dwc3": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "qcom,dwc-usb3-msm|snps,dwc3|ssusb@\\w+|dwc3@\\w+|dwc3_mem_region|qcom,usb-audio-qmi-dev",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/ssusb@a600000",
+          "compatible": [
+            "qcom,dwc-usb3-msm"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0xa600000",
+              "bytes": 1048576,
+              "name": "core_base",
+              "physical": "0xa600000"
+            },
+            {
+              "address": "0x1fc6000",
+              "bytes": 4,
+              "name": "tcsr_dyn_en_dis",
+              "physical": "0x1fc6000"
+            }
+          ],
+          "properties": {
+            "#address-cells": 2,
+            "#size-cells": 2,
+            "USB3_GDSC-supply": 100,
+            "clock-names": [
+              "core_clk",
+              "iface_clk",
+              "bus_aggr_clk",
+              "utmi_clk",
+              "sleep_clk"
+            ],
+            "clocks": [
+              52,
+              156,
+              52,
+              11,
+              52,
+              3,
+              52,
+              158,
+              52,
+              161
+            ],
+            "dummy-supply": 126,
+            "extcon": 846,
+            "interconnect-names": [
+              "usb-ddr",
+              "usb-ipa",
+              "ddr-usb"
+            ],
+            "interrupt-names": [
+              "pwr_event_irq",
+              "dp_hs_phy_irq",
+              "dm_hs_phy_irq",
+              "ss_phy_irq"
+            ],
+            "interrupts-extended": [
+              1,
+              0,
+              130,
+              4,
+              37,
+              14,
+              1,
+              37,
+              15,
+              1,
+              37,
+              17,
+              4
+            ],
+            "qcom,core-clk-rate": 200000000,
+            "qcom,core-clk-rate-disconnected": 133333333,
+            "qcom,core-clk-rate-hs": 66666667,
+            "qcom,gsi-reg-offset": [
+              252,
+              272,
+              288,
+              304,
+              324,
+              420
+            ],
+            "qcom,use-eusb2-phy": true,
+            "ranges": true,
+            "reg-names": [
+              "core_base",
+              "tcsr_dyn_en_dis"
+            ],
+            "reset-names": "core_reset",
+            "resets": [
+              52,
+              24
+            ],
+            "usb-role-switch": true
+          },
+          "references": {
+            "USB3_GDSC-supply": [
+              {
+                "provider": "/soc/qcom,gdsc@139004",
+                "args": [],
+                "regulator": "gcc_usb30_prim_gdsc"
+              }
+            ],
+            "clocks": [
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  156
+                ]
+              },
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  11
+                ]
+              },
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  3
+                ]
+              },
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  158
+                ]
+              },
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  161
+                ]
+              }
+            ],
+            "dummy-supply": [
+              {
+                "provider": "/soc/apps-smmu@15000000",
+                "args": []
+              }
+            ],
+            "interrupts-extended": [
+              {
+                "provider": "/soc/interrupt-controller@16000000",
+                "args": [
+                  0,
+                  130,
+                  4
+                ]
+              },
+              {
+                "provider": "/soc/interrupt-controller@b220000",
+                "args": [
+                  14,
+                  1
+                ]
+              },
+              {
+                "provider": "/soc/interrupt-controller@b220000",
+                "args": [
+                  15,
+                  1
+                ]
+              },
+              {
+                "provider": "/soc/interrupt-controller@b220000",
+                "args": [
+                  17,
+                  4
+                ]
+              }
+            ],
+            "resets": [
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  24
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/ssusb@a600000/dwc3@a600000",
+          "compatible": [
+            "snps,dwc3"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0xa600000",
+              "bytes": 55612,
+              "physical": "0xa600000"
+            }
+          ],
+          "interrupt_controller": "/soc/interrupt-controller@16000000",
+          "properties": {
+            "dma-coherent": true,
+            "dr_mode": "otg",
+            "interrupts": [
+              0,
+              133,
+              4
+            ],
+            "iommus": [
+              126,
+              64,
+              0
+            ],
+            "maximum-speed": "super-speed",
+            "memory-region": 847,
+            "num-hc-interrupters": {
+              "hex_bytes": "0003"
+            },
+            "qcom,iommu-dma": "atomic",
+            "usb-phy": [
+              848,
+              849
+            ],
+            "usb-role-switch": true
+          },
+          "references": {
+            "iommus": [
+              {
+                "provider": "/soc/apps-smmu@15000000",
+                "args": [
+                  64,
+                  0
+                ],
+                "stream_id": "0x40",
+                "stream_match_mask": "0x0"
+              }
+            ],
+            "memory-region": [
+              {
+                "provider": "/soc/dwc3_mem_region",
+                "args": []
+              }
+            ],
+            "usb-phy": [
+              {
+                "provider": "/soc/hsphy@88e3000",
+                "args": []
+              },
+              {
+                "provider": "/soc/ssphy@88e8000",
+                "args": []
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/dwc3_mem_region",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "iommu-addresses": [
+              850,
+              0,
+              0,
+              0,
+              2415919104,
+              850,
+              0,
+              4026531840,
+              4294967295,
+              268435456
+            ]
+          },
+          "references": {
+            "iommu-addresses": [
+              {
+                "device": "/soc/ssusb@a600000/dwc3@a600000",
+                "iova": "0x0",
+                "bytes": 2415919104
+              },
+              {
+                "device": "/soc/ssusb@a600000/dwc3@a600000",
+                "iova": "0xf0000000",
+                "bytes": 18446744069683019776
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/usb_audio_qmi_dev",
+          "compatible": [
+            "qcom,usb-audio-qmi-dev"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "iommus": [
+              126,
+              4107,
+              0
+            ],
+            "qcom,iommu-dma": "disabled",
+            "qcom,usb-audio-intr-num": 2,
+            "qcom,usb-audio-stream-id": 11
+          },
+          "references": {
+            "iommus": [
+              {
+                "provider": "/soc/apps-smmu@15000000",
+                "args": [
+                  4107,
+                  0
+                ],
+                "stream_id": "0x100b",
+                "stream_match_mask": "0x0"
+              }
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/soc/dwc3_mem_region",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/ssusb@a600000",
+            "compatible": [
+              "qcom,dwc-usb3-msm"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/ssusb@a600000/dwc3@a600000",
+            "compatible": [
+              "snps,dwc3"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/usb_audio_qmi_dev",
+            "compatible": [
+              "qcom,usb-audio-qmi-dev"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          }
+        ],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@49/__overlay__/dwc3@a600000",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    "phys": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "(?:hsphy|ssphy)@\\w+|qcom,usb-[\\w-]*phy|qcom,pmic-eusb2-repeater",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/qcom,spmi@c42d000/qcom,pmih010x@7/eusb2-repeater@fd00",
+          "compatible": [
+            "qcom,pmic-eusb2-repeater"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0xfd00"
+            }
+          ],
+          "properties": {
+            "vdd18-supply": 672,
+            "vdd3-supply": 1026
+          },
+          "references": {
+            "vdd18-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldob15/regulator-pm-humu-l15",
+                "args": [],
+                "regulator": "pm_humu_l15",
+                "min_microvolt": 1800000,
+                "max_microvolt": 1800000
+              }
+            ],
+            "vdd3-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldob5/regulator-pm-humu-l5",
+                "args": [],
+                "regulator": "pm_humu_l5",
+                "min_microvolt": 3100000,
+                "max_microvolt": 3148000
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/hsphy@88e3000",
+          "compatible": [
+            "qcom,usb-m31-eusb2-phy"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x88e3000",
+              "bytes": 668,
+              "name": "eusb2_phy_base",
+              "physical": "0x88e3000"
+            },
+            {
+              "address": "0x88e2000",
+              "bytes": 4,
+              "name": "eud_enable_reg",
+              "physical": "0x88e2000"
+            },
+            {
+              "address": "0xc278000",
+              "bytes": 4,
+              "name": "eud_detect_reg",
+              "physical": "0xc278000"
+            }
+          ],
+          "properties": {
+            "clock-names": [
+              "ref_clk_src",
+              "ref_clk"
+            ],
+            "clocks": [
+              53,
+              27,
+              92,
+              2
+            ],
+            "dummy-supply": 1699,
+            "qcom,vdd-voltage-level": [
+              0,
+              880000,
+              880000
+            ],
+            "reg-names": [
+              "eusb2_phy_base",
+              "eud_enable_reg",
+              "eud_detect_reg"
+            ],
+            "reset-names": "phy_reset",
+            "resets": [
+              52,
+              19
+            ],
+            "usb-repeater": 1699,
+            "vdd-supply": 851,
+            "vdd_refgen-supply": 852,
+            "vdda12-supply": 63
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/clock-controller",
+                "args": [
+                  27
+                ]
+              },
+              {
+                "provider": "/soc/clock-controller@f204008",
+                "args": [
+                  2
+                ]
+              }
+            ],
+            "dummy-supply": [
+              {
+                "provider": "/soc/qcom,spmi@c42d000/qcom,pmih010x@7/eusb2-repeater@fd00",
+                "args": []
+              }
+            ],
+            "resets": [
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  19
+                ]
+              }
+            ],
+            "usb-repeater": [
+              {
+                "provider": "/soc/qcom,spmi@c42d000/qcom,pmih010x@7/eusb2-repeater@fd00",
+                "args": []
+              }
+            ],
+            "vdd-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldod2/regulator-pm-v8d-l2",
+                "args": [],
+                "regulator": "pm_v8d_l2",
+                "min_microvolt": 880000,
+                "max_microvolt": 912000
+              }
+            ],
+            "vdd_refgen-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldof1/regulator-pm-vxf-l1",
+                "args": [],
+                "regulator": "pm_v8f_l1",
+                "min_microvolt": 880000,
+                "max_microvolt": 920000
+              }
+            ],
+            "vdda12-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldog3/regulator-pm-v8g-l3",
+                "args": [],
+                "regulator": "pm_v8g_l3",
+                "min_microvolt": 1200000,
+                "max_microvolt": 1256000
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/ssphy@88e8000",
+          "compatible": [
+            "qcom,usb-ssphy-qmp-dp-combo"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x88e8000",
+              "bytes": 12288,
+              "name": "qmp_phy_base",
+              "physical": "0x88e8000"
+            }
+          ],
+          "properties": {
+            "clock-names": [
+              "aux_clk",
+              "pipe_clk",
+              "pipe_clk_mux",
+              "pipe_clk_ext_src",
+              "ref_clk_src",
+              "ref_clk",
+              "com_aux_clk"
+            ],
+            "clocks": [
+              52,
+              162,
+              52,
+              165,
+              52,
+              166,
+              81,
+              53,
+              27,
+              92,
+              3,
+              52,
+              164
+            ],
+            "core-supply": 63,
+            "pinctrl-0": 853,
+            "pinctrl-names": "default",
+            "qcom,qmp-phy-reg-offset": [
+              7700,
+              8456,
+              8468,
+              7744,
+              7680,
+              7748,
+              65535,
+              8,
+              4,
+              28,
+              0,
+              16,
+              8192
+            ],
+            "qcom,vdd-max-load-uA": 47000,
+            "qcom,vdd-voltage-level": [
+              0,
+              880000,
+              880000
+            ],
+            "reg-names": "qmp_phy_base",
+            "reset-names": [
+              "global_phy_reset",
+              "phy_reset"
+            ],
+            "resets": [
+              52,
+              25,
+              52,
+              27
+            ],
+            "usb3_dp_phy_gdsc-supply": 101,
+            "vdd-supply": 851
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  162
+                ]
+              },
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  165
+                ]
+              },
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  166
+                ]
+              },
+              {
+                "provider": "/soc/clocks/usb3_phy_wrapper_gcc_usb30_pipe_clk",
+                "args": []
+              },
+              {
+                "provider": "/soc/rsc@16500000/drv@2/clock-controller",
+                "args": [
+                  27
+                ]
+              },
+              {
+                "provider": "/soc/clock-controller@f204008",
+                "args": [
+                  3
+                ]
+              },
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  164
+                ]
+              }
+            ],
+            "core-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldog3/regulator-pm-v8g-l3",
+                "args": [],
+                "regulator": "pm_v8g_l3",
+                "min_microvolt": 1200000,
+                "max_microvolt": 1256000
+              }
+            ],
+            "pinctrl-0": [
+              {
+                "provider": "/soc/pinctrl@f000000/usb_phy_ps/usb3phy_portselect_default",
+                "args": []
+              }
+            ],
+            "resets": [
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  25
+                ]
+              },
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  27
+                ]
+              }
+            ],
+            "usb3_dp_phy_gdsc-supply": [
+              {
+                "provider": "/soc/qcom,gdsc@150018",
+                "args": [],
+                "regulator": "gcc_usb3_phy_gdsc"
+              }
+            ],
+            "vdd-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldod2/regulator-pm-v8d-l2",
+                "args": [],
+                "regulator": "pm_v8d_l2",
+                "min_microvolt": 880000,
+                "max_microvolt": 912000
+              }
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/soc/hsphy@88e3000",
+            "compatible": [
+              "qcom,usb-m31-eusb2-phy"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "path": "/soc/hsphy@88e3000",
+            "compatible": [
+              "qcom,usb-snps-eusb2-phy"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/ssphy@88e8000",
+            "compatible": [
+              "qcom,usb-ssphy-qmp-dp-combo"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          }
+        ],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@10/__overlay__/qcom,pmih010x@7/eusb2-repeater@fd00",
+            "compatible": [
+              "qcom,pmic-eusb2-repeater"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    "type_c_ucsi_pd": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "qcom,(?:ucsi(?:-glink)?|pmic_glink|qti-pmic-glink|pdphy)|connector|usb-c-connector|oplus,adsp_pps",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": "pmic_glink|ucsi|typec|type-c|/[^/]*pdphy|/__overlay__/oplus,adsp_pps"
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/qcom,pmic_glink",
+          "compatible": [
+            "qcom,qti-pmic-glink"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "depends-on-supply": 32,
+            "qcom,subsys-name": "lpass"
+          },
+          "references": {
+            "depends-on-supply": [
+              {
+                "provider": "/soc/qcom,ipcc@406000",
+                "args": []
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/qcom,pmic_glink/qcom,battery_charger/oplus,adsp_pps",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "oplus,ic_index": 0,
+            "oplus,ic_type": 23
+          }
+        },
+        {
+          "path": "/soc/qcom,pmic_glink/qcom,ucsi",
+          "compatible": [
+            "qcom,ucsi-glink"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/qcom,pmic_glink/qcom,ucsi/connector",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/qcom,pmic_glink_log",
+          "compatible": [
+            "qcom,qti-pmic-glink"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/soc/qcom,pmic_glink",
+            "compatible": [
+              "qcom,qti-pmic-glink"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,pmic_glink/qcom,ucsi",
+            "compatible": [
+              "qcom,ucsi-glink"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,pmic_glink/qcom,ucsi/connector",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,pmic_glink_log",
+            "compatible": [
+              "qcom,qti-pmic-glink"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          }
+        ],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@70/__overlay__/oplus,adsp_pps",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1,
+              2,
+              5
+            ]
+          },
+          {
+            "path": "/fragment@71/__overlay__/oplus,adsp_pps",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "dedicated_tcpc_or_pd_ic": {
+      "observed_in_captured_dtb": false,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "(?:[\\w,-]+,)?(?:tcpc|tcpci|fusb30[0-9]|rt17[0-9]{2}|tusb32[0-9]|tps6598[0-9]|ptn51[0-9]{2})(?:@\\w+)?",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [],
+      "firmware_matches": {
+        "vendor_boot_a.img": [],
+        "dtbo_a.img": []
+      }
+    },
+    "dp_alt_mode": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "qcom,(?:altmode(?:-glink)?|dp-display|dp_display@\\w+)|(?:ps88\\d+|nb7vp\\w+|redriver|retimer)(?:@\\w+)?",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/qcom,pmic_glink/qcom,altmode",
+          "compatible": [
+            "qcom,altmode-glink"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/qcom,dp_display@af54000",
+          "compatible": [
+            "qcom,dp-display"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0xaf54000",
+              "bytes": 260,
+              "name": "dp_ahb",
+              "physical": "0xaf54000"
+            },
+            {
+              "address": "0xaf54200",
+              "bytes": 192,
+              "name": "dp_aux",
+              "physical": "0xaf54200"
+            },
+            {
+              "address": "0xaf55000",
+              "bytes": 1904,
+              "name": "dp_link",
+              "physical": "0xaf55000"
+            },
+            {
+              "address": "0xaf56000",
+              "bytes": 156,
+              "name": "dp_p0",
+              "physical": "0xaf56000"
+            },
+            {
+              "address": "0x88ebc00",
+              "bytes": 512,
+              "name": "dp_phy",
+              "physical": "0x88ebc00"
+            },
+            {
+              "address": "0x88eb400",
+              "bytes": 512,
+              "name": "dp_ln_tx0",
+              "physical": "0x88eb400"
+            },
+            {
+              "address": "0x88eb800",
+              "bytes": 512,
+              "name": "dp_ln_tx1",
+              "physical": "0x88eb800"
+            },
+            {
+              "address": "0x88eb000",
+              "bytes": 512,
+              "name": "dp_pll",
+              "physical": "0x88eb000"
+            },
+            {
+              "address": "0x88e8000",
+              "bytes": 32,
+              "name": "usb3_dp_com",
+              "physical": "0x88e8000"
+            },
+            {
+              "address": "0xaee1000",
+              "bytes": 52,
+              "name": "hdcp_physical",
+              "physical": "0xaee1000"
+            },
+            {
+              "address": "0xaf57000",
+              "bytes": 156,
+              "name": "dp_p1",
+              "physical": "0xaf57000"
+            },
+            {
+              "address": "0xaf09000",
+              "bytes": 20,
+              "name": "gdsc",
+              "physical": "0xaf09000"
+            }
+          ],
+          "interrupt_controller": "/soc/qcom,mdss_mdp@ae00000",
+          "properties": {
+            "#clock-cells": 1,
+            "cell-index": 0,
+            "clock-names": [
+              "core_aux_clk",
+              "rpmh_cxo_clk",
+              "core_usb_ref_clk_src",
+              "core_usb_pipe_clk",
+              "link_clk",
+              "link_clk_src",
+              "link_parent",
+              "link_iface_clk",
+              "pixel_clk_rcg",
+              "pixel_parent",
+              "pixel1_clk_rcg",
+              "strm0_pixel_clk",
+              "strm1_pixel_clk"
+            ],
+            "clocks": [
+              66,
+              16,
+              53,
+              0,
+              92,
+              3,
+              52,
+              165,
+              66,
+              19,
+              66,
+              20,
+              2144,
+              0,
+              66,
+              22,
+              66,
+              24,
+              2144,
+              1,
+              66,
+              26,
+              66,
+              23,
+              66,
+              25
+            ],
+            "dp_phy_gdsc-supply": 101,
+            "interrupt-parent": 2141,
+            "interrupts": [
+              12,
+              0
+            ],
+            "qcom,dp-aux-switch": 1313,
+            "qcom,dp-pll": 2144,
+            "reg-names": [
+              "dp_ahb",
+              "dp_aux",
+              "dp_link",
+              "dp_p0",
+              "dp_phy",
+              "dp_ln_tx0",
+              "dp_ln_tx1",
+              "dp_pll",
+              "usb3_dp_com",
+              "hdcp_physical",
+              "dp_p1",
+              "gdsc"
+            ],
+            "usb-phy": 849,
+            "vdd_mx-supply": 55,
+            "vdda-0p9-supply": 851,
+            "vdda-1p2-supply": 63,
+            "vdda_usb-0p9-supply": 851
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/clock-controller@af00000",
+                "args": [
+                  16
+                ]
+              },
+              {
+                "provider": "/soc/rsc@16500000/drv@2/clock-controller",
+                "args": [
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/clock-controller@f204008",
+                "args": [
+                  3
+                ]
+              },
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  165
+                ]
+              },
+              {
+                "provider": "/soc/clock-controller@af00000",
+                "args": [
+                  19
+                ]
+              },
+              {
+                "provider": "/soc/clock-controller@af00000",
+                "args": [
+                  20
+                ]
+              },
+              {
+                "provider": "/soc/qcom,dp_pll@88eb000",
+                "args": [
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/clock-controller@af00000",
+                "args": [
+                  22
+                ]
+              },
+              {
+                "provider": "/soc/clock-controller@af00000",
+                "args": [
+                  24
+                ]
+              },
+              {
+                "provider": "/soc/qcom,dp_pll@88eb000",
+                "args": [
+                  1
+                ]
+              },
+              {
+                "provider": "/soc/clock-controller@af00000",
+                "args": [
+                  26
+                ]
+              },
+              {
+                "provider": "/soc/clock-controller@af00000",
+                "args": [
+                  23
+                ]
+              },
+              {
+                "provider": "/soc/clock-controller@af00000",
+                "args": [
+                  25
+                ]
+              }
+            ],
+            "dp_phy_gdsc-supply": [
+              {
+                "provider": "/soc/qcom,gdsc@150018",
+                "args": [],
+                "regulator": "gcc_usb3_phy_gdsc"
+              }
+            ],
+            "interrupt-parent": [
+              {
+                "provider": "/soc/qcom,mdss_mdp@ae00000",
+                "args": []
+              }
+            ],
+            "usb-phy": [
+              {
+                "provider": "/soc/ssphy@88e8000",
+                "args": []
+              }
+            ],
+            "vdd_mx-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-mxlvl/regulator-vdd-mxa-level",
+                "args": [],
+                "regulator": "pm_v8f_s8_level",
+                "min_microvolt": 16,
+                "max_microvolt": 65535
+              }
+            ],
+            "vdda-0p9-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldod2/regulator-pm-v8d-l2",
+                "args": [],
+                "regulator": "pm_v8d_l2",
+                "min_microvolt": 880000,
+                "max_microvolt": 912000
+              }
+            ],
+            "vdda-1p2-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldog3/regulator-pm-v8g-l3",
+                "args": [],
+                "regulator": "pm_v8g_l3",
+                "min_microvolt": 1200000,
+                "max_microvolt": 1256000
+              }
+            ],
+            "vdda_usb-0p9-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldod2/regulator-pm-v8d-l2",
+                "args": [],
+                "regulator": "pm_v8d_l2",
+                "min_microvolt": 880000,
+                "max_microvolt": 912000
+              }
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/soc/qcom,dp_display@af54000",
+            "compatible": [
+              "qcom,dp-display"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,dp_display@af54000",
+            "compatible": [
+              "qcom,dp-display"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1
+            ]
+          },
+          {
+            "path": "/soc/qcom,pmic_glink/qcom,altmode",
+            "compatible": [
+              "qcom,altmode-glink"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          }
+        ],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@107/__overlay__/qcom,dp_display@af54000",
+            "compatible": [
+              "qcom,dp-display"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@108/__overlay__/qcom,dp_display@af54000",
+            "compatible": [
+              "qcom,dp-display"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@109/__overlay__/qcom,dp_display@af54000",
+            "compatible": [
+              "qcom,dp-display"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@111/__overlay__/qcom,dp_display@af54000",
+            "compatible": [
+              "qcom,dp-display"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@113/__overlay__/qcom,dp_display@af54000",
+            "compatible": [
+              "qcom,dp-display"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "type_c_connector_graph": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "port|endpoint",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": "ucsi|ssusb|/connector/"
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/qcom,pmic_glink/qcom,ucsi/connector/port",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/qcom,pmic_glink/qcom,ucsi/connector/port/endpoint",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "remote-endpoint": 1701
+          },
+          "references": {
+            "remote-endpoint": [
+              {
+                "provider": "/soc/ssusb@a600000/port/endpoint",
+                "args": []
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/ssusb@a600000/port",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/ssusb@a600000/port/endpoint",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "remote-endpoint": 1700
+          },
+          "references": {
+            "remote-endpoint": [
+              {
+                "provider": "/soc/qcom,pmic_glink/qcom,ucsi/connector/port/endpoint",
+                "args": []
+              }
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/soc/qcom,pmic_glink/qcom,ucsi/connector/port",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,pmic_glink/qcom,ucsi/connector/port/endpoint",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/ssusb@a600000/port",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/ssusb@a600000/port/endpoint",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              10,
+              11,
+              12
+            ]
+          }
+        ],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@30/__overlay__/connector/port",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "path": "/fragment@30/__overlay__/connector/port/endpoint",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

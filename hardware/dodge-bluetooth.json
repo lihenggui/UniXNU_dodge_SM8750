@@ -1,0 +1,3335 @@
+{
+  "schema_version": 1,
+  "subsystem": "bluetooth",
+  "device": {
+    "hardware": "OnePlus 13 PJZ110 (CN)",
+    "codename": "dodge",
+    "soc": "SM8750",
+    "firmware_model": "CPH2653",
+    "firmware_build": "CPH2653_16.0.1.304(EX01)"
+  },
+  "scope": {
+    "runtime": "Previously captured Android FDT from this handset.",
+    "vendor_boot": "All base DTBs in the captured DTB section, including other Qualcomm families.",
+    "dtbo": "All raw overlay entries. Fragment paths refer to unmerged trees and status is local.",
+    "register_addresses": "The address field is bus-local. Physical addresses are emitted only when the FDT supplies a complete translation to the root.",
+    "hardware_tested": false
+  },
+  "provenance": {
+    "sources": {
+      "manifest.json": {
+        "bytes": 23620,
+        "sha256": "62fe4901e8d84274f3accecf7fd34ca15fddcc615775ce176811e855317e8751",
+        "kind": "backup_manifest"
+      },
+      "device-tree.dtb": {
+        "bytes": 1633053,
+        "sha256": "f961f2596c31c51b8db5be7b9e680aa35c86b71694820a7b5844f9829a3e7d11",
+        "kind": "captured_android_runtime_fdt"
+      },
+      "vendor_boot_a.img": {
+        "bytes": 100663296,
+        "sha256": "87aad891ae5061e6d1abb8573024d8f59a177bf8367d9e4ef7c79a6e474be1d7",
+        "kind": "android_vendor_boot_partition"
+      },
+      "dtbo_a.img": {
+        "bytes": 25165824,
+        "sha256": "1ec30c849b55f7f43301d6ba441bdbfca9425eab786dffec453f701fe1555ff1",
+        "kind": "android_dtbo_partition"
+      },
+      "hardware/cph2653.json": {
+        "bytes": 29623,
+        "sha256": "a6ba327f896d5c5451fb7e63f8daf2625220d5b4e032d8d77065d9f5d511ea39",
+        "kind": "existing_inventory"
+      },
+      "hardware/dodge-wifi.json": {
+        "bytes": 2728,
+        "sha256": "97d54d02ecdb56f7aecc0900dd8f737fa1e3a406abadd66f0d0cce5fc04a934c",
+        "kind": "existing_inventory"
+      }
+    },
+    "fdt_inputs": {
+      "device-tree.dtb": {
+        "trees": [
+          {
+            "index": 0,
+            "offset_bytes": 0,
+            "bytes": 1633053,
+            "sha256": "f961f2596c31c51b8db5be7b9e680aa35c86b71694820a7b5844f9829a3e7d11",
+            "node_count": 5727,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ]
+          }
+        ]
+      },
+      "vendor_boot_a.img": {
+        "header_version": 4,
+        "page_bytes": 4096,
+        "header_bytes": 2128,
+        "vendor_ramdisk_bytes": 17965415,
+        "dtb_section_bytes": 6821291,
+        "dtb_load_address": "0x1f00000",
+        "trees": [
+          {
+            "index": 0,
+            "offset_bytes": 17973248,
+            "bytes": 445590,
+            "sha256": "289edd26101484d7ab50936a3e3b88d7d27c30e609a151f705716ebdf817ccc2",
+            "node_count": 3095,
+            "model": [
+              "Qualcomm Technologies, Inc. Kera SoC"
+            ],
+            "compatible": [
+              "qcom,kera"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x293",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 1,
+            "offset_bytes": 18418838,
+            "bytes": 445310,
+            "sha256": "61143f335e66c527b5c1adb1e0271b569c3ee8e5158fd8183a6d05e5987bf41b",
+            "node_count": 3094,
+            "model": [
+              "Qualcomm Technologies, Inc. KeraP SoC"
+            ],
+            "compatible": [
+              "qcom,kerap"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x2ae",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 2,
+            "offset_bytes": 18864148,
+            "bytes": 557314,
+            "sha256": "579cc960a08f087fd6bb22ebef78fd1cb32ceb50336e81f825e426f78c1a10a5",
+            "node_count": 3890,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun Alt. Thermal Profile v2 SoC"
+            ],
+            "compatible": [
+              "qcom,sun"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000"
+            ]
+          },
+          {
+            "index": 3,
+            "offset_bytes": 19421462,
+            "bytes": 549453,
+            "sha256": "3a67ac72f4c3c3edc46843ad2b52826e49c8fa64bbcacbdd7a63b1e6e8a197df",
+            "node_count": 3831,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun Alt. Thermal Profile SoC"
+            ],
+            "compatible": [
+              "qcom,sun"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 4,
+            "offset_bytes": 19970915,
+            "bytes": 558125,
+            "sha256": "9a4982e61633e5660feff577f1517f33152794d0a515d819b3804362d84e54d3",
+            "node_count": 3892,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun v2 SoC"
+            ],
+            "compatible": [
+              "qcom,sun"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x26a",
+              "0x20000"
+            ]
+          },
+          {
+            "index": 5,
+            "offset_bytes": 20529040,
+            "bytes": 550260,
+            "sha256": "59f49c440d32eb7a396405eca8edf0809d012d62cf1643cc5ba9cd6d17eeeff4",
+            "node_count": 3833,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun SoC"
+            ],
+            "compatible": [
+              "qcom,sun"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x26a",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 6,
+            "offset_bytes": 21079300,
+            "bytes": 552918,
+            "sha256": "d50d75e050ddf5fcfd6ee4e6ea3ed8e5e1b0eb1922bf19d83ce3f4ab00e15d8d",
+            "node_count": 3878,
+            "model": [
+              "Qualcomm Technologies, Inc. SunP v2 Alt. Thermal Profile SoC"
+            ],
+            "compatible": [
+              "qcom,sunp"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100027f",
+              "0x20000"
+            ]
+          },
+          {
+            "index": 7,
+            "offset_bytes": 21632218,
+            "bytes": 545053,
+            "sha256": "70276d5397dc14e0b7a49d159ff911aa5f9459506c5f34a2edb7a6ef9b650576",
+            "node_count": 3819,
+            "model": [
+              "Qualcomm Technologies, Inc. SunP Alt. Thermal Profile SoC"
+            ],
+            "compatible": [
+              "qcom,sunp"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100027f",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 8,
+            "offset_bytes": 22177271,
+            "bytes": 553725,
+            "sha256": "99c4aba5861b8c3b8cc53bfd0c5a95b9203c34a8b6edaac36ce9cd2d21580ef2",
+            "node_count": 3880,
+            "model": [
+              "Qualcomm Technologies, Inc. SunP v2 SoC"
+            ],
+            "compatible": [
+              "qcom,sunp"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x27f",
+              "0x20000"
+            ]
+          },
+          {
+            "index": 9,
+            "offset_bytes": 22730996,
+            "bytes": 545864,
+            "sha256": "f562b28d103bc907cb267a5ec842e400b774a22fbc902c83abd58e2d1c03d7ed",
+            "node_count": 3821,
+            "model": [
+              "Qualcomm Technologies, Inc. SunP SoC"
+            ],
+            "compatible": [
+              "qcom,sunp"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x27f",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 10,
+            "offset_bytes": 23276860,
+            "bytes": 507361,
+            "sha256": "7540aa0c249481aaad0797f49eee76602c4c58dfc1f5f98a929128ed0003596b",
+            "node_count": 3385,
+            "model": [
+              "Qualcomm Technologies, Inc. Tuna SoC"
+            ],
+            "compatible": [
+              "qcom,tuna"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x28f",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 11,
+            "offset_bytes": 23784221,
+            "bytes": 507201,
+            "sha256": "440b733594aeaf51f08027ab4088182de1c5a3fe753554fb387c4586a7d987f8",
+            "node_count": 3384,
+            "model": [
+              "Qualcomm Technologies, Inc. Tuna 7 SoC"
+            ],
+            "compatible": [
+              "qcom,tuna"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x2a9",
+              "0x10000"
+            ]
+          },
+          {
+            "index": 12,
+            "offset_bytes": 24291422,
+            "bytes": 503117,
+            "sha256": "7870cd6dfbb462a58d77edc0d173ea185977ef5163cbe35bb3d907df2390de2b",
+            "node_count": 3374,
+            "model": [
+              "Qualcomm Technologies, Inc. TunaP SoC"
+            ],
+            "compatible": [
+              "qcom,tunap"
+            ],
+            "qcom,board-id": [
+              "0x0",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x2b6",
+              "0x10000"
+            ]
+          }
+        ]
+      },
+      "dtbo_a.img": {
+        "table_version": 0,
+        "table_bytes": 7730425,
+        "page_bytes": 4096,
+        "trees": [
+          {
+            "index": 0,
+            "offset_bytes": 224,
+            "bytes": 1288606,
+            "sha256": "68c0b07ef649799b447e608f4c8c7ef013efb1b7d0ff938b6e96d4c9f73348e7",
+            "node_count": 2991,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge T0"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 1,
+            "offset_bytes": 1288830,
+            "bytes": 1284007,
+            "sha256": "9586656d95cae9c22baf0420b80e5a4afcc7a86097e6120d846d36ac131b5a82",
+            "node_count": 2988,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge T0"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 2,
+            "offset_bytes": 2572837,
+            "bytes": 1284116,
+            "sha256": "9f54b09e4c7accb9b05ecd797053eb3f9346d1b2d1806b2a10e9b7c5c8f68d40",
+            "node_count": 2991,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge T0"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "offset_bytes": 3856953,
+            "bytes": 1288723,
+            "sha256": "2a37c62550d11cf0c3211324dc85936d39c888adb11a9ec26ce52d65e0c12dc2",
+            "node_count": 2994,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge T0"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "offset_bytes": 5145676,
+            "bytes": 1294718,
+            "sha256": "33c39cd37b1729cc8fd0699220e2f92dc549d88bf9e95065d67d5c09f3c9b071",
+            "node_count": 3013,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "index": 5,
+            "offset_bytes": 6440394,
+            "bytes": 1290031,
+            "sha256": "9985194c3eb532df91550087a97175d17cd6ddc7c9bc7696625c4516e3b0f47e",
+            "node_count": 3009,
+            "model": [
+              "Qualcomm Technologies, Inc. Sun MTP,dodge"
+            ],
+            "compatible": [
+              "qcom,sun-mtp",
+              "qcom,sun",
+              "qcom,sunp-mtp",
+              "qcom,sunp",
+              "qcom,mtp"
+            ],
+            "qcom,board-id": [
+              "0x40008",
+              "0x0"
+            ],
+            "qcom,msm-id": [
+              "0x100026a",
+              "0x20000",
+              "0x27f",
+              "0x10000",
+              "0x26a",
+              "0x10000",
+              "0x27f",
+              "0x20000",
+              "0x26a",
+              "0x20000",
+              "0x100027f",
+              "0x10000",
+              "0x100026a",
+              "0x10000",
+              "0x100027f",
+              "0x20000"
+            ],
+            "dt_table_entry": {
+              "id": 0,
+              "revision": 0,
+              "custom": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "transport": {
+    "family": "Qualcomm Peach",
+    "uart_alias": "hsuart0",
+    "uart_candidate": "/soc/qcom,qupv3_2_geni_se@8c0000/qcom,qup_uart@898000",
+    "uart_basis": "Enabled GENI HS UART with wake byte 0xfd. The Peach node has no direct UART phandle.",
+    "wlan_supported_pci_id": "17cb:110e",
+    "wlan_pci_id_live_observed": false,
+    "shared_supply_phandles": [
+      {
+        "bluetooth": "qcom,bt-vdd-aon-supply",
+        "wlan": "vdd-wlan-dig-supply",
+        "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-smpf5/regulator-pm-v8f-s5",
+        "regulator": "pm_v8f_s5"
+      },
+      {
+        "bluetooth": "qcom,bt-vdd-dig-supply",
+        "wlan": "vdd-wlan-aon-supply",
+        "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-smpd4/regulator-pm-v8d-s4",
+        "regulator": "pm_v8d_s4"
+      },
+      {
+        "bluetooth": "qcom,bt-vdd-rfa0p75-supply",
+        "wlan": "vdd-wlan-dig-supply",
+        "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-smpf5/regulator-pm-v8f-s5",
+        "regulator": "pm_v8f_s5"
+      },
+      {
+        "bluetooth": "qcom,bt-vdd-rfa1p25-supply",
+        "wlan": "vdd-wlan-rfa2-supply",
+        "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-smpi7/regulator-pm-v8i-s7",
+        "regulator": "pm_v8i_s7"
+      },
+      {
+        "bluetooth": "qcom,bt-vdd-rfa1p8-supply",
+        "wlan": "vdd-wlan-rfa1-supply",
+        "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-smpg3/regulator-pm-v8g-s3",
+        "regulator": "pm_v8g_s3"
+      },
+      {
+        "bluetooth": "qcom,bt-vdd-wlan-aon-supply",
+        "wlan": "vdd-wlan-aon-supply",
+        "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-smpd4/regulator-pm-v8d-s4",
+        "regulator": "pm_v8d_s4"
+      },
+      {
+        "bluetooth": "qcom,bt-vdd12-io-supply",
+        "wlan": "vdd-wlan-io12-supply",
+        "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldof2/regulator-pm-vxf-l2",
+        "regulator": "pm_v8f_l2"
+      },
+      {
+        "bluetooth": "qcom,bt-vdd18-aon-supply",
+        "wlan": "vdd-wlan-io-supply",
+        "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldof3/regulator-pm-vxf-l3",
+        "regulator": "pm_v8f_l3"
+      }
+    ],
+    "uart_candidate_pin_mux": [
+      {
+        "path": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_cts/mux",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "function": "gpio",
+          "pins": "gpio24"
+        }
+      },
+      {
+        "path": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_cts/config",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "drive-strength": 2,
+          "pins": "gpio24"
+        }
+      },
+      {
+        "path": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_rts/mux",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "function": "gpio",
+          "pins": "gpio25"
+        }
+      },
+      {
+        "path": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_rts/config",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "drive-strength": 2,
+          "pins": "gpio25"
+        }
+      },
+      {
+        "path": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_tx/mux",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "function": "gpio",
+          "pins": "gpio26"
+        }
+      },
+      {
+        "path": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_tx/config",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "drive-strength": 2,
+          "pins": "gpio26"
+        }
+      },
+      {
+        "path": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_rx/mux",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "function": "gpio",
+          "pins": "gpio27"
+        }
+      },
+      {
+        "path": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_rx/config",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "drive-strength": 2,
+          "pins": "gpio27"
+        }
+      },
+      {
+        "path": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_cts/mux",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "function": "qup2_se6_l0",
+          "pins": "gpio24"
+        }
+      },
+      {
+        "path": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_cts/config",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "drive-strength": 2,
+          "pins": "gpio24"
+        }
+      },
+      {
+        "path": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_rts/mux",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "function": "qup2_se6_l1",
+          "pins": "gpio25"
+        }
+      },
+      {
+        "path": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_rts/config",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "drive-strength": 2,
+          "pins": "gpio25"
+        }
+      },
+      {
+        "path": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_tx/mux",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "function": "qup2_se6_l2",
+          "pins": "gpio26"
+        }
+      },
+      {
+        "path": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_tx/config",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "drive-strength": 2,
+          "pins": "gpio26"
+        }
+      },
+      {
+        "path": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_rx_active/mux",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "function": "qup2_se6_l3",
+          "pins": "gpio27"
+        }
+      },
+      {
+        "path": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_rx_active/config",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "drive-strength": 2,
+          "pins": "gpio27"
+        }
+      },
+      {
+        "path": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_rx_wake/mux",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "function": "gpio",
+          "pins": "gpio27"
+        }
+      },
+      {
+        "path": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_rx_wake/config",
+        "compatible": [],
+        "status": "unspecified",
+        "enabled_in_runtime_tree": true,
+        "properties": {
+          "drive-strength": 2,
+          "pins": "gpio27"
+        }
+      }
+    ]
+  },
+  "components": {
+    "bluetooth_power": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "bt_peach|qcom,peach-bt|qcom,qbt-handler",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/qcom,qbt_handler",
+          "compatible": [
+            "qcom,qbt-handler"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/bt_peach",
+          "compatible": [
+            "qcom,peach-bt"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "clock-names": "bt_rf_clk1",
+            "clocks": [
+              53,
+              6
+            ],
+            "mpm_wake_set_gpios": [
+              18,
+              9
+            ],
+            "nvmem-cell-names": [
+              "fmd_set",
+              "fmd_chg_pon",
+              "fmd_cnt2_stop"
+            ],
+            "pinctrl-0": 2224,
+            "pinctrl-1": 2225,
+            "pinctrl-2": 2226,
+            "pinctrl-names": [
+              "bt_uwb_en",
+              "sw_ctrl",
+              "bt_fmd_clk_en"
+            ],
+            "qcom,bt-ant-ldo-config": [
+              1800000,
+              1860000,
+              0,
+              1,
+              0
+            ],
+            "qcom,bt-fmd-clk-gpio": [
+              1802,
+              6,
+              0
+            ],
+            "qcom,bt-reset-gpio": [
+              1802,
+              3,
+              0
+            ],
+            "qcom,bt-sw-ctrl-gpio": [
+              38,
+              18,
+              0
+            ],
+            "qcom,bt-vdd-aon-config": [
+              876000,
+              1000000,
+              0,
+              1,
+              1
+            ],
+            "qcom,bt-vdd-aon-supply": 1043,
+            "qcom,bt-vdd-dig-config": [
+              560000,
+              1036000,
+              0,
+              1,
+              0
+            ],
+            "qcom,bt-vdd-dig-supply": 1039,
+            "qcom,bt-vdd-rfa0p75-config": [
+              876000,
+              1000000,
+              0,
+              1,
+              0
+            ],
+            "qcom,bt-vdd-rfa0p75-supply": 1043,
+            "qcom,bt-vdd-rfa1p25-config": [
+              1312000,
+              1340000,
+              0,
+              1,
+              0
+            ],
+            "qcom,bt-vdd-rfa1p25-supply": 1054,
+            "qcom,bt-vdd-rfa1p8-config": [
+              1860000,
+              2000000,
+              0,
+              1,
+              0
+            ],
+            "qcom,bt-vdd-rfa1p8-supply": 1049,
+            "qcom,bt-vdd-wlan-aon-config": [
+              876000,
+              1036000,
+              0,
+              0,
+              1
+            ],
+            "qcom,bt-vdd-wlan-aon-supply": 1039,
+            "qcom,bt-vdd12-io-config": [
+              1200000,
+              1200000,
+              30000,
+              1,
+              1
+            ],
+            "qcom,bt-vdd12-io-supply": 1046,
+            "qcom,bt-vdd18-aon-config": [
+              1800000,
+              1800000,
+              30000,
+              1,
+              1
+            ],
+            "qcom,bt-vdd18-aon-supply": 1047,
+            "qcom,qmp": 36,
+            "qcom,wl-reset-gpio": [
+              38,
+              16,
+              0
+            ]
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/clock-controller",
+                "args": [
+                  6
+                ]
+              }
+            ],
+            "pinctrl-0": [
+              {
+                "provider": "/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pinctrl@8800/bt_uwb_en",
+                "args": []
+              }
+            ],
+            "pinctrl-1": [
+              {
+                "provider": "/soc/pinctrl@f000000/cnss_wlan_sw_ctrl",
+                "args": []
+              }
+            ],
+            "pinctrl-2": [
+              {
+                "provider": "/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pinctrl@8800/bt_fmd_clk_en",
+                "args": []
+              }
+            ],
+            "qcom,bt-fmd-clk-gpio": [
+              {
+                "provider": "/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pinctrl@8800",
+                "args": [
+                  6,
+                  0
+                ],
+                "pin": 6,
+                "flags": "0x0"
+              }
+            ],
+            "qcom,bt-reset-gpio": [
+              {
+                "provider": "/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pinctrl@8800",
+                "args": [
+                  3,
+                  0
+                ],
+                "pin": 3,
+                "flags": "0x0"
+              }
+            ],
+            "qcom,bt-sw-ctrl-gpio": [
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": [
+                  18,
+                  0
+                ],
+                "pin": 18,
+                "flags": "0x0"
+              }
+            ],
+            "qcom,bt-vdd-aon-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-smpf5/regulator-pm-v8f-s5",
+                "args": [],
+                "regulator": "pm_v8f_s5",
+                "min_microvolt": 500000,
+                "max_microvolt": 1000000
+              }
+            ],
+            "qcom,bt-vdd-dig-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-smpd4/regulator-pm-v8d-s4",
+                "args": [],
+                "regulator": "pm_v8d_s4",
+                "min_microvolt": 500000,
+                "max_microvolt": 1036000
+              }
+            ],
+            "qcom,bt-vdd-rfa0p75-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-smpf5/regulator-pm-v8f-s5",
+                "args": [],
+                "regulator": "pm_v8f_s5",
+                "min_microvolt": 500000,
+                "max_microvolt": 1000000
+              }
+            ],
+            "qcom,bt-vdd-rfa1p25-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-smpi7/regulator-pm-v8i-s7",
+                "args": [],
+                "regulator": "pm_v8i_s7",
+                "min_microvolt": 1224000,
+                "max_microvolt": 1340000
+              }
+            ],
+            "qcom,bt-vdd-rfa1p8-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-smpg3/regulator-pm-v8g-s3",
+                "args": [],
+                "regulator": "pm_v8g_s3",
+                "min_microvolt": 1856000,
+                "max_microvolt": 2000000
+              }
+            ],
+            "qcom,bt-vdd-wlan-aon-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-smpd4/regulator-pm-v8d-s4",
+                "args": [],
+                "regulator": "pm_v8d_s4",
+                "min_microvolt": 500000,
+                "max_microvolt": 1036000
+              }
+            ],
+            "qcom,bt-vdd12-io-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldof2/regulator-pm-vxf-l2",
+                "args": [],
+                "regulator": "pm_v8f_l2",
+                "min_microvolt": 1200000,
+                "max_microvolt": 1200000
+              }
+            ],
+            "qcom,bt-vdd18-aon-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldof3/regulator-pm-vxf-l3",
+                "args": [],
+                "regulator": "pm_v8f_l3",
+                "min_microvolt": 1800000,
+                "max_microvolt": 1800000
+              }
+            ],
+            "qcom,qmp": [
+              {
+                "provider": "/soc/power-controller@c300000",
+                "args": []
+              }
+            ],
+            "qcom,wl-reset-gpio": [
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": [
+                  16,
+                  0
+                ],
+                "pin": 16,
+                "flags": "0x0"
+              }
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/soc/qcom,qbt_handler",
+            "compatible": [
+              "qcom,qbt-handler"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@122/__overlay__/bt_peach",
+            "compatible": [
+              "qcom,peach-bt"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@123/__overlay__/bt_peach",
+            "compatible": [
+              "qcom,peach-bt"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@124/__overlay__/bt_peach",
+            "compatible": [
+              "qcom,peach-bt"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@126/__overlay__/bt_peach",
+            "compatible": [
+              "qcom,peach-bt"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@128/__overlay__/bt_peach",
+            "compatible": [
+              "qcom,peach-bt"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "uart": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "(?:qcom,)?qup_uart@\\w+|qcom,msm-geni-serial-hs",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/qcom,qupv3_1_geni_se@ac0000/qcom,qup_uart@a9c000",
+          "compatible": [
+            "qcom,geni-debug-uart"
+          ],
+          "status": "okay",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0xa9c000",
+              "bytes": 16384,
+              "name": "se_phys",
+              "physical": "0xa9c000"
+            }
+          ],
+          "interrupt_controller": "/soc/interrupt-controller@16000000",
+          "properties": {
+            "clock-names": "se",
+            "clocks": [
+              52,
+              102
+            ],
+            "interconnect-names": [
+              "qup-core",
+              "qup-config",
+              "qup-memory"
+            ],
+            "interrupts": [
+              0,
+              579,
+              4
+            ],
+            "pinctrl-0": [
+              707,
+              708
+            ],
+            "pinctrl-1": 1717,
+            "pinctrl-names": [
+              "default",
+              "sleep"
+            ],
+            "reg-names": "se_phys"
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  102
+                ]
+              }
+            ],
+            "pinctrl-0": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se7_2uart_pins/qupv3_se7_2uart_tx_active",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se7_2uart_pins/qupv3_se7_2uart_rx_active",
+                "args": []
+              }
+            ],
+            "pinctrl-1": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se7_2uart_sleep_backup",
+                "args": []
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/qcom,qupv3_2_geni_se@8c0000/qcom,qup_uart@88c000",
+          "compatible": [
+            "qcom,msm-geni-serial-hs"
+          ],
+          "status": "disabled",
+          "enabled_in_runtime_tree": false,
+          "reg": [
+            {
+              "address": "0x88c000",
+              "bytes": 16384,
+              "name": "se_phys",
+              "physical": "0x88c000"
+            }
+          ],
+          "properties": {
+            "#address-cells": 1,
+            "#size-cells": 0,
+            "clock-names": "se-clk",
+            "clocks": [
+              52,
+              115
+            ],
+            "interconnect-names": [
+              "qup-core",
+              "qup-config",
+              "qup-memory"
+            ],
+            "interrupts-extended": [
+              1,
+              0,
+              585,
+              4
+            ],
+            "pinctrl-0": [
+              761,
+              762
+            ],
+            "pinctrl-1": [
+              761,
+              763
+            ],
+            "pinctrl-2": [
+              761,
+              762
+            ],
+            "pinctrl-3": [
+              761,
+              762
+            ],
+            "pinctrl-names": [
+              "default",
+              "active",
+              "sleep",
+              "shutdown"
+            ],
+            "reg-names": "se_phys"
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  115
+                ]
+              }
+            ],
+            "interrupts-extended": [
+              {
+                "provider": "/soc/interrupt-controller@16000000",
+                "args": [
+                  0,
+                  585,
+                  4
+                ]
+              }
+            ],
+            "pinctrl-0": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se11_2uart_pins/qupv3_se11_default_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se11_2uart_pins/qupv3_se11_default_rx",
+                "args": []
+              }
+            ],
+            "pinctrl-1": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se11_2uart_pins/qupv3_se11_default_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se11_2uart_pins/qupv3_se11_rx_active",
+                "args": []
+              }
+            ],
+            "pinctrl-2": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se11_2uart_pins/qupv3_se11_default_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se11_2uart_pins/qupv3_se11_default_rx",
+                "args": []
+              }
+            ],
+            "pinctrl-3": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se11_2uart_pins/qupv3_se11_default_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se11_2uart_pins/qupv3_se11_default_rx",
+                "args": []
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/qcom,qupv3_2_geni_se@8c0000/qcom,qup_uart@898000",
+          "compatible": [
+            "qcom,msm-geni-serial-hs"
+          ],
+          "status": "ok",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x898000",
+              "bytes": 16384,
+              "name": "se_phys",
+              "physical": "0x898000"
+            }
+          ],
+          "properties": {
+            "clock-names": "se-clk",
+            "clocks": [
+              52,
+              121
+            ],
+            "interconnect-names": [
+              "qup-core",
+              "qup-config",
+              "qup-memory"
+            ],
+            "interrupts-extended": [
+              1,
+              0,
+              461,
+              4,
+              38,
+              27,
+              4
+            ],
+            "pinctrl-0": [
+              791,
+              792,
+              793,
+              794
+            ],
+            "pinctrl-1": [
+              795,
+              796,
+              797,
+              798
+            ],
+            "pinctrl-2": [
+              795,
+              796,
+              797,
+              799
+            ],
+            "pinctrl-3": [
+              791,
+              792,
+              793,
+              794
+            ],
+            "pinctrl-names": [
+              "default",
+              "active",
+              "sleep",
+              "shutdown"
+            ],
+            "qcom,wakeup-byte": 253,
+            "reg-names": "se_phys"
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  121
+                ]
+              }
+            ],
+            "interrupts-extended": [
+              {
+                "provider": "/soc/interrupt-controller@16000000",
+                "args": [
+                  0,
+                  461,
+                  4
+                ]
+              },
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": [
+                  27,
+                  4
+                ]
+              }
+            ],
+            "pinctrl-0": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_cts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_rts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_rx",
+                "args": []
+              }
+            ],
+            "pinctrl-1": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_cts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_rts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_rx_active",
+                "args": []
+              }
+            ],
+            "pinctrl-2": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_cts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_rts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_rx_wake",
+                "args": []
+              }
+            ],
+            "pinctrl-3": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_cts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_rts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_rx",
+                "args": []
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/qcom,qupv3_2_geni_se@8c0000/qcom,qup_uart@89c000",
+          "compatible": [
+            "qcom,msm-geni-serial-hs"
+          ],
+          "status": "disabled",
+          "enabled_in_runtime_tree": false,
+          "reg": [
+            {
+              "address": "0x89c000",
+              "bytes": 16384,
+              "name": "se_phys",
+              "physical": "0x89c000"
+            }
+          ],
+          "properties": {
+            "#address-cells": 1,
+            "#size-cells": 0,
+            "clock-names": "se-clk",
+            "clocks": [
+              52,
+              123
+            ],
+            "interconnect-names": [
+              "qup-core",
+              "qup-config",
+              "qup-memory"
+            ],
+            "interrupts-extended": [
+              1,
+              0,
+              462,
+              4,
+              38,
+              31,
+              4
+            ],
+            "pinctrl-0": [
+              803,
+              804,
+              805,
+              806
+            ],
+            "pinctrl-1": [
+              807,
+              808,
+              809,
+              810
+            ],
+            "pinctrl-2": [
+              807,
+              808,
+              809,
+              806
+            ],
+            "pinctrl-3": [
+              803,
+              804,
+              805,
+              806
+            ],
+            "pinctrl-names": [
+              "default",
+              "active",
+              "sleep",
+              "shutdown"
+            ],
+            "qcom,wakeup-byte": 253,
+            "reg-names": "se_phys"
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  123
+                ]
+              }
+            ],
+            "interrupts-extended": [
+              {
+                "provider": "/soc/interrupt-controller@16000000",
+                "args": [
+                  0,
+                  462,
+                  4
+                ]
+              },
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": [
+                  31,
+                  4
+                ]
+              }
+            ],
+            "pinctrl-0": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_default_cts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_default_rts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_default_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_default_rx",
+                "args": []
+              }
+            ],
+            "pinctrl-1": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_cts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_rts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_rx",
+                "args": []
+              }
+            ],
+            "pinctrl-2": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_cts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_rts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_default_rx",
+                "args": []
+              }
+            ],
+            "pinctrl-3": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_default_cts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_default_rts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_default_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_default_rx",
+                "args": []
+              }
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/soc/qcom,qupv3_1_geni_se@ac0000/qcom,qup_uart@a94000",
+            "compatible": [
+              "qcom,msm-geni-serial-hs"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1
+            ]
+          },
+          {
+            "path": "/soc/qcom,qupv3_1_geni_se@ac0000/qcom,qup_uart@a9c000",
+            "compatible": [
+              "qcom,geni-debug-uart"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "path": "/soc/qcom,qupv3_1_geni_se@ac0000/qcom,qup_uart@a9c000",
+            "compatible": [
+              "qcom,geni-debug-uart"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,qupv3_2_geni_se@8c0000/qcom,qup_uart@88c000",
+            "compatible": [
+              "qcom,msm-geni-serial-hs"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "path": "/soc/qcom,qupv3_2_geni_se@8c0000/qcom,qup_uart@894000",
+            "compatible": [
+              "qcom,geni-debug-uart"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1
+            ]
+          },
+          {
+            "path": "/soc/qcom,qupv3_2_geni_se@8c0000/qcom,qup_uart@898000",
+            "compatible": [
+              "qcom,msm-geni-serial-hs"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,qupv3_2_geni_se@8c0000/qcom,qup_uart@89c000",
+            "compatible": [
+              "qcom,msm-geni-serial-hs"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        ],
+        "dtbo_a.img": []
+      }
+    },
+    "chip_part_number": {
+      "observed_in_captured_dtb": false,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "(?:[\\w,-]+,)?wcn78[56][016](?:[-_](?:bt|wifi))?(?:@\\w+)?",
+        "property_name_fullmatch_regex": "(?:qcom,)?(?:chip-name|chipset|model|bt-chip-id|wlan-chip-id)",
+        "property_text_search_regex": "\\bwcn78[56][016]\\b",
+        "path_search_regex": null
+      },
+      "runtime_nodes": [],
+      "firmware_matches": {
+        "vendor_boot_a.img": [],
+        "dtbo_a.img": []
+      }
+    },
+    "bluetooth_soundwire": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "qcom,lpass-bt-swr|qcom,btfmswr_slave",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/spf_core_platform/lpass_bt_swr@6CA0000",
+          "compatible": [
+            "qcom,lpass-bt-swr"
+          ],
+          "status": "ok",
+          "enabled_in_runtime_tree": true,
+          "properties": {
+            "clock-names": [
+              "bt_swr_mclk_clk",
+              "bt_swr_mclk_clk_2x",
+              "lpass_core_hw_vote",
+              "lpass_audio_hw_vote"
+            ],
+            "clocks": [
+              2249,
+              0,
+              2250,
+              0,
+              1592,
+              0,
+              1593,
+              0
+            ],
+            "qcom,bt-swr-gpios": 2251
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/bt_swr_mclk_clk",
+                "args": [
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/bt_swr_mclk_clk_2x",
+                "args": [
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/vote_lpass_core_hw",
+                "args": [
+                  0
+                ]
+              },
+              {
+                "provider": "/soc/vote_lpass_audio_hw",
+                "args": [
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/spf_core_platform/lpass_bt_swr@6CA0000/bt_swr_mstr/btswr-slave",
+          "compatible": [
+            "qcom,btfmswr_slave"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg_cells": [
+            2,
+            135725600
+          ]
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/soc/spf_core_platform/lpass_bt_swr@6CA0000",
+            "compatible": [
+              "qcom,lpass-bt-swr"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          }
+        ],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@123/__overlay__/btswr-slave",
+            "compatible": [
+              "qcom,btfmswr_slave"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@124/__overlay__/btswr-slave",
+            "compatible": [
+              "qcom,btfmswr_slave"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@125/__overlay__/btswr-slave",
+            "compatible": [
+              "qcom,btfmswr_slave"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@127/__overlay__/btswr-slave",
+            "compatible": [
+              "qcom,btfmswr_slave"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@129/__overlay__/btswr-slave",
+            "compatible": [
+              "qcom,btfmswr_slave"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "wlan": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "qcom,cnss-peach(?:@\\w+)?",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/qcom,cnss-peach@b0000000",
+          "compatible": [
+            "qcom,cnss-peach"
+          ],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0xb0000000",
+              "bytes": 65536,
+              "name": "smmu_iova_ipa",
+              "physical": "0xb0000000"
+            }
+          ],
+          "properties": {
+            "interconnect-names": [
+              "pcie_to_memnoc",
+              "memnoc_to_ddr"
+            ],
+            "mpm_wake_set_gpios": [
+              18,
+              19
+            ],
+            "pinctrl-0": 2213,
+            "pinctrl-1": 2214,
+            "pinctrl-2": 2215,
+            "pinctrl-3": 2216,
+            "pinctrl-4": 2217,
+            "pinctrl-names": [
+              "wlan_en_active",
+              "wlan_en_sleep",
+              "sw_ctrl",
+              "sw_ctrl_wl_cx",
+              "sol_default"
+            ],
+            "qcom,bt-en-gpio": [
+              1802,
+              3,
+              0
+            ],
+            "qcom,qmp": 36,
+            "qcom,sw-ctrl-gpio": [
+              38,
+              18,
+              0
+            ],
+            "qcom,wlan-rc-num": 0,
+            "qcom,wlan-sw-ctrl-gpio": [
+              38,
+              19,
+              0
+            ],
+            "reg-names": "smmu_iova_ipa",
+            "supported-ids": 4366,
+            "vdd-wlan-aon-supply": 1039,
+            "vdd-wlan-dig-supply": 1043,
+            "vdd-wlan-io-supply": 1047,
+            "vdd-wlan-io12-supply": 1046,
+            "vdd-wlan-rfa1-supply": 1049,
+            "vdd-wlan-rfa2-supply": 1054,
+            "wlan-dev-sol-gpio": [
+              38,
+              203,
+              0
+            ],
+            "wlan-en-gpio": [
+              38,
+              16,
+              0
+            ],
+            "wlan-host-sol-gpio": [
+              38,
+              202,
+              0
+            ]
+          },
+          "references": {
+            "pinctrl-0": [
+              {
+                "provider": "/soc/pinctrl@f000000/cnss_pins/cnss_wlan_en_active",
+                "args": []
+              }
+            ],
+            "pinctrl-1": [
+              {
+                "provider": "/soc/pinctrl@f000000/cnss_pins/cnss_wlan_en_sleep",
+                "args": []
+              }
+            ],
+            "pinctrl-2": [
+              {
+                "provider": "/soc/pinctrl@f000000/cnss_pins/cnss_wlan_sw_ctrl",
+                "args": []
+              }
+            ],
+            "pinctrl-3": [
+              {
+                "provider": "/soc/pinctrl@f000000/cnss_pins/cnss_wlan_sw_ctrl_wl_cx",
+                "args": []
+              }
+            ],
+            "pinctrl-4": [
+              {
+                "provider": "/soc/pinctrl@f000000/cnss_pins/cnss_host_sol_default",
+                "args": []
+              }
+            ],
+            "qcom,bt-en-gpio": [
+              {
+                "provider": "/soc/qcom,spmi@c42d000/qcom,pm8550ve@5/pinctrl@8800",
+                "args": [
+                  3,
+                  0
+                ],
+                "pin": 3,
+                "flags": "0x0"
+              }
+            ],
+            "qcom,qmp": [
+              {
+                "provider": "/soc/power-controller@c300000",
+                "args": []
+              }
+            ],
+            "qcom,sw-ctrl-gpio": [
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": [
+                  18,
+                  0
+                ],
+                "pin": 18,
+                "flags": "0x0"
+              }
+            ],
+            "qcom,wlan-sw-ctrl-gpio": [
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": [
+                  19,
+                  0
+                ],
+                "pin": 19,
+                "flags": "0x0"
+              }
+            ],
+            "vdd-wlan-aon-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-smpd4/regulator-pm-v8d-s4",
+                "args": [],
+                "regulator": "pm_v8d_s4",
+                "min_microvolt": 500000,
+                "max_microvolt": 1036000
+              }
+            ],
+            "vdd-wlan-dig-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-smpf5/regulator-pm-v8f-s5",
+                "args": [],
+                "regulator": "pm_v8f_s5",
+                "min_microvolt": 500000,
+                "max_microvolt": 1000000
+              }
+            ],
+            "vdd-wlan-io-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldof3/regulator-pm-vxf-l3",
+                "args": [],
+                "regulator": "pm_v8f_l3",
+                "min_microvolt": 1800000,
+                "max_microvolt": 1800000
+              }
+            ],
+            "vdd-wlan-io12-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-ldof2/regulator-pm-vxf-l2",
+                "args": [],
+                "regulator": "pm_v8f_l2",
+                "min_microvolt": 1200000,
+                "max_microvolt": 1200000
+              }
+            ],
+            "vdd-wlan-rfa1-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-smpg3/regulator-pm-v8g-s3",
+                "args": [],
+                "regulator": "pm_v8g_s3",
+                "min_microvolt": 1856000,
+                "max_microvolt": 2000000
+              }
+            ],
+            "vdd-wlan-rfa2-supply": [
+              {
+                "provider": "/soc/rsc@16500000/drv@2/rpmh-regulator-smpi7/regulator-pm-v8i-s7",
+                "args": [],
+                "regulator": "pm_v8i_s7",
+                "min_microvolt": 1224000,
+                "max_microvolt": 1340000
+              }
+            ],
+            "wlan-dev-sol-gpio": [
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": [
+                  203,
+                  0
+                ],
+                "pin": 203,
+                "flags": "0x0"
+              }
+            ],
+            "wlan-en-gpio": [
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": [
+                  16,
+                  0
+                ],
+                "pin": 16,
+                "flags": "0x0"
+              }
+            ],
+            "wlan-host-sol-gpio": [
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": [
+                  202,
+                  0
+                ],
+                "pin": 202,
+                "flags": "0x0"
+              }
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@118/__overlay__/qcom,cnss-peach@b0000000",
+            "compatible": [
+              "qcom,cnss-peach"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1
+            ]
+          },
+          {
+            "path": "/fragment@119/__overlay__/qcom,cnss-peach@b0000000",
+            "compatible": [
+              "qcom,cnss-peach"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              2
+            ]
+          },
+          {
+            "path": "/fragment@120/__overlay__/qcom,cnss-peach@b0000000",
+            "compatible": [
+              "qcom,cnss-peach"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              3
+            ]
+          },
+          {
+            "path": "/fragment@122/__overlay__/qcom,cnss-peach@b0000000",
+            "compatible": [
+              "qcom,cnss-peach"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              5
+            ]
+          },
+          {
+            "path": "/fragment@124/__overlay__/qcom,cnss-peach@b0000000",
+            "compatible": [
+              "qcom,cnss-peach"
+            ],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "uart_pin_mux": {
+      "observed_in_captured_dtb": true,
+      "search_criteria": {
+        "node_name_or_compatible_fullmatch_regex": "[^/]*qup[^/]*uart[^/]*|[^/]*uart[^/]*(?:cts|rts|tx|rx)[^/]*",
+        "property_name_fullmatch_regex": null,
+        "property_text_search_regex": null,
+        "path_search_regex": null
+      },
+      "runtime_nodes": [
+        {
+          "path": "/soc/pinctrl@f000000/qupv3_se7_2uart_pins",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/pinctrl@f000000/qupv3_se7_2uart_pins/qupv3_se7_2uart_tx_active",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/pinctrl@f000000/qupv3_se7_2uart_pins/qupv3_se7_2uart_rx_active",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/pinctrl@f000000/qupv3_se7_2uart_pins/qupv3_se7_2uart_sleep",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/pinctrl@f000000/qupv3_se11_2uart_pins",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/pinctrl@f000000/qupv3_se7_2uart_sleep_backup",
+          "compatible": [],
+          "status": "unspecified",
+          "enabled_in_runtime_tree": true
+        },
+        {
+          "path": "/soc/qcom,qupv3_1_geni_se@ac0000/qcom,qup_uart@a9c000",
+          "compatible": [
+            "qcom,geni-debug-uart"
+          ],
+          "status": "okay",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0xa9c000",
+              "bytes": 16384,
+              "name": "se_phys",
+              "physical": "0xa9c000"
+            }
+          ],
+          "interrupt_controller": "/soc/interrupt-controller@16000000",
+          "properties": {
+            "clock-names": "se",
+            "clocks": [
+              52,
+              102
+            ],
+            "interconnect-names": [
+              "qup-core",
+              "qup-config",
+              "qup-memory"
+            ],
+            "interrupts": [
+              0,
+              579,
+              4
+            ],
+            "pinctrl-0": [
+              707,
+              708
+            ],
+            "pinctrl-1": 1717,
+            "pinctrl-names": [
+              "default",
+              "sleep"
+            ],
+            "reg-names": "se_phys"
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  102
+                ]
+              }
+            ],
+            "pinctrl-0": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se7_2uart_pins/qupv3_se7_2uart_tx_active",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se7_2uart_pins/qupv3_se7_2uart_rx_active",
+                "args": []
+              }
+            ],
+            "pinctrl-1": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se7_2uart_sleep_backup",
+                "args": []
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/qcom,qupv3_2_geni_se@8c0000/qcom,qup_uart@88c000",
+          "compatible": [
+            "qcom,msm-geni-serial-hs"
+          ],
+          "status": "disabled",
+          "enabled_in_runtime_tree": false,
+          "reg": [
+            {
+              "address": "0x88c000",
+              "bytes": 16384,
+              "name": "se_phys",
+              "physical": "0x88c000"
+            }
+          ],
+          "properties": {
+            "#address-cells": 1,
+            "#size-cells": 0,
+            "clock-names": "se-clk",
+            "clocks": [
+              52,
+              115
+            ],
+            "interconnect-names": [
+              "qup-core",
+              "qup-config",
+              "qup-memory"
+            ],
+            "interrupts-extended": [
+              1,
+              0,
+              585,
+              4
+            ],
+            "pinctrl-0": [
+              761,
+              762
+            ],
+            "pinctrl-1": [
+              761,
+              763
+            ],
+            "pinctrl-2": [
+              761,
+              762
+            ],
+            "pinctrl-3": [
+              761,
+              762
+            ],
+            "pinctrl-names": [
+              "default",
+              "active",
+              "sleep",
+              "shutdown"
+            ],
+            "reg-names": "se_phys"
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  115
+                ]
+              }
+            ],
+            "interrupts-extended": [
+              {
+                "provider": "/soc/interrupt-controller@16000000",
+                "args": [
+                  0,
+                  585,
+                  4
+                ]
+              }
+            ],
+            "pinctrl-0": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se11_2uart_pins/qupv3_se11_default_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se11_2uart_pins/qupv3_se11_default_rx",
+                "args": []
+              }
+            ],
+            "pinctrl-1": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se11_2uart_pins/qupv3_se11_default_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se11_2uart_pins/qupv3_se11_rx_active",
+                "args": []
+              }
+            ],
+            "pinctrl-2": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se11_2uart_pins/qupv3_se11_default_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se11_2uart_pins/qupv3_se11_default_rx",
+                "args": []
+              }
+            ],
+            "pinctrl-3": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se11_2uart_pins/qupv3_se11_default_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se11_2uart_pins/qupv3_se11_default_rx",
+                "args": []
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/qcom,qupv3_2_geni_se@8c0000/qcom,qup_uart@898000",
+          "compatible": [
+            "qcom,msm-geni-serial-hs"
+          ],
+          "status": "ok",
+          "enabled_in_runtime_tree": true,
+          "reg": [
+            {
+              "address": "0x898000",
+              "bytes": 16384,
+              "name": "se_phys",
+              "physical": "0x898000"
+            }
+          ],
+          "properties": {
+            "clock-names": "se-clk",
+            "clocks": [
+              52,
+              121
+            ],
+            "interconnect-names": [
+              "qup-core",
+              "qup-config",
+              "qup-memory"
+            ],
+            "interrupts-extended": [
+              1,
+              0,
+              461,
+              4,
+              38,
+              27,
+              4
+            ],
+            "pinctrl-0": [
+              791,
+              792,
+              793,
+              794
+            ],
+            "pinctrl-1": [
+              795,
+              796,
+              797,
+              798
+            ],
+            "pinctrl-2": [
+              795,
+              796,
+              797,
+              799
+            ],
+            "pinctrl-3": [
+              791,
+              792,
+              793,
+              794
+            ],
+            "pinctrl-names": [
+              "default",
+              "active",
+              "sleep",
+              "shutdown"
+            ],
+            "qcom,wakeup-byte": 253,
+            "reg-names": "se_phys"
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  121
+                ]
+              }
+            ],
+            "interrupts-extended": [
+              {
+                "provider": "/soc/interrupt-controller@16000000",
+                "args": [
+                  0,
+                  461,
+                  4
+                ]
+              },
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": [
+                  27,
+                  4
+                ]
+              }
+            ],
+            "pinctrl-0": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_cts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_rts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_rx",
+                "args": []
+              }
+            ],
+            "pinctrl-1": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_cts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_rts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_rx_active",
+                "args": []
+              }
+            ],
+            "pinctrl-2": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_cts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_rts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_rx_wake",
+                "args": []
+              }
+            ],
+            "pinctrl-3": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_cts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_rts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins/qupv3_se14_default_rx",
+                "args": []
+              }
+            ]
+          }
+        },
+        {
+          "path": "/soc/qcom,qupv3_2_geni_se@8c0000/qcom,qup_uart@89c000",
+          "compatible": [
+            "qcom,msm-geni-serial-hs"
+          ],
+          "status": "disabled",
+          "enabled_in_runtime_tree": false,
+          "reg": [
+            {
+              "address": "0x89c000",
+              "bytes": 16384,
+              "name": "se_phys",
+              "physical": "0x89c000"
+            }
+          ],
+          "properties": {
+            "#address-cells": 1,
+            "#size-cells": 0,
+            "clock-names": "se-clk",
+            "clocks": [
+              52,
+              123
+            ],
+            "interconnect-names": [
+              "qup-core",
+              "qup-config",
+              "qup-memory"
+            ],
+            "interrupts-extended": [
+              1,
+              0,
+              462,
+              4,
+              38,
+              31,
+              4
+            ],
+            "pinctrl-0": [
+              803,
+              804,
+              805,
+              806
+            ],
+            "pinctrl-1": [
+              807,
+              808,
+              809,
+              810
+            ],
+            "pinctrl-2": [
+              807,
+              808,
+              809,
+              806
+            ],
+            "pinctrl-3": [
+              803,
+              804,
+              805,
+              806
+            ],
+            "pinctrl-names": [
+              "default",
+              "active",
+              "sleep",
+              "shutdown"
+            ],
+            "qcom,wakeup-byte": 253,
+            "reg-names": "se_phys"
+          },
+          "references": {
+            "clocks": [
+              {
+                "provider": "/soc/clock-controller@100000",
+                "args": [
+                  123
+                ]
+              }
+            ],
+            "interrupts-extended": [
+              {
+                "provider": "/soc/interrupt-controller@16000000",
+                "args": [
+                  0,
+                  462,
+                  4
+                ]
+              },
+              {
+                "provider": "/soc/pinctrl@f000000",
+                "args": [
+                  31,
+                  4
+                ]
+              }
+            ],
+            "pinctrl-0": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_default_cts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_default_rts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_default_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_default_rx",
+                "args": []
+              }
+            ],
+            "pinctrl-1": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_cts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_rts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_rx",
+                "args": []
+              }
+            ],
+            "pinctrl-2": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_cts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_rts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_default_rx",
+                "args": []
+              }
+            ],
+            "pinctrl-3": [
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_default_cts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_default_rts",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_default_tx",
+                "args": []
+              },
+              {
+                "provider": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins/qupv3_se15_default_rx",
+                "args": []
+              }
+            ]
+          }
+        }
+      ],
+      "firmware_matches": {
+        "vendor_boot_a.img": [
+          {
+            "path": "/soc/pinctrl@f000000/qupv3_se11_2uart_pins",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "path": "/soc/pinctrl@f000000/qupv3_se13_2uart_pins",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1
+            ]
+          },
+          {
+            "path": "/soc/pinctrl@f000000/qupv3_se13_2uart_pins/qupv3_se13_2uart_rx_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1
+            ]
+          },
+          {
+            "path": "/soc/pinctrl@f000000/qupv3_se13_2uart_pins/qupv3_se13_2uart_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1
+            ]
+          },
+          {
+            "path": "/soc/pinctrl@f000000/qupv3_se13_2uart_pins/qupv3_se13_2uart_tx_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1
+            ]
+          },
+          {
+            "path": "/soc/pinctrl@f000000/qupv3_se14_4uart_pins",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/pinctrl@f000000/qupv3_se15_4uart_pins",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "path": "/soc/pinctrl@f000000/qupv3_se5_4uart_pins",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1
+            ]
+          },
+          {
+            "path": "/soc/pinctrl@f000000/qupv3_se7_2uart_pins",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/pinctrl@f000000/qupv3_se7_2uart_pins/qupv3_se7_2uart_rx_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/pinctrl@f000000/qupv3_se7_2uart_pins/qupv3_se7_2uart_sleep",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/pinctrl@f000000/qupv3_se7_2uart_pins/qupv3_se7_2uart_tx_active",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,qupv3_1_geni_se@ac0000/qcom,qup_uart@a94000",
+            "compatible": [
+              "qcom,msm-geni-serial-hs"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1
+            ]
+          },
+          {
+            "path": "/soc/qcom,qupv3_1_geni_se@ac0000/qcom,qup_uart@a9c000",
+            "compatible": [
+              "qcom,geni-debug-uart"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "path": "/soc/qcom,qupv3_1_geni_se@ac0000/qcom,qup_uart@a9c000",
+            "compatible": [
+              "qcom,geni-debug-uart"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,qupv3_2_geni_se@8c0000/qcom,qup_uart@88c000",
+            "compatible": [
+              "qcom,msm-geni-serial-hs"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "path": "/soc/qcom,qupv3_2_geni_se@8c0000/qcom,qup_uart@894000",
+            "compatible": [
+              "qcom,geni-debug-uart"
+            ],
+            "status": "ok",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              1
+            ]
+          },
+          {
+            "path": "/soc/qcom,qupv3_2_geni_se@8c0000/qcom,qup_uart@898000",
+            "compatible": [
+              "qcom,msm-geni-serial-hs"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "path": "/soc/qcom,qupv3_2_geni_se@8c0000/qcom,qup_uart@89c000",
+            "compatible": [
+              "qcom,msm-geni-serial-hs"
+            ],
+            "status": "disabled",
+            "matching_properties": [],
+            "tree_indices": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        ],
+        "dtbo_a.img": [
+          {
+            "path": "/fragment@55/__overlay__/qupv3_se7_2uart_sleep_backup",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              1,
+              2,
+              5
+            ]
+          },
+          {
+            "path": "/fragment@56/__overlay__/qupv3_se7_2uart_sleep_backup",
+            "compatible": [],
+            "status": "unspecified",
+            "matching_properties": [],
+            "tree_indices": [
+              0,
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
