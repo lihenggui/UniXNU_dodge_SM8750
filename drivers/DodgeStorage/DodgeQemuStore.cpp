@@ -22,11 +22,6 @@ __attribute__((noinline)) void dodge_qemu_store_checkpoint() { __asm__ volatile(
 }
 
 namespace {
-#ifndef DODGE_QEMU_STORE_SEED_BYTES
-#define DODGE_QEMU_STORE_SEED_BYTES (UINT64_C(2) << 30)
-#endif
-constexpr uint64_t seedPages = DODGE_QEMU_STORE_SEED_BYTES / 4096;
-constexpr uint64_t expectedBytes = (1 + (seedPages + 32767) / 32768 + seedPages) * 4096;
 dodge_store::Transport transport{};
 IOService *providerPin;
 IOMemoryMap *mappingPin;
@@ -91,7 +86,7 @@ bool start() {
             }
             iterator->release();
         }
-        if (count == 1 && providerPin && bytes == expectedBytes && providerPin->getResources() == kIOReturnSuccess) {
+        if (count == 1 && providerPin && bytes == UINT64_C(2147553280) && providerPin->getResources() == kIOReturnSuccess) {
             mappingPin = providerPin->mapDeviceMemoryWithIndex(0, kIOMapAnywhere | kIOMapInhibitCache);
             storeGate = IOLockAlloc();
             if (mappingPin && mappingPin->getLength() >= 0x108 && storeGate) {
@@ -137,9 +132,6 @@ extern "C" int dodge_qemu_store_open(uint64_t blocks, uint64_t *first, const cha
 }
 extern "C" int dodge_qemu_store_read(uint64_t block, uint32_t count, void *data) { return blocks(false, block, count, data); }
 extern "C" int dodge_qemu_store_write(uint64_t block, uint32_t count, const void *data) {
-    return blocks(true, block, count, const_cast<void *>(data));
-}
-extern "C" int dodge_qemu_store_write_cached(uint64_t block, uint32_t count, const void *data) {
     return blocks(true, block, count, const_cast<void *>(data));
 }
 extern "C" int dodge_qemu_store_sync() {

@@ -1,0 +1,69 @@
+{
+  "result": "PASS",
+  "target": "arm64e-apple-ios27.0",
+  "xnu": "xnu-12377.121.6",
+  "device": "OnePlus 13 (dodge)",
+  "soc": "SM8750",
+  "hardware_tested": false,
+  "kernel_boot_tested": false,
+  "entropy_rate_qualified": false,
+  "archive": {
+    "path": "build/ipados27-dodge-security/libDodgeSecurity27.a",
+    "sha256": "84d0cec257e9cb522ad89f4d6df0467e8888209f37fd67bc16cbc0864dc51f5b",
+    "object_format": "Mach-O 64-bit arm64e (PAC00)",
+    "members": [
+      "DodgeKeyStoreAesPolicy.o",
+      "DodgeRpmbRollback.o",
+      "DodgeSeedAtomicSync.o",
+      "DodgeTrng27.o",
+      "DodgeXnuBindings.o"
+    ]
+  },
+  "host_tests": {
+    "passed": 17,
+    "total": 17,
+    "percent_passed": 100,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "cases": [
+      "trng-valid",
+      "trng-root-session",
+      "trng-continuous-health",
+      "trng-partial-and-timeout",
+      "trng-mmio",
+      "rpmb-persistent-generation-and-nonce",
+      "rpmb-authentication-counter-replay",
+      "rpmb-ambiguous-write",
+      "rpmb-record-validation",
+      "seed-atomic-publication",
+      "seed-crash-boundaries",
+      "seed-fallback-validation",
+      "seed-sync-failures-and-retry",
+      "aes-0x899-cbc-known-answer",
+      "aes-0x899-key-and-scrubbing",
+      "scheduler-identity-and-post-gates",
+      "keystore-per-user-not-found"
+    ]
+  },
+  "references": {
+    "software_aes": "e060206f9128b40569edf12b46991828fa4633d3",
+    "apple_key_store_state": "309cf58559f4671cc8541c9375440801a698c671"
+  },
+  "source_sha256": {
+    "drivers/DodgeSecurity27/DodgeKeyStoreAesPolicy.cpp": "137f841c6ed23a763df0d285c3d63b3168b32b5103cbbdf859f390f4fcccd6ca",
+    "drivers/DodgeSecurity27/DodgeKeyStoreAesPolicy.h": "53c65a0ae135828b610c3a54c452e1c567f4eb485459258a4e0b73121123f150",
+    "drivers/DodgeSecurity27/DodgeRpmbRollback.cpp": "c3d87dcd9185d3c609956c8e5c5af0867afb5f0c0397f96c20ab676ecd0fcaba",
+    "drivers/DodgeSecurity27/DodgeRpmbRollback.h": "9035f6cecf51b65b02a14850cef4c40ef517e44eef4eca1cafdd0f8f5b607313",
+    "drivers/DodgeSecurity27/DodgeSeedAtomicSync.cpp": "48c8dd508cc8f3e7d92845f8a80a43d76c209eb7a6483897a111b73670949648",
+    "drivers/DodgeSecurity27/DodgeSeedAtomicSync.h": "387272b8c1df61eb2a0cc5a786af8f3a5bf4a8618d6d662d915b2546158b04c4",
+    "drivers/DodgeSecurity27/DodgeTrng27.cpp": "164c121413eb29ceaf058f1f781920c8d3b7fe3e4cf5278f13c71c2984f14305",
+    "drivers/DodgeSecurity27/DodgeTrng27.h": "6d6289d558caebee26ddeaed105a1319f901602fb901be9322eca8f5d1188d77",
+    "drivers/DodgeSecurity27/DodgeXnuBindings.cpp": "66b9e46762f555d574c7e431ba2886acbbb5ac320c0dbc8316ad54897c235b71",
+    "drivers/DodgeSecurity27/DodgeXnuBindings.h": "df14c70a1acf623117fb6bb609182d16b42a1ccd8e877408096d07c16f9b6e44",
+    "drivers/DodgeSecurity27/SecuritySupport.h": "1c28921be972078da2cc5fbc94bff25ed77927acd4ecbc7716cf7f301e78cd5b",
+    "scripts/build_dodge_security27.py": "f91f648cf70db484db26dcab1f397fe989de463741db2c121bb7a3afd9f23309",
+    "tests/DodgeSecurity27Test.cpp": "e18dd77b67c1c8404565973413efac7ced1039efd499bf6bb5d5b1952296ff46"
+  }
+}

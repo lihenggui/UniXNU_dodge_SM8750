@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "target": "arm64e-apple-ios27.0",
+  "xnu": "xnu-12377.121.6",
+  "device": "OnePlus 13 PJZ110 / CPH2653 (dodge)",
+  "hardware_tested": false,
+  "board_map": {
+    "inventories": {
+      "dodge-platform-memory.json": "26e447a0a90dad717ea77958d256a3e6d42da549e2a2c78645b03a2fd1ce2af8",
+      "dodge-power.json": "da8b8f94a19b949aa53bcf5ac3ff7dec1f14f1385aa472a63b55a0d9c3dbe4b0"
+    },
+    "firmware_dtb_indices_for_gcc_tcsr_and_s7i": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "legacy_rpm_glink": "Requires a caller-supplied message-RAM mapping"
+  },
+  "archive": {
+    "path": "build/ipados27-sm8750-platform/libDodgeSm8750Platform.a",
+    "sha256": "4ac04482dff5d6d8b3f468e98c8a83819b4f4dd48cc0ab0de7c60992a550d3e5",
+    "format": "Mach-O 64-bit arm64e PAC00",
+    "objects": [
+      {
+        "source": "drivers/DodgeSm8750Platform/Sm8750AppsSmmu.cpp",
+        "object": "Sm8750AppsSmmu.cpp.o",
+        "sha256": "6a134b6e07f0a4cd48e5f1542209f5d3b11ee39fc5cbc7abfe29dd608871ebbc"
+      },
+      {
+        "source": "drivers/DodgeSm8750Platform/Sm8750Clock.cpp",
+        "object": "Sm8750Clock.cpp.o",
+        "sha256": "61fa91cf7db185e228c570aaec4fe00ac2051311b4607e9a3499312c186c0c92"
+      },
+      {
+        "source": "drivers/DodgeSm8750Platform/Sm8750RpmhCmdDb.cpp",
+        "object": "Sm8750RpmhCmdDb.cpp.o",
+        "sha256": "e5adcb974b2d1c6f1617667abc12d1fd4aafcf90aa11ce71fd9813e7f468a5ba"
+      },
+      {
+        "source": "drivers/DodgeSm8750Platform/Sm8750SmemGlink.cpp",
+        "object": "Sm8750SmemGlink.cpp.o",
+        "sha256": "153a76510d8ca6ae4085ad979e141e945a0ac6f03f3c6ab162f26a70dee96310"
+      },
+      {
+        "source": "drivers/DodgeSm8750Platform/Sm8750TlmmSpmi.cpp",
+        "object": "Sm8750TlmmSpmi.cpp.o",
+        "sha256": "cd5ecddabf3741599e2d74990bf0cdecfddb84741b118dbb059a0eafad86ac21"
+      }
+    ]
+  },
+  "host_tests": {
+    "compiler": "clang++-14",
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "total": 32,
+    "passed": 32,
+    "pass_percent": 100,
+    "cases": [
+      "dram_geometry",
+      "dram_reservation_collisions",
+      "clock_enable_disable_refcount",
+      "clock_hardware_control_shared_votes",
+      "clock_timeout_rollback",
+      "cmd_db_lookup",
+      "cmd_db_malformed_entries",
+      "rpmh_vrm_and_bcm_tcs",
+      "rpmh_ufs_s7i_floor",
+      "rpmh_timeout_recovery",
+      "rpmh_masked_completion_and_register_restore",
+      "smem_soc_and_board_info",
+      "smem_cached_items_and_bounds",
+      "glink_smem_adsp_and_mss_binding",
+      "glink_rpm_message_ram_toc",
+      "glink_handshake_wraparound_close",
+      "glink_fifo_backpressure",
+      "glink_fragment_reassembly_overflow",
+      "glink_malformed_frame_and_indices",
+      "glink_feature_fallback_and_ring_aliasing",
+      "tlmm_mux_pull_drive_direction",
+      "tlmm_irq_and_register_bounds",
+      "spmi_v7_apid_read_write_bounds",
+      "spmi_timeout_recovery_and_denial",
+      "pmk8550_rtc_epoch_and_rollover",
+      "pmk8550_rtc_invalid_clock",
+      "smmu_context_stream_isolation",
+      "smmu_4k_mapping_unmapping",
+      "smmu_table_exhaustion_reuse",
+      "smmu_tlb_timeout_and_recovery",
+      "smmu_table_pool_alias_rejection",
+      "smmu_unsafe_hardware_rejection"
+    ],
+    "capture_range_comparison": "PASS"
+  }
+}

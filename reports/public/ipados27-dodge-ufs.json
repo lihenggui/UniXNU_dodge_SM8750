@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "device": "OnePlus 13 (dodge)",
+  "soc": "SM8750",
+  "storage": "UFS 4.0",
+  "target": "arm64e-apple-ios27.0",
+  "xnu": "xnu-12377.121.6",
+  "archive": "build/ipados27-dodge-ufs/libDodgeUfs.a",
+  "archive_sha256": "66c67a466b39aaa31f3123cc6131e54ab19aa5cea8d227cf3172c2e4f973ec94",
+  "objects": {
+    "DodgeUfsController.o": {
+      "format": "Mach-O 64-bit",
+      "arch": "arm64e",
+      "capabilities": "PAC00",
+      "cpu_subtype": "0x80000002",
+      "minimum_os": "27.0",
+      "sha256": "55d8087f9fcc234823ddca1f74d7c52d6b1de20ad057a0d7050d9ed11a7fb2da"
+    },
+    "DodgeUfsScsiRpmb.o": {
+      "format": "Mach-O 64-bit",
+      "arch": "arm64e",
+      "capabilities": "PAC00",
+      "cpu_subtype": "0x80000002",
+      "minimum_os": "27.0",
+      "sha256": "d2ca6cd7b9ef15be951b53da8dc8cdc77bede2c5c4ee7fbb732c9e36c49ad634"
+    },
+    "DodgeUfsWindows.o": {
+      "format": "Mach-O 64-bit",
+      "arch": "arm64e",
+      "capabilities": "PAC00",
+      "cpu_subtype": "0x80000002",
+      "minimum_os": "27.0",
+      "sha256": "4f4fce59d2fb534144570bf9c1539d842a9fe775b8fd4fff3c3cb2dcc20ca278"
+    }
+  },
+  "source_sha256": {
+    "drivers/DodgeUfs/DodgeUfsController.cpp": "bde99488960453369d1e9b4583caff26b24e9d8b825c9e5c7965fd9b410c5124",
+    "drivers/DodgeUfs/DodgeUfsController.h": "4f2051e17b7400ded40d968002c6cbb494a673d8636c5d5fb5fbd5a9a21fbc0b",
+    "drivers/DodgeUfs/DodgeUfsRegs.h": "0a37144dedaaee926c05694963ed2914a28e0eabc1f7e20b78798cd054589810",
+    "drivers/DodgeUfs/DodgeUfsScsiRpmb.cpp": "f9a99de43840bbeee4c868339b8e18499024c0ee00c41547185cf8f626baa27c",
+    "drivers/DodgeUfs/DodgeUfsScsiRpmb.h": "b85c6273e3ce0cb8866878c8b72f1aece5a485aec8976e06cc6b3f049d05837a",
+    "drivers/DodgeUfs/DodgeUfsWindows.cpp": "86a911d5cff2895a9ef60ee7ecc77a453f2efe45a0812b2edee6942780423a41",
+    "drivers/DodgeUfs/DodgeUfsWindows.h": "b29113b4fec75414d6bb625ed80b77b8324bc3825340ac97d8c065b925ed14cb",
+    "drivers/DodgeUfs/DodgeUfsWire.h": "ce636d7f211dc1d5697643431e4db65d5c9586f477764faa566e894307fea0bc",
+    "scripts/build_dodge_ufs.py": "7b99f02cbd450c97966b2d5a2d285ff3329ae64ae7801a1294d13220e98e93f1",
+    "tests/DodgeUfs/Model.h": "9743cdaa81287ce80b626b93edd5c4fdf88d3f7ef5a1a61d2b9b1cdedb9a98f3",
+    "tests/DodgeUfsTest.cpp": "d2615f32c3e58d9473d310c67043e26ad992ccdcbadffeeb312128fe0f6143dd"
+  },
+  "host_test_compiler": "clang++-14",
+  "host_sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "host_tests": {
+    "passed": 9,
+    "total": 9,
+    "suites": [
+      "PRDT 4 KiB scatter/gather and bounds",
+      "legacy doorbell, tag reuse, discovery and UIC",
+      "MCQ multi-queue wraparound and interrupt completion",
+      "SCSI multi-segment I/O, cache flush and FUA durability",
+      "timeouts, transport reset, aborts and DMA quarantine",
+      "startup errors and capability handling",
+      "RPMB W-LUN authenticated frames, counters and error handling",
+      "mirrored GPT, VerifiedRoot and persistent overlay bounds",
+      "six captured GPT tables"
+    ]
+  },
+  "gpt_capture_tables_passed": 6,
+  "hardware_tested": false,
+  "scope": "Static kernel archive, synthetic hardware model, and offline captured GPT tables. Native integration supplies SM8750 platform callbacks and XNU VerifiedRoot."
+}

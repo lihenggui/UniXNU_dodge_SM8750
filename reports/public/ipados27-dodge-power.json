@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "target": "arm64e-apple-ios27.0",
+  "xnu": "xnu-12377.121.6",
+  "architecture": "arm64e (PAC00)",
+  "archive": "build/ipados27-dodge-power/libDodgePower.a",
+  "archive_sha256": "8f4d9c2ea1d1fb70323a85e9be33089258f31413a3c314e0ab40afb042c2ea11",
+  "objects": [
+    "DodgeBatteryCharger.o",
+    "DodgePlatformSleep.o",
+    "DodgePmgrSecurity.o",
+    "DodgeThermalCpufreq.o"
+  ],
+  "thermal_zones": 77,
+  "cpu_frequency_source": "SCMI firmware OPP discovery",
+  "inventory_sha256": {
+    "dodge-power.json": "da8b8f94a19b949aa53bcf5ac3ff7dec1f14f1385aa472a63b55a0d9c3dbe4b0",
+    "dodge-platform-memory.json": "26e447a0a90dad717ea77958d256a3e6d42da549e2a2c78645b03a2fd1ce2af8"
+  },
+  "host_tests": {
+    "passed": 190,
+    "total": 190,
+    "suites": 6,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ]
+  },
+  "hardware_tested": false,
+  "runtime_bound": false,
+  "scope": "Kernel archive and host transport models"
+}
