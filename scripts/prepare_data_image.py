@@ -64,7 +64,8 @@ def profile_and_inputs():
     return lock, profile, contents, archive, data_path
 
 
-def build_tools(lock, sources):
+def build_tools(lock, sources, *, output=None):
+    output = output or OUT
     specification = lock['apfs_go_toolchain']
     archive = ROOT / specification['path']
     archive.parent.mkdir(parents=True, exist_ok=True)
@@ -83,32 +84,32 @@ def build_tools(lock, sources):
         with tarfile.open(archive) as package:
             package.extractall(archive.parent, filter='data')
     require(subprocess.check_output([go, 'version'], text=True).strip() == 'go version go1.27.2 linux/amd64', 'Wrong host Go version')
-    work = OUT / 'writer-build'
+    work = output / 'writer-build'
     work.mkdir(exist_ok=True)
     for source, name in (('tools/ApfsDataBuild.go', 'main.go'), ('tools/apfs-data.go.mod', 'go.mod'), ('tools/apfs-data.go.sum', 'go.sum')):
         shutil.copy2(ROOT / source, work / name)
     env = dict(os.environ, GOTOOLCHAIN='local', GOWORK='off', GOFLAGS='', GOMAXPROCS='4',
-               GOCACHE=str(OUT / 'go-cache'), GOMODCACHE=str(OUT / 'go-modules'))
-    with (OUT / 'writer-build.log').open('w') as log:
+               GOCACHE=str(output / 'go-cache'), GOMODCACHE=str(output / 'go-modules'))
+    with (output / 'writer-build.log').open('w') as log:
         subprocess.run([go, 'build', '-p', '4', '-trimpath', '-buildvcs=false', '-mod=readonly',
-                        '-o', OUT / 'apfs-data-build', '.'], cwd=work, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
+                        '-o', output / 'apfs-data-build', '.'], cwd=work, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
     require((work / 'go.mod').read_bytes() == (ROOT / 'tools/apfs-data.go.mod').read_bytes() and
             (work / 'go.sum').read_bytes() == (ROOT / 'tools/apfs-data.go.sum').read_bytes(), 'Go build changed locked module inputs')
-    checker = OUT / 'apfsprogs-build'
+    checker = output / 'apfsprogs-build'
     if not checker.exists():
         shutil.copytree(sources['apfs_checker_reference'], checker, ignore=shutil.ignore_patterns('.git'))
     for source in sources['apfs_checker_reference'].rglob('*'):
         if source.is_file() and '.git' not in source.relative_to(sources['apfs_checker_reference']).parts:
             require((checker / source.relative_to(sources['apfs_checker_reference'])).read_bytes() == source.read_bytes(),
                     'APFS checker work-copy source changed')
-    with (OUT / 'checker-build.log').open('w') as log:
+    with (output / 'checker-build.log').open('w') as log:
         subprocess.run(['make', '-j4', 'GIT_COMMIT=1bd1c1c', '-C', checker / 'apfsck'], stdout=log,
                        stderr=subprocess.STDOUT, check=True)
     overlay = lock['apfs_checker_apple_signature_overlay']
     patch = ROOT / overlay['path']
     require(sha(patch) == overlay['sha256'] and sha(sources['apfs_checker_reference'] / 'apfsck/xattr.c') == overlay['base_source_sha256'],
             'APFS checker signature overlay changed')
-    compatible = OUT / 'apfsprogs-apple-signature'
+    compatible = output / 'apfsprogs-apple-signature'
     if not compatible.exists():
         shutil.copytree(sources['apfs_checker_reference'], compatible, ignore=shutil.ignore_patterns('.git'))
     changed = compatible / 'apfsck/xattr.c'
@@ -119,7 +120,7 @@ def build_tools(lock, sources):
         if source.is_file() and '.git' not in source.relative_to(sources['apfs_checker_reference']).parts:
             destination = compatible / source.relative_to(sources['apfs_checker_reference'])
             require(destination == changed or destination.read_bytes() == source.read_bytes(), 'Unrecorded APFS compatibility checker edit')
-    with (OUT / 'strict-checker-build.log').open('w') as log:
+    with (output / 'strict-checker-build.log').open('w') as log:
         subprocess.run(['make', '-j4', 'GIT_COMMIT=1bd1c1c', '-C', compatible / 'apfsck'], stdout=log,
                        stderr=subprocess.STDOUT, check=True)
     reader = sources['apfs_readonly_reference']
@@ -128,8 +129,8 @@ def build_tools(lock, sources):
     compiler = Path('/usr/bin/g++').resolve()
     subprocess.run([compiler, '-std=c++17', '-O2', '-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter',
                     '-I' + str(reader), ROOT / 'tools/ApfsDataVerify.cpp', *libraries, '-lz', bzip,
-                    '-o', OUT / 'apfs-data-verify'], check=True)
-    return {'writer': OUT / 'apfs-data-build', 'reader': OUT / 'apfs-data-verify',
+                    '-o', output / 'apfs-data-verify'], check=True)
+    return {'writer': output / 'apfs-data-build', 'reader': output / 'apfs-data-verify',
             'checker': checker / 'apfsck/apfsck', 'strict_checker': compatible / 'apfsck/apfsck'}, [archive, go, compiler, *libraries, bzip]
 
 

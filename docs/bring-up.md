@@ -90,12 +90,28 @@ record also lists the extracted container SHA-256 values.
 
 ### Build and validate the production payload
 
+Build the pinned Linux IIG generator with the device overlay under
+`patches/iig-port/`. The overlay emits a typed RPC handler on arm64e when
+Clang lacks Apple's member-function-pointer builtin. Clang then signs the
+handler with the discriminator its caller uses. Use Clang and libclang 14
+for the host generator.
+
 ```sh
-./unixnu kernel
+mkdir -p build/ipados27-iig
+iig_resource=$(clang-14 -print-resource-dir)
+clang++-14 $(llvm-config-14 --cxxflags --ldflags) -std=c++17 \
+  "-DUNIXNU_CLANG_RESOURCE_DIR=\"$iig_resource\"" sources/iig-port/iig.cpp \
+  -Wl,-rpath,"$(llvm-config-14 --libdir)" -lclang -ldl -o build/ipados27-iig/iig
+MAKEFLAGS="${MAKEFLAGS:+$MAKEFLAGS }IIG=$PWD/build/ipados27-iig/iig" ./unixnu kernel -j 4
 .venv-uefi/bin/python scripts/validate_ipados27_kernel.py
 .venv-uefi/bin/python scripts/build_ipados27_payload.py
 .venv-uefi/bin/python sources/UniXNU/scripts/porting-record.py check --device .
 ```
+
+When upgrading an existing build made with the older generator, move the
+generated `*.iig.cpp` files and their corresponding `*.h` files from the
+`build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837` directory of the resolved
+build tree to a scratch directory before running the kernel command.
 
 The kernel command builds the configured archives, the symbol-bearing RELEASE
 LTO comparison executable and the native DEVELOPMENT_ARM64_BCM2837 executable.
@@ -122,6 +138,40 @@ cold reset to the stock boot chain. The Android v4 readback checks the whole
 shim and firmware, Dodge DTB, decoded FAT and the 100,663,296-byte boot slot
 limit. A successful run keeps the production FAT and `boot.img` together under
 `build/ipados27-payload/<boot-image-sha256>/`.
+
+### iPadOS 27 QEMU entry
+
+Apply `patches/qemu/0001-translate-braa-before-updating-pc.patch` to a clean
+QEMU 9.2.2 source tree and build its AArch64 system emulator with four jobs.
+The patch computes BTI branch state before replacing the PC during BRAA
+translation. Configure with `--target-list=aarch64-softmmu` and build with
+`ninja -j 4` from the configured object directory. The fixture uses the binary at
+`build/ipados27-qemu-toolchain/obj/qemu-system-aarch64` by default and
+uses ROMs at `.toolchains/qemu-9/share/qemu`. Use `--qemu` to select another
+patched 9.2.2 binary.
+
+```sh
+.venv-uefi/bin/python scripts/build_uefi.py --with-unixnu-menu
+.venv-uefi/bin/python scripts/validate_uefi_artifacts.py \
+  --output build/ipados27-uefi --report reports/ipados27-uefi-build.json
+.venv-uefi/bin/python scripts/build_ipados27_payload.py
+.venv-uefi/bin/python scripts/check_qemu_ipados27_entry.py
+.venv-uefi/bin/python scripts/check_qemu_ipados27_storage_userspace.py --prepare-only
+```
+
+The entry run uses the verified Fileset and firmware modules with a
+QEMU-specific ADT. It observes XNU through `bsd_init` and reads the live MAC
+policy list. DarwinBoot's fixture policy refreshes entropy through EFI RNG
+and refuses a missing entropy reservation, boot manifest hash, or nonce
+hash before ExitBootServices. The collection layout places the native
+`__TEXT` inside the outer `__PRELINK_TEXT` range. XNU leaves the overlapping
+text unhinted when it builds the initial page tables so lockdown can set
+their final protections without changing an active PTE's contiguous bit.
+
+The storage checker verifies the signed OS and SystemOS images and the
+APFS seed on the host. A run without `--prepare-only` also compiles the
+verified transport and crypto provider. Guest storage, EL0, and crash
+recovery require the 24A446 storage kernel.
 
 ### 24A446 import identities
 

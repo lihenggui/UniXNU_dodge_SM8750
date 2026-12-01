@@ -18,6 +18,7 @@ MARKER = DOMAIN.encode() + b'\0'
 AMFI = 'com.apple.driver.AppleMobileFileIntegrity'
 SANDBOX = 'com.apple.security.sandbox'
 POLICY_KEYS = ('owner-image4-policy', 'mix-n-match-prevention-status', 'boot-manifest-hash')
+IPHONE_IDENTITY = ('iPhone10,3', '20H392', 0x8015)
 
 
 def compile_policy_layout():
@@ -198,14 +199,16 @@ def manifest_hash(manifest):
     return hashlib.sha384(json.dumps(manifest, sort_keys=True, separators=(',', ':')).encode()).digest()
 
 
-def check_policy(adt, manifest, components):
+def check_policy(adt, manifest, components, *, identity=IPHONE_IDENTITY):
+    product, build, chip_id = identity
     nodes = parse_adt(adt)
     chosen = nodes['/chosen']
-    require(nodes['/']['model'] == b'iPhone10,3\0' and chosen['chip-id'] == struct.pack('<I', 0x8015), 'Wrong owner boot identity')
+    require(nodes['/']['model'] == product.encode() + b'\0' and
+            chosen['chip-id'] == struct.pack('<I', chip_id), 'Wrong owner boot identity')
     require(set(manifest) == {'schema_version', 'domain', 'scope', 'product', 'build', 'mix_n_match_prevention',
                              'nonce_hash', 'device_tree_sha384', 'components'} and
             manifest['schema_version'] == 1 and manifest['domain'] == DOMAIN and manifest['scope'] == 'owner-development' and
-            (manifest['product'], manifest['build']) == ('iPhone10,3', '20H392') and manifest['mix_n_match_prevention'] is True,
+            (manifest['product'], manifest['build']) == (product, build) and manifest['mix_n_match_prevention'] is True,
             'Wrong owner development policy')
     nonce = bytes.fromhex(manifest['nonce_hash'])
     require(len(nonce) == 48 and any(nonce) and chosen.get('owner-image4-policy') == MARKER and
@@ -218,14 +221,16 @@ def check_policy(adt, manifest, components):
     return True
 
 
-def prepare_policy(adt, components, nonce=None):
+def prepare_policy(adt, components, nonce=None, *, identity=IPHONE_IDENTITY):
+    product, build, chip_id = identity
     nodes = strip_policy(parse_adt(adt))
-    require(nodes['/']['model'] == b'iPhone10,3\0' and nodes['/chosen']['chip-id'] == struct.pack('<I', 0x8015),
-            'Owner boot policy needs the pinned iPhone identity')
+    require(nodes['/']['model'] == product.encode() + b'\0' and
+            nodes['/chosen']['chip-id'] == struct.pack('<I', chip_id),
+            'Owner boot policy needs the selected product identity')
     nonce = os.urandom(48) if nonce is None else nonce
     require(isinstance(nonce, bytes) and len(nonce) == 48 and any(nonce), 'Invalid private owner boot-set nonce')
     nonce_hash = hashlib.sha384(b'UniXNU.Dodge.OwnerNonce.v1\0' + nonce).digest()
-    manifest = {'schema_version': 1, 'domain': DOMAIN, 'scope': 'owner-development', 'product': 'iPhone10,3', 'build': '20H392',
+    manifest = {'schema_version': 1, 'domain': DOMAIN, 'scope': 'owner-development', 'product': product, 'build': build,
         'mix_n_match_prevention': True, 'nonce_hash': nonce_hash.hex(),
         'device_tree_sha384': hashlib.sha384(canonical_tree(nodes)).hexdigest(), 'components': component_records(components)}
     chosen = nodes['/chosen']
@@ -234,5 +239,5 @@ def prepare_policy(adt, components, nonce=None):
     chosen['boot-manifest-hash'] = manifest_hash(manifest)
     nodes.setdefault('/chosen/manifest-properties', {'name': b'manifest-properties\0'})['BNCH'] = nonce_hash
     result = encode_tree(nodes)
-    check_policy(result, manifest, components)
+    check_policy(result, manifest, components, identity=identity)
     return result, manifest

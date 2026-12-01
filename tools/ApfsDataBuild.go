@@ -112,7 +112,9 @@ func build(args []string) error {
 	if err = json.Unmarshal(raw, &m); err != nil {
 		return err
 	}
-	if err = need(m.Schema == 1 && m.Product == "iPhone10,3" && m.Build == "20H392" && m.Size >= 512<<20 && m.Size <= 16<<30 && m.Size%4096 == 0 && len(m.Entries) > 0 && len(m.Entries) <= 100000, "invalid iPhone Data manifest"); err != nil {
+	supported := (m.Product == "iPhone10,3" && m.Build == "20H392") ||
+		(m.Product == "iPad17,3" && m.Build == "24A446")
+	if err = need(m.Schema == 1 && supported && m.Size >= 512<<20 && m.Size <= 16<<30 && m.Size%4096 == 0 && len(m.Entries) > 0 && len(m.Entries) <= 100000, "invalid Data manifest"); err != nil {
 		return err
 	}
 	container, err := uuid(m.Container)
@@ -135,7 +137,7 @@ func build(args []string) error {
 		}
 		for _, c := range []byte(e.Path) {
 			if c < 32 || c > 126 {
-				return fmt.Errorf("this pinned iPhone tree requires ASCII path names")
+				return fmt.Errorf("this Data writer requires ASCII path names")
 			}
 		}
 		if nodes[e.Path] != nil || e.Inode == 0 || e.Protection != 0 || e.Flags & ^uint32(32) != 0 {

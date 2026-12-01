@@ -1,0 +1,197 @@
+{
+  "result": "PASS",
+  "os_profile": "ipados-27.0.1-24A446",
+  "product": "iPad17,3",
+  "evidence": "qemu-tcg",
+  "hardware_tested": false,
+  "machine": "virt,virtualization=off,secure=off,gic-version=3",
+  "cpu": "max,pauth-impdef=on",
+  "ram_bytes": 2147483648,
+  "boot_args": "-v serial=3 debug=0x14e cpus=1 timeouts_are_fatal=0 dodge-qemu-boot-policy=1",
+  "cases": {
+    "entry": {
+      "result": "PASS",
+      "checkpoints": [
+        {
+          "symbol": "_arm_init",
+          "pc": "0xfffffff00b5d63a8",
+          "exception_level": 1,
+          "pstate": "0x600003c4",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a251a",
+            "TTBR0_EL1": "0x40dfb000",
+            "TTBR1_EL1": "0x40dfc000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "_kernel_bootstrap",
+          "pc": "0xfffffff00ad27644",
+          "exception_level": 1,
+          "pstate": "0x604003c4",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a251a",
+            "TTBR0_EL1": "0x45ad8000",
+            "TTBR1_EL1": "0x45ad9000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "_InitIOKit",
+          "pc": "0xfffffff00b44c930",
+          "exception_level": 1,
+          "pstate": "0x804003c4",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a251a",
+            "TTBR0_EL1": "0x45ad8000",
+            "TTBR1_EL1": "0x45ad9000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "_bsd_init",
+          "pc": "0xfffffff00b1fc27c",
+          "exception_level": 1,
+          "pstate": "0x60400204",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a251a",
+            "TTBR0_EL1": "0x45ad8000",
+            "TTBR1_EL1": "0x45ad9000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        }
+      ],
+      "mac_policy_counts": {
+        "AppleImage4": 1,
+        "AMFI": 1,
+        "Sandbox": 1,
+        "vnguard": 1
+      },
+      "qemu_returncode": 0,
+      "darwinboot_loaded": true,
+      "firmware_entropy_refreshed": true,
+      "exit_boot_services_requested": true
+    },
+    "missing-entropy": {
+      "result": "REJECTED",
+      "checkpoints": [],
+      "firmware_refusal": "DARWINBOOT: entropy refresh refused: Compromised Data",
+      "qemu_returncode": 0,
+      "darwinboot_loaded": true,
+      "firmware_entropy_refreshed": false,
+      "exit_boot_services_requested": false
+    },
+    "missing-manifest": {
+      "result": "REJECTED",
+      "checkpoints": [],
+      "firmware_refusal": "DARWINBOOT: missing boot manifest hash",
+      "qemu_returncode": 0,
+      "darwinboot_loaded": true,
+      "firmware_entropy_refreshed": false,
+      "exit_boot_services_requested": false
+    },
+    "missing-nonce": {
+      "result": "REJECTED",
+      "checkpoints": [],
+      "firmware_refusal": "DARWINBOOT: missing boot nonce hash",
+      "qemu_returncode": 0,
+      "darwinboot_loaded": true,
+      "firmware_entropy_refreshed": false,
+      "exit_boot_services_requested": false
+    }
+  },
+  "qemu_version": "QEMU emulator version 9.2.2",
+  "qemu_binary": {
+    "bytes": 107507488,
+    "sha256": "8f2bf4a1a4c8f53988244ad1264bcd33afc31e92ab1c578d10ddd300c6a2ccf7"
+  },
+  "aavmf_code": {
+    "bytes": 67108864,
+    "sha256": "a5883fa6c93a3ca3e11d908ca906620ce9e4673d17ef9db35638aa7ea82c4cdf"
+  },
+  "kernel": {
+    "bytes": 95125504,
+    "sha256": "7c1fc672af1b2496cb6c20240afc0a89d815112519bd13965ae830ec7e1c4a52"
+  },
+  "prelink_regressions": 0,
+  "darwinboot_revision": "98f528dd3c367c22de8635254494b52a0d67e343",
+  "trust_cache_inputs": {
+    "StaticTrustCache": {
+      "entries": 3547,
+      "img4_sha256": "dc3642e0b44bcb3912126b19770cffcf07b9fb40f7196df32d54bb54acc0550a"
+    },
+    "Cryptex1,SystemTrustCache": {
+      "entries": 130,
+      "img4_sha256": "34d6186ffd6278b66ac06c9b86961ba3dd195bd120ce2b8278c0f89d48eda7db"
+    },
+    "Cryptex1,AppTrustCache": {
+      "entries": 34,
+      "img4_sha256": "821af680e62806b57e777f65a97c88a696eb0ce6f87d9aebf91570380de527d7"
+    }
+  },
+  "mac_policy_layout": {
+    "list_bytes": 32,
+    "numloaded": 0,
+    "max": 4,
+    "maxindex": 8,
+    "entries": 24,
+    "element_bytes": 8,
+    "conf_bytes": 80,
+    "mpc_name": 0,
+    "mpc_ops": 32,
+    "mpc_runtime_flags": 56,
+    "registered_flag": 1
+  }
+}

@@ -1,0 +1,50 @@
+diff --git a/NativeVirtioBlock.cpp b/NativeVirtioBlock.cpp
+--- a/NativeVirtioBlock.cpp
++++ b/NativeVirtioBlock.cpp
+@@ -20,7 +20,7 @@
+ #include <libkern/c++/OSString.h>
+ #include <sys/types.h>
+ #include <sys/param.h>
+-#include <vm/vm_kern.h>
++#include <vm/vm_kern_xnu.h>
+ #include <vm/vm_map.h>
+ extern "C" {
+ extern const struct vr_crypto vr_xnu_crypto;
+@@ -33,8 +33,10 @@ extern "C" {
+ volatile uint32_t native_virtio_ready = 0;
+ #if defined(NATIVE_VERIFIED_BLOCK) && NATIVE_VERIFIED_BLOCK
+ int native_verified_block_root_authorized(dev_t device);
++#if !defined(NATIVE_VERIFIED_BLOCK_VIRTIO_ONLY) || !NATIVE_VERIFIED_BLOCK_VIRTIO_ONLY
+ // Provided by NativeUfs when linked: -1 not a UFS window, else 1/0 for the signed volume UUID.
+ int native_ufs_block_authenticates(IOService *, const char *, uint8_t *) __attribute__((weak));
++#endif
+ int native_verified_block_volume_device(const char *, dev_t *, char *, size_t);
+ volatile uint32_t native_verified_block_root_device = 0;
+ volatile uint32_t native_verified_block_root_media_matches = 0;
+@@ -284,6 +286,7 @@ static int verifiedVolumeQuery(dev_t dev
+       ++depth;
+       NativeVirtioBlock *block = OSDynamicCast(NativeVirtioBlock, provider);
+       if (!block) {
++#if !defined(NATIVE_VERIFIED_BLOCK_VIRTIO_ONLY) || !NATIVE_VERIFIED_BLOCK_VIRTIO_ONLY
+         if (native_ufs_block_authenticates) {
+           int ufs = native_ufs_block_authenticates(provider, uuid->getCStringNoCopy(), manifestDigest);
+           if (ufs >= 0) {
+@@ -293,6 +296,7 @@ static int verifiedVolumeQuery(dev_t dev
+             break;
+           }
+         }
++#endif
+         continue;
+       }
+       authenticated = block->authenticatesVolume(uuid->getCStringNoCopy(), manifestDigest);
+@@ -403,8 +407,8 @@ bool NativeVirtioBlock::configureVerific
+   memcpy(reinterpret_cast<void *>(verifiedStorage), manifest, manifestBytes);
+   auto *key = reinterpret_cast<uint8_t *>(verifiedStorage + tableBytes);
+   memcpy(key, verified_root_key, VR_KEY_BYTES);
+-  if (vm_map_protect(kernel_map, verifiedStorage, verifiedStorage + verifiedStorageBytes,
+-      VM_PROT_READ, TRUE) != KERN_SUCCESS) return false;
++  if (vm_protect(kernel_map, verifiedStorage, verifiedStorageBytes,
++      TRUE, VM_PROT_READ) != KERN_SUCCESS) return false;
+   if (vr_open(reinterpret_cast<const uint8_t *>(verifiedStorage), manifestBytes,
+       key, 1, &vr_xnu_crypto, &verified) != VR_OK || verified.image_bytes != capacity * 512) return false;
+   verifiedSnapshot = static_cast<unsigned char *>(IOMalloc(transferSize));

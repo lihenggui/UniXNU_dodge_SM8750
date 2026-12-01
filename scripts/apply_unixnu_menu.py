@@ -12,6 +12,31 @@ from prepare_sources import patch_state, patch_series_state
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def prepare_darwinboot_entropy(boot_source, lock, apply):
+    driver = boot_source / 'DarwinBootPkg/Driver'
+    overlay = lock['dodge_boot_entropy_overlay']
+    source = ROOT / overlay['header']
+    header = driver / source.name
+    data = source.read_bytes()
+    if hashlib.sha256(data).hexdigest() != overlay['header_sha256']:
+        raise SystemExit('Entropy header SHA256 mismatch')
+    if header.is_symlink() or (header.exists() and header.read_bytes() != data):
+        raise SystemExit(f'Unexpected DarwinBoot header: {header}')
+    if apply and not header.exists():
+        with header.open('xb') as stream:
+            stream.write(data)
+    allowed = {header.relative_to(boot_source).as_posix()}
+    for name, digest in lock['darwinboot']['fixture_entropy_files'].items():
+        path = driver / name
+        if hashlib.sha256(path.read_bytes()).hexdigest() == digest:
+            allowed.add(path.relative_to(boot_source).as_posix())
+    changed = subprocess.check_output(
+        ['git', '-C', str(boot_source), 'status', '--porcelain', '--untracked-files=all', '--', 'DarwinBootPkg'],
+        text=True)
+    if any(line[3:] not in allowed for line in changed.splitlines()):
+        raise SystemExit(f'Unexpected local changes in {driver.parent}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, default=ROOT / 'uefi/Mu-Silicium')
@@ -28,17 +53,17 @@ def main():
             raise SystemExit(f'Unexpected source revision in {directory}: {actual}')
     for specification in lock['darwinboot']['patches']:
         print('DARWINBOOT_PATCH', patch_state(boot_source, specification, args.apply))
+    prepare_darwinboot_entropy(boot_source, lock, args.apply)
     patch = ROOT / lock['menu_patch']['path']
     if hashlib.sha256(patch.read_bytes()).hexdigest() != lock['menu_patch']['sha256']:
         raise SystemExit('Menu patch SHA256 mismatch')
     package = core / 'package/UniXNUPkg'
     if not (package / 'Application/UniXNU/UniXNU.inf').is_file():
         raise SystemExit('The pinned UniXNU package is missing')
-    for checkout, subpath in ((core, 'package/UniXNUPkg'), (boot_source, 'DarwinBootPkg')):
-        changed = subprocess.check_output(
-            ['git', '-C', str(checkout), 'status', '--porcelain', '--', subpath], text=True)
-        if changed:
-            raise SystemExit(f'Firmware package has local changes: {checkout / subpath}')
+    changed = subprocess.check_output(
+        ['git', '-C', str(core), 'status', '--porcelain', '--', 'package/UniXNUPkg'], text=True)
+    if changed:
+        raise SystemExit(f'Firmware package has local changes: {package}')
     packages = {'UniXNUPkg': package,
                 'DarwinBootPkg': core / 'drivers/DarwinBoot/DarwinBootPkg'}
     for name, target in packages.items():

@@ -1,0 +1,24 @@
+diff --git a/osfmk/arm64/arm_vm_init.c b/osfmk/arm64/arm_vm_init.c
+index 756af52..a3afdef 100644
+--- a/osfmk/arm64/arm_vm_init.c
++++ b/osfmk/arm64/arm_vm_init.c
+@@ -1434,7 +1434,18 @@ noAuxKC:
+ 	 *
+ 	 * TEXT segment contains mach headers and other non-executable data. This will become RONX later.
+ 	 */
+-	arm_vm_page_granular_RNX(segTEXTB, segSizeTEXT, ARM64_GRANULE_ALLOW_BLOCK | ARM64_GRANULE_ALLOW_HINT);
++	/*
++	 * A coalesced boot collection can place the kernel's __TEXT in a hole
++	 * inside __PRELINK_TEXT. Both ranges are tightened at the prelink range
++	 * granularity during lockdown. Leave overlapping leaf entries unhinted
++	 * so lockdown can set their final protections on active tables.
++	 */
++	unsigned text_granule = ARM64_GRANULE_ALLOW_BLOCK;
++	if (!segSizePRELINKTEXT || segPRELINKTEXTB >= segTEXTB + segSizeTEXT ||
++	    segTEXTB >= segPRELINKTEXTB + segSizePRELINKTEXT) {
++		text_granule |= ARM64_GRANULE_ALLOW_HINT;
++	}
++	arm_vm_page_granular_RNX(segTEXTB, segSizeTEXT, text_granule);
+ 
+ 	/* Can DATACONST start out and stay RNX?
+ 	 * NO, stuff in this segment gets modified during startup (viz. mac_policy_init()/mac_policy_list)

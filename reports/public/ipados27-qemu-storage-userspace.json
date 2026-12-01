@@ -1,0 +1,77 @@
+{
+  "result": "INCOMPLETE",
+  "os_profile": "ipados-27.0.1-24A446",
+  "product": "iPad17,3",
+  "hardware_tested": false,
+  "host_inputs": {
+    "owner_root": {
+      "OS": {
+        "image_bytes": 9613344768,
+        "image_sha256": "8a12cdad43f8f0d33dadcf01a800a560222baf40c05f71374c460ba57ba3a739",
+        "volume_uuid": "2F8E6EED-68D5-4261-B8A3-12571BAA2DD4",
+        "blocks_verified": 2347008,
+        "generation": 1,
+        "real_c_signature_and_block_verification": true,
+        "host_wrong_uuid_refused": true,
+        "host_tampered_block_refused": true
+      },
+      "SystemOS": {
+        "image_bytes": 6016729088,
+        "image_sha256": "d5b4873d35c85f96eaafaa31c59602b485afe33b5067eff1af67ba31204cdb4a",
+        "volume_uuid": "F914C62A-AD00-47C6-8281-5746291C339A",
+        "blocks_verified": 1468928,
+        "generation": 1,
+        "real_c_signature_and_block_verification": true,
+        "host_wrong_uuid_refused": true,
+        "host_tampered_block_refused": true
+      }
+    },
+    "data_seed": {
+      "artifact": {
+        "bytes": 536870912,
+        "sha256": "1231f4c83ac6145d6b9cdde9c81d5c576f45c527e1a00e4dd1d7d45a998bf438"
+      },
+      "volume_uuid": "187A1D3E-E81A-558D-BCA9-37B65B07745E",
+      "filesystem": "APFS",
+      "entries": 18,
+      "independent_apfs_readback": true,
+      "apfsck_clean": true,
+      "fixture": "unprotected development Data seed"
+    },
+    "foreign_overlay_readback": {
+      "result": "REJECTED",
+      "unchanged_sha256": "8c295dceeaf941c468a4fc99360b92ac5786cd700d6f9f608d7073f64741e86d"
+    },
+    "result": "PASS"
+  },
+  "qemu_storage_userspace_result": "NOT_RUN",
+  "host_transport_build": {
+    "result": "PASS",
+    "target": "arm64e-apple-ios27.0",
+    "compiled_objects": [
+      "NativeVirtioBlock.o",
+      "verified_root.o",
+      "xnu_crypto.o"
+    ],
+    "original_iostoragefamily_imports": [
+      "__ZN20IOBlockStorageDevice10gMetaClassE",
+      "__ZN20IOBlockStorageDevice11requestIdleEv",
+      "__ZN20IOBlockStorageDevice13doSetPriorityEP26IOBlockStorageDeviceExtentjh",
+      "__ZN20IOBlockStorageDevice13setPropertiesEP8OSObject",
+      "__ZN20IOBlockStorageDevice20doGetProvisionStatusEyyPjP35IOBlockStorageProvisionDeviceExtenty",
+      "__ZN20IOBlockStorageDevice4initEP12OSDictionary",
+      "__ZN20IOBlockStorageDevice7doUnmapEP26IOBlockStorageDeviceExtentjj",
+      "__ZN20IOBlockStorageDeviceC2EPK11OSMetaClass",
+      "__ZN20IOBlockStorageDeviceD2Ev",
+      "__ZNK20IOBlockStorageDevice11getPropertyEPK8OSSymbol",
+      "__ZTV20IOBlockStorageDevice"
+    ],
+    "original_abi": {
+      "instance_bytes": 144,
+      "vtable_slots": 190,
+      "pac_slots_matched": 190
+    },
+    "linked": false
+  },
+  "blocker": "The checked transport still needs link bindings to 24A446 IOStorageFamily and a persistent Data mount path before the QEMU userspace run."
+}

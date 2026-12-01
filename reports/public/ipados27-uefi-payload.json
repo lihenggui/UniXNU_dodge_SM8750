@@ -12,12 +12,12 @@
       {
         "path": "build/ipados27-uefi/SILICIUM_UEFI.fd",
         "bytes": 3145728,
-        "sha256": "e0e9d1b1e9d9b54638280fc55fdd1bb0b37138db1f2fe51e7ad9fc423e0636a1"
+        "sha256": "6d11896f5813e383dff356f2638e593dd5b9240d71d0d51b72bc528251cfdfb5"
       },
       {
         "path": "build/ipados27-uefi/Mu-dodge.img",
         "bytes": 2813952,
-        "sha256": "9cc04afa424e9001f52ea5b71d43b0426eac5523efa0dcfc5f6d19ac48a51183"
+        "sha256": "0c8da68bd3c2279e2629864fff4977bd23cde580f598709ffaf34e7bfe24801c"
       }
     ],
     "embedded_modules": [
@@ -54,8 +54,8 @@
       {
         "name": "DarwinBoot",
         "file_guid": "1B64AF87-8415-4B57-9B16-680D70913B9F",
-        "bytes": 38400,
-        "sha256": "38b8f57d15cc73cd79d70ceef51765735c6448eb0400bc44e6daa38c10a6d968"
+        "bytes": 40960,
+        "sha256": "f93dfdc1f97158bcfd9100da0a520dde2906409424a4d21ea76dd97786386e20"
       }
     ],
     "efi_images_verified": 54,
@@ -83,29 +83,29 @@
     "memory_patch_sha256": "e1704c5fb2f9ae254d723fd0390f7fbe02e77c97fd8d1dae5ccb9c515bfa380f",
     "container_readback": "PASS: header, sizes, gzip, shim, FD, DTB and ramdisk match"
   },
-  "output": "build/ipados27-payload/051b772bf79ec50ba3b6775634b0e7c43c2f9df8a250ae260532d5422f021776",
+  "output": "build/ipados27-payload/579d1f0ee60970d9184e09702bd676b8eec5d57ef472cd4290bb18b302e510ac",
   "payload": {
     "kernel": {
       "bytes": 95125504,
-      "sha256": "4519c7fd6b2712ec597a38f551ecdd93c5b3db22728b81a4b32edabb152875e0"
+      "sha256": "7c1fc672af1b2496cb6c20240afc0a89d815112519bd13965ae830ec7e1c4a52"
     },
     "fat": {
       "bytes": 167772160,
-      "sha256": "3d12ae69751698390ca2aa8bd1798c59e840c48611fdc42969ee172dfe92729b"
+      "sha256": "1934cfde2626aa871f06cf571cb606b8b61e9893a9c7d635d8aeb10cc44e72df"
     },
     "boot_image": {
       "header_version": 4,
       "signature_placeholder_bytes": 4096,
       "ramdisk_encoding": "uefi-chunks",
-      "ramdisk_bytes": 29637712,
+      "ramdisk_bytes": 29637056,
       "slot_capacity_bytes": 100663296,
       "slot_headroom_bytes": 68214784,
       "bytes": 32448512,
-      "sha256": "051b772bf79ec50ba3b6775634b0e7c43c2f9df8a250ae260532d5422f021776"
+      "sha256": "579d1f0ee60970d9184e09702bd676b8eec5d57ef472cd4290bb18b302e510ac"
     },
     "adt": {
       "bytes": 11304,
-      "sha256": "ee120b9cd6355d2259da7990e24890bd684fa37d3937469a44f1a114841ee370"
+      "sha256": "19b619e4944f84e01e704bcecbc930183c736591125165b27afea3a4d3ddd0b0"
     },
     "product": "iPad17,3",
     "default": "xnu",

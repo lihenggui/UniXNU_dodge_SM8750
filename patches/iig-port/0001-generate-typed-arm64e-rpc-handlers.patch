@@ -1,0 +1,81 @@
+diff --git a/iig.cpp b/iig.cpp
+--- a/iig.cpp
++++ b/iig.cpp
+@@ -3381,6 +3469,24 @@ void write_impl_class_description(std::ostringstream &out, const ParseState &sta
+ 	out << "#endif /* !KERNEL */\n\n";
+ }
+ 
++bool typed_rpc_handlers()
++{
++	const char *arch = std::getenv("UNIXNU_XNU_ARCH");
++	return arch && std::strcmp(arch, "arm64e") == 0;
++}
++
++void write_handler_cast(std::ostringstream &out, const std::string &handler_class,
++    const std::string &handler, const std::string &impl_class, const std::string &impl)
++{
++	out << "SimpleMemberFunctionCast(" << handler_class << "::" << handler << "_Handler, *self, ";
++	if (typed_rpc_handlers()) {
++		out << impl_class << ", " << impl;
++	} else {
++		out << '&' << impl_class << "::" << impl;
++	}
++	out << "_Impl)";
++}
++
+ void write_dispatch_case(std::ostringstream &out, const ClassInfo &klass,
+     const std::map<std::string, const ClassInfo *> &classes,
+     const MethodInfo &method, bool metaclass_case)
+@@ -3399,9 +3505,9 @@ void write_dispatch_case(std::ostringstream &out, const ClassInfo &klass,
+ 	} else {
+ 		out << "        {\n";
+ 		out << "            ret = " << dispatch_class << "::" << method.name
+-		    << "_Invoke(rpc, self, SimpleMemberFunctionCast(" << dispatch_class
+-		    << "::" << method.name << "_Handler, *self, &" << klass.name
+-		    << "::" << method.name << "_Impl));\n";
++		    << "_Invoke(rpc, self, ";
++		write_handler_cast(out, dispatch_class, method.name, klass.name, method.name);
++		out << ");\n";
+ 		out << "            break;\n";
+ 		out << "        }\n";
+ 	}
+@@ -3432,10 +3538,9 @@ void write_typed_action_dispatch_case(std::ostringstream &out,
+ 	out << "        case " << klass.name << "_" << method.name << "_ID:\n";
+ 	out << "        {\n";
+ 	out << "            ret = " << klass.name << "::" << target_method.name
+-	    << "_Invoke(rpc, self, SimpleMemberFunctionCast(" << klass.name
+-	    << "::" << target_method.name << "_Handler, *self, &" << klass.name
+-	    << "::" << method.name << "_Impl), OSTypeID("
+-	    << action_class_name(klass, method) << "));\n";
++	    << "_Invoke(rpc, self, ";
++	write_handler_cast(out, klass.name, target_method.name, klass.name, method.name);
++	out << ", OSTypeID(" << action_class_name(klass, method) << "));\n";
+ 	out << "            break;\n";
+ 	out << "        }\n";
+ 	out << "#endif /* !KERNEL */\n";
+@@ -4767,11 +4872,20 @@ std::string generate_impl(const Options &opt, const ParseState &state)
+ 		out << iig_impl << "\n";
+ 	}
+ 	out << "\n"
+-	    << "#if __has_builtin(__builtin_load_member_function_pointer)\n"
+-	    << "#define SimpleMemberFunctionCast(cfnty, self, func) (cfnty)__builtin_load_member_function_pointer(self, func)\n"
+-	    << "#else\n"
+-	    << "#define SimpleMemberFunctionCast(cfnty, self, func) ({ union { typeof(func) memfun; cfnty cfun; } pair; pair.memfun = func; pair.cfun; })\n"
+-	    << "#endif\n";
++	    << "#if __has_builtin(__builtin_load_member_function_pointer)\n";
++	if (typed_rpc_handlers()) {
++		out << "#define SimpleMemberFunctionCast(cfnty, self, cls, method) (cfnty)__builtin_load_member_function_pointer(self, &cls::method)\n"
++		    << "#elif defined(__arm64e__)\n"
++		    << "// A member pointer and a plain RPC handler use different PAC discriminators.\n"
++		    << "#define SimpleMemberFunctionCast(cfnty, self, cls, method) static_cast<cfnty>([](OSMetaClassBase *target, auto... args) { return static_cast<cls *>(target)->method(args...); })\n"
++		    << "#else\n"
++		    << "#define SimpleMemberFunctionCast(cfnty, self, cls, method) ({ union { decltype(&cls::method) memfun; cfnty cfun; } pair; pair.memfun = &cls::method; pair.cfun; })\n";
++	} else {
++		out << "#define SimpleMemberFunctionCast(cfnty, self, func) (cfnty)__builtin_load_member_function_pointer(self, func)\n"
++		    << "#else\n"
++		    << "#define SimpleMemberFunctionCast(cfnty, self, func) ({ union { typeof(func) memfun; cfnty cfun; } pair; pair.memfun = func; pair.cfun; })\n";
++	}
++	out << "#endif\n";
+ 	if (classes.empty()) {
+ 		out << "\n";
+ 		return out.str();

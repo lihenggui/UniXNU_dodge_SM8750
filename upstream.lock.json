@@ -85,7 +85,16 @@
     "repository": "https://github.com/UniXNU/DarwinBoot.git",
     "revision": "98f528dd3c367c22de8635254494b52a0d67e343",
     "path": "sources/UniXNU/drivers/DarwinBoot",
-    "patches": []
+    "patches": [
+      {
+        "path": "patches/darwinboot/0003-refresh-ipados27-fixture-entropy.patch",
+        "sha256": "ab646831d734935ffb469caa9f2a37789f8e34ea4e834f8df65086d79a7cdaed"
+      }
+    ],
+    "fixture_entropy_files": {
+      "DarwinBoot.c": "159b9c3b0bdd60fecd2c131f33687eb51978f9aec2ab5d8398ea727b3e683a46",
+      "DarwinBoot.inf": "d04657345e4be09fd15ab27fad123a5c20f7ba72805602dc2416aecddcf727f5"
+    }
   },
   "unifdef": {
     "repository": "https://github.com/fanf2/unifdef.git",
@@ -100,7 +109,11 @@
     "patches": [
       {
         "path": "sources/UniXNU/scripts/linux/iig-port-darwin-target.patch",
-        "sha256": "07a649ca2fdef2ae401669668804e78ac192411e63f9e41f0988df02e84e1037"
+        "sha256": "aa63f66fdf5422a0af9158734a231852c03fe0c86c4adc09c9bd2eeded9ebf4f"
+      },
+      {
+        "path": "patches/iig-port/0001-generate-typed-arm64e-rpc-handlers.patch",
+        "sha256": "bf43fd2b54ebe79c14031e2231de4903a8e4920d18492e0617ac5d80fee992f8"
       }
     ]
   },
@@ -147,6 +160,10 @@
       {
         "path": "patches/xnuprelink/0003-bind-ipados27-linux-kernel-imports.patch",
         "sha256": "a3366d137b9887b83a7a230deb4fd707d8b9ad9e2c0feba2bebb8a641e2d59cc"
+      },
+      {
+        "path": "patches/xnuprelink/0004-match-fileset-kernel-context-marker.patch",
+        "sha256": "970385fa510f63b0aab2e1daac32f445bcb8cebeecc44ff4148163352daed780"
       }
     ]
   },

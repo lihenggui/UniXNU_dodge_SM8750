@@ -1,3 +1,5 @@
 # Dodge starts with the upstream arm64e and iPadOS 27 patches only.
 # Add board-specific patches against xnu-12377.121.6 here as they are verified.
 0001-bind-amfi-stack-alignment.patch
+0002-keep-overlapping-collection-text-unhinted.patch
+0003-use-vector-crypto-operands-with-upstream-clang.patch

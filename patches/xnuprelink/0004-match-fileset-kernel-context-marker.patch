@@ -1,0 +1,22 @@
+diff --git a/fileset_segmented.py b/fileset_segmented.py
+--- a/fileset_segmented.py
++++ b/fileset_segmented.py
+@@ -288,6 +288,18 @@
+             raise ValueError('Native load commands exceed available header space')
+         self.data[self.fileoff+32:self.fileoff+32+oldsize] = commands + bytes(oldsize-len(commands))
+         struct.pack_into('<II', self.data, self.fileoff+16, len(rebuilt), len(commands))
++        # Linux ld64 carries the version byte from Clang's arm64e objects.
++        # In a boot KC, mark the native executable as a kernel member when
++        # the donor collection and original kernel agree on all ABI bits
++        # and the only missing bit is the kernel-context marker.
++        kernel_abi = 0x40000000
++        collection_subtype, = struct.unpack_from('<I', self.cache.data, 8)
++        donor_subtype, = struct.unpack_from('<I', self.cache.data, self.old.at + 8)
++        native_subtype, = struct.unpack_from('<I', self.native.data, 8)
++        if (collection_subtype == donor_subtype and
++                collection_subtype & 0xc0ffffff == 0xc0000002 and
++                native_subtype == (collection_subtype & ~kernel_abi)):
++            struct.pack_into('<I', self.data, self.fileoff + 8, collection_subtype)
+         flags, = struct.unpack_from('<I', self.data, self.fileoff+24)
+         struct.pack_into('<I', self.data, self.fileoff+24, flags | MH_DYLIB_IN_CACHE)
+         # corecrypto authenticates the relocated __text bytes in a fileset.

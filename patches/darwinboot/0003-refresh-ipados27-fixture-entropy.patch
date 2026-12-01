@@ -1,0 +1,170 @@
+diff --git a/DarwinBootPkg/Driver/DarwinBoot.c b/DarwinBootPkg/Driver/DarwinBoot.c
+index 7cd7cb4..a625379 100644
+--- a/DarwinBootPkg/Driver/DarwinBoot.c
++++ b/DarwinBootPkg/Driver/DarwinBoot.c
+@@ -16,6 +16,7 @@
+ #include <Protocol/SimpleFileSystem.h>
+ #include "BootArgs.h"
+ #include "BootVideo.h"
++#include "DodgeBootEntropy.h"
+ #include "PackedRamdisk.h"
+ #include "WindowSize.h"
+ #include "MemoryWindow.h"
+@@ -284,9 +285,15 @@ ParseKernel (CONST UINT8 *Data, UINTN Size, KERNEL *Kernel)
+   return Found ? EFI_SUCCESS : EFI_LOAD_ERROR;
+ }
+ 
++typedef struct {
++  BOOLEAN Manifest;
++  BOOLEAN Nonce;
++  BOOLEAN ManifestProperties;
++} FIXTURE_BOOT_HASHES;
++
+ STATIC
+ BOOLEAN
+-AdtNode (CONST UINT8 *Data, UINTN Size, UINTN *Offset, UINTN Depth, UINTN ParentPath, UINTN *RamdiskOffset, UINTN *TrustCacheOffset, UINTN *AddonOffset, UINTN *PolicyOffset, UINT64 *WindowSize, BOOLEAN *KeepPacked, UINTN *ExcludedOffset, UINTN *ExcludedCapacity, UINTN *InputsOffset)
++AdtNode (CONST UINT8 *Data, UINTN Size, UINTN *Offset, UINTN Depth, UINTN ParentPath, UINTN *RamdiskOffset, UINTN *TrustCacheOffset, UINTN *AddonOffset, UINTN *PolicyOffset, UINT64 *WindowSize, BOOLEAN *KeepPacked, UINTN *ExcludedOffset, UINTN *ExcludedCapacity, UINTN *InputsOffset, FIXTURE_BOOT_HASHES *BootHashes)
+ {
+   UINT32 Properties;
+   UINT32 Children;
+@@ -301,6 +308,8 @@ AdtNode (CONST UINT8 *Data, UINTN Size, UINTN *Offset, UINTN Depth, UINTN Parent
+   UINTN  ExcludedCandidate;
+   UINTN  ExcludedLength;
+   UINTN  InputsCandidate;
++  BOOLEAN ManifestHash = FALSE;
++  BOOLEAN NonceHash = FALSE;
+   CONST UINT8 *Name;
+   UINTN  NameLength;
+ 
+@@ -325,6 +334,17 @@ AdtNode (CONST UINT8 *Data, UINTN Size, UINTN *Offset, UINTN Depth, UINTN Parent
+     Length = U32 (Data + *Offset + 32);
+     *Offset += 36;
+     if (Length > Size - *Offset) { return FALSE; }
++    if (BootHashes != NULL) {
++      CONST CHAR8 *Key = (CONST CHAR8 *)(Data + *Offset - 36);
++      if (AsciiStrCmp (Key, "boot-manifest-hash") == 0) {
++        if (ManifestHash || (Length != 48) || IsZeroBuffer (Data + *Offset, Length)) { return FALSE; }
++        ManifestHash = TRUE;
++      }
++      if (AsciiStrCmp (Key, "BNCH") == 0) {
++        if (NonceHash || (Length != 48) || IsZeroBuffer (Data + *Offset, Length)) { return FALSE; }
++        NonceHash = TRUE;
++      }
++    }
+     if (AsciiStrCmp ((CONST CHAR8 *)(Data + *Offset - 36), "name") == 0) {
+       if (Name != NULL) { return FALSE; }
+       Name = Data + *Offset;
+@@ -376,6 +396,20 @@ AdtNode (CONST UINT8 *Data, UINTN Size, UINTN *Offset, UINTN Depth, UINTN Parent
+   if (Depth == 0) { Path = 0; }
+   if ((Depth == 1) && (ParentPath == 0) && (NameLength == 7) && (CompareMem (Name, "chosen", 7) == 0)) { Path = 1; }
+   if ((Depth == 2) && (ParentPath == 1) && (NameLength == 11) && (CompareMem (Name, "memory-map", 11) == 0)) { Path = 2; }
++  if ((BootHashes != NULL) && (Depth == 2) && (ParentPath == 1) && (NameLength == sizeof ("manifest-properties")) &&
++      (CompareMem (Name, "manifest-properties", NameLength) == 0)) {
++    if (BootHashes->ManifestProperties) { return FALSE; }
++    BootHashes->ManifestProperties = TRUE;
++    Path = 4;
++  }
++  if (ManifestHash) {
++    if ((Path != 1) || BootHashes->Manifest) { return FALSE; }
++    BootHashes->Manifest = TRUE;
++  }
++  if (NonceHash) {
++    if (Path != 4) { return FALSE; }
++    BootHashes->Nonce = TRUE;
++  }
+   if ((Path == 2) && (Candidate != MAX_UINTN)) {
+     if (*RamdiskOffset != MAX_UINTN) { return FALSE; }
+     *RamdiskOffset = Candidate;
+@@ -408,7 +442,7 @@ AdtNode (CONST UINT8 *Data, UINTN Size, UINTN *Offset, UINTN Depth, UINTN Parent
+   }
+   if (Children > (Size - *Offset) / 8) { return FALSE; }
+   for (Index = 0; Index < Children; Index++) {
+-    if (!AdtNode (Data, Size, Offset, Depth + 1, Path, RamdiskOffset, TrustCacheOffset, AddonOffset, PolicyOffset, WindowSize, KeepPacked, ExcludedOffset, ExcludedCapacity, InputsOffset)) { return FALSE; }
++    if (!AdtNode (Data, Size, Offset, Depth + 1, Path, RamdiskOffset, TrustCacheOffset, AddonOffset, PolicyOffset, WindowSize, KeepPacked, ExcludedOffset, ExcludedCapacity, InputsOffset, BootHashes)) { return FALSE; }
+   }
+   return TRUE;
+ }
+@@ -786,6 +820,7 @@ Boot (
+   EFI_PHYSICAL_ADDRESS            Address;
+   UINT64                          ArgsAddress;
+   UINT64                          TreeAddress;
++  UINTN                           EntropyOffset = MAX_UINTN;
+   UINT64                          Used;
+   UINT64                          WindowSize;
+   UINT64                          RamdiskAddress;
+@@ -827,6 +862,8 @@ Boot (
+   UINT64                          OutsideBytes;
+   DARWIN_LOADER_INPUT             Inputs[DARWIN_INPUT_COUNT];
+   BOOLEAN                         ReleaseOutsidePayload;
++  BOOLEAN                         FixturePolicy;
++  FIXTURE_BOOT_HASHES             BootHashes = { 0 };
+ 
+   (VOID)This;
+   if ((Request == NULL) || (Request->Volume == NULL) || (Request->KernelPath == NULL)) { return EFI_INVALID_PARAMETER; }
+@@ -850,6 +887,7 @@ Boot (
+     }
+   }
+   Root = NULL;
++  FixturePolicy = DarwinBootArgDisabled (CommandLine, "dodge-qemu-boot-policy=1");
+   Image = NULL;
+   Tree = NULL;
+   TrustCaches = NULL;
+@@ -893,7 +931,12 @@ Boot (
+   OutsideOffset = MAX_UINTN;
+   OutsideCapacity = 0;
+   if (!FindOutsideTable (Tree, TreeSize, &OutsideOffset, &OutsideCapacity)) { OutsideOffset = MAX_UINTN; }
+-  if (!AdtNode (Tree, TreeSize, &Offset, 0, 3, &RamdiskOffset, &TrustCacheOffset, &AddonOffset, &PolicyOffset, &WindowSize, &KeepPacked, &ExcludedOffset, &ExcludedCapacity, &InputsOffset) || (Offset != TreeSize)) { Status = EFI_COMPROMISED_DATA; goto Fail; }
++  if (!AdtNode (Tree, TreeSize, &Offset, 0, 3, &RamdiskOffset, &TrustCacheOffset, &AddonOffset, &PolicyOffset, &WindowSize, &KeepPacked, &ExcludedOffset, &ExcludedCapacity, &InputsOffset, FixturePolicy ? &BootHashes : NULL) || (Offset != TreeSize)) { Status = EFI_COMPROMISED_DATA; goto Fail; }
++  if (FixturePolicy && (!BootHashes.Manifest || !BootHashes.Nonce)) {
++    Print (L"DARWINBOOT: missing %s\n", BootHashes.Manifest ? L"boot nonce hash" : L"boot manifest hash");
++    Status = EFI_COMPROMISED_DATA;
++    goto Fail;
++  }
+   if (KeepPacked && (!RamdiskPacked || (RamdiskOffset == MAX_UINTN))) { Status = EFI_COMPROMISED_DATA; goto Fail; }
+   if (WindowSize == 0) { WindowSize = WINDOW_SIZE; }
+   if (Kernel.Base > MAX_UINT64 - WindowSize) { Status = EFI_LOAD_ERROR; goto Fail; }
+@@ -999,6 +1042,14 @@ Boot (
+   Args->DeviceTreeLength = (UINT32)TreeSize;
+   CopyMem (Args->CommandLine, CommandLine, sizeof (CommandLine));
+   CopyMem ((VOID *)(UINTN)TreeAddress, Tree, TreeSize);
++  if (FixturePolicy) {
++    Status = DodgeBootRefreshEntropy ((VOID *)(UINTN)TreeAddress, TreeSize, &EntropyOffset);
++    if (Status != EFI_SUCCESS) {
++      Print (L"DARWINBOOT: entropy refresh refused: %r\n", Status);
++      goto Fail;
++    }
++    Print (L"DARWINBOOT: refreshed kernel entropy using EFI RNG\n");
++  }
+   if (Request->Ramdisk != NULL) {
+     if (KeepPacked) { CopyMem ((VOID *)(UINTN)RamdiskAddress, Request->Ramdisk, Request->RamdiskSize); }
+     else { CopyRamdisk ((VOID *)(UINTN)RamdiskAddress, Request->Ramdisk, Request->RamdiskSize, RamdiskPacked); }
+@@ -1155,6 +1206,9 @@ Boot (
+   CpuDeadLoop ();
+   return EFI_ABORTED;
+ Fail:
++  if (EntropyOffset != MAX_UINTN) {
++    DodgeBootEntropyErase ((VOID *)(UINTN)(TreeAddress + EntropyOffset), DODGE_BOOT_ENTROPY_BYTES);
++  }
+   if (Root != NULL) { Root->Close (Root); }
+   if (Image != NULL) { FreePool (Image); }
+   if (Tree != NULL) { FreePool (Tree); }
+diff --git a/DarwinBootPkg/Driver/DarwinBoot.inf b/DarwinBootPkg/Driver/DarwinBoot.inf
+index 3a199d4..78bcd10 100644
+--- a/DarwinBootPkg/Driver/DarwinBoot.inf
++++ b/DarwinBootPkg/Driver/DarwinBoot.inf
+@@ -14,6 +14,7 @@
+   LoaderInputs.h
+   BootArgs.h
+   BootVideo.h
++  DodgeBootEntropy.h
+   DiagFont.h
+   Entry.S
+ 
+@@ -36,6 +37,7 @@
+   gEfiSimpleFileSystemProtocolGuid ## CONSUMES
+   gEfiLoadedImageProtocolGuid ## CONSUMES
+   gEfiGraphicsOutputProtocolGuid ## CONSUMES
++  gEfiRngProtocolGuid ## SOMETIMES_CONSUMES
+   gEfiBlockIoProtocolGuid ## SOMETIMES_CONSUMES
+ 
+ [Guids]
