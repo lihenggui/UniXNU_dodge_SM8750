@@ -1,9 +1,80 @@
 # Build guide
 
-Commands below run from the repository root. They prepare sources, build local
-files and run host tests. A connected phone is not required.
+Commands below run from the repository root. The active target uses host and
+QEMU verification through Phase 7.
 
-## Target
+## Active target
+
+| Setting | Value |
+| --- | --- |
+| Board | OnePlus 13 PJZ110, Dodge, SM8750 |
+| Firmware input | CPH2653_16.0.1.304(EX01), with the pinned memory reservation patch |
+| UniXNU | Format 2 at `47657585ad2b357de7d544e7bd94057d0cef6c13` |
+| iPadOS profile | `ipados-27.0.1-24A446`, iPad17,3 / J820AP |
+| Chip and board IDs | `0x8142` (33090) and 12 |
+| Target ABI | `arm64e-apple-ios27.0`, 4 KiB translation tables |
+| Public XNU source | `xnu-12377.121.6` at `ac9718fb1af618d5ce8678d0dc6e8a58f252216f` |
+
+The upstream OS profile supplies the IPSW identity, artifact pins, original
+kernelcache closure and the Apple OSS revisions paired with this XNU release.
+The architecture and OS series supply the initial XNU patches. The Dodge
+series is reserved for board-specific changes.
+
+## Host setup
+
+Use Linux and Python 3.12 with the pinned host dependencies. Put the UniXNU
+checkout at `sources/UniXNU` and check out its submodules recursively. Use
+`feeds.toml` and `local.toml.example` for the revisions and paths of XNU, the
+SM8750 common source and Mu_Basecore.
+
+```sh
+python3.12 -m venv .venv-uefi
+.venv-uefi/bin/python -m pip install -r requirements-host.lock
+git -C sources/UniXNU submodule update --init --recursive
+git -C sources/UniXNU apply "$PWD/patches/unixnu/0002-make-ipados27-boot-progress-soc-independent.patch"
+cp local.toml.example local.toml
+./unixnu defconfig dodge_ipados27_defconfig
+./unixnu status --json
+./unixnu fetch
+./unixnu release --check --no-deps
+```
+
+Apply the UniXNU compatibility patch once per checkout. It removes a trace hunk
+that expects the Sheng PMGR call to be present in the shared iPadOS 27 series.
+
+The wrapper selects the Linux toolchain installed by
+`sources/UniXNU/scripts/linux/setup-toolchain.py` under `.toolchains/xnu-linux`.
+It uses the local `.venv-uefi`, host tools under `.toolchains/host/bin`, and
+QEMU 9.2.2 under `.toolchains/qemu-9/bin`. Its default build and download
+parallelism is four. Check the simulator with
+`.toolchains/qemu-9/bin/qemu-system-aarch64 --version`.
+
+Host verification resolved all ten selected components and archive entries.
+All 73 architecture and OS patches applied in order to the pinned XNU
+revision. The Linux cross compiler emitted an arm64e Mach-O object for
+`arm64e-apple-ios27.0`. Kernel compilation and QEMU boot are later milestones.
+
+## iPadOS 27 inputs
+
+```sh
+./unixnu ipsw fetch KernelCache DeviceTree StaticTrustCache \
+  'Cryptex1,SystemTrustCache' 'Cryptex1,AppTrustCache' OS 'Cryptex1,SystemOS'
+```
+
+The upstream extractor uses range requests and writes only the selected inputs
+under ignored `build/unixnu/ipsw/24A446/`. The profile pins the decompressed
+kernelcache and the raw OS and SystemOS disks. All three matched their profile
+SHA-256 pins. The OS and SystemOS containers were decrypted on Linux with
+`ipsw fw aea`, then read as raw disks with UniXNU's UDIF reader. The original
+IMG4 kernelcache, DeviceTree and three trust caches matched the SHA-384
+digests in the Customer Erase Install BuildManifest. The local verification
+record also lists the extracted container SHA-256 values.
+[ipsw v3.1.758](https://github.com/blacktop/ipsw/releases/tag/v3.1.758)
+
+## Earlier iOS 16 work
+
+The rest of this guide records the previous iOS 16 target and its build
+procedures. Its exact board configuration is available at `aa20f1d`.
 
 | Setting | Value |
 | --- | --- |
@@ -134,7 +205,7 @@ Pagani, GOP, GENI and native A830 tips are unchanged. ArmSmmu4K main remains at
 the earlier observed `83969cd8`; this build retains the matched A830/SMMU pins.
 CPH2653 PMGR, wake/resource ownership and a Darwin 22 sleep hook still need work.
 
-## Host setup
+## iOS 16 host setup
 
 The existing builds used Ubuntu 22.04 / WSL and Python 3.12. CI runs on
 Ubuntu 24.04. Scripts use four jobs and inherit host resource limits. The

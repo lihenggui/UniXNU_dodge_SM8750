@@ -1,0 +1,2 @@
+# Dodge starts with the upstream arm64e and iPadOS 27 patches only.
+# Add board-specific patches against xnu-12377.121.6 here as they are verified.

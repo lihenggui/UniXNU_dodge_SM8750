@@ -1,0 +1,26 @@
+Subject: Keep the shared iPadOS 27 boot progress patch SoC independent
+
+The PMGR trace hunk expects sheng-platform-power.patch to have added a
+board-specific call to bsd_init. Drop that hunk from the shared patch so
+boards using the same OS profile can apply it without an SM8550 overlay.
+
+diff --git a/patches/xnu-12377/zzz-boot-progress.patch b/patches/xnu-12377/zzz-boot-progress.patch
+--- a/patches/xnu-12377/zzz-boot-progress.patch
++++ b/patches/xnu-12377/zzz-boot-progress.patch
+@@ -24,16 +24,6 @@
+  #endif
+  
+  	throttle_init();
+-@@ -778,7 +780,9 @@ bsd_init(void)
+- 
+- #if defined(XNU_SHENG_PMGR) && XNU_SHENG_PMGR
+- 	extern void sheng_pmgr_run(void);
+-+	boot_progress_stage("original PMGR nub start");
+- 	sheng_pmgr_run();
+-+	boot_progress_stage("original PMGR nub returned");
+- #endif
+- 
+- 	/*
+ @@ -1017,7 +1021,9 @@ bsd_init(void)
+  #endif
+  

@@ -5,6 +5,7 @@
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -23,17 +24,19 @@ def digest(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, required=True)
+    uefi = os.environ.get("UNIXNU_UEFI")
+    parser.add_argument("--source", type=Path, default=uefi, required=not uefi)
     parser.add_argument("--apply", action="store_true", help="Apply after checking; otherwise check only")
     args = parser.parse_args()
     source = args.source.resolve(strict=True)
-    lock = json.loads((ROOT / "upstream.lock.json").read_text())
+    device = Path(os.environ.get("UNIXNU_DEVICE", ROOT))
+    lock = json.loads((device / "upstream.lock.json").read_text())
     if Path(git(source, "rev-parse", "--show-toplevel")).resolve() != source:
         raise ValueError("--source must be the root of the Mu-Silicium checkout")
     if git(source, "rev-parse", "HEAD") != lock["revision"]:
         raise ValueError("Upstream revision differs from upstream.lock.json")
     entry = lock["memory_patch"]
-    patch = ROOT / entry["path"]
+    patch = (device / entry["path"]).resolve()
     if digest(patch) != entry["sha256"]:
         raise ValueError("Patch hash differs from upstream.lock.json")
     target = source / entry["target"]

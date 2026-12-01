@@ -1,4 +1,4 @@
-# Copy to local.toml after scripts/prepare_sources.py --apply.
+# Copy to local.toml after preparing these checkouts at the feeds.toml revisions.
 [[source]]
 name = "sm8750"
 kind = "soc"
@@ -12,4 +12,4 @@ local = "uefi/Mu-Silicium/Mu_Basecore"
 [[source]]
 name = "xnu"
 kind = "refer"
-local = "sources/xnu-ios16"
+local = "sources/xnu-12377"

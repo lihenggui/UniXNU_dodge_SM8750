@@ -1,0 +1,6 @@
+# Source-built platform baseline for iPadOS 27. Board-specific drivers and
+# storage, display and security ABI bindings are enabled after qualification.
+CONFIG_XNU_CRYPTO_BOOTSTRAP="source"
+CONFIG_XNU_DT_PANIC_REGION=y
+CONFIG_XNU_ARMVIRT_PLATFORM=n
+CONFIG_XNU_KERNEL_CHAINED_FIXUPS=y

@@ -4,24 +4,32 @@ schema_version = 2
 name = "dodge"
 soc = "SM8750"
 soc_source = "sm8750"
-os_profile = "ios-16.7.16-20H392"
-description = "OnePlus 13 CPH2653: iPhone iOS 16 source preparation"
+os_profile = "ipados-27.0.1-24A446"
+description = "OnePlus 13 PJZ110 / CPH2653 iPadOS 27 bring-up"
 kit = "dodge"
 
 [components]
-include = ["ArmDTPlatform", "ArmCpu", "XnuPrelink", "DarwinBoot"]
+include = [
+  "ArmDTPlatform", "ArmCpu", "XnuPrelink", "DarwinBoot", "RamBlock",
+  "VirtioMmioBlock", "VerifiedRoot", "AppleKeyStoreState", "SoftwareAES",
+  "GopFramebuffer",
+]
 
 [kernel]
-defconfig = "dodge_defconfig"
-config_fragments = ["os:configs/ios.config", "soc:configs/sm8750.config"]
-patch_series = ["os:patches/arch/series", "os:patches/xnu/series", "device:patches/xnu/series"]
+defconfig = "dodge_ipados27_defconfig"
+config_fragments = ["arch:configs/common.config", "os:configs/ipados.config"]
+patch_series = ["arch:patches/xnu/series", "os:patches/xnu/series", "device:patches/xnu-12377/series"]
 archives = [
   "build-corecrypto-14.py",
   "build-corecrypto-14.py --namespace",
   "component:ArmDTPlatform",
   "component:ArmCpu",
-  "build-mockfs-fixture.py",
   "build-libpthread-kernel.py",
+  "component:RamBlock",
+  "component:VirtioMmioBlock",
+  "component:AppleKeyStoreState",
+  "component:SoftwareAES",
+  "build-fileset-release-reference.py --tree . --lto",
 ]
 
 [device_tree]
@@ -32,6 +40,8 @@ include_dirs = ["soc:dts"]
 config = "dodge"
 dsc = "Platforms/OnePlus/dodgePkg/dodge.dsc"
 fd = "Build/dodgePkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
+# This patch targets Mu-Silicium itself. firmware.patches targets Mu_Basecore.
+preflight = ["scripts/apply_uefi_patch.py --apply"]
 packages = [
   "{uefi}", "{uefi}/Platforms/OnePlus", "{tree}/package",
   "{tree}/drivers/DarwinBoot", "{edk2}", "{uefi}/Common/Mu",
@@ -49,7 +59,7 @@ SHIP_MODE = "FALSE"
 volume = "UNIXNU13"
 size_mib = 160
 loader = "firmware"
-title = "OnePlus 13: iPhone iOS 16 development"
+title = "OnePlus 13 iPadOS 27 development"
 dram_size = "0x100000000"
 kernel_args = ["-v", "serial=0", "debug=0x14e", "cpus=1"]
 command_line_length = 608
@@ -57,7 +67,8 @@ timeout = 10
 tools = true
 
 [payload.adt]
-chip_id = "0x8015"
+# The ADT generator parses this string as hexadecimal (T8142, iPad17,3).
+chip_id = "8142"
 unique_chip_id = "required"
 owned_memory_size = "0x100000000"
 
@@ -82,4 +93,4 @@ home-button-type = 2
 unixnu = "sources/UniXNU"
 
 [package.defconfig]
-"ios-16.7.16-20H392" = "dodge_defconfig"
+"ipados-27.0.1-24A446" = "dodge_ipados27_defconfig"

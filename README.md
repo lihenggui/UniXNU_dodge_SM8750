@@ -1,12 +1,33 @@
-# OnePlus 13 iOS port
+# OnePlus 13 iPadOS port
 
-Device configuration, drivers and build scripts for bringing iPhone iOS to the
-OnePlus 13 CPH2653 (dodge, SM8750).
+Device configuration, drivers and build scripts for the OnePlus 13
+(`dodge`, SM8750, PJZ110 hardware with CPH2653 global firmware).
 
-The current target is iPhone10,3 running iOS 16.7.16 / 20H392, using arm64 and
-Darwin 22. The UEFI and kernel build locally. Full system boot and hardware
-bring-up are still in development. The port follows the
-[UniXNU porting guide](https://unixnu.com/porting/).
+`main` targets UniXNU Format 2 with iPadOS 27.0.1 (`ipados-27.0.1-24A446`,
+`iPad17,3`), `arm64e`, 4 KiB translation tables and `xnu-12377.121.6`.
+Development uses a Linux host and the QEMU 9 simulator. The active profile's
+coverage and verification results are recorded in [porting.toml](porting.toml).
+
+## Getting started
+
+Set up Python 3.12, the pinned UniXNU checkouts, the XNU toolchain under
+`.toolchains/xnu-linux` and the simulator under `.toolchains/qemu-9` using the
+[build guide](docs/bring-up.md#host-setup). With the local checkouts prepared,
+run the following from the repository root.
+
+```sh
+cp local.toml.example local.toml
+./unixnu defconfig dodge_ipados27_defconfig
+./unixnu status --json
+./unixnu fetch
+```
+
+Builds use four jobs by default and inherit the host's resource limits.
+
+## Earlier iOS 16 work
+
+The iPhone10,3 arm64 / Darwin 22 target used iOS 16.7.16 (20H392). The
+following results describe that target.
 
 The native Adreno 830 build includes the CPH2653 board adapter, iPhone IOSurface
 handling, Turnip and Metal. Its userspace adapters share compiled shaders between
@@ -44,25 +65,11 @@ source build and its local checks.
 The guide lists [remaining source work](docs/bring-up.md#remaining-source-integration)
 and the [current upstream review](docs/bring-up.md#upstream-review).
 
-## Getting started
-
-Use a Linux host with Python 3.12. See [the build guide](docs/bring-up.md) for
-system packages and toolchain setup.
-
-```sh
-python3.12 -m venv .venv-uefi
-.venv-uefi/bin/python -m pip install -r requirements-host.lock
-.venv-uefi/bin/python scripts/prepare_sources.py --apply
-cp local.toml.example local.toml
-```
-
-Builds use four jobs and inherit the host's resource limits.
-
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
-| `board.toml`, `configs/`, `dts/`, `targets/` | Board and iPhone target configuration |
+| `board.toml`, `configs/`, `dts/`, `targets/` | Dodge board and OS target configuration |
 | `drivers/`, `profiles/`, `patches/` | Drivers, OS-specific interfaces and source patches |
 | `scripts/`, `tests/`, `tools/` | Setup, builds, extraction tools and tests |
 | `hardware/`, `proprietary-files.txt` | Hardware data and input hashes |
