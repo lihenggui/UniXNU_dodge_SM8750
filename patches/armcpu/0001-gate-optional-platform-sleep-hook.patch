@@ -1,0 +1,50 @@
+diff --git a/ArmCpu.cpp b/ArmCpu.cpp
+index 372a2a4..84d265c 100644
+--- a/ArmCpu.cpp
++++ b/ArmCpu.cpp
+@@ -10,6 +10,10 @@
+ #include <pexpert/pexpert.h>
+ #include "ArmCpuSleep.h"
+ 
++#ifndef ARMCPU_PLATFORM_SLEEP
++#define ARMCPU_PLATFORM_SLEEP 1
++#endif
++
+ // Exact private entry from Darwin 23 arm/rtclock.h. Its full data header is
+ // not exported to IOKit; the IRQ path calls the real kernel implementation.
+ extern "C" void rtclock_intr (unsigned int);
+@@ -62,7 +66,9 @@ volatile struct armcpu_sleep_stats armcpu_sleep_stats;
+ volatile int32_t armcpu_sleep_last_cpu_off_rc = 0;
+ }
+ // The board XNU patch's hook in ml_arm_sleep (osfmk/arm64/cpu.c): called on each core on its way to sleep, the boot core last.
++#if ARMCPU_PLATFORM_SLEEP
+ extern "C" void (*arm64_platform_sleep_hook) (boolean_t boot_cpu) __attribute__((weak_import));
++#endif
+ extern "C" void ml_arm_sleep (void) __attribute__ ((noreturn));
+ extern "C" boolean_t ml_is_quiescing (void);
+ 
+@@ -109,7 +115,7 @@ static uint32_t gSleepWakeAfterS = 0;                      // platform-sleep-wak
+ static const struct armcpu_sleep_board *volatile gSleepBoard = nullptr;
+ static const uint32_t kVirtualTimerPpi = 27;
+ static bool psciConduit (bool *hvc);
+-static void armcpuPlatformSleep (boolean_t bootCpu);
++[[maybe_unused]] static void armcpuPlatformSleep (boolean_t bootCpu);
+ 
+ class ArmCpu : public IOCPU {
+   OSDeclareDefaultStructors (ArmCpu)
+@@ -590,6 +596,7 @@ bool ArmCpu::start (IOService *provider)
+     __asm__ volatile ("mrs %0, mpidr_el1" : "=r" (bootMpidr));
+     armcpu_boot_mpidr = static_cast<uint32_t> (bootMpidr);
+     if ((!skipGic && !prepareGic ()) || !IOCPU::start (provider)) { return false; }
++#if ARMCPU_PLATFORM_SLEEP
+     // Platform sleep: the hook goes in only with the switch on and a PSCI conduit to turn cores off; otherwise ml_arm_sleep keeps its
+     // own path and the system keeps its sleep-disabled default.
+     unsigned sleep = 0;
+@@ -601,6 +608,7 @@ bool ArmCpu::start (IOService *provider)
+       gSleepEnabled = true;
+       arm64_platform_sleep_hook = &armcpuPlatformSleep;
+     }
++#endif
+   }
+   cpuName = OSSymbol::withCStringNoCopy ("ARM architectural boot CPU");
+   if (cpuName == nullptr) { return false; }

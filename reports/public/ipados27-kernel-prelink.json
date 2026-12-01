@@ -1,0 +1,76 @@
+{
+  "result": "PASS",
+  "os_profile": "ipados-27.0.1-24A446",
+  "evidence": "host",
+  "hardware_tested": false,
+  "xnu_version": "12377.121.6",
+  "xnu_revision": "ac9718fb1af618d5ce8678d0dc6e8a58f252216f",
+  "donor_img4": {
+    "bytes": 24014290,
+    "sha256": "802b495b3c5c587ec7c547c559652a31ebbff05532653441b5df70ee945110e7"
+  },
+  "donor_fileset": {
+    "bytes": 80035840,
+    "sha256": "38e6d9fa5f789b8228f4617ef4c6d2a3fd8ab564abdc9b62920f1db53fc1780a"
+  },
+  "donor_fileset_entries": 308,
+  "regression_policy_sha256": "fb59f3227b13ab7f7b4e66c6600031385936051b011987c2d5f0dcdc27436b39",
+  "policy_required_original_branches": [],
+  "inactive_original_branches": [
+    "__ZN25IOMobileFramebufferLegacyC2EPK11OSMetaClass",
+    "__ZN11IOHIDDevice10handleOpenEP9IOServicejPv"
+  ],
+  "artifacts": {
+    "native": {
+      "bytes": 23695832,
+      "sha256": "20ef34822abe5127f4d886ece16576bff09a51e1c6b317b43234320da0d7a1d8"
+    },
+    "release_reference": {
+      "bytes": 17192488,
+      "sha256": "fa3363d4f0571f424a7ed2f90ca1465fe66ac5532b6ddfdae10afe6442a5b4a5"
+    },
+    "prelinked": {
+      "bytes": 95125504,
+      "sha256": "4519c7fd6b2712ec597a38f551ecdd93c5b3db22728b81a4b32edabb152875e0"
+    }
+  },
+  "architecture": "arm64e",
+  "cpu_subtype": 2,
+  "native_corecrypto_post_hmac_verified": true,
+  "native_static_if_sites_prepatched": 10,
+  "missing_sites": 2,
+  "missing_targets": 2,
+  "missing_sites_above_policy": 0,
+  "missing_targets_above_policy": 0,
+  "stubbed_sites": 19,
+  "stubbed_targets": 18,
+  "stubbed_sites_above_policy": 0,
+  "stubbed_targets_above_policy": 0,
+  "prelink_regressions": 0,
+  "closure_bundles": 39,
+  "native_original_branches": 0,
+  "page_alignment_bytes": 4096,
+  "fileset_entries": 32,
+  "required_kexts": [
+    "com.apple.driver.AppleMobileFileIntegrity",
+    "com.apple.filesystems.apfs",
+    "com.apple.iokit.IOHIDFamily",
+    "com.apple.iokit.IOMobileGraphicsFamily",
+    "com.apple.iokit.IOSurface",
+    "com.apple.kec.corecrypto",
+    "com.apple.security.AppleImage4",
+    "com.apple.security.Image4",
+    "com.apple.security.sandbox"
+  ],
+  "kext_targets_named": 2614,
+  "kext_targets_in_donor": 3046,
+  "matcher_signature": "638c44b4611da5b68a0d3acf25f38ec41b1da85121c39e6e15f579b30291da3e",
+  "reviewed_site_bindings": 1,
+  "reviewed_import_bindings": {
+    "function_targets": 357,
+    "data_targets": 7,
+    "chained_pointer_sites_verified": 1491,
+    "fixture_sha256": "710c67a7961d7d0818b704d597fd782f6c408f387a0de33e31debb83f1193ff4"
+  },
+  "source_corecrypto_post_hmac_verified": true
+}

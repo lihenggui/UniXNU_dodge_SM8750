@@ -1,0 +1,31 @@
+diff --git a/scripts/unixnu/payload.py b/scripts/unixnu/payload.py
+index 1f76eb2..65cbe23 100644
+--- a/scripts/unixnu/payload.py
++++ b/scripts/unixnu/payload.py
+@@ -255,6 +255,16 @@ def build(ctx, kernel=None):
+     config = (f'version = 1\n[boot]\ntimeout = {spec.get("timeout", 3)}\ndefault = "xnu"\n{ui_block}[kits]\nautoload = false\n{loader}'
+               f'[[entry]]\nid = "xnu"\ntitle = "{spec.get("title", "UniXNU")}"\ntype = "xnu"\npath = "Payloads/kernel.macho"\n{initrd}'
+               f'args = "{line}"\n')
++    diagnostics = spec.get('diagnostics')
++    if diagnostics:
++        diag = diagnostics['kernel_args']
++        names = {arg.split('=', 1)[0] for arg in diag}
++        diagnostic_args = [*diag, *(arg for arg in arguments if arg.split('=', 1)[0] not in names)]
++        diagnostic_line = check_args(diagnostic_args)
++        check_native_root(kernel, diagnostic_args, bool(ctx.board.get('adt', {}).get('defaults', {}).get('u32', {}).get('vmm-present')))
++        config += ('[[entry]]\nid = "diagnostics"\n'
++                   f'title = {json.dumps(diagnostics["title"])}\ntype = "xnu"\n'
++                   f'path = "Payloads/kernel.macho"\n{initrd}args = "{diagnostic_line}"\n')
+     install = spec.get('install')
+     if install:
+         if not data:
+@@ -268,7 +278,8 @@ def build(ctx, kernel=None):
+                    f'confirm = {json.dumps(install["confirm"])}\nconfirm_titles = {json.dumps(titles)}\nconfirm_args = {json.dumps(extra)}\n'
+                    f'type = "xnu"\npath = "Payloads/kernel.macho"\n{initrd}args = "{line}"\n')
+     # A loaded configuration replaces the built-in menu (UniXNULib Config.c) and with it that menu's Restart and Power off.
+-    config += ('[[entry]]\nid = "reset"\ntitle = "Restart"\ntype = "action"\naction = "reset"\n'
++    config += (f'[[entry]]\nid = "reset"\ntitle = {json.dumps(spec.get("reset_title", "Restart"))}\n'
++               'type = "action"\naction = "reset"\n'
+                '[[entry]]\nid = "shutdown"\ntitle = "Power off"\ntype = "action"\naction = "shutdown"\n')
+     if spec.get('tools'):
+         config += ('[[entry]]\nid = "tools"\ntitle = "Tools"\ntype = "action"\naction = "tools"\n')

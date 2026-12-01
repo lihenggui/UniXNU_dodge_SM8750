@@ -1,0 +1,57 @@
+diff --git a/scripts/build-fileset-release-reference.py b/scripts/build-fileset-release-reference.py
+index 2e87000..db2e4d4 100644
+--- a/scripts/build-fileset-release-reference.py
++++ b/scripts/build-fileset-release-reference.py
+@@ -133,7 +133,7 @@ def main():
+         f'DEPLOYMENT_LINKER_FLAGS=-Wl,-ios_version_min,{os.environ.get("UNIXNU_IOS_VERSION", "26.0")}',
+         f'RC_DARWIN_KERNEL_VERSION={os.environ.get("UNIXNU_XNU_DARWIN", "25.5.0")}',
+         f'RC_ProjectSourceVersion={os.environ.get("UNIXNU_XNU_VERSION", "12377.121.6")}',
+-        f'BUILD_LTO={int(options.lto)}','BOUND_CHECKS=0','BUILD_WERROR=0','MAKEJOBS=-j8',
++        f'BUILD_LTO={int(options.lto)}','BOUND_CHECKS=0','BUILD_WERROR=0',f'MAKEJOBS=-j{os.environ.get("JOBS", "4")}',
+         f'LDFLAGS_KERNEL_LTO=-miphoneos-version-min={inputs["versions"]["UNIXNU_IOS_VERSION"]} -Wl,-mllvm,-inline-threshold=100',
+         f'CFLAGS_EXTRA={flags}',
+         'copyio.o_CFLAGS_ADD=-march=armv8.1-a','pcb.o_CFLAGS_ADD=-march=armv8.1-a',
+diff --git a/scripts/unixnu/kernel.py b/scripts/unixnu/kernel.py
+index 8c74739..d220581 100644
+--- a/scripts/unixnu/kernel.py
++++ b/scripts/unixnu/kernel.py
+@@ -86,26 +86,33 @@ def toolchain_path(path=None):
+ def linux_env(ctx):
+     """Environment of the kernel step on a Linux host, with the toolchain of scripts/linux/setup-toolchain.py.
+ 
+-    The xcrun shim answers every --sdk query with the fakeroot this build makes. The target is plain arm64 for
+-    iOS 17, so the clang wrapper adds only the flag that keeps C++ static destructors in __mod_term_func.
++    The xcrun shim answers SDK queries with the fakeroot for the selected OS and architecture.
+     CCC_OVERRIDE_OPTIONS (read by the clang driver itself, so also by the archive builders that replay xnu's
+     compile records) turns off two warnings that upstream clang has and Apple clang does not; the builders compile
+     with -Werror.
+     """
+     toolchain = Path(os.environ.get('UNIXNU_TOOLCHAIN', '/opt/unixnu-linux'))
+     clt, xctoolchain = toolchain / 'CommandLineTools/usr', toolchain / 'XcodeDefault.xctoolchain/usr'
+-    for path in (toolchain / 'llvm/bin/clang', clt / 'bin/ld', clt / 'bin/xnu-host-cc', clt / 'libexec/migcom',
++    cross_clang = Path(os.environ.get('UNIXNU_CROSS_CLANG', str(toolchain / 'llvm/bin/clang'))).resolve()
++    for path in (cross_clang, clt / 'bin/ld', clt / 'bin/xnu-host-cc', clt / 'libexec/migcom',
+                  xctoolchain / 'bin/iig', Path('/usr/bin/xcrun'), toolchain / 'bin/lzfse'):
+         if not path.exists():
+             raise Error(f'{path} missing; run "sudo scripts/linux/setup-toolchain.py {toolchain}"')
+     fakeroot = ctx.tree / '.cache/fakeroot'
++    os_profile = ctx.board.get('os', {})
++    ios_version = os_profile.get('ios_version', '17.0')
++    architecture = os_profile.get('arch', 'arm64')
++    flags = '-mllvm -disable-atexit-based-global-dtor-lowering'
++    if architecture == 'arm64e':
++        flags += ' -fptrauth-function-pointer-type-discrimination'
+     return {'PATH': os.pathsep.join([str(clt / 'bin'), str(toolchain / 'bin'), os.environ.get('PATH', '')]),
+             'LC_ALL': 'C', 'CLT_PREFIX': str(clt), 'XCTOOLCHAIN_PREFIX': str(xctoolchain),
+             'XNU_TOOLCHAIN_BIN': f'{clt / "bin"} {xctoolchain / "bin"}',
+-            'UNIXNU_SDKROOT': str(fakeroot), 'UNIXNU_SDK_VERSION': '17.0',
++            'UNIXNU_SDKROOT': str(fakeroot), 'UNIXNU_SDK_VERSION': ios_version,
+             'UNIXNU_PLATFORM_PATH': str(fakeroot / 'Platforms/iPhoneOS.platform'),
+-            'CROSS_CLANG': str(toolchain / 'llvm/bin/clang'), 'DARWIN_TRIPLE': 'arm64-apple-ios17.0',
+-            'CROSS_EXTRA_FLAGS': '-mllvm -disable-atexit-based-global-dtor-lowering',
++            'CROSS_CLANG': str(cross_clang), 'DARWIN_TRIPLE': f'{architecture}-apple-ios{ios_version}',
++            'CROSS_EXTRA_FLAGS': flags,
++            'XNU_CLANG_DROP_FLAGS': '-mno-implicit-sme -enable-trivial-auto-var-init-zero-knowing-it-will-be-removed-from-clang',
+             'CCC_OVERRIDE_OPTIONS': '# +-Wno-missing-designated-field-initializers +-Wno-unused-but-set-global'}
+ 
+ 

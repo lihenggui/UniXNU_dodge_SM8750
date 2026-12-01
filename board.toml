@@ -12,7 +12,6 @@ kit = "dodge"
 include = [
   "ArmDTPlatform", "ArmCpu", "XnuPrelink", "DarwinBoot", "RamBlock",
   "VirtioMmioBlock", "VerifiedRoot", "AppleKeyStoreState", "SoftwareAES",
-  "GopFramebuffer",
 ]
 
 [kernel]
@@ -30,6 +29,15 @@ archives = [
   "component:AppleKeyStoreState",
   "component:SoftwareAES",
   "build-fileset-release-reference.py --tree . --lto",
+]
+
+[kernel.prelink]
+# Use the native kernel with its source-crypto POST field and boot-time static_if sites sealed.
+kernel = "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.unstripped"
+# No Dodge adapter currently imports these original display and HID methods.
+inactive_original_branches = [
+  "__ZN25IOMobileFramebufferLegacyC2EPK11OSMetaClass",
+  "__ZN11IOHIDDevice10handleOpenEP9IOServicejPv",
 ]
 
 [device_tree]
@@ -59,18 +67,29 @@ SHIP_MODE = "FALSE"
 volume = "UNIXNU13"
 size_mib = 160
 loader = "firmware"
-title = "OnePlus 13 iPadOS 27 development"
+title = "OnePlus 13 iPadOS 27"
 dram_size = "0x100000000"
-kernel_args = ["-v", "serial=0", "debug=0x14e", "cpus=1"]
-command_line_length = 608
+kernel_args = ["cpus=1"]
+command_line_length = 1024
 timeout = 10
-tools = true
+shutdown = false
+reset_title = "Return to Stock Android / Fastboot fallback"
+
+[payload.diagnostics]
+title = "iPadOS 27 Verbose Diagnostics"
+kernel_args = ["-v", "serial=0", "debug=0x14e"]
 
 [payload.adt]
 # The ADT generator parses this string as hexadecimal (T8142, iPad17,3).
 chip_id = "8142"
 unique_chip_id = "required"
 owned_memory_size = "0x100000000"
+
+[bootimg]
+max_image_bytes = 100663296
+
+[bootimg.image]
+ramdisk_compression = "uefi-chunks"
 
 [adt.chosen.u32]
 display-scale = 3

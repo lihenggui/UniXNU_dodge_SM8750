@@ -1,0 +1,2211 @@
+Bind 24A446 kext imports whose identities are obscured by Linux code generation.
+
+Pin original function digests and resolve the corresponding source symbols in
+the current native Mach-O. Keep the profile regression policy unchanged.
+
+diff --git a/fixtures/fileset-24A446-linux-symbols.json b/fixtures/fileset-24A446-linux-symbols.json
+new file mode 100644
+--- /dev/null
++++ b/fixtures/fileset-24A446-linux-symbols.json
+@@ -0,0 +1,2201 @@
++{
++  "inputs": {
++    "kernelcache_sha256": "38e6d9fa5f789b8228f4617ef4c6d2a3fd8ab564abdc9b62920f1db53fc1780a",
++    "entry": "com.apple.kernel"
++  },
++  "provenance": {
++    "baseline": "24A446 iPad17,3 original kernel collection",
++    "comparison_sha256": "349c4692a6a85df0d396681f28d2d48dc04b95c6d60df0f94d84501e3d0c57e3",
++    "comparison_symbol_records": "https://github.com/akshaynexus/OneiOS/tree/293a8faf573b379afbdd5b186c56d3b56600b3d6/kernel/prelink",
++    "comparison_symbol_records_sha256": {
++      "pairs-24A446.json": "4dc2901e3e20bbbe6c47993c435c35a4aaa1559a52057cf0cebddf461644b3f4",
++      "reviewed-24A446-v54.json": "1bdac0dd944c9aa6f167c58d2b75e36c95bb338bb7c2c2d25994e37e2a70a2a8"
++    },
++    "comparison_rules": [
++      "A checked instruction shape must be unique in each Apple kernel. The shape preserves instruction and branch geometry and masks PC-relative relocations.",
++      "A GOT section must have the same extent, fixup and authentication layout and kernel-target classifications in both copies of the same kext. Multiple unique shape matches must confirm the slot correspondence without contradictions.",
++      "Resolve the reviewed names to unique native symbols. Function digests pin the original bodies. The iPhone image and addresses are used for identification only."
++    ]
++  },
++  "functions": [
++    {
++      "original": "0xfffffe000acf450c",
++      "native_symbol": "_clock_get_uptime",
++      "original_sha256": "964bde8ab9402cea559d37b4392e351f2ce9065ecd5d9339d68ed93421373201",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ab84524 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000acf454c",
++      "native_symbol": "_continuoustime_to_absolutetime",
++      "original_sha256": "dae25baaabf37d23ebe6998edcda56444a0b5669c43a519ca1ccec0405fbca68",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ab84564 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000acf4564",
++      "native_symbol": "_absolutetime_to_continuoustime",
++      "original_sha256": "0fa0c69415cbc527943ea4219d6504aa90abbbb71b34c04bf80df11619c5f5e3",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ab8457c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000ad4561c",
++      "native_symbol": "_lck_rw_lock_shared_to_exclusive",
++      "original_sha256": "1f511d7d884ac8193f8d995a7ec4b92e21dd4187c4e2f9f102e3c8fd9c48af6d",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000abd56b4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000ad4a54c",
++      "native_symbol": "_lck_mtx_sleep_with_inheritor",
++      "original_sha256": "41091c12d5167e5bf8f244b057d61dc0dff43bfb91b9b5166efd5e0e338a3164",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000abda5f8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000ad4c26c",
++      "native_symbol": "_lck_rw_gate_wait",
++      "original_sha256": "2bb75effd1ff2c0a912ff993128b493913182c79f8e63b99160b3b65cbf9879a",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000abdc318 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000ad4d090",
++      "native_symbol": "_lck_mtx_gate_open",
++      "original_sha256": "7a6e19c0a1c733f7f867d31e962d8f3f2e21ef8a9e9e005fb467c251d1eb12fd",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000abdd13c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000ad4d0ac",
++      "native_symbol": "_lck_mtx_gate_steal",
++      "original_sha256": "58da13a6911110ea740bff1c5aba0abdd70ee92c705568c03685d35cbacf8c18",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000abdd158 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000ad4d0b8",
++      "native_symbol": "_lck_mtx_gate_wait",
++      "original_sha256": "3ae75d41889305846c22ed54d0c01b053c99651d123751ce141ff4f9d26d3cba",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000abdd164 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000ad67bd4",
++      "native_symbol": "_thread_wakeup_prim",
++      "original_sha256": "84cc8558b6f27d8c8ae77c5a2b445cabd9aee1de84acb5198a1754f3b08cc69a",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000abf7c30 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000ad69744",
++      "native_symbol": "_thread_block",
++      "original_sha256": "3fe2a0f96709e8269f551bca107efec1241d91fc047df3785aa28e27675d15e8",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000abf97a0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000ad74d34",
++      "native_symbol": "_smr_call",
++      "original_sha256": "0643b13b27d888b813e46cfe30bb4d8606a881488eee71082ca3439bc9598e31",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ac04d84 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000ad94128",
++      "native_symbol": "_thread_tid",
++      "original_sha256": "486f0d0485670e933a6986389c215972ab15ae46a265bfa627f24f6f43ee3ab1",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ac24168 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000ad9a1bc",
++      "native_symbol": "_thread_call_allocate_with_priority",
++      "original_sha256": "fc6f7c0c2557b2070883206fc4291d2d57d292153d374f211ba35b96c4fa8b16",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000ac2a224 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000adb6ff0",
++      "native_symbol": "_zfree",
++      "original_sha256": "cd1034b77423a0a5683ef857ab7a7f5f2dd64ba498a8fc32ca206fa56f1958e1",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000ac4710c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000adb7bc4",
++      "native_symbol": "_zalloc",
++      "original_sha256": "9736f18118f8633c3b4025e5bdc7694cba710da97d224975db75b9120d6e34d9",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ac47ce0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000adb7bec",
++      "native_symbol": "_zalloc_flags",
++      "original_sha256": "7d1c24e9e7f2ab11b0893e163dbe55b604c4af4c94a354bab8d18332f295fb74",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ac47d08 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000adbb540",
++      "native_symbol": "_get_task_map",
++      "original_sha256": "0c5b8f8bc8b5ccf28642b06122839e990757985759e7c489f7137cf2b2d43845",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ac4b65c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000ae72a14",
++      "native_symbol": "_mach_vm_region",
++      "original_sha256": "46ef7850879721b161a9e28fb1c786603c8e10b5a1ed065ba67fe056b04035d5",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ad030cc and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000ae825b8",
++      "native_symbol": "_strncasecmp",
++      "original_sha256": "f6ccc88eded4f6ed253717fb648f6872e86b9999797cee8916122e595331f726",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ad12c70 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000aebd130",
++      "native_symbol": "_cpu_broadcast_xcall",
++      "original_sha256": "224d4df0836ae187285a713f6eab38d506f106d5205135a58ab1548d5684fce9",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000ad4dff4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000aec6048",
++      "native_symbol": "_ml_set_reset_time",
++      "original_sha256": "280899e10816f5668dccdec7b537d90f0d4e56d20404995cc64298e97597907e",
++      "evidence": "ApplePMGR imports the setter of wake_conttime. The original stores its sole uint64_t argument into the reset timestamp used by ml_get_time_since_reset. See osfmk/arm/machine_routines_common.c and its platform contract in machine_routines.h."
++    },
++    {
++      "original": "0xfffffe000aec68fc",
++      "native_symbol": "_ml_get_interrupts_enabled",
++      "original_sha256": "a7543740c94166bc88ccc6b6b61f1227187394dafff33f27760b62b4a173b1f2",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ad577f8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000aec7e34",
++      "native_symbol": "_ml_get_cpu_count",
++      "original_sha256": "116a509a21a36ecc87793d025321c8ecccae4ae19b669d5e136cdd9d00d6f6a7",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000ad58d30 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000aec7e44",
++      "native_symbol": "_ml_get_boot_cpu_number",
++      "original_sha256": "529b9e040f0dcc6ae1cca2ce9644a937361fc7ed42f50606ed8d79bad1f17584",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ad58d40 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000aecf034",
++      "native_symbol": "_clock_timebase_info",
++      "original_sha256": "9c11b138bb41e70a82b56473a1b2c71fc4c9cf3dd87b1233ccc4df8312741cf1",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ad5ff50 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000aecf474",
++      "native_symbol": "_absolutetime_to_nanoseconds",
++      "original_sha256": "3deef3394fd57f999083f3f699ad0a1d9728e75ea2feaf2242196d630b9a83ad",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ad603a0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000aecf4b4",
++      "native_symbol": "_nanoseconds_to_absolutetime",
++      "original_sha256": "0b75bc41afb8f6c300778ad2b8820599c49936b723bec3baaf8baaac3b8be5f9",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ad603e0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000aecf510",
++      "native_symbol": "_clock_interval_to_absolutetime_interval",
++      "original_sha256": "4c6fa5e385038eb1813b0debd128faea4d56faa78d4091ec35e606df1a767087",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ad6043c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000aed453c",
++      "native_symbol": "__get_commpage_priv_address",
++      "original_sha256": "71172895f661134907a943abb30fd96a57f51e4cea1972dbf9cf6e33e5a3f839",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000ad65468 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000aef44d0",
++      "native_symbol": "_memchr",
++      "original_sha256": "672d0c941eb4fa50f415f1b3c3d5a27553c031a40ab3c02037a1fb1e1a79de3c",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ad84b70 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000af07580",
++      "native_symbol": "_vnode_getparent",
++      "original_sha256": "f668063ac0be5b7921daed7f5a0c9c893bba13e0cb75e9f17ff4e3492c7bc54a",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ad97c3c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000af212d0",
++      "native_symbol": "_vnode_hasdirtyblks",
++      "original_sha256": "7bf1c2ece51b541c817b49d01b8a32f2ef6372f15930a0068161eba03823e255",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000adb198c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000af25488",
++      "native_symbol": "_vfs_getnewfsid",
++      "original_sha256": "8a6f2458d789cec1600b6d67f4699721499a2d66bb0a990c480e59b090ffb20d",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000adb5b44 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000af255d0",
++      "native_symbol": "_vnode_ref",
++      "original_sha256": "28722c00e4307a8e059d852c60527aa0c47e75dd3ff81eb6d8b17391484879a9",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000adb5c8c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000af255e0",
++      "native_symbol": "_vnode_rele_ext",
++      "original_sha256": "c5d483139ea73376ce4e2ed7d9b63e406d6876c9383ad2ea80d3af2a337bc98e",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000adb5c9c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000af2db4c",
++      "native_symbol": "_vnode_attr_authorize_init",
++      "original_sha256": "f7c84c9e38908e9392e28cbe7123592bef33ce83f6a77915c2e62ef294a2ad03",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000adbe208 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000af53224",
++      "native_symbol": "_vnode_setasnamedstream",
++      "original_sha256": "de371781b2bacce03f801c680369e666a1da09bac25b2eca609125e9e9ca095a",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ade38e4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000af555f4",
++      "native_symbol": "_vfs_name",
++      "original_sha256": "94ed06f53ebdd13c44c9e79b219f105457a7b878bd2a4db30309d5c323443ee9",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ade5cac and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000af55620",
++      "native_symbol": "_vfs_typenum",
++      "original_sha256": "b440438a783bd2e600d90ab1bd6e51f77da976616809d14e931d696a6a525a4e",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ade5cd8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000af571d4",
++      "native_symbol": "_vfs_context_create",
++      "original_sha256": "26b96fa5b5b557ab91ef2ff7601c13401db119a91bb1aa934ee0bc3ffa6c4521",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ade788c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000af5768c",
++      "native_symbol": "_vnode_isonexternalstorage",
++      "original_sha256": "08d6ecd1c9399d88c3af228d4fa884967a62b0248794db9494f92a58ff0c767d",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ade7d44 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000af57790",
++      "native_symbol": "_vnode_specrdev",
++      "original_sha256": "f4906fac8dc725ae850f4c4b220cd808c3b444dc52821983f462fc818fed83cf",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ade7e48 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000af584c4",
++      "native_symbol": "_vnode_parent",
++      "original_sha256": "fa0b52e253aa732019c017fa070bb94cc1f78651873763bafc3ad8217911f4ac",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000ade8b7c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000af67440",
++      "native_symbol": "_fifo_pathconf",
++      "original_sha256": "1401c7d28bd8f3ed5a3727439f6c0110e044f1b2e8e558892c65ab7e69170991",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000adf7b00 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000af6749c",
++      "native_symbol": "_fifo_select",
++      "original_sha256": "0098828232a2560a553bd52931afa611f7ffaf9aa71d163bc2538b22494e9e10",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000adf7b5c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000af67640",
++      "native_symbol": "_fifo_ioctl",
++      "original_sha256": "0ec043acf9628617cf39c61d244e4b87ebe9e69458e91a5edf27fb0b116e80cd",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000adf7d00 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000af678a4",
++      "native_symbol": "_fifo_read",
++      "original_sha256": "f2561222480dafeeed4308473bc817dbe6152ded5732110ae5c81156bafb2eaa",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000adf7f64 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000af679d0",
++      "native_symbol": "_fifo_close",
++      "original_sha256": "46cde01ad3be418fc252c48e8c7433a513204c0cfd906c9b990b09bdbd0289cd",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000adf8090 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000af682c4",
++      "native_symbol": "_fifo_lookup",
++      "original_sha256": "f2c1f774bd5c31b04c60075ddd116687ed815e979a3b7439459b3662c2293d5b",
++      "evidence": "The function stores NULL through vnop_lookup_args.a_vpp and returns ENOTDIR. See fifo_lookup in bsd/miscfs/fifofs/fifo_vnops.c."
++    },
++    {
++      "original": "0xfffffe000b224480",
++      "native_symbol": "_kauth_cred_ismember_gid",
++      "original_sha256": "3a9212cb88df17d5de99e9fceaa19a7ac9425ee62c5920d5edb996f48e7cc736",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b0b573c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b2261e0",
++      "native_symbol": "_kauth_proc_label_update",
++      "original_sha256": "3039666274f3da4c9db952e762858830796d2975cddf22f1ef7fc12948e53560",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b0b749c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b227a08",
++      "native_symbol": "_csfg_get_csblob",
++      "original_sha256": "614646f1f25c6bfbbfe2fb17731299300d67bb7d5b9c41d070aaf331a31c4a7c",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b0b8cc4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b22b53c",
++      "native_symbol": "_fg_get_vnode",
++      "original_sha256": "a3da2d5d99d9ad804d9107ad5eea2fa5d3afdfd258b0eb48f526e792b9344122",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b0bc800 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b2638e4",
++      "native_symbol": "_proc_isinitproc",
++      "original_sha256": "6900c1420d89c7645dccf23a244b5e28d08d68d97c586be61e629493c50cd9ee",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b0f4bf4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b267280",
++      "native_symbol": "_proc_is_forcing_hfs_case_sensitivity",
++      "original_sha256": "0f4c5f30ff56aa1624912fc973f089c5b5ea83e13b4b2c8b668ba92368671512",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b0f8590 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b26732c",
++      "native_symbol": "_proc_allow_low_space_writes",
++      "original_sha256": "a2b7f414de92f7ba03c49cc6cab085b624e2135bbe123fd2d9a9c03e96293500",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b0f863c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b26734c",
++      "native_symbol": "_proc_is_rsr",
++      "original_sha256": "ae4788f73fe2513c097e2f13df8513f4af4d7ae0684f553be5a8917cf8dc7d57",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b0f865c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b26a3dc",
++      "native_symbol": "_proc_set_syscall_filter_index",
++      "original_sha256": "d462d7d9003d344797632553e92e2768133f97bc16a6c93e0fae9e1f8a99c4c0",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b0fb6ec and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b2c3444",
++      "native_symbol": "_ubc_getsize",
++      "original_sha256": "e1a17eaa43a48edef55e7b86a3024656f6b5cc86c6f939f7f4161e5e095d3370",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b15488c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b2c43f0",
++      "native_symbol": "_ubc_upl_range_needed",
++      "original_sha256": "e96a9f8572468f4c8809b144959ded51c6194011760e7646dadb253f27ba23a1",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b155838 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b2c43f8",
++      "native_symbol": "_ubc_is_mapped",
++      "original_sha256": "68ab231e274d31e92cb3baeb35d7903b06e0443dc5a9f34923b8b5ec9418c233",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b155840 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b2c4448",
++      "native_symbol": "_ubc_is_mapped_writable",
++      "original_sha256": "45eaffa2ceb54cd7c26badacebf712f92c8464280b2ed319938f3b7ae4ae7085",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b155890 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b2c4490",
++      "native_symbol": "_ubc_was_mapped_writable",
++      "original_sha256": "b028b5a35bbf3ba4666f750d890fdc363c0a47132f8a3bc7180ee528dc7b2314",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b1558d8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b2c7da4",
++      "native_symbol": "_cs_blob_reset_cache",
++      "original_sha256": "fbfb52d9bfcd022d46a858fc9feb44ebde98cb9ae3610bd9f2b72cde7c83052c",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b1591ec and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b309928",
++      "native_symbol": "_proc_pidoriginatorpid_uuid",
++      "original_sha256": "164eea7aa1888c79fb0bf2b5b230761528d1849ee933de87aba823de7b09b107",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b19addc and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d161c",
++      "native_symbol": "_bdevsw_isfree",
++      "original_sha256": "58e09d37f6201ea4cd504c5eec64d9a4a7dc096ade642a78427953637a0b1a62",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b263e60 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d2578",
++      "native_symbol": "_OSTestAndSet",
++      "original_sha256": "282d9e7d424e8748ba2d0c5ec5431efd2f7a5f01988b4631983b035632602b92",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b264dbc and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d25d8",
++      "native_symbol": "_OSTestAndClear",
++      "original_sha256": "d1205be21f738d46b8c48262d1705eba0a111861fb42c4c294d90cfb2fccef85",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b264e1c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d2e7c",
++      "native_symbol": "__ZN15OSMetaClassBase12safeMetaCastEPKS_PK11OSMetaClass",
++      "original_sha256": "4e6d735e5f2c18daff61dfa0264a8f9df1286f675800b9ecb4be9c13b2a2e8f4",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2656c0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d385c",
++      "native_symbol": "__ZN11OSMetaClassD2Ev",
++      "original_sha256": "6d642716e1f0939592e93ae74103ff5dbb4171da0d90525b08e7b41eae0285af",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b2660a0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d628c",
++      "native_symbol": "__ZN8OSObjectD2Ev",
++      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b268ad0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d657c",
++      "native_symbol": "__ZNK7OSArray20getNextIndexOfObjectEPK15OSMetaClassBasej",
++      "original_sha256": "7f3b0449dd294047efd56c64f0aa38a6b2ef75cd048f339ba4827f5bed3e5f3b",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b268dc0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d65dc",
++      "native_symbol": "__ZNK7OSArray13getLastObjectEv",
++      "original_sha256": "ea1b4bf0f11105e511859f2004df5ad91e5c453840686a9ee52cee6bb7f12fa3",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b268e20 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d6624",
++      "native_symbol": "__ZNK7OSArray9getObjectEj",
++      "original_sha256": "14808973e56812b5e6f006834b7bbf5340bac6d44b3f93499f270d14fd756220",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b268e68 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d666c",
++      "native_symbol": "__ZNK7OSArray9isEqualToEPKS_",
++      "original_sha256": "5f4d29a78a08857fe3e1ea19de7b60094db1af62f508cf4337f10edbd7bd3f4b",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b268eb0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d6930",
++      "native_symbol": "__ZN7OSArray13replaceObjectEjPK15OSMetaClassBase",
++      "original_sha256": "ffc71ca4c70191f586d21f586d851fc72a001e7fcfc659e8c7d41ade5a4cbf76",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b269174 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d6a14",
++      "native_symbol": "__ZN7OSArray5mergeEPKS_",
++      "original_sha256": "a83907277d44e556d081de2cc0b264abd527fd9c97a23b447af1e48d4a11d625",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b269258 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d6ba8",
++      "native_symbol": "__ZN7OSArray9setObjectEjPK15OSMetaClassBase",
++      "original_sha256": "fff82933413140e5d6a116e460c34afdfe32e20f53a6f409fff62c173a97ad0a",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2693ec and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d6d9c",
++      "native_symbol": "__ZN7OSArray9setObjectEPK15OSMetaClassBase",
++      "original_sha256": "8bc2e6702b2989f987902288d54d1ddfc44aacd32205f9c358b6e4e3e5db84e4",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2695e0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d6dd0",
++      "native_symbol": "__ZN7OSArray13initWithArrayEPKS_j",
++      "original_sha256": "87af8f3250bfea510e71336c97b3e51097fd7d708ad10bf2c6b8ea9503de195f",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b269614 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d6e34",
++      "native_symbol": "__ZN7OSArray15initWithObjectsEPPK8OSObjectjj",
++      "original_sha256": "eba6ab68ae1e0d0b826d6ad9b214b7879d31c4dda4e3774dc43c0b6af79a85f3",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b269678 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d6f5c",
++      "native_symbol": "__ZN7OSArray16initWithCapacityEj",
++      "original_sha256": "be04065d47948764b53b498b5d9ad16f805479d7511cb4b716138d99e3aab591",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2697a0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d7034",
++      "native_symbol": "__ZN7OSArray14copyCollectionEP12OSDictionary",
++      "original_sha256": "49da308a43967b65307a9b6939665bec3b4dcdb41f7b233f645268429b9a424f",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b269878 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d732c",
++      "native_symbol": "__ZN7OSArray10setOptionsEjjPv",
++      "original_sha256": "797929b2f9a164fcb23d65f3a9842dc47e18429bbb9cdcb95bf89c0c6f160b6c",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b269b70 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d745c",
++      "native_symbol": "__ZN7OSArray15flushCollectionEv",
++      "original_sha256": "67afd7f60dde80c96b5954f763dafffcec95f087bef859430b14e936eb11dddb",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b269ca0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d7510",
++      "native_symbol": "__ZN7OSArray14ensureCapacityEj",
++      "original_sha256": "b17242cceed814bc08f64f30afc84ed41e49132506aeb964c9172673fe35f821",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b269d54 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d75ec",
++      "native_symbol": "__ZN7OSArray20setCapacityIncrementEj",
++      "original_sha256": "abe822fc5b8828726abd9342aa50ebeec7448f341d2a1855e058c83ef66b6178",
++      "evidence": "OSArray vtable at 0xfffffe0007ec2cf0 slot 21, PAC diversity 0x4c47 in both kernels. The body sets the capacity increment to its argument or the default of 16."
++    },
++    {
++      "original": "0xfffffe000b3d7608",
++      "native_symbol": "__ZNK7OSArray20getCapacityIncrementEv",
++      "original_sha256": "be8f2bb712fe5405d3e06b36561fe151f1172d46bcfdcb08af0bd4712ba81f8c",
++      "evidence": "OSArray vtable at 0xfffffe0007ec2cf0 slot 20, PAC diversity 0xf0fe in both kernels. Returns the capacity increment at offset 0x1c."
++    },
++    {
++      "original": "0xfffffe000b3d7614",
++      "native_symbol": "__ZNK7OSArray11getCapacityEv",
++      "original_sha256": "616e3b44557d7376926e8ebd973895cf8ac7fe13cc148d0c3862c5e546e300b7",
++      "evidence": "OSArray vtable at 0xfffffe0007ec2cf0 slot 19, PAC diversity 0x4087 in both kernels. Returns the capacity at offset 0x18."
++    },
++    {
++      "original": "0xfffffe000b3d7620",
++      "native_symbol": "__ZNK7OSArray8getCountEv",
++      "original_sha256": "3b0d7006c59aef9e12cfa2b25bdcff70ae712cabcb26940d7687dac028541fa4",
++      "evidence": "OSArray vtable at 0xfffffe0007ec2cf0 slot 18, PAC diversity 0x29e8 in both kernels. Returns the count at offset 0x14."
++    },
++    {
++      "original": "0xfffffe000b3d762c",
++      "native_symbol": "__ZNK7OSArray24getNextObjectForIteratorEPvPP8OSObject",
++      "original_sha256": "db8e99a5432cd62a484b7e8c63668b16dd1d3aaca7ec8a5af15465f556979349",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b269e70 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d768c",
++      "native_symbol": "__ZNK7OSArray12initIteratorEPv",
++      "original_sha256": "f7a1ce48eeb5d3d1634289f977b83f1c3b92cde86f83aa7590c4060baea2fc5c",
++      "evidence": "OSArray vtable at 0xfffffe0007ec2cf0 slot 16, PAC diversity 0x4923 in both kernels. Clears the iterator index and returns true."
++    },
++    {
++      "original": "0xfffffe000b3d76a8",
++      "native_symbol": "__ZN7OSArray4freeEv",
++      "original_sha256": "71bc7b041477195fc4822bd3e5a76cf1b7c9de847a42164c2e3bb39bb4a89ce4",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b269eec and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d78d8",
++      "native_symbol": "__ZNK7OSArray9serializeEP11OSSerialize",
++      "original_sha256": "1036afe9a81940d30d22e046d3414de887b35ea47ada6929f1c24db5245cdddc",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b26a11c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d80c4",
++      "native_symbol": "__ZN7OSArrayC2EPK11OSMetaClass",
++      "original_sha256": "96c3eccc58b145f54dbe34135fe363fe867a208bff618fe31def9775916eb43f",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b26a908 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d811c",
++      "native_symbol": "__ZN7OSArrayD2Ev",
++      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b26a960 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d83e8",
++      "native_symbol": "__ZN7OSArray11withObjectsEPPK8OSObjectjj",
++      "original_sha256": "7aaa1d14f251fe5e807ddbc1a140455d4367a32317786f0359f580aefd1203a2",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b26ac2c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d849c",
++      "native_symbol": "__ZN7OSArray9withArrayEPKS_j",
++      "original_sha256": "ef347175a0d3066aafd09b4c1e2e751a912608790d5a367274ee9689c71321bc",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b26ace0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d8548",
++      "native_symbol": "__ZN7OSArray9setObjectERK11OSSharedPtrIK15OSMetaClassBaseE",
++      "original_sha256": "4ecc4331bb043940e04edcb1de18d9062c596ed90cee4b1aa609a91a63d06848",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b26ad8c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d9240",
++      "native_symbol": "__ZN12OSCollection14copyCollectionEP12OSDictionary",
++      "original_sha256": "37320ae998d9d2c340122f9ae97c18cf8d852018505f046844d0812eb43a5de7",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b26ba84 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d92c4",
++      "native_symbol": "__ZN12OSCollection10setOptionsEjjPv",
++      "original_sha256": "dd5f7600ddf82ea0cdb68653dcc3bf49cac543b953e7d15ef9bf40de44f51236",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b26bb08 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d92e8",
++      "native_symbol": "__ZN12OSCollection4initEv",
++      "original_sha256": "45feb7861c3fba4c5da26f545e59294508a6c2b966c8d91b36f954c82fddd2cb",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b26bb2c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d9804",
++      "native_symbol": "__ZN12OSCollectionD2Ev",
++      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b26c048 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3d9aa4",
++      "native_symbol": "__ZN12OSCollection14iterateObjectsEU13block_pointerFbP8OSObjectE",
++      "original_sha256": "2e579218934ec34c455287a4b531a8fc4c6de465a05cae206a4e4deb7fd184a2",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b26c2e8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3dc320",
++      "native_symbol": "__ZN6OSData12withCapacityEj",
++      "original_sha256": "365aea2ae7edefe1b67ad426dd504945b9df2c72cc5ea5361c44d1144ac3e0c4",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b26eb64 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3dc514",
++      "native_symbol": "__ZN6OSData8withDataEPKS_",
++      "original_sha256": "a4115ff8ac1b91a59c1606eb7934153a1bb8c7b4ceeffe9b98642a83d6d48fd1",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b26ed58 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3dc5b0",
++      "native_symbol": "__ZN6OSData8withDataEPKS_jj",
++      "original_sha256": "ffe9755c46054e62ee9208829a663e83f3eb8db5b57de85043db281492980419",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b26edf4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3df420",
++      "native_symbol": "__ZN12OSDictionary12withCapacityEj",
++      "original_sha256": "999be34d7153bb653bfd3ce270da71c9424ea7594898b4b931fd053ba3b2fa5e",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b271c64 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3df4bc",
++      "native_symbol": "__ZN12OSDictionary11withObjectsEPPK8OSObjectPPK8OSSymboljj",
++      "original_sha256": "08b8dcc94caf8b0edf924a64582a04527746f0d2fafdeb852ff530ad63c10841",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b271d00 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3df580",
++      "native_symbol": "__ZN12OSDictionary11withObjectsEPPK8OSObjectPPK8OSStringjj",
++      "original_sha256": "b57980b2f74fb9cee1022f809e80b3542e546eec760e0e58606448f1181b6618",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b271dc4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3df644",
++      "native_symbol": "__ZN12OSDictionary14withDictionaryEPKS_j",
++      "original_sha256": "80b40a6651258453249cb9555e113502b1600b64022e48b9a3dd3769af114e5b",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b271e88 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b3df754",
++      "native_symbol": "__ZN12OSDictionary9setObjectEPKcRK11OSSharedPtrIK15OSMetaClassBaseE",
++      "original_sha256": "852b4cd7a1780f34944b80ee731a7bfde49c036075f0087303857b9fe98c4677",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b271f98 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b409260",
++      "native_symbol": "__ZN8OSNumberD2Ev",
++      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b29babc and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4096dc",
++      "native_symbol": "__ZNK8OSNumber11doubleValueEv",
++      "original_sha256": "f72d28a1f5e0dafaab8c9712baf3d4a69864038701d89774d22dce5403c60903",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b29bf38 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40ad84",
++      "native_symbol": "__ZN12OSOrderedSet12withCapacityEjPFiPK15OSMetaClassBaseS2_PvES3_",
++      "original_sha256": "92656e937864dbf7bc235f636bcf40a0a1a0c50ec8471dc3d8bc212da9529b54",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b29d5e0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40d608",
++      "native_symbol": "__ZN11OSSerialize12withCapacityEj",
++      "original_sha256": "99e4bb6456184d3bd6abfe72e812923d1c387ebc03f59503530598a1901da4a4",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b29fe64 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40d910",
++      "native_symbol": "__ZN12OSSerializer9forTargetEPvPFbS0_S0_P11OSSerializeES0_",
++      "original_sha256": "a46bbf2a3c55e57a13144b906d89f2a00dfa440e6d55ae5e47be4350043c67b0",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a016c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40da80",
++      "native_symbol": "__ZNK5OSSet9isEqualToEPKS_",
++      "original_sha256": "c436375c7de0a4ca10e5a6afc342a42e4cd81155bacc33b1ab3323d77013e07f",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a02dc and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40dbe4",
++      "native_symbol": "__ZNK5OSSet12getAnyObjectEv",
++      "original_sha256": "18d7262e322469c6a88df51adb72a7337b91a2ea02fb1e9c22fd94387af07019",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a0440 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40dc94",
++      "native_symbol": "__ZNK5OSSet14containsObjectEPK15OSMetaClassBase",
++      "original_sha256": "b384791198d6664bd90e1bdde0e4dd6f676e824395f2faf8751af5bc56abe162",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a04f0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40dcd4",
++      "native_symbol": "__ZN5OSSet12removeObjectEPK15OSMetaClassBase",
++      "original_sha256": "5aef481662e03bad38aba143a1fd0a2648417fc11dea0d228cd9a019937fe9b6",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a0530 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40ddc0",
++      "native_symbol": "__ZN5OSSet5mergeEPKS_",
++      "original_sha256": "f5d43742b4b412046de0f11fbcc50b36de6df7b820bd9a116bd9f9788249e52b",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a061c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40ddf0",
++      "native_symbol": "__ZN5OSSet5mergeEPK7OSArray",
++      "original_sha256": "b069ebf637a73bc1b8d85a3397bd720dc33e52178cc8958ca0244c2a0f889761",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a064c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40df00",
++      "native_symbol": "__ZN5OSSet9setObjectEPK15OSMetaClassBase",
++      "original_sha256": "457e78f0fafa5841a87868726456ca85c845e7053ed509b5114581c7ec5abd84",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a075c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40df94",
++      "native_symbol": "__ZN5OSSet11initWithSetEPKS_j",
++      "original_sha256": "5999a6b8845e9977ec5b7745943dc3aba0a00a74da69092a654a83d0b73cd32d",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a07f0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40dfc4",
++      "native_symbol": "__ZN5OSSet13initWithArrayEPK7OSArrayj",
++      "original_sha256": "d82b9924e442ed4723412453420b496ca5eb3582cdc8c7c1aa0c9246b3207f10",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a0820 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40e028",
++      "native_symbol": "__ZN5OSSet15initWithObjectsEPPK8OSObjectjj",
++      "original_sha256": "187bff7b2f4a36a9993e516566fa94026ca88ff5f9d5a5d89633eefc6d315433",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a0884 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40e114",
++      "native_symbol": "__ZN5OSSet16initWithCapacityEj",
++      "original_sha256": "5254e34318652deb4349ccdf5efd91bcbe43a201b82cb8505ea0663fd563ee17",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a0970 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40e1ec",
++      "native_symbol": "__ZN5OSSet14copyCollectionEP12OSDictionary",
++      "original_sha256": "c163dd158441916e185ba108b887c2781e89a29840f0f970e4e2947832a72274",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a0a48 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40e590",
++      "native_symbol": "__ZN5OSSet14ensureCapacityEj",
++      "original_sha256": "ab1508701952579b0591aabc8029349572bf897be64f88b686b0471333ece1f9",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a0dec and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40e5c0",
++      "native_symbol": "__ZN5OSSet20setCapacityIncrementEj",
++      "original_sha256": "524fb57d0a185eb677f14ca6cd060c7d7a4cdbe645cd9ddeccc12c1eb3adf69a",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a0e1c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40e5f0",
++      "native_symbol": "__ZNK5OSSet20getCapacityIncrementEv",
++      "original_sha256": "8d4f0cdb8a51e16d3d8ad5e24e80f730aebd1f57903f46cb301fef359a6ce6ba",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a0e4c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40e600",
++      "native_symbol": "__ZNK5OSSet11getCapacityEv",
++      "original_sha256": "c73ffb893deb48a26f4de6c0b82b939a7cea0c68fcbef196be7d350eb696cc61",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a0e5c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40e610",
++      "native_symbol": "__ZNK5OSSet8getCountEv",
++      "original_sha256": "3b620dff365dcc6c4a6e73e62c7599897963a07d89635bac29eb85e7b86d89c5",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a0e6c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40e620",
++      "native_symbol": "__ZNK5OSSet24getNextObjectForIteratorEPvPP8OSObject",
++      "original_sha256": "63d7b7124d77e4c85c6ebb2bd098617a3e7e66ea2e1c223b24ccee3b09801165",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a0e7c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40e698",
++      "native_symbol": "__ZNK5OSSet12initIteratorEPv",
++      "original_sha256": "f7a1ce48eeb5d3d1634289f977b83f1c3b92cde86f83aa7590c4060baea2fc5c",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ec4800, slot 16 of __ZTV5OSSet. The baseline map agrees on 12 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b40e6b4",
++      "native_symbol": "__ZN5OSSet4freeEv",
++      "original_sha256": "7ccb02a3c4d57946496272ca5b4c6c1f94e4f912b7f763a7131c3b1ff18e1d63",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a0f10 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40f094",
++      "native_symbol": "__ZN5OSSetC2EPK11OSMetaClass",
++      "original_sha256": "14b4cc81e8a6bd536d27fa0049dd6bf23b77f8bf3100636e72e55f377a3f48c4",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b2a18f0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40f0f4",
++      "native_symbol": "__ZN5OSSetD2Ev",
++      "original_sha256": "e31b100947fa7efcc1a5a8522dc21340dfa7f9045ab49dab77f398fcb1d8eeaa",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b2a1950 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40f394",
++      "native_symbol": "__ZN5OSSet12withCapacityEj",
++      "original_sha256": "e0d18d8ba0601329ab13ba4cd443b817684e574bda9971b5013e5628ef0e8d31",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a1bf0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40f4e4",
++      "native_symbol": "__ZN5OSSet9withArrayEPK7OSArrayj",
++      "original_sha256": "e0e640052acd8d626cbebab4ffae188f988c35978a684a6a05a63929833b69fc",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a1d40 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b40f590",
++      "native_symbol": "__ZN5OSSet7withSetEPKS_j",
++      "original_sha256": "83d6ab26876bd11c1b75feb944af5e9a8e0fb5edb1cddd08f5130745c63aef43",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a1dec and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4108c0",
++      "native_symbol": "__ZN8OSString10withStringEPKS_",
++      "original_sha256": "7d23609d958b46f3a6aedd94b890df0494f9357772027e07fe4880c6bdfe1133",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a311c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4109f8",
++      "native_symbol": "__ZN8OSString17withCStringNoCopyEPKc",
++      "original_sha256": "84b0ad56640264d02d0e4089a64db0bf2ff337520d9f17a4fd3e03f44a18f1b7",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a3254 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b41725c",
++      "native_symbol": "__ZN11OSSerialize18binaryWithCapacityEjPFPK15OSMetaClassBasePvPS_P12OSCollectionPK8OSSymbolS2_ES3_",
++      "original_sha256": "f60f425d4cfcbaa8238e2e572e4f79a048c3730c39d6b669714049091a943bf7",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2a9ab8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b419944",
++      "native_symbol": "__ZN9os_detail19GetOSValueObjectKTVEv",
++      "original_sha256": "b41ead2b31670d6acfb9f00724011d672ec397f744d296503968f80a8270a053",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b2ac1a0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b41d158",
++      "native_symbol": "_uuid_clear",
++      "original_sha256": "b50fe8a1f6bf8076998832a62b68f8eeaa6a572fb9b0f229eb0e6f7ac7e2ac58",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b2af9b4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b42183c",
++      "native_symbol": "_os_pcpu_ref_init",
++      "original_sha256": "8df06f2a801145f184f0bc8df503293e740bfe6bed44d458595ed9552e9995b1",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2b40a0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b42e698",
++      "native_symbol": "__ZN8OSActionD2Ev",
++      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b2c0efc and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b42e6a8",
++      "native_symbol": "__ZN8OSAction9_DispatchEPS_5IORPC",
++      "original_sha256": "ac7e3471d93e0af87c9735c6f60bc221c65cdc390f6ff6dd34a757d3cc4061a5",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b2c0f0c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b431200",
++      "native_symbol": "__ZN9IOService20SetProperties_InvokeE5IORPCP15OSMetaClassBasePFiS2_P12OSDictionaryE",
++      "original_sha256": "19a46da452fc1c5031f5ab89cc90f0e2631ab751ccaf8054b5595c835038f31b",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b2c3a64 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b44742c",
++      "native_symbol": "__Z20IODTMatchNubWithKeysP15IORegistryEntryPKc",
++      "original_sha256": "23a51f2703ff5087f11ad4f3f2dc88c626c9ca3cbee0e00e2c754d1b1192b2f2",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2d9c90 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b44db44",
++      "native_symbol": "__ZNK15IORegistryEntry12copyPropertyEPKc",
++      "original_sha256": "46c33a7a165197fe8ae812a306a0fbad6b3bb6e6978bb0dde05dfce46b347c32",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2e03a8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b451b44",
++      "native_symbol": "__ZNK15IORegistryEntry16getPropertyTableEv",
++      "original_sha256": "0e5e680cc2fe906f26638d2c620a78df622ac5f02640a2a55a42c167cd880229",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b2e43a8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b451ca8",
++      "native_symbol": "__ZN15IORegistryEntry14propertyExistsEPKc",
++      "original_sha256": "e3b33761e87effda3b45c4a9c73f5560d898d39954740c8335a0f057fbd16e7b",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2e450c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b451e68",
++      "native_symbol": "__ZN15IORegistryEntry16propertyHasValueEPKcPK8OSObject",
++      "original_sha256": "120da452f81eb5de6d918c9ab7f4697dd91d2699448e47f97b2a0dd7aba12922",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2e46cc and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b451fa8",
++      "native_symbol": "__ZNK15IORegistryEntry14propertyExistsEPKcPK15IORegistryPlanej",
++      "original_sha256": "5df665ea742219757deb052bcb8761f1b418c349d9d1d51c8806c9dfaeb1fbe6",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2e480c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b45e094",
++      "native_symbol": "__ZN9IOService5startEPS_",
++      "original_sha256": "ede4f3a1288222abceaf0105789996245cc579be5b4e6e221f0461df37da73c1",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2f08f8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b46c2d0",
++      "native_symbol": "__ZN9IOServiceD2Ev",
++      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b2feb28 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b46d268",
++      "native_symbol": "__ZNK9IOService10isInactiveEv",
++      "original_sha256": "d2926f85cc1c50dfcee64f6835c60e37a868a779bcd4d0d1f533246909159d01",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b2ffac0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b46d2a4",
++      "native_symbol": "_IOSetCoreAnalyticsSendEventProc",
++      "original_sha256": "e064deac31b0475382e8124a1a8f35cbcb924e070ab43505cd597dda6e01f4db",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b2ffafc and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b46e7ec",
++      "native_symbol": "__ZN9IOService14getServiceRootEv",
++      "original_sha256": "020cdac499cba6929385fa0c5ba985dcd47452ef55fc610aaa765ca02e6de323",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b301044 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b46efc4",
++      "native_symbol": "__ZN9IOService11getPlatformEv",
++      "original_sha256": "a3106aa780e528d7b8db5f48a12e2dcbd26cf8df07a08e3761e5ae7fdde70fb4",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b30181c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b46efd4",
++      "native_symbol": "__ZN9IOService15getPMRootDomainEv",
++      "original_sha256": "bec356c68d9017bdbfe210f17ad258f849db8014a4e438c45f6f9dfea4d7a1e9",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b30182c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b46efe4",
++      "native_symbol": "__ZN9IOService18getResourceServiceEv",
++      "original_sha256": "8465389782e19f1bb119e860648c4f4964c39c2e3064f6671e2039e6573d0122",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b30183c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b470f20",
++      "native_symbol": "__ZN9IOService15publishResourceEPKcP8OSObject",
++      "original_sha256": "f6d4723d3740f4eb50b6aa6b5d2221917e183f95d7487005e8675715a958e5ba",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b303778 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b471010",
++      "native_symbol": "__ZN9IOService16resourceMatchingEPK8OSStringP12OSDictionary",
++      "original_sha256": "573e63c446b97f8665052a46e1774e3750cb5316ef215879d3fc48f27974f1e5",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b303868 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4726a0",
++      "native_symbol": "__ZN9IOService23addMatchingNotificationEPK8OSSymbolP12OSDictionaryiU13block_pointerFbPS_P10IONotifierE",
++      "original_sha256": "8b71d6e4cc7755a3a71bf388f15cf90fd976713834e5571433bb4fc3089293c8",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b304ef8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4726c8",
++      "native_symbol": "__ZN9IOService22waitForMatchingServiceEP12OSDictionaryy",
++      "original_sha256": "4d24d5f22e498d0549696c27cb003ccb83884ce8fee489833b32575bc436b838",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b304f20 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4726d4",
++      "native_symbol": "__ZN9IOService15serviceMatchingEPK8OSStringP12OSDictionary",
++      "original_sha256": "2acba7a87b7eb7877d27885b0e3ba2920218a3db7c7f24a224590854669d7afd",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b304f2c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b472cd8",
++      "native_symbol": "__ZN9IOService12nameMatchingEPKcP12OSDictionary",
++      "original_sha256": "f4b33f4e23ff918049c410846c13c45bf769d12491da69d98ba9076e72ef37f0",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b305530 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b473638",
++      "native_symbol": "__ZN9IOService23registryEntryIDMatchingEyP12OSDictionary",
++      "original_sha256": "f29ac9c35cadd0900f1dd5babf5b1da32dfc239c678354c7114c5d0b12fdd1db",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b305e90 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b48c260",
++      "native_symbol": "__ZN9IOService24registerInterestedDriverEPS_",
++      "original_sha256": "91adc8c076e8df32ccffc6ca3f79b0383c578245ab7ec9e4a6d0e52eee0ebcef",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b31ec1c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b48c4f0",
++      "native_symbol": "__ZN9IOService26deRegisterInterestedDriverEPS_",
++      "original_sha256": "8c2cc494740f62ce4f5432f2b73bea2b2de2e23f59c506f3e89415bb6db06f26",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b31eeac and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b48d0ec",
++      "native_symbol": "__ZN9IOService10makeUsableEv",
++      "original_sha256": "86d2d38e34c28b2e3a9b524d949e742e5bbdca95da2ebc123a539d689affc7ae",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b31faa8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b48d1c4",
++      "native_symbol": "__ZN9IOService18changePowerStateToEm",
++      "original_sha256": "6d7fbd60a733ad57eca40945730c42675044fa2ab8feeb33ad374053b4158173",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b31fb80 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b48d27c",
++      "native_symbol": "__ZN9IOService22changePowerStateToPrivEm",
++      "original_sha256": "786b2b4c11841d1cbbf5f3ac0f589adce84c963a91564673ce188c3a884fc49c",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b31fc38 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4997c0",
++      "native_symbol": "__ZN6IOPMGR13enableCPUCoreEjy",
++      "original_sha256": "547b3c4ea6660fc025bf095ccbf22327629e8023b8062fae469634f2ec6b86e4",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b32c17c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b499cb8",
++      "native_symbol": "__ZN6IOPMGRD2Ev",
++      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b32c674 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b49c874",
++      "native_symbol": "__ZN10IOWorkLoop19workLoopWithOptionsEj",
++      "original_sha256": "d3608e79a915edcde30a4f718fb5ca1442722e3dcfd47a27065cbe3b3d038a21",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b32f230 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b49d318",
++      "native_symbol": "__ZN13IOEventSourceC2EPK11OSMetaClass",
++      "original_sha256": "53e9bef727f554a375a57064b9f88491b62eeeede82d72e99566e25d48a4965a",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b32fcd4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b49d370",
++      "native_symbol": "__ZN13IOEventSourceD2Ev",
++      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b32fd2c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b49d4ac",
++      "native_symbol": "__ZN13IOEventSource19signalWorkAvailableEv",
++      "original_sha256": "f5fbbbcb875bdd46fb9bcf6055594f5a78cd110c15926b1e22905a7567aafd96",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b32fe68 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b49d4dc",
++      "native_symbol": "__ZN13IOEventSource8openGateEv",
++      "original_sha256": "b6c15e222ca5e80e69c7d768df2d4d1dbaedce98c0dcd2dc5c07a9f3dfa7ec1d",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b32fe98 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b49d50c",
++      "native_symbol": "__ZN13IOEventSource9closeGateEv",
++      "original_sha256": "a7042fe5b7282abf79f42e87c3d3288de9a06d9a40fb9210f46115b2c0a069d3",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b32fec8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b49d56c",
++      "native_symbol": "__ZN13IOEventSource9sleepGateEPvj",
++      "original_sha256": "63a687427b58980f7eb4d726f7bee81852c72c9d08a06a8dfc72dfec1975ae77",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b32ff28 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b49d59c",
++      "native_symbol": "__ZN13IOEventSource9sleepGateEPvyj",
++      "original_sha256": "443e3ec44e8ce09c6d2e5d387450bb0a4d716086c5fc8b9a40f6559f10dc0d92",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b32ff58 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b49d5d4",
++      "native_symbol": "__ZN13IOEventSource10wakeupGateEPvb",
++      "original_sha256": "5e9145707080690ccdb14890a8049a31621db020ee8b6e8c2903ade11dfaf03d",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b32ff90 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b49e970",
++      "native_symbol": "__ZN22IOInterruptEventSource20interruptEventSourceEP8OSObjectPFvS1_PS_iEP9IOServicei",
++      "original_sha256": "c1882aa098f21a844455b0259388622da1085da25e2114ccd1d4a4175282487a",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b33132c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b49eb68",
++      "native_symbol": "__ZN13IOCommandGate12commandSleepEPvyj",
++      "original_sha256": "966b24c56b7a91501c138889daf0184a14a3d424767f8b80aee3169d539129b8",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b331524 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b49ec24",
++      "native_symbol": "__ZN13IOCommandGate13commandWakeupEPvb",
++      "original_sha256": "5e9145707080690ccdb14890a8049a31621db020ee8b6e8c2903ade11dfaf03d",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ecb258, slot 33 of __ZTV13IOCommandGate. The baseline map agrees on 23 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b49ec54",
++      "native_symbol": "__ZN13IOCommandGate12commandSleepEPvj",
++      "original_sha256": "3c96a2c5ac253c60fbb5f9fa6078658da947ed83c9aca9cb7e4d5a0a36e528af",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b331610 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b49ee0c",
++      "native_symbol": "__ZN13IOCommandGate14attemptCommandEPvS0_S0_S0_",
++      "original_sha256": "bb538faf34dc611d4eb031119c022618136cd75cc0a32d9f9772cc3da0e19272",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3317c8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b49f08c",
++      "native_symbol": "__ZN13IOCommandGate10runCommandEPvS0_S0_S0_",
++      "original_sha256": "0f6f729191e315f0f2b7dc1e2238faf863017bfadf361d44271345050e94538a",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b331a48 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b49f2c0",
++      "native_symbol": "__ZN13IOCommandGate11setWorkLoopEP10IOWorkLoop",
++      "original_sha256": "d7aed5c12e6d0219e36c5e86972086d04d045ad86eed48dc4c0741dcea6015ba",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ecb258, slot 17 of __ZTV13IOCommandGate. The baseline map agrees on 23 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b49fbf4",
++      "native_symbol": "__ZN13IOCommandGateD2Ev",
++      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b3325b0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b49fe20",
++      "native_symbol": "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E",
++      "original_sha256": "1c2645e9a327d638e25d51f38290104db415d20c0b30d520470c9c88d3e2f48c",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3327dc and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b49fecc",
++      "native_symbol": "__ZN13IOCommandGate14runActionBlockEU13block_pointerFivE",
++      "original_sha256": "4f98e9a4ba3d3f443cb8cffd73cedbeb9609ad9693247024958f3cbedb01a81c",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b332888 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a0580",
++      "native_symbol": "__ZN9IOCommandD2Ev",
++      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b332f3c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a154c",
++      "native_symbol": "__ZN13IOCommandPool12withWorkLoopEP10IOWorkLoop",
++      "original_sha256": "3455a61667e4b92e8374ef1b02d25c833e817eee90a17e11e792cd6cd1387ddb",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b333f08 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a281c",
++      "native_symbol": "__ZN16IODMAEventSource14dmaEventSourceEP8OSObjectP9IOServicePFvS1_PS_P12IODMACommandiyyES8_j",
++      "original_sha256": "893ebc6e1f1ade8e9af687a3f40edfcbba967ad8fd7f4369fef0b1611a58a8af",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3351d8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a3508",
++      "native_symbol": "__ZN28IOFilterInterruptEventSource26filterInterruptEventSourceEP8OSObjectPFvS1_P22IOInterruptEventSourceiEPFbS1_PS_EP9IOServicei",
++      "original_sha256": "1aa02b0bc4c149e6e517dabf6a77bce3413f383f424dcc081e558f02fb2487ac",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b335ec4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a39c8",
++      "native_symbol": "__ZN18IOTimerEventSource4initEjP8OSObjectPFvS1_PS_E",
++      "original_sha256": "adbc2b2b05cdca72c77a1726db9935dc7204cd531cac32728a944bff074e3f9a",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b336384 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a3b08",
++      "native_symbol": "__ZN18IOTimerEventSource10wakeAtTimeEjj",
++      "original_sha256": "2547d91c0b88140764fd96483baa213f53fbb7034c55df5ea64d4c4001c134f3",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3364c4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a3b8c",
++      "native_symbol": "__ZN18IOTimerEventSource12wakeAtTimeUSEj",
++      "original_sha256": "e9c04721207033d21e8e5481594fba9a0d74716f0441749d5be5de68ddee73fd",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b336548 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a3bc4",
++      "native_symbol": "__ZN18IOTimerEventSource12wakeAtTimeMSEj",
++      "original_sha256": "2dd3deabfccf163fdf5f9b5a2e2db02aa8e5eaa3b16eb03a45f1e2a74ae7c837",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b336580 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a3c00",
++      "native_symbol": "__ZN18IOTimerEventSource15wakeAtTimeTicksEj",
++      "original_sha256": "43c39d3e226a581aa9beb9b0ac6836c107f75bdb9a3be38cffe3079ea14ec4db",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3365bc and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a3c3c",
++      "native_symbol": "__ZN18IOTimerEventSource10setTimeoutEy",
++      "original_sha256": "27f8e443c77a895b8da807c7bb202a87daaa927da56a13ef024882d6552d0d5b",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3365f8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a3ca4",
++      "native_symbol": "__ZN18IOTimerEventSource10setTimeoutEjj",
++      "original_sha256": "c0eee3d75ddff82511d100c1fcd32e006795516d0d9e29ac96a881278d5656ef",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b336660 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a3d5c",
++      "native_symbol": "__ZN18IOTimerEventSource12setTimeoutUSEj",
++      "original_sha256": "2d61501609edb878634ddc8c804e6cf996cfa80427a0330e1673ff14d5df421d",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b336718 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a3d94",
++      "native_symbol": "__ZN18IOTimerEventSource12setTimeoutMSEj",
++      "original_sha256": "5d159e6083368dbd52eb99ec4f0c8d141c126b9b41fb1fa3462dcfeaab378e5e",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b336750 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a3dd0",
++      "native_symbol": "__ZN18IOTimerEventSource15setTimeoutTicksEj",
++      "original_sha256": "f0fced360754b35a5e62bf712bd99cb2f298610d61789d2d80c1cf5c5ea0866d",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b33678c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a3e0c",
++      "native_symbol": "__ZN18IOTimerEventSource4initEP8OSObjectPFvS1_PS_E",
++      "original_sha256": "dcfca3cc601eb2a538124f0c3a23624b68165d8138fa40f017edb3f429daf088",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3367c8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a42fc",
++      "native_symbol": "__ZN18IOTimerEventSource6enableEv",
++      "original_sha256": "0274843d80d716fb2adfd25f46ab981d479be84cb37c569f33f4863b1ec26b45",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b336cb8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a4474",
++      "native_symbol": "__ZN18IOTimerEventSource4freeEv",
++      "original_sha256": "4964713ca8e7a9be9ae12bb5de09ab0fbc8797a6c943d0aeb754dfd8d9964003",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b336e30 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a4b34",
++      "native_symbol": "__ZN18IOTimerEventSourceD2Ev",
++      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b3374f0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a4dc4",
++      "native_symbol": "__ZN18IOTimerEventSource16timerEventSourceEjP8OSObjectPFvS1_PS_E",
++      "original_sha256": "e7a6e128f1fda96579dbc39ca48662ab7f10fb5ad3dbf759b8a875d971e89753",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b337780 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a5044",
++      "native_symbol": "__ZN18IOTimerEventSource16timerEventSourceEP8OSObjectPFvS1_PS_E",
++      "original_sha256": "930f61c09a0cf9f579aac3792ba1ec923be8f6d0580314798a789491656c60fa",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b337a00 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a51f4",
++      "native_symbol": "__ZN24IOBufferMemoryDescriptor14getBytesNoCopyEmm",
++      "original_sha256": "7b340857097a05161947e415e6b166eb757a41c73c947336d334e2d3d13a0010",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b337bb0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a5248",
++      "native_symbol": "__ZN24IOBufferMemoryDescriptor14getBytesNoCopyEv",
++      "original_sha256": "25b53306c2cd45642930aea808a810c8251eb640f849f6d86bf5a2c2b6583a09",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b337c04 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a637c",
++      "native_symbol": "__ZN24IOBufferMemoryDescriptorD2Ev",
++      "original_sha256": "34933012cb8f8549ea13c18065abb1fe79123f3264f54870540794d9b68211ea",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b338d38 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a66bc",
++      "native_symbol": "__ZN24IOBufferMemoryDescriptor17inTaskWithOptionsEP4taskjmm",
++      "original_sha256": "6d354648ba99ef4aadde7afaea05f5e544acb4d5920a1e2a8151363945282b8b",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b339078 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a678c",
++      "native_symbol": "__ZN24IOBufferMemoryDescriptor17inTaskWithOptionsEP4taskjmmjj",
++      "original_sha256": "1d5eb2f9f8668c665a17ec951b374dd0d64ea1b12106ac35b346ed674de9679a",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b339148 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a6a20",
++      "native_symbol": "__ZN24IOBufferMemoryDescriptor11withOptionsEjmm",
++      "original_sha256": "50b190d124de0ce316bd2aeee9268bb0b12b284744f8618237b3a6d6776b9d0f",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3393dc and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a6ae8",
++      "native_symbol": "__ZN24IOBufferMemoryDescriptor12withCapacityEmjb",
++      "original_sha256": "1dfd67f8e29ec6d96875212e53127bb8d1c223bf7345312a41fe1dd9449a13cf",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3394a4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a6d00",
++      "native_symbol": "__ZN12IODMACommand16createCopyBufferEjy",
++      "original_sha256": "84bb008f4c619e9412d3d8935d711085eede6af3c6800b12d64bf37bca0b1dd5",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3396bc and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a6dc8",
++      "native_symbol": "__ZN12IODMACommand24prepareWithSpecificationEPFbPS_NS_9Segment64EPvjEPKNS_14SegmentOptionsEjP8IOMapperyybb",
++      "original_sha256": "ffba0d82e76859210b06bbf1e7dd7c0e6d28bfe2752a420d7489a475604f5722",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b339784 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a711c",
++      "native_symbol": "__ZN12IODMACommand14OutputLittle32EPS_NS_9Segment64EPvj",
++      "original_sha256": "09c44f8293d081cf1aae7e21e2fb50bf35fc89d73b5453a9d724d5a7319cff6b",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b339ad8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a7268",
++      "native_symbol": "__ZN12IODMACommand26getPreparedOffsetAndLengthEPyS0_",
++      "original_sha256": "80616d1e48d3a968de3c02572f153fb02e885f36d9bacf4a55085e68243b1c03",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b339c24 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a7b58",
++      "native_symbol": "__ZN12IODMACommand15genIOVMSegmentsEPyPvPj",
++      "original_sha256": "757803571ebe4f66543efc0ad8ee0693e32feef17c82cadf79e5e330e52af69b",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b33a514 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a7c54",
++      "native_symbol": "__ZN12IODMACommand11synchronizeEj",
++      "original_sha256": "e80410c70e460daabaaa10969964a3aaee963c221701bb4e38401138bc52d17d",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b33a610 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a8484",
++      "native_symbol": "__ZN12IODMACommand8completeEbb",
++      "original_sha256": "3d4d060703b6d23e8c7085996f6453429287c821c8224379843a6be7ca7bead3",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b33ae40 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a8e44",
++      "native_symbol": "__ZNK12IODMACommand19getMemoryDescriptorEv",
++      "original_sha256": "c28f164ae068b258880e18ddfbd48f3baf304b328f2e6a0650b034196b9d7907",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ecbdd8, slot 19 of __ZTV12IODMACommand. The baseline map agrees on 17 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b4a8e50",
++      "native_symbol": "__ZN12IODMACommand21clearMemoryDescriptorEb",
++      "original_sha256": "3fccfffbd5ae23c0ffcdba90aecbfb047603aa378cfd5674678986ac944bfaa9",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b33b80c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a8f28",
++      "native_symbol": "__ZN12IODMACommand19setMemoryDescriptorEPK18IOMemoryDescriptorb",
++      "original_sha256": "bada94f7a23a9b06235c0ff2bdb81f1324cba571f245cb6770815d43ab98d01b",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b33b8e4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a9210",
++      "native_symbol": "__ZN12IODMACommand12cloneCommandEPv",
++      "original_sha256": "3dc5ae5b0e41805fb67219f77bd0a071bdd22b3aeaef1f8ffdc996f567583dd8",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b33bbcc and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a9320",
++      "native_symbol": "__ZN12IODMACommand4freeEv",
++      "original_sha256": "909b8f2e0578dde239d94c0cf1ec6ef7ee2a1f3957e60019af02eca3a7fd701d",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b33bcdc and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4a9c1c",
++      "native_symbol": "__ZN12IODMACommandD2Ev",
++      "original_sha256": "9c6b19b37524ccb939096c257897ac58fb815e6ccae137462151b5d8f585d152",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b33c5d8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4aa040",
++      "native_symbol": "__ZN12IODMACommand17withSpecificationEPFbPS_NS_9Segment64EPvjEhyNS_14MappingOptionsEyjP8IOMapperS2_",
++      "original_sha256": "6e21821206bc6084380c2d3c21ed5cb005bdd0921df905b49ab1367c188b02f2",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b33c9fc and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4abd5c",
++      "native_symbol": "__ZN8IOMapperD2Ev",
++      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b33e718 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4bb074",
++      "native_symbol": "__ZN18IOMemoryDescriptor16withAddressRangeEyyjP4task",
++      "original_sha256": "7a3f223c1b59a1577944c89898b5e5cee677a55bdbcced67abc9769360ddc504",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b34da3c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4bb144",
++      "native_symbol": "__ZN18IOMemoryDescriptor19withPhysicalAddressEyyj",
++      "original_sha256": "a06db3bb0e5d23f7d6cbb8a9255d57d560efcb2198e76b00d3415aa634f81c58",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b34db0c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4bb200",
++      "native_symbol": "__ZN18IOMemoryDescriptor17withAddressRangesEP14IOVirtualRangejjP4task",
++      "original_sha256": "036d843da5f3de0a34725dfab8497f33dfef84bf80ad67951fd3850b80bed259",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b34dbc8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4bb3c4",
++      "native_symbol": "__ZN18IOMemoryDescriptor11withOptionsEPvjjP4taskjP8IOMapper",
++      "original_sha256": "620e755d1e73665ce5115f8d9ed7726ca377f970488377485ec2e0936f767178",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b34dd8c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4bbcd0",
++      "native_symbol": "__ZN18IOMemoryDescriptor9setVMTagsEjj",
++      "original_sha256": "e6ac752524b7a3217fe48e21e74def16e41e47a86c00d086ea32a3dc2f2f5be9",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b34e698 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4bc7ec",
++      "native_symbol": "__ZN11IOMemoryMap18getPhysicalAddressEv",
++      "original_sha256": "23bcb7a402a0bd77385da410e16b0c00f7ce46c32018873d604c481a9efeec24",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b34f1b4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4bcae4",
++      "native_symbol": "__ZN18IOMemoryDescriptor16setMapperOptionsEt",
++      "original_sha256": "30a0e2412a771c2aa6b8d5a638bd655640028516d30a4d62e4c49d46ca32f8df",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b34f4ac and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4bcaf0",
++      "native_symbol": "__ZN18IOMemoryDescriptor16getMapperOptionsEv",
++      "original_sha256": "2e06bda738ff93c0b332bb8e94d761c0de490fb72f0705aaa773b3f1b9653a10",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b34f4b8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4bcafc",
++      "native_symbol": "__ZN18IOMemoryDescriptor18getPhysicalAddressEv",
++      "original_sha256": "bcb800b9ff3b167d75cc60a9b98c1a3bca39595b83ea44dfea8af99374139e7b",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b34f4c4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4bddb8",
++      "native_symbol": "__ZN23IOMultiMemoryDescriptor15withDescriptorsEPP18IOMemoryDescriptorjjb",
++      "original_sha256": "e9fde112d7e2c1a1232fc09400a71642c3411f7432026ef0f2c840a9925727b0",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b350780 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4bf8bc",
++      "native_symbol": "__ZN21IOSubMemoryDescriptor11makeMappingEP18IOMemoryDescriptorP4taskyjyy",
++      "original_sha256": "6ea12a62fd74a3a21e4ea188b77baa74c95641cc2ee2d19236632c71f51f1a91",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b352284 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4bf964",
++      "native_symbol": "__ZN21IOSubMemoryDescriptor8completeEj",
++      "original_sha256": "431b25c5d722ff22757c4f74931df9fd2e71c45fa5a094255d4395197148612a",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b35232c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4bf994",
++      "native_symbol": "__ZN21IOSubMemoryDescriptor7prepareEj",
++      "original_sha256": "6b820b29571de2453f68f9d2ab13b317f748f3c74fa3eecff36a44866ebe3f98",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b35235c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4bfa44",
++      "native_symbol": "__ZN21IOSubMemoryDescriptor18getPhysicalSegmentEyPyj",
++      "original_sha256": "1c161b968aef472a16376888c9a8a8d7ad347c356ef900bdb212dca459402267",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b35240c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4bfae4",
++      "native_symbol": "__ZN21IOSubMemoryDescriptor12setPurgeableEjPj",
++      "original_sha256": "fa572867ca70cf09ffde12f99f80a1141282cc704fc772cdcbc0fca9b3362d7f",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3524ac and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c1468",
++      "native_symbol": "__ZN16IOPlatformExpert29deregisterInterruptControllerEP8OSSymbol",
++      "original_sha256": "35bbd0b9366b2aaec01b056b60dcd1f99a482ec28e565433aa3ac70f35bde7c4",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ece498, slot 203 of __ZTV18IODTPlatformExpert. The baseline map agrees on 171 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b4c1538",
++      "native_symbol": "__ZN16IOPlatformExpert21numBatteriesSupportedEv",
++      "original_sha256": "61b6982b7463283ad077fde03fe3eca62f3922c4f4c17ddf345adc82cac9435b",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ece498, slot 200 of __ZTV18IODTPlatformExpert. The baseline map agrees on 171 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b4c1544",
++      "native_symbol": "__ZN16IOPlatformExpert16hasPrivPMFeatureEm",
++      "original_sha256": "028cb22d9509b36c2fc98a19de77fe072182f7cd09c68f645bb3db8a01289dec",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b353f0c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c1558",
++      "native_symbol": "__ZN16IOPlatformExpert12hasPMFeatureEm",
++      "original_sha256": "0d5feac54bf06601e61ac924310881efd76a8a7650dce873ce2ddcfee2afbe9b",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b353f20 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c156c",
++      "native_symbol": "__ZN16IOPlatformExpert5PMLogEPKcmmm",
++      "original_sha256": "1f62d2d3b249a33cd6ea0a24fd0c34d903b6884d4c8411f3533933942c96caa5",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ece498, slot 197 of __ZTV18IODTPlatformExpert. The baseline map agrees on 171 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b4c1774",
++      "native_symbol": "__ZN16IOPlatformExpert25getPhysicalRangeAllocatorEv",
++      "original_sha256": "6f60efbd40f3ce0f9d9a7170e7ee554f95a503f1512a6d408f94dc3c396e3299",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b354148 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c1800",
++      "native_symbol": "__ZN16IOPlatformExpert16atInterruptLevelEv",
++      "original_sha256": "392c95f5d1bfc12d57b6fbd680d3630e803ff30d70dcc69e9ea12f0be46fb53b",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ece498, slot 193 of __ZTV18IODTPlatformExpert. The baseline map agrees on 171 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b4c1834",
++      "native_symbol": "__ZN16IOPlatformExpert25setCPUInterruptPropertiesEP9IOService",
++      "original_sha256": "6cceb5e9dd3cea4dd96a8f9e3c5bfcffee82d24783aef5992a62cd7f8f1d9a9c",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b354208 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c195c",
++      "native_symbol": "__ZN16IOPlatformExpert25lookUpInterruptControllerEP8OSSymbol",
++      "original_sha256": "502ce218693ebb94d7ccda23ae752052bed9b7c5143dd9a8e75e670e393d025a",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ece498, slot 191 of __ZTV18IODTPlatformExpert. The baseline map agrees on 171 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b4c1aa4",
++      "native_symbol": "__ZN16IOPlatformExpert27registerInterruptControllerEP8OSSymbolP21IOInterruptController",
++      "original_sha256": "7d445e1032b65fc4faf9a13ae4f21d133265d7676adcae3a16b94055b2881588",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ece498, slot 190 of __ZTV18IODTPlatformExpert. The baseline map agrees on 171 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b4c1bc0",
++      "native_symbol": "__ZN16IOPlatformExpert14getConsoleInfoEP8PE_Video",
++      "original_sha256": "6f24de2a7db4b4777b7b6aff34492000969ce39a332360c2b3ef2c6433bd83b1",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b354594 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c1c10",
++      "native_symbol": "__ZN16IOPlatformExpert11sleepKernelEv",
++      "original_sha256": "a76a2a11e468efac6c45f962f48f344897af1a23fe2610bfd5e15a11a14f26de",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ece498, slot 184 of __ZTV18IODTPlatformExpert. The baseline map agrees on 171 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b4c1c74",
++      "native_symbol": "__ZN16IOPlatformExpert14getMachineTypeEv",
++      "original_sha256": "f1580c9e50484b63fbe819055db26037ca3206311f5bc89a7e39c5206a814cc5",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ece498, slot 180 of __ZTV18IODTPlatformExpert. The baseline map agrees on 171 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b4c1c80",
++      "native_symbol": "__ZN16IOPlatformExpert14getChipSetTypeEv",
++      "original_sha256": "20208acbcb3107e3c43ca7ff4653970c2ea708690b5cbbecd499a92a1304eef1",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ece498, slot 179 of __ZTV18IODTPlatformExpert. The baseline map agrees on 171 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b4c1c8c",
++      "native_symbol": "__ZN16IOPlatformExpert14getBootROMTypeEv",
++      "original_sha256": "da7e370e67423a4cf1d966508772366c573f116fc6cf3a7279d8b3ed0fc72a60",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ece498, slot 178 of __ZTV18IODTPlatformExpert. The baseline map agrees on 171 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b4c1cb8",
++      "native_symbol": "__ZN16IOPlatformExpert9createNubEP12OSDictionary",
++      "original_sha256": "654d0ff141d6cf4bdb5096d519ee61b202b8ffe8a11f9cfdd55e71bad5b4ed7f",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b35468c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c290c",
++      "native_symbol": "__ZN16IOPlatformExpert14setMachineTypeEl",
++      "original_sha256": "c370eb8967d9b178625d8da50c32e066b2f9c4c2cf7b078d2230ce1c78de7b58",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ece498, slot 170 of __ZTV18IODTPlatformExpert. The baseline map agrees on 171 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b4c2918",
++      "native_symbol": "__ZN16IOPlatformExpert14setChipSetTypeEl",
++      "original_sha256": "24f2407dda469d3121fc76c00e8c808615f44ae1058273d9dba6650ae78e9477",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ece498, slot 169 of __ZTV18IODTPlatformExpert. The baseline map agrees on 171 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b4c2924",
++      "native_symbol": "__ZN16IOPlatformExpert14setBootROMTypeEl",
++      "original_sha256": "74ad53b16f0184671672e78fd9cce98ff2b7621434b468da324416322f29c506",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ece498, slot 168 of __ZTV18IODTPlatformExpert. The baseline map agrees on 171 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b4c2b88",
++      "native_symbol": "__ZN16IOPlatformExpert6attachEP9IOService",
++      "original_sha256": "6404aa813d54fcc893646eb3103ddb980e22eb5faf0db76161874067335877ff",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ece498, slot 108 of __ZTV18IODTPlatformExpert. The baseline map agrees on 171 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b4c3ac4",
++      "native_symbol": "__ZN18IODTPlatformExpert18writeNVRAMPropertyEP15IORegistryEntryPK8OSSymbolP6OSData",
++      "original_sha256": "b4612665d69708ccff1c5a76aae6063c7539312944ad8b79d5bb888ed3b5c82c",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b356498 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c3b0c",
++      "native_symbol": "__ZN18IODTPlatformExpert17readNVRAMPropertyEP15IORegistryEntryPPK8OSSymbolPP6OSData",
++      "original_sha256": "00536444b9e55d2e97516038ac5358f9153433c13fdbc9d63f61bb92aaa7452c",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3564e0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c3ea8",
++      "native_symbol": "__ZN18IODTPlatformExpert9createNubEP15IORegistryEntry",
++      "original_sha256": "536e4d1912fe1ed34c5fe95c05c492eb9ae6b443a2139b7626f58f8248435365",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b35687c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c4518",
++      "native_symbol": "__ZN18IODTPlatformExpert14getProductNameEPci",
++      "original_sha256": "2aa9fff290d234d1c1592ab1f42b482b578662730678ff75e1906f444b74ed71",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b356eec and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c454c",
++      "native_symbol": "__ZN18IODTPlatformExpert13getTargetNameEPci",
++      "original_sha256": "9f064f3de39329f37da78c71f5b9517336e83b6601b385381d81f84cb76061d7",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b356f20 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c4720",
++      "native_symbol": "__ZN18IODTPlatformExpert13savePanicInfoEPhy",
++      "original_sha256": "61d9448cff5a304966ecbeba8dff99c1c55472c9f041224bd1ae3102c1b7c264",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3570f4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c4774",
++      "native_symbol": "__ZN18IODTPlatformExpert23registerNVRAMControllerEP17IONVRAMController",
++      "original_sha256": "2a7315a1ce48bc389aab62047455c26944ba49af453f52f31860d58cf2ec6ebe",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b357148 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c47c8",
++      "native_symbol": "__ZN18IODTPlatformExpert11haltRestartEj",
++      "original_sha256": "72d5e8722e3ee136f83867f07318900d4262d83d0db86f44b15f64a0c2b4101b",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ece498, slot 183 of __ZTV18IODTPlatformExpert. The baseline map agrees on 171 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b4c480c",
++      "native_symbol": "__ZN18IODTPlatformExpert14getMachineNameEPci",
++      "original_sha256": "e0e0963c5b63d498aebcebeeca90d1bf27be547531256cceed4b99becb0aa7a3",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3571e0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c4a08",
++      "native_symbol": "__ZN18IODTPlatformExpert15getNubResourcesEP9IOService",
++      "original_sha256": "3bebce9b41c008265283301ab430fb044eab11eae55926d779db7c041cccc945",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3573dc and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c4ad4",
++      "native_symbol": "__ZN18IODTPlatformExpert9configureEP9IOService",
++      "original_sha256": "c01e0f6f9ab83a585f0faa2f487830e6c16abf193ab1ece0686d457adb26daaa",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3574a8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c4b2c",
++      "native_symbol": "__ZN18IODTPlatformExpert5probeEP9IOServicePi",
++      "original_sha256": "1a1bd121fcabd6346d4b011772601a24b88e2017322332161995dc7cf5b5f516",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b357500 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c6dd4",
++      "native_symbol": "_PEGetModelName",
++      "original_sha256": "d87fa3cae8038ac3ba715c0dee28f7910240472a088714ccc0e77dde1c8e517b",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3597a8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c7b00",
++      "native_symbol": "__ZN18IODTPlatformExpertD2Ev",
++      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b35a4d4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c8530",
++      "native_symbol": "__ZN12IOPlatformIOD2Ev",
++      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b35af04 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c8624",
++      "native_symbol": "__ZN5IOCPU16getMachProcessorEv",
++      "original_sha256": "ad3e8a99d11d381d70c1bf4f2bd52bc8c53ef10ed2406915b1deec6f429ff664",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ed0500, slot 182 of __ZTV5IOCPU. The baseline map agrees on 167 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b4c8630",
++      "native_symbol": "__ZN5IOCPU15getCPUGroupSizeEv",
++      "original_sha256": "a8764bff4d9e4127d47cec20c1f7a4da34e3cf1d7434a4352bad6e8f3ca91b62",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b35b004 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c8660",
++      "native_symbol": "__ZN5IOCPU11getCPUGroupEv",
++      "original_sha256": "da7e370e67423a4cf1d966508772366c573f116fc6cf3a7279d8b3ed0fc72a60",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ed0500, slot 180 of __ZTV5IOCPU. The baseline map agrees on 167 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b4c866c",
++      "native_symbol": "__ZN5IOCPU11getCPUStateEv",
++      "original_sha256": "6d902b6b8cdc8b441c23f230e1b075615363250848b7b40191efd530ee2d9846",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b35b040 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c8678",
++      "native_symbol": "__ZN5IOCPU12getCPUNumberEv",
++      "original_sha256": "4985f88a97bddc1fe1316d0217fc56077ffa99185f73a2fab6936ee2cc6c3d3f",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b35b04c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c86d0",
++      "native_symbol": "__ZN5IOCPU11setCPUStateEj",
++      "original_sha256": "a55a94ac5781e99091cb42cb47dc0ce911d01b12891240d823de08232a1d5141",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b35b0a4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4c8714",
++      "native_symbol": "__ZN5IOCPU13setPropertiesEP8OSObject",
++      "original_sha256": "f9f602b3b453e1b3c5e560c4003b9fa5ec20f4a8fed7f6fed9b005a8d0ad0bc8",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b35b0e8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4db564",
++      "native_symbol": "__ZN21IOInterruptController14causeInterruptEP9IOServicei",
++      "original_sha256": "0abdb74caabf81a168316feab61bcd77229e92d75923fd347eaead68dc3a9370",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b36df7c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4db614",
++      "native_symbol": "__ZN21IOInterruptController16disableInterruptEP9IOServicei",
++      "original_sha256": "13a9e205840d174b05cd6ffc97d03d98f729fe70417b09717833815ceb53480a",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b36e02c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4db7f8",
++      "native_symbol": "__ZN21IOInterruptController16getInterruptTypeEP9IOServiceiPi",
++      "original_sha256": "c46803301a5a3435a5627b2ce13368c2f51faef4d95c4ffda4a71bb877ca34ba",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b36e210 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4db8cc",
++      "native_symbol": "__ZN21IOInterruptController19unregisterInterruptEP9IOServicei",
++      "original_sha256": "ad8fdea25ef39ae2c3994b5c1a2ff4deb6510542b51ffd73c7ca604b15acf49b",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b36e2e4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4dba54",
++      "native_symbol": "__ZN21IOInterruptController17registerInterruptEP9IOServiceiPvPFvS2_S2_S2_iES2_",
++      "original_sha256": "40f92329017dfea266e551ac4dbe4db543e3532c7f8760d6755d2d81b86bd4e6",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b36e46c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4dd8dc",
++      "native_symbol": "__ZN21IOInterruptControllerC2EPK11OSMetaClass",
++      "original_sha256": "360946924032578308a162b181acb7a56db8f35a1ea5c5822e5b173358620cdb",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b3702f0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4dd934",
++      "native_symbol": "__ZN21IOInterruptControllerD2Ev",
++      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b370348 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4e1940",
++      "native_symbol": "__ZN12IOUserClient24getTargetAndTrapForIndexEPP9IOServicej",
++      "original_sha256": "e7a0ebbc768f5f6683093e8d9df7d31de5337af643ae975cab61d654b353a88b",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b374354 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4e19a0",
++      "native_symbol": "__ZN12IOUserClient31getAsyncTargetAndMethodForIndexEPP9IOServicej",
++      "original_sha256": "a60033ab4c55199af20ddeccdb119c9681df46ed2ecf4b70021c5450f7b79432",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3743b4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4e19f4",
++      "native_symbol": "__ZN12IOUserClient26getTargetAndMethodForIndexEPP9IOServicej",
++      "original_sha256": "e16932a4832fb0831041cdccb338aae21313fa6da11aa85f0c85bc66c5d4769d",
++      "evidence": "IOUserClient vtable at 0xfffffe0007ed8178 slot 182, PAC diversity 0xbdaa in both kernels. Calls getExternalMethodForIndex and stores the method object through targetP when the method exists."
++    },
++    {
++      "original": "0xfffffe000b4e1b10",
++      "native_symbol": "__ZN12IOUserClient10clientDiedEv",
++      "original_sha256": "b1c43321c37da309a7fd95520e0469fc3d1c36166af24189bccbc36ed92616e6",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b374524 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4e1b78",
++      "native_symbol": "__ZN12IOUserClient12initWithTaskEP4taskPvj",
++      "original_sha256": "723f9da8b5db7ca2d4ca01971b7a317bd5bf88390f5eb7f6f0397525c3e1a928",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007f02aa0, slot 171 of __ZTV20RootDomainUserClient. The baseline map agrees on 163 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b4e1c94",
++      "native_symbol": "__ZN12IOUserClient12initWithTaskEP4taskPvjP12OSDictionary",
++      "original_sha256": "424cb4f5801755be9d52735b9a419d7e9cb824a0cd6568a2668c9078f88969a1",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3746a8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4e1d14",
++      "native_symbol": "__ZN12IOUserClient24registerNotificationPortEP8ipc_portjy",
++      "original_sha256": "fd10113c92737a49b5d27ffb47b84720ffea5d6a06582df71e905fc2f35adc61",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b374728 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4e1d48",
++      "native_symbol": "__ZN12IOUserClient14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv",
++      "original_sha256": "62c96c8aa9ffd32bb6307a1ecdf7955f7f299886d0022b2f39ca86ad86238b5b",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b37475c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4e4420",
++      "native_symbol": "__ZN12IOUserClient4initEP12OSDictionary",
++      "original_sha256": "f73074cdd5451bd93ab8cdf09217863c47dad97d719b9f04612e32ddfd154ee2",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b376e34 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4e4538",
++      "native_symbol": "__ZN12IOUserClient4freeEv",
++      "original_sha256": "c186538388fbbb8cbbba3e940fcfaae39a669e7b30bf0269414d6e1795cdfb54",
++      "evidence": "IOUserClient vtable at 0xfffffe0007ed8178 slot 14, PAC diversity 0xedc5 in both kernels. Releases mappings, frees the reserved filter policy list and tail-calls the superclass."
++    },
++    {
++      "original": "0xfffffe000b4e461c",
++      "native_symbol": "__ZN12IOUserClient4initEv",
++      "original_sha256": "d92dd2bdce977cb91bdedb4bc4c0d372d8c3cfb1e6d6b79ad5d156cf014df084",
++      "evidence": "Identical complete PAC slot layout at 0xfffffe0007f02aa0, slot 13 of __ZTV20RootDomainUserClient. The baseline map agrees on 163 other entries agree; tables checked for consistent inherited implementations."
++    },
++    {
++      "original": "0xfffffe000b4e6764",
++      "native_symbol": "__ZN12IOUserClientD2Ev",
++      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b379178 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4e690c",
++      "native_symbol": "__ZN12IOUserClient19setAsyncReference64EPyP8ipc_portyyP4task",
++      "original_sha256": "406433c4e7e240a19c77a6f5b3ac6d9ea45a9f2bba00ab66caee6b7781f0e3c4",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b379320 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4e7e34",
++      "native_symbol": "__ZN16IOUserClient2022D2Ev",
++      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b37a848 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4e810c",
++      "native_symbol": "__ZN12IOUserClient27copyObjectForPortNameInTaskEP4taskjPP8OSObject",
++      "original_sha256": "35c90594dfd3e572f305033a9d0f417f375e50dae014adea18938ad90a181e77",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b37ab20 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4e816c",
++      "native_symbol": "__ZN12IOUserClient27copyObjectForPortNameInTaskEP4taskjR11OSSharedPtrI8OSObjectE",
++      "original_sha256": "36823fe239ca169efe6f2ad493756a03930af41bc936280638717f56e5b47555",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b37ab80 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4f2788",
++      "native_symbol": "__ZN11IODataQueue19setNotificationPortEP8ipc_port",
++      "original_sha256": "b86a6bc2c8f9426e6bc7bd4b989deca6882e279133d3de23de303ae3598688cc",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b38519c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4f2944",
++      "native_symbol": "__ZN11IODataQueue15initWithEntriesEjj",
++      "original_sha256": "ae93084571dca69c0026dd8be0d29fb9ccb5858f950ddd6aba59c58731be461e",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b385358 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4f3538",
++      "native_symbol": "__ZN17IOSharedDataQueue7dequeueEPvPj",
++      "original_sha256": "72e7cc4be6c82da02c844e6c7bf6a3fe9a4ff6b54307255b4a544cb087d28714",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b385f4c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4f36ac",
++      "native_symbol": "__ZN17IOSharedDataQueue4peekEv",
++      "original_sha256": "380fc7a7b0e0a3cbfc93bf4881cbf4c1a1db0878b863ac7ca4b9094a7f148856",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3860c0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4f3738",
++      "native_symbol": "__ZN17IOSharedDataQueue19getMemoryDescriptorEv",
++      "original_sha256": "4e02b631e54f600f37621816f129cdbb03de45fe61e1f84d0819156dd6310358",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b38614c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4f3770",
++      "native_symbol": "__ZN17IOSharedDataQueue7enqueueEPvj",
++      "original_sha256": "c82e7c0fb1fe4baf8c0925b3ed1d5e4746159a5aa205b3c7d11ecac5a0865336",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b386184 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4f3a9c",
++      "native_symbol": "__ZN17IOSharedDataQueue4freeEv",
++      "original_sha256": "1dde712185492dce775eb6d4a627c8128836084086acb6b7c9446cd37e273c96",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3864b0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4f4184",
++      "native_symbol": "__ZN17IOSharedDataQueueD2Ev",
++      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b386b98 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4f4350",
++      "native_symbol": "__ZN17IOSharedDataQueue12withCapacityEj",
++      "original_sha256": "c912ec60d7a77ff28c263e9d96f0ff81c0e355400734c93730520eec75fcca09",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b386d64 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4f43ec",
++      "native_symbol": "__ZN17IOSharedDataQueue11withEntriesEjj",
++      "original_sha256": "b78f42cca185a603c435c0c1445905ee98bd2f528066a85e4eddc259bc5ab8c8",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b386e00 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4f4898",
++      "native_symbol": "_IOCircularDataQueueDestroy",
++      "original_sha256": "000d5b5b9d1d8fd9684bde7a9480e7d9ed0c0f2e64f49f4d132cc722f32e7ca9",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3872ac and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4f8404",
++      "native_symbol": "__ZN10IOReporter19configureAllReportsEP5OSSetP19IOReportChannelListjPvS4_",
++      "original_sha256": "ba96fcf8a4d6b7aeacd935db31eaf8158a75e961b416e8cfbc06226f22fe728e",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b38ae18 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4f9dcc",
++      "native_symbol": "__ZN16IOSimpleReporter4withEP9IOServicety",
++      "original_sha256": "bdc60fccc1bbaed1f176539800bd3d9182278a06506bca05ded6fd20c736c368",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b38c7e0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4f9f70",
++      "native_symbol": "__ZN16IOSimpleReporter14incrementValueEyx",
++      "original_sha256": "02f29f145ed66604102d9e1c15ae78df3efce6343b40b33198eb579204a829be",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b38c984 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4fb988",
++      "native_symbol": "__ZN15IOStateReporter4withEP9IOServicetiy",
++      "original_sha256": "925872de901c23bcf6a4494a92b64467f183187f2d00382bbffc5ef511317dfa",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b38e39c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4fc048",
++      "native_symbol": "__ZN15IOStateReporter8setStateEy",
++      "original_sha256": "d03a28ffdd2cf984090899013893c51f54deffed64cbdb171993bcd4f0621482",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b38ea5c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4fc2b4",
++      "native_symbol": "__ZN15IOStateReporter17setStateByIndicesEii",
++      "original_sha256": "fd32f3ba2e54779ecc6fac1b9d3d7711c115684adbfb4a2682169e3d77591cb6",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b38ecc8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4fd7d0",
++      "native_symbol": "__ZN19IOHistogramReporter4withEP9IOServicetyPKcyiP24IOHistogramSegmentConfig",
++      "original_sha256": "8749d78bde0d26b4fa32caeac9e8a4e2459cb61912bcd6a676957c67a6d3457e",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3901e4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4fd9b0",
++      "native_symbol": "__ZN19IOHistogramReporter10tallyValueEx",
++      "original_sha256": "213a77a6b101599f37f15c7d3bd4779d26f028e3a95c82ef915708b628ffaab8",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3903c4 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4fe964",
++      "native_symbol": "__ZN14IOReportLegend4withEP7OSArray",
++      "original_sha256": "6ab97df0b0d70f9e99ad25fb8860472a1a8a1ea3ff42a170f454a8a6376a9e15",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b391378 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4feb88",
++      "native_symbol": "__ZN14IOReportLegend17addReporterLegendEP9IOServiceP10IOReporterPKcS5_",
++      "original_sha256": "96710f4a9b50f8fbca0c404417532fcc42c1ab91fba570146ad69b210394948b",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b39159c and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b4ff0f0",
++      "native_symbol": "__ZN14IOReportLegend17addReporterLegendEP10IOReporterPKcS3_",
++      "original_sha256": "0851217d205f7ab04cc3ec8c947b3dd163209093fe89945edef8062d11e468a8",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b391b04 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b51c304",
++      "native_symbol": "__ZN24IOProviderPropertyMerger11setPropertyEPK8OSSymbolP8OSObject",
++      "original_sha256": "9a1c4408b064522bd3137fa26ac24e11b9f7b2300adbb0e8d74b74b29c1d0d00",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3aed18 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b51c3b8",
++      "native_symbol": "__ZN24IOProviderPropertyMerger4initEP12OSDictionary",
++      "original_sha256": "91a66a0483bbd4cee51f200cc23ddbed14120758c81513686f50238fb72068de",
++      "evidence": "The vtable at 0xfffffe0007f024a0 has this initializer in slot 21. The method reads IOProviderMergeProperties and IOProviderParentMergeProperties, removes entitlement entries and calls IOService::init."
++    },
++    {
++      "original": "0xfffffe000b51cb84",
++      "native_symbol": "__ZN24IOProviderPropertyMergerD2Ev",
++      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b3af598 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b525170",
++      "native_symbol": "__ZN19IOPerfControlClient15copyWorkContextEv",
++      "original_sha256": "91ff03eaca0514f55471e3ee842507cba5c95b9436b4fa3adba241f4d2ca322d",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3b7b84 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b5300e4",
++      "native_symbol": "__ZN17IONVRAMController15registerServiceEj",
++      "original_sha256": "9226e5d5c0c3e7a718516670c33bcce3cf0120f0921f8bff590048938a2630f6",
++      "evidence": "unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3c2af8 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b530650",
++      "native_symbol": "__ZN17IONVRAMControllerD2Ev",
++      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b3c3064 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b54c0bc",
++      "native_symbol": "_IOPMRootDomainGetWillShutdown",
++      "original_sha256": "4a7c3aed0715f6a07d575cd03fbbc4a6e45aeaa5285a77aedfa57606cb287085",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3deb58 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b54c124",
++      "native_symbol": "_registerPrioritySleepWakeInterest",
++      "original_sha256": "2e4237ffe669f3fc80968c571b8c72a99729643c52989bd3705895ca5afd3642",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b3debc0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b5596a4",
++      "native_symbol": "_SecureDTInitEntryIterator",
++      "original_sha256": "7cea5cb0a3e6927fd108e2719223509c33c0f7370a37bd5a03dc6440b2e1e082",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3ec164 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b55a530",
++      "native_symbol": "_PE_enter_debugger",
++      "original_sha256": "f8c08050bf20ab13dacd593298de097ef091f55c589810c9178915856f85c5dd",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b3ecff0 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b5ab7a0",
++      "native_symbol": "_memset_s",
++      "original_sha256": "8345a617274c609fda0d0f914d1c4056d106b5251f3152cb992449bc5004adca",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b43e300 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b5ac7d0",
++      "native_symbol": "_memset",
++      "original_sha256": "39b88939af73a485c4cbee95f92c93bcf1d2e97e27d3cca6704c52a25b76f9a1",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b43f330 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b5be100",
++      "native_symbol": "_SecureDTFindEntry",
++      "original_sha256": "f6a953e199655f542547cf030ca97621e4b2ac584c359d5382a49cd97bb5dcc2",
++      "evidence": "same kext GOT section and slot, unique stock checked shape with iPhone18,2 24A446 at 0xfffffe000b44e100 and its OneiOS symbol record."
++    },
++    {
++      "original": "0xfffffe000b5be330",
++      "native_symbol": "_SecureDTLookupEntry",
++      "original_sha256": "f98ab5352973120a4bb09cd1fc20e2321902bb63a85643d745118391db1d5baf",
++      "evidence": "same kext GOT section and slot with iPhone18,2 24A446 at 0xfffffe000b44e330 and its OneiOS symbol record."
++    }
++  ],
++  "data": [
++    {
++      "original": "0xfffffe0007ed8008",
++      "native_symbol": "__ZN8OSAction9metaClassE",
++      "evidence": "A retained IOHIDFamily GOT load indirects this pointer to OSAction::gMetaClass. The slot has a chained pointer to that reviewed object, matching the definition in the OSDefineMetaClass macro."
++    },
++    {
++      "original": "0xfffffe0007f06ef0",
++      "native_symbol": "__ZTV9IOService",
++      "evidence": "IOService C1/C2 constructors reference the table and its address point. All 168 signed slots match native IOService vtable keys and discriminators; the class-specific getMetaClass slot returns the original IOService::gMetaClass."
++    },
++    {
++      "original": "0xfffffe000b890900",
++      "native_symbol": "_vnop_searchfs_desc",
++      "evidence": "The chained pointer at offset 8 names vnop_searchfs. APFS imports this vnodeop_desc between vnop_allocate_desc and vnop_getnamedstream_desc."
++    },
++    {
++      "original": "0xfffffe000b890bc8",
++      "native_symbol": "_iftovt_tab",
++      "evidence": "APFS __got offset 272 references this table in both 24A446 donor images. All 64 bytes of the vnode type conversion table match the uniquely named native iftovt_tab in bsd/vfs/vfs_subr.c."
++    },
++    {
++      "original": "0xfffffe000b90a7e0",
++      "native_symbol": "_rsr_check_vnode",
++      "evidence": "corresponding operands of unique matched stock bodies with iPhone18,2 24A446 at 0xfffffe000b7921a0 and its OneiOS symbol record. APFS __got offset 328 points at this exported callback slot in both images."
++    },
++    {
++      "original": "0xfffffe000b92b2a0",
++      "native_symbol": "__ZN17IONVRAMController10gMetaClassE",
++      "evidence": "The IONVRAMController class initializer passes this address as its metaclass object and the literal IONVRAMController as its class name to OSMetaClass. The matching getter returns that address."
++    },
++    {
++      "original": "0xfffffe000b92ba60",
++      "native_symbol": "__NSConcreteStackBlock",
++      "evidence": "corresponding operands of unique matched stock bodies with iPhone18,2 24A446 at 0xfffffe000b7b33a0 and its OneiOS symbol record. AppleARMPlatform and IOHIDFamily __got offset 8 also identifies the slot. libclosuredata.c defines the native block class object."
++    }
++  ]
++}

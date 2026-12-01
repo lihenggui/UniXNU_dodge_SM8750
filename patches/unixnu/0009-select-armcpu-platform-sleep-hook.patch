@@ -1,0 +1,21 @@
+diff --git a/scripts/build-arm-driver.py b/scripts/build-arm-driver.py
+index b027a9b..8871b0a 100644
+--- a/scripts/build-arm-driver.py
++++ b/scripts/build-arm-driver.py
+@@ -2,6 +2,7 @@
+ """Compile the generic platform expert against the actual source-kernel ABI."""
+ import argparse
+ import json
++import os
+ import tomllib
+ from pathlib import Path
+ import subprocess
+@@ -98,6 +99,8 @@ if component == 'NativeUfs':
+                 '-DNATIVE_VERIFIED_BLOCK=1', '-DNATIVE_VERIFIED_BLOCK_MULTI_POLICY=1', '-mgeneral-regs-only']
+ if component=='NativeOfflineGPU':
+     command += ['-I',str(ROOT/'drivers/VirtioMmioConsole')]
++if identifier == 'ArmCpu' and os.environ.get('XNU_ARMCPU_PLATFORM_SLEEP') == '0':
++    command.append('-DARMCPU_PLATFORM_SLEEP=0')
+ if component in ('NativeLegacyDisplay','NativeHidInput'):
+     command += ['-I', str(out)]
+ if component == 'NativeAdreno':

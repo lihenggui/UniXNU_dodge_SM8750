@@ -15,19 +15,19 @@ status = "host-verified"
 components = ["XnuPrelink"]
 paths = ["board.toml", "feeds.toml", "local.toml.example", "unixnu", "unixnu.lock", "configs/**", "patches/unixnu/**", "hardware/*.json", "scripts/extract_dodge_hardware_inventory.py"]
 inputs = ["Dodge inventories, UniXNU 47657585, the SM8750 feed, and the iPadOS 27 OS and arm64e architecture profiles."]
-configuration = ["dodge_ipados27_defconfig applies after the architecture and OS configuration fragments."]
+configuration = ["dodge_ipados27_defconfig applies after the architecture and OS configuration fragments. The launcher verifies and applies the locked UniXNU overlays."]
 procedure = ["Run ./unixnu defconfig dodge_ipados27_defconfig, ./unixnu status --json and ./unixnu fetch."]
-findings = ["The layered configuration resolves all ten selected components and the seven OSS feeds. The local SM8750, Mu_Basecore and XNU revisions match the configured pins."]
+findings = ["The layered configuration resolves nine selected components and the seven OSS feeds. The local SM8750, Mu_Basecore and XNU revisions match the configured pins. The Linux compiler wrapper selects arm64e-apple-ios27.0. The RELEASE reference inherits the four-job build limit."]
 completion = ["The selected profile, feeds, components, archives and patch order resolve from the pinned sources."]
 limits = ["A local override can point to a different revision. Check its effective HEAD against the recorded pin."]
-next_action = ["Carry the resolved configuration into the first kernel build."]
+next_action = ["Use the pinned workspace inputs for repeatable kernel and payload builds."]
 
 [[area.evidence]]
 kind = "host"
 reference = "docs/bring-up.md"
 revision = "47657585ad2b357de7d544e7bd94057d0cef6c13"
 command = "./unixnu defconfig dodge_ipados27_defconfig && ./unixnu status --json"
-result = "Resolved Format 2, iPadOS 27, arm64e, all ten components and 73 XNU patches."
+result = "Resolved Format 2, iPadOS 27, arm64e and nine components."
 
 [[area.evidence]]
 kind = "host"
@@ -48,10 +48,10 @@ components = ["DarwinBoot"]
 paths = ["patches/mu-silicium/**", "scripts/apply_uefi_patch.py", "scripts/build_uefi.py", "hardware/dodge-stock-uefi.json"]
 inputs = ["CPH2653_16.0.1.304(EX01), the Mu-Silicium Dodge platform and pinned Mu_Basecore."]
 configuration = ["The firmware DSC is Platforms/OnePlus/dodgePkg/dodge.dsc. Firmware preflight applies the pinned CPH2653 memory reservation patch to Mu-Silicium."]
-procedure = ["Run scripts/apply_uefi_patch.py against the pinned Mu-Silicium tree and check the reservation table."]
-findings = ["The workspace Mu-Silicium already carries the expected reservation patch. Preflight verifies the pinned revision, patch hash and table contents."]
+procedure = ["Run scripts/build_uefi.py --with-unixnu-menu and scripts/validate_uefi_artifacts.py against the pinned Mu-Silicium tree."]
+findings = ["The DEBUG Dodge firmware built with four jobs and passed host container readback. The six checked AArch64 modules are byte-identical to their copies in FVMAIN. DarwinBoot 98f528dd matches 13 xnu-12377 boot_args fields and the 1024-byte command line. The CPH2653 reservation patch, 2 MiB DXE Advanced Logger and OneSend QR exporter are present."]
 completion = ["The firmware build preserves each reserved range and hands the simulator a consistent boot payload."]
-limits = ["The preflight checks patch state on the host. The iPadOS 27 firmware and payload build is pending."]
+limits = ["The firmware evidence covers host compilation and binary readback. The loader handoff, firmware menu interaction and cold reset behavior still require runtime verification."]
 next_action = ["Exercise the ARM64 boot handoff and memory map in the simulator."]
 
 [[area.evidence]]
@@ -61,11 +61,18 @@ revision = "6b3d90b79e191e08171bfedd3980234a7e49d340"
 command = ".venv-uefi/bin/python scripts/apply_uefi_patch.py --source uefi/Mu-Silicium"
 result = "The existing reservation patch is present in the local firmware checkout."
 
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-uefi-payload.json"
+revision = "98f528dd3c367c22de8635254494b52a0d67e343"
+command = ".venv-uefi/bin/python scripts/build_uefi.py --with-unixnu-menu && .venv-uefi/bin/python scripts/validate_uefi_artifacts.py --output build/ipados27-uefi --report reports/ipados27-uefi-build.json"
+result = "SILICIUM_UEFI.fd and the firmware-only Android v4 image passed readback. EDK II verified 54 EFI images."
+
 [[area]]
 id = "cpu"
 status = "planned"
 components = ["ArmCpu", "ArmDTPlatform"]
-paths = ["dts/**", "hardware/dodge-platform-memory.json", "drivers/DodgePlatform/**"]
+paths = ["dts/**", "hardware/dodge-platform-memory.json", "drivers/DodgePlatform/**", "patches/armcpu/**"]
 inputs = ["SM8750 CPU topology, GIC, timer and PSCI entries in the captured FDT."]
 configuration = ["ArmDTPlatform and ArmCpu are selected. Initial payload arguments use cpus=1."]
 procedure = ["Check the boot CPU and architectural timer first, then test GIC delivery, secondary startup, IPIs and PAC access in QEMU."]
@@ -73,7 +80,13 @@ findings = ["The capture describes the physical topology and interrupt resources
 completion = ["Annotated logs show EL1 entry, timer and interrupt delivery and repeatable secondary startup."]
 limits = ["The profile and simulator tools resolve on the host. CPU startup and native PAC access are pending."]
 next_action = ["Add the simulator CPU and interrupt DT fixture."]
-evidence = []
+
+[[area.evidence]]
+kind = "host"
+reference = "patches/armcpu/0001-gate-optional-platform-sleep-hook.patch"
+revision = "5f3702697ed80fd2e98594de1af7e32b4b77b08b"
+command = "mkdir -p build/ipados27-armcpu-host && clang-14 -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer sources/UniXNU/drivers/ArmCpu/tests/armcpu_sleep_host.c -o build/ipados27-armcpu-host/armcpu_sleep_host && build/ipados27-armcpu-host/armcpu_sleep_host"
+result = "The portable ArmCpu fixture passed 1,038 checks. The arm64e archive passed the -Werror and deployment audit with no import of the optional platform sleep hook."
 
 [[area]]
 id = "memory"
@@ -109,9 +122,9 @@ status = "planned"
 components = ["GopFramebuffer"]
 paths = ["drivers/DodgeDisplay/**", "dts/**", "hardware/dodge-peripherals.json", "hardware/dodge-gpu.json"]
 inputs = ["Simulated framebuffer handoff and captured Dodge panel and scanout data."]
-configuration = ["GopFramebuffer is selected as an embedded component. Dodge keeps display scale 3 and rotation 0."]
+configuration = ["The boot menu uses firmware GOP. Dodge keeps display scale 3 and rotation 0 in the ADT. The kernel Legacy display adapter is inactive."]
 procedure = ["Validate stride, pixel format, geometry and bounds in a host framebuffer fixture, then capture a QEMU frame."]
-findings = ["The mainline catalog includes an iPadOS 27 GOP component and the Dodge display sources describe board-specific behavior."]
+findings = ["The Sheng Legacy display builder also assembles Sheng input, power and peripheral code. The shared 24A446 prelink policy names its constructor relocation, which the Dodge baseline marks inactive."]
 completion = ["The simulator presents reproducible console and userspace frames."]
 limits = ["Panel, brightness and native scanout require board-specific integration."]
 next_action = ["Build the iPadOS 27 GOP display bindings for the simulator."]
@@ -233,21 +246,21 @@ evidence = []
 id = "packaging"
 status = "host-verified"
 components = []
-paths = ["scripts/package.sh", "board.toml", "configs/**", "patches/xnu-12377/**", "patches/unixnu/**"]
+paths = ["scripts/package.sh", "scripts/build_ipados27_payload.py", "board.toml", "configs/**", "patches/xnu-12377/**", "patches/unixnu/**"]
 inputs = ["The iPad17,3 restore identity, XNU source, ordered archive recipes and pinned IPSW components."]
-configuration = ["The ADT uses the OS profile's J820AP identity and the string 8142 for the hexadecimal chip ID."]
-procedure = ["Run ./unixnu release --check --no-deps and exercise the same archive preflight used by ./unixnu kernel."]
-findings = ["The kernel preflight resolves every selected archive input. The ordered architecture and OS patches apply to the pinned XNU source with the tracked UniXNU compatibility patch."]
+configuration = ["The ADT uses the iPad17,3 J820AP identity and chip ID 0x8142. The default, diagnostics and cold reset entries use the firmware loader. The 160 MiB FAT is packed as UEFI-compressed chunks and the final Android v4 image is capped at 100663296 bytes."]
+procedure = ["Run ./unixnu release --check --no-deps and scripts/build_ipados27_payload.py. The production packager requires scripts/validate_ipados27_kernel.py to pass. The --transport-test option exercises the container pipeline with an isolated fixture."]
+findings = ["Production packaging verified the source-built arm64e Fileset and iPad17,3 ADT inside the FAT. Android v4 readback verified the shim, SILICIUM_UEFI.fd, Dodge DTB and full decoded FAT. The boot image was 32448512 bytes with 68214784 bytes of slot headroom."]
 completion = ["The kernel, prelinked payload and simulator package build reproducibly from their recorded inputs."]
-limits = ["Full kernel compilation, prelink and package assembly are later milestones."]
-next_action = ["Build the first arm64e kernel and assemble a QEMU payload."]
+limits = ["Host readback covers the production payload. QEMU loader handoff, menu interaction and cold reset still require runtime verification."]
+next_action = ["Use the verified production image for the QEMU handoff."]
 
 [[area.evidence]]
 kind = "host"
 reference = "docs/bring-up.md"
 revision = "47657585ad2b357de7d544e7bd94057d0cef6c13"
 command = "./unixnu release --check --no-deps"
-result = "Packaging selected the Dodge iPadOS 27 defconfig and listed all 73 ordered XNU patches."
+result = "Packaging selected the Dodge iPadOS 27 defconfig and listed all 74 ordered XNU patches."
 
 [[area.evidence]]
 kind = "host"
@@ -255,6 +268,20 @@ reference = "docs/bring-up.md"
 revision = "47657585ad2b357de7d544e7bd94057d0cef6c13"
 command = "./unixnu ipsw fetch KernelCache DeviceTree StaticTrustCache 'Cryptex1,SystemTrustCache' 'Cryptex1,AppTrustCache' OS 'Cryptex1,SystemOS'"
 result = "All seven IPSW inputs were extracted. The decompressed kernelcache and raw OS and SystemOS disks matched the profile SHA-256 pins. The original IMG4 kernelcache, DeviceTree and three trust caches matched the Apple BuildManifest SHA-384 digests."
+
+[[area.evidence]]
+kind = "host"
+reference = "scripts/build_ipados27_payload.py"
+revision = "47657585ad2b357de7d544e7bd94057d0cef6c13"
+command = ".venv-uefi/bin/python scripts/build_ipados27_payload.py --transport-test"
+result = "The isolated 80 MiB transport fixture round-tripped through the three Dodge boot choices, iPad17,3 ADT, FAT and Android v4. The fixture image stayed below the captured boot slot capacity."
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-uefi-payload.json"
+revision = "47657585ad2b357de7d544e7bd94057d0cef6c13"
+command = ".venv-uefi/bin/python scripts/build_ipados27_payload.py"
+result = "Production packaging and full readback passed with the pinned DarwinBoot firmware, 24A446 Fileset and iPad17,3 ADT."
 
 [[area]]
 id = "diagnostics"
@@ -272,21 +299,35 @@ evidence = []
 
 [[area]]
 id = "arm64e-os"
-status = "implemented"
+status = "host-verified"
 components = ["AppleKeyStoreState", "SoftwareAES"]
-paths = ["configs/dodge_ipados27_defconfig", "patches/xnu-12377/**", "drivers/DodgeSecurity/**", "hardware/dodge-entropy.json"]
+paths = ["configs/dodge_ipados27_defconfig", "scripts/validate_ipados27_kernel.py", "patches/xnu-12377/**", "patches/toolchain/**", "patches/armcpu/**", "patches/unixnu/**", "patches/xnuprelink/**", "drivers/DodgeSecurity/**", "hardware/dodge-entropy.json"]
 inputs = ["XNU 12377.121.6, iPadOS 24A446 fileset kernelcache, trust caches and the arm64e cross compiler."]
 configuration = ["The architecture and iPadOS fragments select source archive builds. The defconfig selects the source crypto bootstrap and chained fixups."]
-procedure = ["Validate the compiler target, then qualify PAC, prelink relocation, trust-cache consumption and crypto bindings in the simulator."]
-findings = ["The Linux cross compiler emits arm64e Mach-O for arm64e-apple-ios27.0. Component selection and archive resolution are initial source integration."]
+procedure = ["Run ./unixnu kernel and scripts/validate_ipados27_kernel.py. Qualify PAC, trust-cache consumption and crypto bindings in the simulator after the host prelink gate passes."]
+findings = ["The pinned 24A446 donor uses XNU 13432 RELEASE code, which differs from the Linux-built XNU 12377 comparison and DEVELOPMENT code. The donor-pinned overlay identifies 357 functions and seven data objects by their native symbols. The validator read back 1491 chained pointers with matching targets and PAC metadata. The original AMFI stack-shift binding and native and relocated corecrypto POST checks passed."]
 completion = ["The simulator runs the expected arm64e kernel and system services with verified trust and crypto behavior."]
-limits = ["The compiler check covers a standalone object. Full kernel, PMGR, hardware security and iPadOS 27 AES ABI qualification are pending."]
-next_action = ["Compile the kernel and validate the fileset reference and authenticated relocations."]
+limits = ["The 39-bundle Fileset passes the pinned policy with two missing sites, 19 reporting-trap sites and zero regressions. Dodge keeps the Legacy display, HID and platform sleep adapters inactive. Runtime qualification is pending."]
+next_action = ["Verify PAC, trust-cache consumption and crypto startup in the simulator."]
 
 [[area.evidence]]
 kind = "source"
 reference = "configs/dodge_ipados27_defconfig"
 result = "Selects the iPadOS 27 source-built platform baseline and chained fixups."
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-kernel-prelink.json"
+revision = "ac9718fb1af618d5ce8678d0dc6e8a58f252216f"
+command = "./unixnu kernel -j 4"
+result = "The Linux build produced the arm64e DEVELOPMENT executable and RELEASE LTO reference. XnuPrelink passed the pinned 24A446 policy and published the 95125504-byte production Fileset."
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-kernel-prelink.json"
+revision = "ac9718fb1af618d5ce8678d0dc6e8a58f252216f"
+command = ".venv-uefi/bin/python scripts/validate_ipados27_kernel.py"
+result = "The validator confirmed the production Fileset digest, 4 KiB alignment, source crypto POST HMAC, reviewed bindings and zero sites exceeding the pinned baseline."
 
 [[area]]
 id = "video"
@@ -406,15 +447,21 @@ status = "host-verified"
 
 [[task]]
 id = "T05"
-title = "Build the source kernel and fileset reference"
+title = "Build and prelink the arm64e source kernel and release reference"
 areas = ["arm64e-os"]
-status = "planned"
+status = "host-verified"
+
+[[task]]
+id = "T05b"
+title = "Resolve the pinned 24A446 Fileset import regressions"
+areas = ["arm64e-os", "packaging"]
+status = "host-verified"
 
 [[task]]
 id = "T06"
-title = "Prelink original iPadOS 27 components"
-areas = ["arm64e-os"]
-status = "planned"
+title = "Build upgraded Dodge firmware and pack the iPadOS 27 payload"
+areas = ["firmware", "packaging"]
+status = "host-verified"
 
 [[task]]
 id = "T07"

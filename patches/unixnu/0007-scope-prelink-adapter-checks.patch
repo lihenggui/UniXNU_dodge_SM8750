@@ -1,0 +1,59 @@
+diff --git a/scripts/unixnu/kernel.py b/scripts/unixnu/kernel.py
+index d220581..1b8abf0 100644
+--- a/scripts/unixnu/kernel.py
++++ b/scripts/unixnu/kernel.py
+@@ -325,7 +325,7 @@ def stage_native(kernel, output, adreno_abi=None):
+     return output
+ 
+ 
+-def check_prelink_regressions(record, policy):
++def check_prelink_regressions(record, policy, inactive_original_branches=()):
+     """An experimental allow-missing build may improve, but cannot add gaps."""
+     slide = int(record['collection_slide'], 16)
+     for kind in ('missing', 'stubbed'):
+@@ -336,8 +336,14 @@ def check_prelink_regressions(record, policy):
+                 if count > allowed:
+                     raise Error(f'prelink regression: {kind} {owner} original {original}, {count} sites (allowed {allowed})')
+     branches = {entry['symbol'] for entry in record.get('native_original_branches', [])}
+-    if set(policy.get('required_original_branches', [])) - branches:
+-        raise Error('prelink lacks required absolute adapter branch relocations')
++    required = set(policy.get('required_original_branches', []))
++    inactive = set(inactive_original_branches)
++    if unknown := inactive - required:
++        raise Error('prelink policy does not name inactive adapter branches: ' + ', '.join(sorted(unknown)))
++    if unexpected := branches & inactive:
++        raise Error('prelink contains inactive adapter branches: ' + ', '.join(sorted(unexpected)))
++    if missing := required - inactive - branches:
++        raise Error('prelink lacks required absolute adapter branch relocations: ' + ', '.join(sorted(missing)))
+ 
+ 
+ def prelink(ctx, adreno_abi=None):
+@@ -394,7 +400,8 @@ def prelink(ctx, adreno_abi=None):
+                 policy = json.loads((ctx.tree / spec['regression_policy']).read_text())
+                 if policy['kernelcache_sha256'] != sha256_file(cache):
+                     raise Error('prelink regression policy names another kernelcache')
+-                check_prelink_regressions(json.loads(candidate.with_suffix('.json').read_text()), policy)
++                check_prelink_regressions(json.loads(candidate.with_suffix('.json').read_text()), policy,
++                                          spec.get('inactive_original_branches', ()))
+             success = True
+         finally:
+             if candidate_map.is_file():
+diff --git a/scripts/test-runtime-inputs.py b/scripts/test-runtime-inputs.py
+index 21da1e4..2d973ac 100644
+--- a/scripts/test-runtime-inputs.py
++++ b/scripts/test-runtime-inputs.py
+@@ -137,6 +137,14 @@ class RuntimeInputs(unittest.TestCase):
+         record['native_original_branches'] = []
+         with self.assertRaisesRegex(Error, 'adapter branch'):
+             check_prelink_regressions(record, policy)
++        check_prelink_regressions(record, policy, ['adapter'])
++        with self.assertRaisesRegex(Error, 'does not name inactive adapter branches'):
++            check_prelink_regressions(record, policy, ['unknown'])
++        record['native_original_branches'] = [{'symbol': 'adapter'}]
++        with self.assertRaisesRegex(Error, 'contains inactive adapter branches'):
++            check_prelink_regressions(record, policy, ['adapter'])
++        with self.assertRaisesRegex(Error, 'prelink regression'):
++            check_prelink_regressions(worse, policy, ['adapter'])
+ 
+ 
+ if __name__ == '__main__':

@@ -76,8 +76,8 @@ def main():
     if missing:
         raise SystemExit('Missing host tools: ' + ', '.join(missing))
     source = ROOT / 'uefi/Mu-Silicium'
-    subprocess.run([str(python), str(ROOT / 'scripts/apply_uefi_patch.py'),
-                    '--source', str(source)], check=True)
+    memory_patch = [str(python), str(ROOT / 'scripts/apply_uefi_patch.py'), '--source', str(source)]
+    subprocess.run(memory_patch + ([] if args.check_only else ['--apply']), check=True)
     from prepare_sources import patch_state
     lock = json.loads((ROOT / 'upstream.lock.json').read_text())
     print('BOOT_SHIM_PATCH', patch_state(source, lock['boot_shim_patch'], not args.check_only), flush=True)
@@ -93,6 +93,8 @@ def main():
     print('HOST_TOOLS', json.dumps(versions), flush=True)
     if args.check_only:
         return
+    if args.with_unixnu_menu:
+        subprocess.run([str(python), str(ROOT / 'scripts/check_boot_args_abi.py')], check=True)
     subprocess.run([str(python), str(ROOT / 'scripts/check_simplefb.py')], check=True)
     env = os.environ.copy()
     env['PATH'] = os.pathsep.join([str(python.parent), str(llvm), env.get('PATH', '')])
@@ -132,7 +134,10 @@ def main():
               'planned_commands': commands,
               'upstream_revision': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source, text=True).strip(),
               'host_tools': versions, 'memory_budget': budget, 'max_concurrent_threads': 4,
-              'phone_operations': 'none', 'log': str(log_path)}
+              'target': args.target, 'phone_operations': 'none', 'log': str(log_path)}
+    if args.with_unixnu_menu:
+        record['darwinboot_revision'] = lock['darwinboot']['revision']
+        record['unixnu_revision'] = lock['unixnu']['revision']
     build_log = log_path.read_text(errors='replace')
     record['parallel_jobs_confirmed'] = bool(re.search(r'Cmd to run is: build [^\n]* -n 4\b', build_log))
     record['menu_integrated'] = 'INF UniXNUPkg/Application/UniXNU/UniXNU.inf' in (

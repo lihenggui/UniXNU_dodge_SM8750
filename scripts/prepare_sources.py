@@ -106,6 +106,7 @@ def main():
                                                'iostorage_headers_reference', 'iohid_headers_reference',
                                                'iographics_headers_reference') if name in lock]
     entries.append(('darwinboot', lock['darwinboot']))
+    entries.append(('armcpu', lock['armcpu']))
     entries.append(('xnuprelink', lock['xnuprelink']))
     entries.append(('lzfse', dict(lock['lzfse'], path='sources/lzfse')))
     result = {}

@@ -1,0 +1,59 @@
+diff --git a/scripts/unixnu/bootimg.py b/scripts/unixnu/bootimg.py
+index 558ca5e..cd415b6 100644
+--- a/scripts/unixnu/bootimg.py
++++ b/scripts/unixnu/bootimg.py
+@@ -158,10 +158,29 @@ def build(ctx, uefi, fd, dtb, ramdisk=None, output=None):
+     return out
+ 
+ 
++def read_modern_header(data, version):
++    """Read a v3/v4 image written by the pinned mkbootimg, including signature padding."""
++    page = 4096
++    if len(data) < page or data[:8] != b'ANDROID!' or version not in (3, 4):
++        raise Error('Invalid modern Android boot image header')
++    kernel_size, ramdisk_size, _, header_size = struct.unpack_from('<4I', data, 8)
++    reserved = struct.unpack_from('<4I', data, 24)
++    actual_version, = struct.unpack_from('<I', data, 40)
++    signature_size = struct.unpack_from('<I', data, 1580)[0] if version == 4 else 0
++    if (actual_version, header_size, signature_size) != (version, 1584 if version == 4 else 1580,
++                                                         page if version == 4 else 0) or any(reserved):
++        raise Error('Unexpected modern Android boot header fields')
++    ramdisk_at = page + (kernel_size + page - 1) // page * page
++    signature_at = ramdisk_at + (ramdisk_size + page - 1) // page * page
++    if not kernel_size or len(data) != signature_at + signature_size:
++        raise Error('Android boot image length does not match its header')
++    return kernel_size, ramdisk_size, ramdisk_at, signature_at, signature_size
++
++
+ def verify(path, combined, tree, ramdisk_path, image, compression='gzip'):
+     """Unpack the image and compare every part with its input."""
+     data = Path(path).read_bytes()
+-    if data[:8] != b'ANDROID!':
++    if len(data) < 44 or data[:8] != b'ANDROID!':
+         raise Error('boot image magic missing')
+     # header_version sits at offset 40 in both the v0 and the v3/v4 layouts.
+     version = struct.unpack_from('<I', data, 40)[0]
+@@ -169,13 +188,11 @@ def verify(path, combined, tree, ramdisk_path, image, compression='gzip'):
+         raise Error('boot image header does not match the requested parameters')
+     page = image['pagesize']
+     if version >= 3:
+-        # v3/v4 drop the load addresses and the second stage: the kernel follows a
+-        # header_size-padded header and the ramdisk follows the kernel.
+-        kernel_size, ramdisk_size, _os_version, header_size = struct.unpack_from('<4I', data, 8)
++        kernel_size, ramdisk_size, ramdisk_start, _, signature_size = read_modern_header(data, version)
+         kernel_address = tags = 0
+-        start = page * max(1, -(-header_size // page))
+-        ramdisk_start = start + page * (-(-kernel_size // page))
++        start = 4096
+     else:
++        signature_size = 0
+         kernel_size, kernel_address, ramdisk_size, ramdisk_address, second_size, _, tags, header_page, _, encoded_os = struct.unpack_from('<10I', data, 8)
+         if second_size or header_page != page:
+             raise Error('boot image header does not match the requested parameters')
+@@ -198,4 +215,5 @@ def verify(path, combined, tree, ramdisk_path, image, compression='gzip'):
+     if data[ramdisk_start:ramdisk_start + ramdisk_size] != Path(ramdisk_path).read_bytes():
+         raise Error('ramdisk bytes differ')
+     return {'kernel_sha256': hashlib.sha256(kernel).hexdigest(), 'ramdisk_bytes': ramdisk_size,
+-            'header_version': version, 'kernel_address': hex(kernel_address), 'tags_address': hex(tags)}
++            'header_version': version, 'signature_bytes': signature_size,
++            'kernel_address': hex(kernel_address), 'tags_address': hex(tags)}

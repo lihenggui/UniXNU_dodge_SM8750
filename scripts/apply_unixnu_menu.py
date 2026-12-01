@@ -34,6 +34,11 @@ def main():
     package = core / 'package/UniXNUPkg'
     if not (package / 'Application/UniXNU/UniXNU.inf').is_file():
         raise SystemExit('The pinned UniXNU package is missing')
+    for checkout, subpath in ((core, 'package/UniXNUPkg'), (boot_source, 'DarwinBootPkg')):
+        changed = subprocess.check_output(
+            ['git', '-C', str(checkout), 'status', '--porcelain', '--', subpath], text=True)
+        if changed:
+            raise SystemExit(f'Firmware package has local changes: {checkout / subpath}')
     packages = {'UniXNUPkg': package,
                 'DarwinBootPkg': core / 'drivers/DarwinBoot/DarwinBootPkg'}
     for name, target in packages.items():
@@ -45,7 +50,7 @@ def main():
                 raise SystemExit(f'{name} links to a different checkout')
         elif link.exists():
             raise SystemExit(f'Refusing to overwrite an existing {name} directory')
-    series = [lock['menu_patch'], lock['firmware_log_patch']]
+    series = [lock['menu_patch'], lock['firmware_log_patch'], lock['darwinboot_abi_patch']]
     states = patch_series_state(source, series, args.apply)
     for specification, state in zip(series, states):
         print(specification['path'], state)

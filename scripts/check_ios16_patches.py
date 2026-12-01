@@ -36,7 +36,7 @@ def main():
         'result': 'PASS',
         'scope': 'Strict ordered application on a clean pinned source; compilation, binary ABI and hardware are separate.',
         'baseline_tag': 'xnu-8796.141.3', 'baseline_revision': REVISION,
-        'upstream_unixnu_revision': json.loads((ROOT / 'upstream.lock.json').read_text())['unixnu']['revision'],
+        'upstream_unixnu_revision': json.loads((ROOT / 'upstream.lock.json').read_text())['unixnu_ios16']['revision'],
         'rebased_patch_count': len(selected),
         'not_required': {
             'pgz-aligned-validation.patch': 'Darwin 22 has no zone_id_require_aligned implementation; retain its size-aware zone_id_require.',

@@ -1,0 +1,136 @@
+{
+  "result": "PASS",
+  "os_profile": "ipados-27.0.1-24A446",
+  "evidence": "host",
+  "hardware_tested": false,
+  "phone_operations": "none",
+  "firmware": {
+    "target": "DEBUG",
+    "darwinboot_revision": "98f528dd3c367c22de8635254494b52a0d67e343",
+    "unixnu_revision": "47657585ad2b357de7d544e7bd94057d0cef6c13",
+    "artifacts": [
+      {
+        "path": "build/ipados27-uefi/SILICIUM_UEFI.fd",
+        "bytes": 3145728,
+        "sha256": "e0e9d1b1e9d9b54638280fc55fdd1bb0b37138db1f2fe51e7ad9fc423e0636a1"
+      },
+      {
+        "path": "build/ipados27-uefi/Mu-dodge.img",
+        "bytes": 2813952,
+        "sha256": "9cc04afa424e9001f52ea5b71d43b0426eac5523efa0dcfc5f6d19ac48a51183"
+      }
+    ],
+    "embedded_modules": [
+      {
+        "name": "UniXNUDxe",
+        "file_guid": "29B950CF-586D-49EA-9D71-F88645CCDAF6",
+        "bytes": 15872,
+        "sha256": "972ce3717e99f403205f5710137297eb41e6f11e239ff8bfa6ff44b9381bde3b"
+      },
+      {
+        "name": "UniXNURamDiskDxe",
+        "file_guid": "75CA63AD-FBAE-4A06-92A0-F937C671251D",
+        "bytes": 17408,
+        "sha256": "57dabc1d04b758e55db4e1818d4db837943c7c16df1cd655866753b742a69be8"
+      },
+      {
+        "name": "SimpleFbDxe",
+        "file_guid": "DCFD1E6D-788D-4FFC-8E1B-CA2F75651A92",
+        "bytes": 19456,
+        "sha256": "45a0e2c3dcf6e4537506a4cb436d935799c066ab184fc7fc06458000bbc8ed9d"
+      },
+      {
+        "name": "UniXNU",
+        "file_guid": "9B665204-A133-47A2-9396-9E2B370A4E25",
+        "bytes": 111104,
+        "sha256": "af88f8cccdbdbed78196a843a0dedc87f0db1dbdc81b7e39ba640744db38004e"
+      },
+      {
+        "name": "AdvancedLogDxe",
+        "file_guid": "8D4E7F50-3A2C-4C9A-9E1B-50C4C8472D41",
+        "bytes": 36352,
+        "sha256": "c220ab4c1fcf695e82e96ca43edecfc250da5a3caffb029857cfb12369c1c001"
+      },
+      {
+        "name": "DarwinBoot",
+        "file_guid": "1B64AF87-8415-4B57-9B16-680D70913B9F",
+        "bytes": 38400,
+        "sha256": "38b8f57d15cc73cd79d70ceef51765735c6448eb0400bc44e6daa38c10a6d968"
+      }
+    ],
+    "efi_images_verified": 54,
+    "darwinboot_abi": {
+      "result": "PASS",
+      "xnu_revision": "ac9718fb1af618d5ce8678d0dc6e8a58f252216f",
+      "apple_header_sha256": "479a74f100116358a0e425d8deefc62c5bcbee72e49e69721c9e2d9c53465cd3",
+      "loader_header_sha256": "1d6b172a306bf5d3fc409d22bd7e674d166e5fde92652c4135de5c79f3eddd16",
+      "command_line_bytes": 1024,
+      "boot_args_bytes": 1152,
+      "boot_flags_offset": 1136,
+      "memory_size_actual_offset": 1144,
+      "compared_field_count": 13,
+      "608_byte_negative_control": "rejected",
+      "scope": "Host compilation of DarwinBoot against the xnu-12377 ARM64 boot_args layout."
+    },
+    "firmware_log": {
+      "producer": "DXE Core",
+      "buffer_bytes": 2097152,
+      "exporter": "AdvancedLogDxe",
+      "format": "OneSend QR",
+      "sec_log_captured": false,
+      "hardware_capture_tested": false
+    },
+    "memory_patch_sha256": "e1704c5fb2f9ae254d723fd0390f7fbe02e77c97fd8d1dae5ccb9c515bfa380f",
+    "container_readback": "PASS: header, sizes, gzip, shim, FD, DTB and ramdisk match"
+  },
+  "output": "build/ipados27-payload/051b772bf79ec50ba3b6775634b0e7c43c2f9df8a250ae260532d5422f021776",
+  "payload": {
+    "kernel": {
+      "bytes": 95125504,
+      "sha256": "4519c7fd6b2712ec597a38f551ecdd93c5b3db22728b81a4b32edabb152875e0"
+    },
+    "fat": {
+      "bytes": 167772160,
+      "sha256": "3d12ae69751698390ca2aa8bd1798c59e840c48611fdc42969ee172dfe92729b"
+    },
+    "boot_image": {
+      "header_version": 4,
+      "signature_placeholder_bytes": 4096,
+      "ramdisk_encoding": "uefi-chunks",
+      "ramdisk_bytes": 29637712,
+      "slot_capacity_bytes": 100663296,
+      "slot_headroom_bytes": 68214784,
+      "bytes": 32448512,
+      "sha256": "051b772bf79ec50ba3b6775634b0e7c43c2f9df8a250ae260532d5422f021776"
+    },
+    "adt": {
+      "bytes": 11304,
+      "sha256": "ee120b9cd6355d2259da7990e24890bd684fa37d3937469a44f1a114841ee370"
+    },
+    "product": "iPad17,3",
+    "default": "xnu",
+    "menu": [
+      {
+        "id": "xnu",
+        "title": "OnePlus 13 iPadOS 27",
+        "type": "xnu",
+        "path": "Payloads/kernel.macho",
+        "args": "cpus=1"
+      },
+      {
+        "id": "diagnostics",
+        "title": "iPadOS 27 Verbose Diagnostics",
+        "type": "xnu",
+        "path": "Payloads/kernel.macho",
+        "args": "-v serial=0 debug=0x14e cpus=1"
+      },
+      {
+        "id": "reset",
+        "title": "Return to Stock Android / Fastboot fallback",
+        "type": "action",
+        "action": "reset"
+      }
+    ],
+    "reset_action": "UEFI cold reset to the stock boot chain"
+  }
+}

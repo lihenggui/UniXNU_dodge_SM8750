@@ -19,12 +19,40 @@
   },
   "unixnu": {
     "repository": "https://github.com/UniXNU/UniXNU",
-    "revision": "3fa5ff5f409398c0555a9561d6437ce5d4c3b3b7",
+    "revision": "47657585ad2b357de7d544e7bd94057d0cef6c13",
     "path": "sources/UniXNU",
     "patches": [
       {
-        "path": "patches/unixnu/0001-device-ios-profiles-and-linux-target.patch",
-        "sha256": "1e59ec27264a4bfc07e09d985b9a90bbfdf4ea2bb41f123bd847d0a6205aca8e"
+        "path": "patches/unixnu/0002-make-ipados27-boot-progress-soc-independent.patch",
+        "sha256": "3796247b5a407d650a3dfb3a1f1cadc782fb53768278de3e5b8d2789892229c5"
+      },
+      {
+        "path": "patches/unixnu/0003-select-linux-arm64e-kernel-target-and-jobs.patch",
+        "sha256": "e70b552a3b3a7fc0539f39293eb2a86e9278c08e4fd853fbf37a2c742844eb76"
+      },
+      {
+        "path": "patches/unixnu/0004-configure-payload-diagnostics-and-reset.patch",
+        "sha256": "395b52e83ed5d3dbe423e75a321fb12a12e642b61834ffb352675e4b8bda35f1"
+      },
+      {
+        "path": "patches/unixnu/0005-validate-android-modern-image-length.patch",
+        "sha256": "318ab198fcb221e3f4d37c29e5767799269e5cdcc6f132fef5ede3d3b61c7bb4"
+      },
+      {
+        "path": "patches/unixnu/0006-build-linux-arm64e-fileset-reference.patch",
+        "sha256": "69b7d2278e08143e249ec88271549afa2305b9607d33aa1f27c1cc4d882a2f9d"
+      },
+      {
+        "path": "patches/unixnu/0007-scope-prelink-adapter-checks.patch",
+        "sha256": "8858cadcad0e3e4ccedbeb424c489bd3fe9cd5cd2381adf3392fb2e6482490e0"
+      },
+      {
+        "path": "patches/unixnu/0008-configure-payload-shutdown-action.patch",
+        "sha256": "b3dae08bcfd4b86b9ce322c4cc7e7f37b11b8b2d27ee51be83b6e23280ab9f48"
+      },
+      {
+        "path": "patches/unixnu/0009-select-armcpu-platform-sleep-hook.patch",
+        "sha256": "151e131b27af313cd7b8df32bb061ede121912099c1d541a415ab68184064547"
       }
     ]
   },
@@ -55,14 +83,9 @@
   },
   "darwinboot": {
     "repository": "https://github.com/UniXNU/DarwinBoot.git",
-    "revision": "3c75734014cdab0acd9541e88057b7606ee7ae08",
+    "revision": "98f528dd3c367c22de8635254494b52a0d67e343",
     "path": "sources/UniXNU/drivers/DarwinBoot",
-    "patches": [
-      {
-        "path": "patches/darwinboot/0001-select-darwin22-boot-args.patch",
-        "sha256": "dea4b452e49dca6415f54c23360000101473fa05df660428a456dfd618fee82c"
-      }
-    ]
+    "patches": []
   },
   "unifdef": {
     "repository": "https://github.com/fanf2/unifdef.git",
@@ -118,16 +141,12 @@
   },
   "xnuprelink": {
     "repository": "https://github.com/UniXNU/XnuPrelink",
-    "revision": "b1888c12456c46a2226d63c794465dfcee08d465",
+    "revision": "34c80648e10bb08c13c44502e165fab37342049f",
     "path": "sources/UniXNU/kits/XnuPrelink",
     "patches": [
       {
-        "path": "patches/xnuprelink/0001-iphone16-libm-literal-pool.patch",
-        "sha256": "beb121ce3c25da3d01e48e08813310d39feefeeba3f986fd8583cdddd18748f1"
-      },
-      {
-        "path": "patches/xnuprelink/0002-reviewed-early-security-initializers.patch",
-        "sha256": "76cc7a752d3e230914d81534a2b446244a5a9fb92884a180d8459b8068f1c94c"
+        "path": "patches/xnuprelink/0003-bind-ipados27-linux-kernel-imports.patch",
+        "sha256": "a3366d137b9887b83a7a230deb4fd707d8b9ad9e2c0feba2bebb8a641e2d59cc"
       }
     ]
   },
@@ -1608,5 +1627,57 @@
     "after_sha256": "24503751379da8fc0565afaf7306cd1a60f7b25a9be1eff926f8612c05d81ba6",
     "source_revision": "1b191cb58250d0705d8a51287127505aa4bc0789",
     "scope": "Use unsigned integer base comparisons for typed per-CPU enumeration; preserve the master slot and empty secondary range without pointer arithmetic."
+  },
+  "unixnu_ios16": {
+    "repository": "https://github.com/UniXNU/UniXNU",
+    "revision": "3fa5ff5f409398c0555a9561d6437ce5d4c3b3b7",
+    "path": "sources/UniXNU",
+    "patches": [
+      {
+        "path": "patches/unixnu/0001-device-ios-profiles-and-linux-target.patch",
+        "sha256": "1e59ec27264a4bfc07e09d985b9a90bbfdf4ea2bb41f123bd847d0a6205aca8e"
+      }
+    ]
+  },
+  "darwinboot_ios16": {
+    "repository": "https://github.com/UniXNU/DarwinBoot.git",
+    "revision": "3c75734014cdab0acd9541e88057b7606ee7ae08",
+    "path": "sources/UniXNU/drivers/DarwinBoot",
+    "patches": [
+      {
+        "path": "patches/darwinboot/0001-select-darwin22-boot-args.patch",
+        "sha256": "dea4b452e49dca6415f54c23360000101473fa05df660428a456dfd618fee82c"
+      }
+    ]
+  },
+  "xnuprelink_ios16": {
+    "repository": "https://github.com/UniXNU/XnuPrelink",
+    "revision": "b1888c12456c46a2226d63c794465dfcee08d465",
+    "path": "sources/UniXNU/kits/XnuPrelink",
+    "patches": [
+      {
+        "path": "patches/xnuprelink/0001-iphone16-libm-literal-pool.patch",
+        "sha256": "beb121ce3c25da3d01e48e08813310d39feefeeba3f986fd8583cdddd18748f1"
+      },
+      {
+        "path": "patches/xnuprelink/0002-reviewed-early-security-initializers.patch",
+        "sha256": "76cc7a752d3e230914d81534a2b446244a5a9fb92884a180d8459b8068f1c94c"
+      }
+    ]
+  },
+  "darwinboot_abi_patch": {
+    "path": "patches/mu-silicium/0006-dodge-darwinboot-1024-byte-command-line.patch",
+    "sha256": "63790f489e45a0ddc7de257eb9bf4273a223093e7c4e1cb6e5b2f8dfe88efe66"
+  },
+  "armcpu": {
+    "repository": "https://github.com/UniXNU/ArmCpu.git",
+    "path": "sources/UniXNU/drivers/ArmCpu",
+    "revision": "5f3702697ed80fd2e98594de1af7e32b4b77b08b",
+    "patches": [
+      {
+        "path": "patches/armcpu/0001-gate-optional-platform-sleep-hook.patch",
+        "sha256": "72be9495ae6a21dd4df9ccbd1d2fa551c33902a28a14162ff24aafc04f35d57d"
+      }
+    ]
   }
 }

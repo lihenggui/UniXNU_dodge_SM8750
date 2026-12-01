@@ -1,0 +1,15 @@
+diff --git a/Platforms/OnePlus/dodgePkg/dodge.dsc b/Platforms/OnePlus/dodgePkg/dodge.dsc
+--- a/Platforms/OnePlus/dodgePkg/dodge.dsc
++++ b/Platforms/OnePlus/dodgePkg/dodge.dsc
+@@ -87,10 +87,7 @@
+   UniXNUPkg/Application/UniXNU/UniXNU.inf
+   UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
+   UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf
+-  DarwinBootPkg/Driver/DarwinBoot.inf {
+-    <BuildOptions>
+-      *_CLANGPDB_AARCH64_CC_FLAGS = -DDARWIN_BOOT_COMMAND_LINE_LENGTH=608
+-  }
++  DarwinBootPkg/Driver/DarwinBoot.inf
+ 
+   #
+   # ACPI Tables

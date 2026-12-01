@@ -8,6 +8,8 @@ from pathlib import Path
 import re
 import shutil
 import struct
+import subprocess
+import sys
 import uuid
 import zlib
 
@@ -27,7 +29,10 @@ def main():
     record = json.loads((ROOT / 'analysis/uefi-build-result.json').read_text())
     if record['returncode'] or not record['parallel_jobs_confirmed']:
         raise SystemExit('Need a successful build with the confirmed four-job limit')
-    fv = source / 'Build/dodgePkg/DEBUG_CLANGPDB/FV'
+    build = source / 'Build/dodgePkg' / f'{record["target"]}_CLANGPDB'
+    fv = build / 'FV'
+    subprocess.run([sys.executable, str(ROOT / 'scripts/apply_uefi_patch.py'),
+                    '--source', str(source)], check=True, capture_output=True)
     firmware = (fv / 'SILICIUM_UEFI.fd').read_bytes()
     image = (source / 'Mu-dodge.img').read_bytes()
     if len(firmware) != 0x300000 or image[:8] != b'ANDROID!':
@@ -81,7 +86,7 @@ def main():
         if record.get('firmware_log_integrated'):
             inf = ROOT / 'sources/UniXNU/package/UniXNUPkg/Driver/AdvancedLogDxe/AdvancedLogDxe.inf'
             required['AdvancedLogDxe'] = re.search(r'FILE_GUID\s*=\s*([0-9A-Fa-f-]+)', inf.read_text())[1]
-            producer = source / 'Build/dodgePkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Core/Dxe/DxeMain'
+            producer = build / 'AARCH64/MdeModulePkg/Core/Dxe/DxeMain'
             libraries = (producer / 'OUTPUT/static_library_files.lst').read_text()
             generated = (producer / 'DEBUG/AutoGen.c').read_text()
             if ('/AdvancedLoggerLib/DxeCore/AdvancedLoggerLib/' not in libraries or
@@ -94,11 +99,15 @@ def main():
         if record.get('darwinboot_integrated'):
             inf = ROOT / 'sources/UniXNU/drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.inf'
             required['DarwinBoot'] = re.search(r'FILE_GUID\s*=\s*([0-9A-Fa-f-]+)', inf.read_text())[1]
-            makefile = source / 'Build/dodgePkg/DEBUG_CLANGPDB/AARCH64/DarwinBootPkg/Driver/DarwinBoot/GNUmakefile'
-            if '-DDARWIN_BOOT_COMMAND_LINE_LENGTH=608' not in makefile.read_text():
-                raise SystemExit('DarwinBoot was not built with the selected Darwin 22 boot_args ABI')
-            boot_abi = json.loads((ROOT / 'reports/boot-args-abi.json').read_text())
-            if boot_abi.get('result') != 'PASS' or boot_abi.get('command_line_bytes') != 608:
+            makefile = build / 'AARCH64/DarwinBootPkg/Driver/DarwinBoot/GNUmakefile'
+            revision = subprocess.check_output(
+                ['git', '-C', str(inf.parents[2]), 'rev-parse', 'HEAD'], text=True).strip()
+            if revision != lock['darwinboot']['revision'] or revision != record.get('darwinboot_revision'):
+                raise SystemExit('DarwinBoot revision differs from the build record or pin')
+            if '-DDARWIN_BOOT_COMMAND_LINE_LENGTH' in makefile.read_text():
+                raise SystemExit('An obsolete command line override is present in the DarwinBoot build')
+            boot_abi = json.loads((ROOT / 'reports/ipados27-boot-args-abi.json').read_text())
+            if boot_abi.get('result') != 'PASS' or boot_abi.get('command_line_bytes') != 1024:
                 raise SystemExit('Missing successful boot_args comparison against the selected Apple source')
             header = inf.parent / 'BootArgs.h'
             if boot_abi['loader_header_sha256'] != digest(header.read_bytes()):
@@ -106,12 +115,12 @@ def main():
         for name, guid in required.items():
             if uuid.UUID(guid).bytes_le not in uncompressed:
                 raise SystemExit(f'{name} is missing from the generated firmware volume')
-            binary = (source / f'Build/dodgePkg/DEBUG_CLANGPDB/AARCH64/{name}.efi').read_bytes()
+            binary = (build / f'AARCH64/{name}.efi').read_bytes()
             pe = struct.unpack_from('<I', binary, 0x3c)[0]
             if binary[pe:pe + 4] != b'PE\0\0' or struct.unpack_from('<H', binary, pe + 4)[0] != 0xaa64:
                 raise SystemExit(f'{name} is not an AArch64 PE image')
-            if name == 'SimpleFbDxe' and binary not in uncompressed:
-                raise SystemExit('Built SimpleFb executable differs from the embedded firmware input')
+            if binary not in uncompressed:
+                raise SystemExit(f'Built {name} executable differs from the embedded firmware input')
             modules.append({'name': name, 'file_guid': guid, 'bytes': len(binary), 'sha256': digest(binary)})
     output = args.output or (ROOT / 'build/cph2653-uefi-menu' if modules else ROOT / 'build/cph2653-uefi-baseline')
     output = output.resolve()
@@ -132,6 +141,7 @@ def main():
                   darwinboot_abi=boot_abi,
                   simplefb_error_bounds=simplefb,
                   firmware_log=firmware_log,
+                  memory_patch_sha256=json.loads((ROOT / 'upstream.lock.json').read_text())['memory_patch']['sha256'],
                   container_readback='PASS: header, sizes, gzip, shim, FD, DTB and ramdisk match',
                   kernel_included=False, hardware_boot='not-tested',
                   variable_writes='UniXNUDxe registers nonvolatile Boot#### and BootOrder variables; platform storage-write review pending.',

@@ -31,7 +31,6 @@ SM8750 common source and Mu_Basecore.
 python3.12 -m venv .venv-uefi
 .venv-uefi/bin/python -m pip install -r requirements-host.lock
 git -C sources/UniXNU submodule update --init --recursive
-git -C sources/UniXNU apply "$PWD/patches/unixnu/0002-make-ipados27-boot-progress-soc-independent.patch"
 cp local.toml.example local.toml
 ./unixnu defconfig dodge_ipados27_defconfig
 ./unixnu status --json
@@ -39,8 +38,8 @@ cp local.toml.example local.toml
 ./unixnu release --check --no-deps
 ```
 
-Apply the UniXNU compatibility patch once per checkout. It removes a trace hunk
-that expects the Sheng PMGR call to be present in the shared iPadOS 27 series.
+The launcher verifies the pinned UniXNU and component revisions and applies the
+compatibility patches in `upstream.lock.json` to their local checkouts.
 
 The wrapper selects the Linux toolchain installed by
 `sources/UniXNU/scripts/linux/setup-toolchain.py` under `.toolchains/xnu-linux`.
@@ -49,10 +48,28 @@ QEMU 9.2.2 under `.toolchains/qemu-9/bin`. Its default build and download
 parallelism is four. Check the simulator with
 `.toolchains/qemu-9/bin/qemu-system-aarch64 --version`.
 
-Host verification resolved all ten selected components and archive entries.
-All 73 architecture and OS patches applied in order to the pinned XNU
-revision. The Linux cross compiler emitted an arm64e Mach-O object for
-`arm64e-apple-ios27.0`. Kernel compilation and QEMU boot are later milestones.
+### Linux arm64e compiler and LTO
+
+Build Clang from LLVM revision `58c46bae21181fb4240cf964461bea738d96d50e`.
+Apply UniXNU's `scripts/linux/llvm-xnu-builtin-type.patch`, then apply
+[`patches/toolchain/llvm-ptrauth-auth-null.patch`](../patches/toolchain/llvm-ptrauth-auth-null.patch)
+to the same checkout. Build and install Clang with the AArch64 target as in
+`scripts/linux/setup-toolchain.py`. The second patch implements XNU 12377's
+`__ptrauth(..., "authenticates-null-values")` qualifier. It emits PAC signing
+for a null store and authentication for the load, including address diversity
+when requested. `UNIXNU_CROSS_CLANG` selects the compiler if installed outside
+`.toolchains/xnu-linux/llvm/bin/clang`.
+
+The RELEASE reference also needs `libLTO.so` from the same LLVM revision and
+cctools-port `1030.6.3-ld64-956.6` built with `--enable-lto-support`. A
+configured AArch64 LLVM build produces the library with
+`ninja -C <llvm-build> -j 4 LTO`. Build cctools-port with the same host
+dependencies and options as the UniXNU setup script, replacing
+`--disable-lto-support` with `--enable-lto-support` and passing the host
+`llvm-config` path with `--with-llvm-config`. Install that linker as
+`bin/ld64-lto` and the matching LLVM library as `lib/libLTO.so` under the
+cross-compiler prefix. `UNIXNU_LTO_LD` and `UNIXNU_LTO_LIBRARY` override their
+paths. The reference's LTO phase passes the library path explicitly.
 
 ## iPadOS 27 inputs
 
@@ -70,6 +87,150 @@ IMG4 kernelcache, DeviceTree and three trust caches matched the SHA-384
 digests in the Customer Erase Install BuildManifest. The local verification
 record also lists the extracted container SHA-256 values.
 [ipsw v3.1.758](https://github.com/blacktop/ipsw/releases/tag/v3.1.758)
+
+### Build and validate the production payload
+
+```sh
+./unixnu kernel
+.venv-uefi/bin/python scripts/validate_ipados27_kernel.py
+.venv-uefi/bin/python scripts/build_ipados27_payload.py
+.venv-uefi/bin/python sources/UniXNU/scripts/porting-record.py check --device .
+```
+
+The kernel command builds the configured archives, the symbol-bearing RELEASE
+LTO comparison executable and the native DEVELOPMENT_ARM64_BCM2837 executable.
+XnuPrelink uses the pinned `kernelcache.release.ipad17` IPSW member after IMG4
+decompression. Dodge uses the sealed native executable for prelink. The kernel
+validator checks the native and relocated corecrypto POST HMACs against the
+emitted text, checks Mach-O segment bounds and 4 KiB segment alignment, and
+applies the pinned 24A446 missing-site and reporting-trap limits.
+The Dodge XNU series supplies the stack alignment shift for the reviewed
+AMFI/CoreEntitlements binding. XNU derives it from the allocation size
+including the guard pages.
+
+The shared regression policy names two branches used by the Sheng Legacy
+framebuffer and HID adapters. Dodge declares those adapters inactive in
+`board.toml`, and the regression check rejects their presence in this build.
+The GopFramebuffer recipe from Sheng also builds board-specific input, power
+and other peripherals. Dodge leaves that recipe out pending its own Legacy
+display binding. The production payload uses firmware GOP for the boot menu.
+
+The packager reads the validated `build/ipados27-uefi/SILICIUM_UEFI.fd` with
+DarwinBoot `98f528dd` and the local platform seed. Its FAT readback checks the
+iPad17,3 ADT and exactly three entries for iPadOS, verbose diagnostics, and a
+cold reset to the stock boot chain. The Android v4 readback checks the whole
+shim and firmware, Dodge DTB, decoded FAT and the 100,663,296-byte boot slot
+limit. A successful run keeps the production FAT and `boot.img` together under
+`build/ipados27-payload/<boot-image-sha256>/`.
+
+### 24A446 import identities
+
+The donor identifies itself as `xnu-13432.2.10~2/RELEASE_ARM64_T8142`. The
+source builds use `xnu-12377.121.6/ARM64_BCM2837`. The Linux reference build
+uses `-O2 -flto=full`. A replay of its 962-bitcode-object link reached
+`ld64-lto` with `-mllvm -inline-threshold=100` and opened the pinned
+`libLTO.so`. The DEVELOPMENT executable uses `-O2`, no LTO, and enables
+signed-integer-overflow instrumentation. These differences affect function
+size, inlining, instruction selection, and the ordering used by XnuPrelink.
+
+Clang 24 enables PAC calls, returns, intrinsics and authentication traps for
+the arm64e target. The Linux wrapper adds function-pointer type discrimination.
+BCM2837 uses Clang's default `apple-a12` CPU features. The donor's T8142
+configuration selects an Apple M-series CPU with FPAC. The normalization in
+`fileset_shape.py` recognizes specific complete software PAC checks. It does
+not normalize the rest of the code-generation differences. The Linux build
+flags also omit the Apple CPU macros `__ARM_ARCH_8_2__` through
+`__ARM_ARCH_8_5__`. Those select atomics, context-switch register handling and
+other CPU behavior, so their definitions need to agree with the target CPU
+features. The import fix works with the existing code-generation flags.
+
+The initial 39-bundle closure exceeded the policy by 39 missing sites and
+1,438 reporting-trap sites. The full donor has 3,046 cross-kext fixup targets,
+including targets outside the selected closure. The LTO comparison identified
+1,556 of them, and the DEVELOPMENT match identified 2,258. The LTO pass made
+983 checked-shape binds after the reviewed and string anchors. The DEVELOPMENT
+pass made 15 in the experiment that ran checked shapes before reference order.
+Before any matcher claimed an address, the same shape test found 1,120 unique
+LTO pairs and 392 DEVELOPMENT pairs. Earlier anchors claim many of those
+addresses. The LTO pass rejected 153 double binds, including 145 proposals
+from common data users and eight from shape checks. All proposed a native
+address with an existing different pairing. Multiple classes share the
+IOService PAC layout. The matcher excluded reference-order constructors from
+its vtable-user rule, and a conflicting deleting-destructor pairing prevented
+the vtable-layout rule from identifying the table.
+
+The Dodge overlay adds byte-digest-pinned function identities and donor-pinned
+data identities. Evidence comes from matching unique checked code shapes and
+complete, cross-checked GOT layouts in the same Apple build on iPhone18,2,
+matching complete PAC vtable layouts, and inspecting the source and donor
+instructions. XnuPrelink resolves each identity in the Linux-built executable.
+The checkout used for comparison is provenance for the fixture. The build
+itself takes the pinned iPad donor and the existing Linux source inputs.
+[Dodge XnuPrelink overlay](../patches/xnuprelink/0003-bind-ipados27-linux-kernel-imports.patch)
+[OneiOS comparison records](https://github.com/akshaynexus/OneiOS/tree/293a8faf573b379afbdd5b186c56d3b56600b3d6/kernel/prelink)
+
+| Original missing target | Resolved XNU identity | Excess sites |
+| --- | --- | ---: |
+| `0xfffffe0007f06ef0` | `IOService` vtable, verified across 168 authenticated slots | 23 |
+| `0xfffffe000b92ba60` | `_NSConcreteStackBlock` in `libclosuredata.c` | 10 |
+| `0xfffffe000b92b2a0` | `IONVRAMController::gMetaClass` | 2 |
+| `0xfffffe000b890900` | `vnop_searchfs_desc` | 1 |
+| `0xfffffe000b890bc8` | `iftovt_tab` | 1 |
+| `0xfffffe000b90a7e0` | `rsr_check_vnode` callback slot | 1 |
+| `0xfffffe0007ed8008` | `OSAction::metaClass` pointer slot | 1 |
+
+The 347 original function gaps resolved through unique stock code shapes (256),
+additional matching GOT slots (58), PAC vtable slots (31), and source and
+instruction review (2). Ten more identities that had depended on inference
+were pinned after those anchors changed its results. The largest groups of
+excess function sites were in IOAVFamily (291),
+AppleARMPlatform (252), IOHIDFamily (151), and APFS (79). The
+`IORegistryEntry::copyProperty(const char *)` vtable entry alone accounted
+for 192 sites. The native symbols also include the IOUserClient dispatch
+methods, VFS routines, and the exported `ml_set_reset_time` entry used by
+ApplePMGR. XNU defines the latter's behavior for platforms without a
+continuous hardware clock. The overlay adds no kernel implementations.
+
+The Elden XnuPrelink checkout has identical PAC shape normalization and
+adds UUID-checked reference dSYM names and 24B156-specific reviews. The
+Xiaomi Pad 8 Pro checkout pins upstream XnuPrelink and carries separate
+kernel-collection tooling. All seven missing objects and 347 stubbed
+functions already existed in the Dodge native executable. Dodge and Sheng
+both select `XNU_BUILD_ARCHIVES`. Sheng's owner-root, native RAM block boot,
+and display switches select board integration paths. The import repair
+uses Dodge's existing archives and platform configuration. None of the
+reviewed symbols came from `libcc_kext.a`, the namespaced corecrypto archive,
+or `libpthread-kernel`.
+
+### Production host verification
+
+The final arm64e Fileset passed the pinned policy with 2 missing sites across
+2 targets and 19 reporting-trap sites across 18 targets. Both excess counts
+were zero. The global matcher named 2,614 of 3,046 targets. The retained
+Mach-O entries account for 1,876 of those original chained import targets,
+of which 1,856 were named. The validator read back all 1,491 retained chained
+pointers to the 364 newly reviewed targets and verified their PAC metadata.
+
+`kernel.macho` is 95,125,504 bytes. The Android v4 `boot.img` is 32,448,512
+bytes with 68,214,784 bytes of slot headroom. Production FAT and Android
+readback passed with the source-built Fileset, iPad17,3 ADT and pinned
+`SILICIUM_UEFI.fd`. QEMU handoff and device runtime qualification are pending.
+[Kernel report](../reports/public/ipados27-kernel-prelink.json)
+[Payload report](../reports/public/ipados27-uefi-payload.json)
+
+Dodge compiles ArmCpu with the optional platform-sleep registration disabled.
+The native link audit checks that the archive has no import of
+`arm64_platform_sleep_hook`. Run the existing portable ArmCpu fixture with
+sanitizers using the host compiler.
+
+```sh
+mkdir -p build/ipados27-armcpu-host
+clang-14 -std=c11 -O1 -g -Wall -Wextra -Werror \
+  -fsanitize=address,undefined -fno-omit-frame-pointer \
+  sources/UniXNU/drivers/ArmCpu/tests/armcpu_sleep_host.c \
+  -o build/ipados27-armcpu-host/armcpu_sleep_host
+build/ipados27-armcpu-host/armcpu_sleep_host
+```
 
 ## Earlier iOS 16 work
 
