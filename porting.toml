@@ -4,7 +4,7 @@ schema_version = 1
 name = "dodge"
 soc = "SM8750"
 os_profile = "ipados-27.0.1-24A446"
-summary = "OnePlus 13 PJZ110 with CPH2653 global firmware. The active Format 2 port targets iPadOS 27.0.1 on arm64e with 4 KiB translation tables. Evidence covers source preparation, offline captures, host checks and QEMU entry."
+summary = "OnePlus 13 PJZ110 with CPH2653 global firmware. The active Format 2 port targets iPadOS 27.0.1 on arm64e with 4 KiB translation tables. Evidence covers source preparation, offline captures, host checks and QEMU storage and kernel entry."
 
 # The earlier iOS 16 record is available at aa20f1d:porting.toml.
 # Area statuses describe iPadOS 27. Historical device captures are source inputs.
@@ -117,23 +117,43 @@ result = "QEMU TCG reaches bsd_init with the repaired mapping, MMU enabled and 4
 
 [[area]]
 id = "storage"
-status = "planned"
+status = "host-verified"
 components = ["RamBlock", "VirtioMmioBlock", "VerifiedRoot"]
-paths = ["drivers/DodgeStorage/**", "hardware/dodge-boot-storage.json", "hardware/dodge-ufs.json", "patches/virtio-mmio-block/**", "scripts/check_qemu_ipados27_storage_userspace.py"]
-inputs = ["Pinned OS and SystemOS images, VirtIO MMIO transport, owner root policies and the Dodge UFS capture."]
-configuration = ["Format 2 selects RamBlock, VirtioMmioBlock and VerifiedRoot. Target-specific root and Data bindings remain pending."]
-procedure = ["Exercise read-only block I/O and root-policy refusal in QEMU before adding a writable Data seed and cold-resume checks."]
-findings = ["VerifiedRoot checked the owner RSA signatures and all 3,815,936 blocks on the host. The host refused wrong UUIDs and tampered blocks. An independent APFS reader verified 18 Data seed entries and left the foreign overlay byte-identical.", "The verified VirtioMmioBlock and real XNU crypto provider compile for arm64e-apple-ios27.0. The native transport matches the original 144-byte IOBlockStorageDevice and the PAC metadata for all 190 vtable slots. The link still requires 11 original IOStorageFamily bindings."]
-completion = ["OS and SystemOS authenticate and mount, and Data persists across QEMU cold resume."]
-limits = ["The storage kernel is unlinked. QEMU mounts, EL0 processes and crash persistence remain unverified."]
-next_action = ["Bind the verified transport to the stripped 24A446 IOStorageFamily and connect the persistent Data transport."]
+paths = ["drivers/DodgeStorage/**", "hardware/dodge-boot-storage.json", "hardware/dodge-ufs.json", "patches/virtio-mmio-block/**", "scripts/build_dodge_qemu_storage.py", "scripts/check_qemu_ipados27_storage_userspace.py"]
+inputs = ["The pinned IOStorageFamily-337.100.1 source, 24A446 OS and SystemOS images, VirtIO MMIO, owner RSA policies and an APFS Data seed."]
+configuration = ["The separate Dodge QEMU archive compiles the public IOBlockStorageDevice implementation. It registers UniXNUBlockStorageDevice under the original metaclass and keeps the original APFS and IOStorageFamily in the Fileset."]
+procedure = ["Run .venv-uefi/bin/python scripts/check_qemu_ipados27_storage_userspace.py with the pinned QEMU 9.2.2 host toolchain and verified local inputs."]
+findings = ["The arm64e archive defines all 11 IOBlockStorageDevice imports. Its transport matches the original 144-byte instance and PAC metadata for all 190 vtable slots. The QEMU Fileset links with zero regressions against the existing 24A446 prelink policy.", "Host VerifiedRoot checked both owner signatures and all 3,815,936 blocks. An independent APFS reader verified the 18-entry seed. QEMU used original APFS for read-only OS, read-only union SystemOS and writable Data at /private/var."]
+completion = ["The original APFS mounts verified OS and union SystemOS, and the writable Data overlay preserves guest state across two QEMU processes."]
+limits = ["Both VMs mount writable Data. After SIGKILL the second VM reopens the same overlay at generation 1. Independent APFS readback finds the same 18 seed entries and zero guest-written pages. Physical UFS and hardware Data protection are outside this evidence."]
+next_action = ["Continue from the first missing QEMU checkpoint recorded in the storage userspace report."]
 
 [[area.evidence]]
 kind = "host"
 reference = "reports/public/ipados27-qemu-storage-userspace.json"
-revision = "4e1013eb8c45077b57f8d38d61b389fe899ea1c3"
+revision = "7edb88fbae296fb7c8ce2f64e115e116e566d51c"
 command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_storage_userspace.py"
-result = "Host inputs, negative controls and the arm64e transport compilation passed. The report remains INCOMPLETE pending a linked storage kernel and QEMU run."
+result = "Host policy, seed, ABI and link validation passed. QEMU mounted verified OS and union SystemOS read-only and Data writable. Full userspace and persistence qualification remains incomplete."
+
+[[area]]
+id = "security"
+status = "host-verified"
+components = ["VerifiedRoot", "AppleKeyStoreState", "SoftwareAES"]
+paths = ["drivers/DodgeSecurity/**", "drivers/DodgeStorage/DodgeQemuRootPolicies.cpp", "scripts/image4_boot_policy.py", "scripts/check_qemu_ipados27_storage_userspace.py"]
+inputs = ["Owner RSA-3072 signed block manifests, the pinned 24A446 trust caches and the XNU crypto provider."]
+configuration = ["The QEMU storage build compiles the trust anchor into the kernel. DarwinBoot passes the signed policy bundle and XNU verifies each root transport against the anchor."]
+procedure = ["Check both root manifests and run the UUID, block integrity and foreign overlay controls. Verify live software AES and keystore initialization when the guest reaches the original services."]
+findings = ["The guest verified both root transports and the owner boot-set digest while retaining the DarwinBoot manifest identity. The QEMU wrong-UUID, tampered-block and foreign-overlay controls were refused. The rejected overlay remained byte-identical."]
+completion = ["The guest demonstrates owner authorization of each read-only mount and initializes original keybagd with qualified AES and key-store services."]
+limits = ["The 24A446 SoftwareAES and AppleKeyStoreState runtime bindings are pending. Host signature and block-verification results are independent of service startup."]
+next_action = ["Qualify the 24A446 IOCryptoAcceleratorFamily ABI and key-store state before recording original service initialization."]
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-qemu-storage-userspace.json"
+revision = "ac9718fb1af618d5ce8678d0dc6e8a58f252216f"
+command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_storage_userspace.py"
+result = "VerifiedRoot checked both signed root images. The QEMU root and Data refusal controls passed."
 
 [[area]]
 id = "display"
@@ -304,17 +324,23 @@ result = "Production packaging and full readback passed with the pinned DarwinBo
 
 [[area]]
 id = "diagnostics"
-status = "planned"
+status = "host-verified"
 components = []
-paths = ["drivers/DodgeDisplay/DodgeDiagnosticConsole.cpp", "reports/public/**", "scripts/validate_kernel_artifacts.py"]
-inputs = ["QEMU serial, loader checkpoints and the Dodge console sources."]
-configuration = ["The payload retains verbose boot and serial diagnostics."]
-procedure = ["Record milestones and the first failure with the exact source and artifact hashes."]
-findings = ["The earlier iOS 16 reports document device-independent diagnostics and host fixtures."]
-completion = ["A QEMU run produces reproducible logs through early kernel and userspace startup."]
-limits = ["The iPadOS 27 simulator log path is pending."]
-next_action = ["Capture the first EL1 entry, exception and panic logs after kernel build."]
-evidence = []
+paths = ["drivers/DodgeDisplay/DodgeDiagnosticConsole.cpp", "reports/public/**", "scripts/validate_kernel_artifacts.py", "scripts/check_qemu_ipados27_storage_userspace.py"]
+inputs = ["QEMU 9.2.2 serial, GDB checkpoints and emitted Fileset symbols."]
+configuration = ["The storage fixture uses AAVMF and DarwinBoot, with QEMU TCG and macOS-style implementation-defined PAC for the arm64e guest."]
+procedure = ["Run the storage checker and inspect each VM's serial log, breakpoint observations and independent Data snapshot readback."]
+findings = ["The QEMU observer captures storage authorization, both 4 KiB translation granules and live PAC registers. It verified the original dyld instruction in EL0 and PID 1 syscalls against the original launchd Mach-O UUID."]
+completion = ["The simulator records early boot and original userspace execution, and independent readback verifies the Data state after a forced stop."]
+limits = ["The storage report records the unsuccessful checkpoint after dyld entry. Launchd main and the original services remain pending."]
+next_action = ["Record the root, Data and EL0 milestones from a successful storage boot."]
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-qemu-storage-userspace.json"
+revision = "ac9718fb1af618d5ce8678d0dc6e8a58f252216f"
+command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_storage_userspace.py"
+result = "The QEMU run captured DarwinBoot, original APFS mounts and original dyld in EL0."
 
 [[area]]
 id = "arm64e-os"
@@ -326,7 +352,7 @@ configuration = ["The architecture and iPadOS fragments select source archive bu
 procedure = ["Run ./unixnu kernel and scripts/validate_ipados27_kernel.py. Qualify PAC, trust-cache consumption and crypto bindings in the simulator after the host prelink gate passes."]
 findings = ["The pinned 24A446 donor uses XNU 13432 RELEASE code, which differs from the Linux-built XNU 12377 comparison and DEVELOPMENT code. The donor-pinned overlay identifies 357 functions and seven data objects by their native symbols. The validator read back 1491 chained pointers with matching targets and PAC metadata. The original AMFI stack-shift binding and native and relocated corecrypto POST checks passed."]
 completion = ["The simulator runs the expected arm64e kernel and system services with verified trust and crypto behavior."]
-limits = ["The 39-bundle Fileset passes the pinned policy with two missing sites, 19 reporting-trap sites and zero regressions. Dodge keeps the Legacy display, HID and platform sleep adapters inactive. QEMU verifies EL1 PAC and MAC registration through bsd_init. EL0 execution remains pending."]
+limits = ["The 39-bundle Fileset passes the pinned policy with two missing sites, 19 reporting-trap sites and zero regressions. Dodge keeps the Legacy display, HID and platform sleep adapters inactive. QEMU verifies EL1 PAC and MAC registration through bsd_init. The separate storage kernel passes the same prelink policy and shows original dyld in EL0 with PAC enabled. Shared-cache completion and launchd main remain pending."]
 next_action = ["Exercise the original arm64e userspace with the verified QEMU storage kernel."]
 
 [[area.evidence]]
@@ -354,6 +380,13 @@ reference = "reports/public/ipados27-qemu-entry.json"
 revision = "ac9718fb1af618d5ce8678d0dc6e8a58f252216f"
 command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_entry.py"
 result = "At bsd_init, QEMU TCG shows SCTLR_EL1 0xfc54793d, all five PAC keys nonzero and one live registration each for AppleImage4, AMFI and Sandbox."
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-qemu-storage-userspace.json"
+revision = "ac9718fb1af618d5ce8678d0dc6e8a58f252216f"
+command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_storage_userspace.py"
+result = "QEMU observed original arm64e dyld execute an instruction in EL0 and PID 1 with the original launchd UUID. PAC enable bits were 0xc8002000."
 
 [[area]]
 id = "video"
@@ -500,6 +533,12 @@ id = "T08"
 title = "Verify authenticated storage, persistent Data and iPadOS userspace in QEMU"
 areas = ["storage", "arm64e-os"]
 status = "planned"
+
+[[task]]
+id = "T08b"
+title = "Link the source storage class and verify the full QEMU storage boot"
+areas = ["storage", "security", "arm64e-os", "diagnostics"]
+status = "implemented"
 
 [[task]]
 id = "T09"
