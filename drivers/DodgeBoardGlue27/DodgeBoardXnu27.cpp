@@ -1,0 +1,272 @@
+// SPDX-License-Identifier: BSD-2-Clause-Patent
+#include "DodgeBoardXnu27.h"
+#include <IOKit/IOLib.h>
+#include <IOKit/IOWorkLoop.h>
+#include <IOKit/IODeviceTreeSupport.h>
+#include <libkern/libkern.h>
+#include <libkern/c++/OSData.h>
+#include <pexpert/device_tree.h>
+#include <pexpert/pexpert.h>
+
+namespace dodge::board27 {
+bool checkAbsent(Subsystem);
+
+namespace {
+
+struct BootProof {
+    Result result;
+    uint32_t mmioMaps;
+    uint32_t mmioReads;
+    uint32_t mmioWrites;
+    uint32_t runs;
+};
+static_assert(sizeof(BootProof) == 36);
+
+Property property(Node node, const char *name) {
+    const void *value = nullptr;
+    unsigned size = 0;
+    if (!node || SecureDTGetProperty(static_cast<DTEntry>(node), name, &value, &size) != kSuccess)
+        return {};
+    return {value, size};
+}
+
+bool sameProperty(Property a, const OSData *b) {
+    return a.data ? b && a.size == b->getLength() && !memcmp(a.data, b->getBytesNoCopy(), a.size) : !b;
+}
+
+Node findNode(Node root, const Descriptor &descriptor) {
+    constexpr unsigned MaxDepth = 16;
+    constexpr unsigned MaxNodes = 4096;
+    // One iterator per active scope lets us discard disabled subtrees without
+    // recursive calls or assumptions about the bootloader's child names.
+    OpaqueDTEntryIterator scopes[MaxDepth];
+    unsigned depth = 0, visited = 0;
+    NodeMatch match(descriptor);
+    if (SecureDTInitEntryIterator(static_cast<DTEntry>(root), &scopes[0]) != kSuccess)
+        return nullptr;
+    for (;;) {
+        DTEntry node;
+        const int result = SecureDTIterateEntries(&scopes[depth], &node);
+        if (result == kIterationDone) {
+            if (depth == 0) break;
+            --depth;
+            continue;
+        }
+        if (result != kSuccess || ++visited > MaxNodes) return nullptr;
+        if (!isEnabled(property(node, "status"))) continue;
+        match.consider(node, property(node, "compatible"));
+        if (depth + 1 == MaxDepth ||
+            SecureDTInitEntryIterator(node, &scopes[++depth]) != kSuccess)
+            return nullptr;
+    }
+    return match.selected();
+}
+
+} // namespace
+
+extern "C" {
+__attribute__((used)) BootProof dodge_board_glue27_boot_proof;
+}
+
+#define super IOService
+OSDefineMetaClassAndStructors(DodgeBoardGlue27, IOService)
+
+bool DodgeBoardGlue27::start(IOService *provider) {
+    DTEntry root = nullptr;
+    if (!super::start(provider) || SecureDTLookupEntry(nullptr, "/", &root) != kSuccess ||
+        !isDodge(property(root, "compatible"))) return false;
+    root_ = root;
+
+    registry_ = new (registryStorage_) Registry({
+        this,
+        [](void *context, const Descriptor &entry) {
+            return findNode(static_cast<DodgeBoardGlue27 *>(context)->root_, entry);
+        },
+        [](void *context, const Descriptor &entry, Node node) {
+            auto &self = *static_cast<DodgeBoardGlue27 *>(context);
+            if (!self.setProperty(entry.name, true)) return false;
+            self.routes_[static_cast<unsigned>(entry.id)] = node;
+            return true;
+        },
+        [](void *context, const Descriptor &entry) {
+            auto &self = *static_cast<DodgeBoardGlue27 *>(context);
+            self.routes_[static_cast<unsigned>(entry.id)] = nullptr;
+            self.removeProperty(entry.name);
+        },
+        checkAbsent,
+    });
+    dodge_board_glue27_boot_proof.result = registry_->start(true, property(root, "compatible"));
+    registerService();
+    return true;
+}
+
+void DodgeBoardGlue27::clearRegistry() {
+    if (registry_) {
+        registry_->~Registry();
+        registry_ = nullptr;
+    }
+    root_ = nullptr;
+}
+
+void DodgeBoardGlue27::stop(IOService *provider) {
+    clearRegistry();
+    super::stop(provider);
+}
+
+void DodgeBoardGlue27::free() {
+    clearRegistry();
+    super::free();
+}
+#undef super
+
+bool DodgeBoardGlue27::matches(Subsystem id, IOService *provider) const {
+    const unsigned index = static_cast<unsigned>(id);
+    if (!provider || provider->isInactive() || !provider->inPlane(gIODTPlane) || index >= Count)
+        return false;
+    const Node node = routes_[index];
+    if (!node) return false;
+    const auto compatible = provider->copyProperty("compatible");
+    const auto status = provider->copyProperty("status");
+    const auto reg = provider->copyProperty("reg");
+    const auto *statusData = OSDynamicCast(OSData, status);
+    const auto *regData = OSDynamicCast(OSData, reg);
+    const bool same = (!status || (statusData &&
+           isEnabled({statusData->getBytesNoCopy(), statusData->getLength()}))) &&
+           sameProperty(property(node, "compatible"), OSDynamicCast(OSData, compatible)) &&
+           (!reg || regData) && sameProperty(property(node, "reg"), regData);
+    if (compatible) compatible->release();
+    if (status) status->release();
+    if (reg) reg->release();
+    return same;
+}
+
+IOReturn DodgeBoardGlue27::map(Subsystem id, IOService *provider, unsigned range, MmioWindow &window) {
+    if (window.mapping_) return kIOReturnBusy;
+    if (!matches(id, provider)) return kIOReturnNotReady;
+    IOMemoryDescriptor *memory = provider->getDeviceMemoryWithIndex(range);
+    if (!memory || memory->getLength() < 4 || memory->getLength() > UINT32_MAX)
+        return kIOReturnBadArgument;
+    __atomic_add_fetch(&dodge_board_glue27_boot_proof.mmioMaps, 1, __ATOMIC_RELAXED);
+    auto mapping = memory->createMappingInTask(kernel_task, 0, kIOMapAnywhere | kIOMapInhibitCache);
+    if (!mapping) return kIOReturnNoResources;
+    if (!mapping->getVirtualAddress() || (mapping->getVirtualAddress() & 3) ||
+        mapping->getLength() != memory->getLength()) {
+        mapping->release();
+        return kIOReturnNoResources;
+    }
+    window.bytes_ = static_cast<uint32_t>(mapping->getLength());
+    window.mapping_ = mapping;
+    return kIOReturnSuccess;
+}
+
+void MmioWindow::reset() {
+    if (mapping_) mapping_->release();
+    mapping_ = nullptr;
+    bytes_ = 0;
+}
+
+bool MmioWindow::valid(uint32_t offset) const {
+    return mapping_ && !(offset & 3) && offset <= bytes_ && 4 <= bytes_ - offset;
+}
+
+uint32_t MmioWindow::read(void *context, uint32_t offset) {
+    const auto &window = *static_cast<MmioWindow *>(context);
+    if (!window.valid(offset)) return UINT32_MAX;
+    __atomic_add_fetch(&dodge_board_glue27_boot_proof.mmioReads, 1, __ATOMIC_RELAXED);
+    const auto address = window.mapping_->getVirtualAddress() + offset;
+    const uint32_t value = *reinterpret_cast<volatile uint32_t *>(address);
+    sm8750::deviceBarrier();
+    return value;
+}
+
+void MmioWindow::write(void *context, uint32_t offset, uint32_t value) {
+    const auto &window = *static_cast<MmioWindow *>(context);
+    if (!window.valid(offset)) return;
+    __atomic_add_fetch(&dodge_board_glue27_boot_proof.mmioWrites, 1, __ATOMIC_RELAXED);
+    const auto address = window.mapping_->getVirtualAddress() + offset;
+    sm8750::deviceBarrier();
+    *reinterpret_cast<volatile uint32_t *>(address) = value;
+    sm8750::deviceBarrier();
+}
+
+void MmioWindow::delay(void *, unsigned us) { IODelay(us); }
+
+sm8750::Mmio MmioWindow::callbacks() {
+    return mapping_ ? sm8750::Mmio{this, bytes_, read, write, delay} : sm8750::Mmio{};
+}
+
+IOReturn DodgeBoardGlue27::installInterrupt(Subsystem id, IOService *provider, int source,
+                                          OSObject *owner, IOInterruptEventSource::Action action,
+                                          IOWorkLoop *loop, IOInterruptEventSource *&out) {
+    if (out || !owner || !action || !loop || source < 0) return kIOReturnBadArgument;
+    if (!matches(id, provider)) return kIOReturnNotReady;
+    int type = 0;
+    const auto result = provider->getInterruptType(source, &type);
+    if (result != kIOReturnSuccess) return result;
+    auto event = IOInterruptEventSource::interruptEventSource(owner, action, provider, source);
+    if (!event) return kIOReturnNoResources;
+    const auto status = loop->addEventSource(event);
+    if (status != kIOReturnSuccess) {
+        event->release();
+        return status;
+    }
+    event->enable();
+    out = event;
+    return kIOReturnSuccess;
+}
+
+void DodgeBoardGlue27::removeInterrupt(IOWorkLoop *loop, IOInterruptEventSource *event) {
+    event->disable();
+    loop->removeEventSource(event);
+    event->release();
+}
+
+sm8750::Status DodgeBoardGlue27::clock(sm8750::ClockController &controller, sm8750::Branch branch,
+                                     bool enable, unsigned polls) {
+    if (!root_) return sm8750::Status::uninitialized;
+    return enable ? controller.enable(branch, polls) : controller.disable(branch, polls);
+}
+
+sm8750::Status DodgeBoardGlue27::gpio(sm8750::Tlmm &controller, unsigned pin, bool &level) {
+    return root_ ? controller.read(pin, level) : sm8750::Status::uninitialized;
+}
+
+} // namespace dodge::board27
+
+extern "C" void dodge_board_glue27_init() {
+    using namespace dodge::board27;
+    auto &proof = dodge_board_glue27_boot_proof;
+    if (proof.runs) return;
+    proof.runs = 1;
+
+    unsigned enabled = 1;
+    PE_parse_boot_argn("dodge-drivers", &enabled, sizeof(enabled));
+    DTEntry root = nullptr;
+    if (enabled) (void)SecureDTLookupEntry(nullptr, "/", &root);
+    const Property compatible = property(root, "compatible");
+    if (!enabled || !isDodge(compatible)) {
+        Registry registry({nullptr, nullptr, nullptr, nullptr, checkAbsent});
+        proof.result = registry.start(enabled != 0, compatible);
+        if (!enabled)
+            IOLog("DodgeBoardGlue27: 17/17 subsystems registered; probes disabled\n");
+        else if (proof.result.skipped == AllSubsystems)
+            IOLog("DodgeBoardGlue27: 17/17 subsystems registered; hardware=absent (QEMU/virt graceful skip)\n");
+        else
+            IOLog("DodgeBoardGlue27: hardware=absent; failed cold probes=0x%x\n", proof.result.failed);
+        return;
+    }
+
+    IOService *parent = IOService::getServiceRoot();
+    auto *service = new DodgeBoardGlue27;
+    bool started = false;
+    if (service) {
+        if (parent && service->init() && service->attach(parent)) {
+            started = service->start(parent);
+            if (!started) service->detach(parent);
+        }
+        service->release();
+    }
+    if (!started) proof.result = {Count, BoardState::Present, 0, 0, AllSubsystems};
+    IOLog("DodgeBoardGlue27: %u/17 subsystems registered; hardware=present routed=0x%x skipped=0x%x failed=0x%x\n",
+          proof.result.registered, proof.result.routed, proof.result.skipped, proof.result.failed);
+}

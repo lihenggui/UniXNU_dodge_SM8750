@@ -1,0 +1,754 @@
+{
+  "result": "PASS",
+  "profile": "ipados-27.0.1-24A446",
+  "target": "arm64e-apple-ios27.0",
+  "xnu": "12377.121.6",
+  "hardware_tested": false,
+  "driver_archives": {
+    "Sm8750Platform": {
+      "input_sha256": "4ac04482dff5d6d8b3f468e98c8a83819b4f4dd48cc0ab0de7c60992a550d3e5",
+      "linked_sha256": "4ac04482dff5d6d8b3f468e98c8a83819b4f4dd48cc0ab0de7c60992a550d3e5",
+      "members": [
+        "Sm8750AppsSmmu.cpp.o",
+        "Sm8750Clock.cpp.o",
+        "Sm8750RpmhCmdDb.cpp.o",
+        "Sm8750SmemGlink.cpp.o",
+        "Sm8750TlmmSpmi.cpp.o"
+      ]
+    },
+    "Ufs": {
+      "input_sha256": "66c67a466b39aaa31f3123cc6131e54ab19aa5cea8d227cf3172c2e4f973ec94",
+      "linked_sha256": "66c67a466b39aaa31f3123cc6131e54ab19aa5cea8d227cf3172c2e4f973ec94",
+      "members": [
+        "DodgeUfsController.o",
+        "DodgeUfsScsiRpmb.o",
+        "DodgeUfsWindows.o"
+      ]
+    },
+    "Power": {
+      "input_sha256": "8f4d9c2ea1d1fb70323a85e9be33089258f31413a3c314e0ab40afb042c2ea11",
+      "linked_sha256": "51352fd013e3cbfec6c4675c2d40485ee3de2885ddc6d65343be6932c9296cc9",
+      "members": [
+        "DodgeBatteryCharger.o",
+        "DodgePlatformSleep.o",
+        "DodgePmgrSecurity.o",
+        "DodgeThermalCpufreq.o"
+      ]
+    },
+    "Security27": {
+      "input_sha256": "84d0cec257e9cb522ad89f4d6df0467e8888209f37fd67bc16cbc0864dc51f5b",
+      "linked_sha256": "84d0cec257e9cb522ad89f4d6df0467e8888209f37fd67bc16cbc0864dc51f5b",
+      "members": [
+        "DodgeKeyStoreAesPolicy.o",
+        "DodgeRpmbRollback.o",
+        "DodgeSeedAtomicSync.o",
+        "DodgeTrng27.o",
+        "DodgeXnuBindings.o"
+      ]
+    },
+    "Display27": {
+      "input_sha256": "5cc5f0899d9000a01725928aa8320ef7bf439b4daebff6c439ce5c42ee57eaf9",
+      "linked_sha256": "5cc5f0899d9000a01725928aa8320ef7bf439b4daebff6c439ce5c42ee57eaf9",
+      "members": [
+        "DodgeAa569Panel.o",
+        "DodgeDisplayFencePll.o",
+        "DodgeDpuScanout.o",
+        "DodgeLegacyDisplay27.o"
+      ]
+    },
+    "Gpu27": {
+      "input_sha256": "57f1157708944c70c0eb14dad126455ad1d5155d4fb6e00f3a699186f956d74c",
+      "linked_sha256": "57f1157708944c70c0eb14dad126455ad1d5155d4fb6e00f3a699186f956d74c",
+      "members": [
+        "DodgeA830Board27.o",
+        "DodgeA830RecoveryFence27.o",
+        "DodgeA830Ring27.o",
+        "DodgeA830Smmu27.o",
+        "DodgeA830Submit27.o",
+        "DodgeA830Xnu27.o",
+        "NativeAdrenoSha256.o",
+        "AdrenoPM4.o",
+        "ArmSmmu4K.o",
+        "ArmSmmu4KContext.o",
+        "ArmSmmu4KLive.o",
+        "ArmSmmu4KProgram.o",
+        "ArmSmmu4KStreams.o"
+      ]
+    },
+    "Video27": {
+      "input_sha256": "037f9ab50cbf3e5d5994c5144ec96d838b96fd33942f6394dcc9ad8557287a66",
+      "linked_sha256": "037f9ab50cbf3e5d5994c5144ec96d838b96fd33942f6394dcc9ad8557287a66",
+      "members": [
+        "DodgeIrisHfi27.o",
+        "DodgeIrisVtBridge27.o"
+      ]
+    },
+    "Input27": {
+      "input_sha256": "e7a63a5df6a0b3bb9b355a73226e61c0ba213cf50f4a336372126e74f902e85d",
+      "linked_sha256": "e7a63a5df6a0b3bb9b355a73226e61c0ba213cf50f4a336372126e74f902e85d",
+      "members": [
+        "DodgeHidLifecycle27.o",
+        "DodgeS3910Geni27.o",
+        "DodgeS3910Touch27.o",
+        "GeniSpi.o",
+        "S3910.o"
+      ]
+    },
+    "HapticsIr27": {
+      "input_sha256": "89471da67a0aee3581a27fa0b9a5ed99251b6b661f341b01d9741651280ee800",
+      "linked_sha256": "89471da67a0aee3581a27fa0b9a5ed99251b6b661f341b01d9741651280ee800",
+      "members": [
+        "DodgeButtonsSlider27.o",
+        "DodgeKookongIr27.o",
+        "DodgePmihHaptics27.o"
+      ]
+    },
+    "Usb27": {
+      "input_sha256": "23091246301742f3d8753e673b76efd94095dc963a24cdb72533a968b874d65c",
+      "linked_sha256": "23091246301742f3d8753e673b76efd94095dc963a24cdb72533a968b874d65c",
+      "members": [
+        "DodgeUsbDwc327.o",
+        "DodgeUsbLockdown27.o",
+        "DodgeUsbPhy27.o"
+      ]
+    },
+    "Wifi27": {
+      "input_sha256": "9866e3f215363feb51b3d43fba43ce4eedc7458db413d55a8b68bff4c7bf5e6a",
+      "linked_sha256": "9866e3f215363feb51b3d43fba43ce4eedc7458db413d55a8b68bff4c7bf5e6a",
+      "members": [
+        "DodgeWifiBoard27.o",
+        "DodgeWifiMac27.o",
+        "DodgeWifiTransport27.o",
+        "WifiBringup.o",
+        "DodgeWifi.o",
+        "nw_control_wire.o"
+      ]
+    },
+    "Bluetooth27": {
+      "input_sha256": "4534a74942e70a083ff8cce3be82ab9eb72490f2d3172079176823f78d46009e",
+      "linked_sha256": "4534a74942e70a083ff8cce3be82ab9eb72490f2d3172079176823f78d46009e",
+      "members": [
+        "DodgeBtBoard27.o",
+        "DodgeBtHciQca27.o",
+        "DodgeBtUserspaceBridge27.o"
+      ]
+    },
+    "Baseband27": {
+      "input_sha256": "56f48d7b9681fda18fb1250a1384be1f3cf371f22cdb9752d45601d1be09189c",
+      "linked_sha256": "56f48d7b9681fda18fb1250a1384be1f3cf371f22cdb9752d45601d1be09189c",
+      "members": [
+        "DodgeModemTransport27.o",
+        "DodgeQmiCellular27.o",
+        "DodgeQmiGnss27.o"
+      ]
+    },
+    "Audio27": {
+      "input_sha256": "032ddd3e9c7e9fd18c6b999ef3d3787d97f8c1360a7124238b90bfe7d0ab44e8",
+      "linked_sha256": "032ddd3e9c7e9fd18c6b999ef3d3787d97f8c1360a7124238b90bfe7d0ab44e8",
+      "members": [
+        "DodgeAdspAudioReach27.o",
+        "DodgeCoreAudioHal27.o",
+        "DodgeSoundWireAwinic27.o"
+      ]
+    },
+    "Sensors27": {
+      "input_sha256": "041c184c7e9fff653a5434eaeb3db9bae736a8c9c846aaabbc9ee74a80dfd7fa",
+      "linked_sha256": "041c184c7e9fff653a5434eaeb3db9bae736a8c9c846aaabbc9ee74a80dfd7fa",
+      "members": [
+        "DodgeCoreMotionHid27.o",
+        "DodgeSensorsFusion27.o",
+        "DodgeSscQmi27.o"
+      ]
+    },
+    "Camera27": {
+      "input_sha256": "c17c7f0f7d3eecf9e0a90b520b62c9cf64e0e92e2492ec828d1fda685018e3d5",
+      "linked_sha256": "c17c7f0f7d3eecf9e0a90b520b62c9cf64e0e92e2492ec828d1fda685018e3d5",
+      "members": [
+        "DodgeCamssCci27.o",
+        "DodgePm8550Flash27.o",
+        "DodgeAvCaptureBridge27.o"
+      ]
+    },
+    "NfcFp27": {
+      "input_sha256": "c165a0b753db0f393a6301ae4ee385b102ed9a5b9450ac9da309f3d4182ff202",
+      "linked_sha256": "c165a0b753db0f393a6301ae4ee385b102ed9a5b9450ac9da309f3d4182ff202",
+      "members": [
+        "DodgeSn220Nfc27.o",
+        "DodgeUltrasonicFp27.o"
+      ]
+    }
+  },
+  "host_tests": {
+    "result": "PASS",
+    "suites": 5,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "leak_detection": true,
+    "model_virtual_mmio_touches": 0
+  },
+  "missing_sites": 2,
+  "missing_targets": 2,
+  "missing_sites_above_policy": 0,
+  "missing_targets_above_policy": 0,
+  "stubbed_sites": 19,
+  "stubbed_targets": 18,
+  "stubbed_sites_above_policy": 0,
+  "stubbed_targets_above_policy": 0,
+  "prelink_regressions": 0,
+  "closure_bundles": 39,
+  "native_original_branches": 10,
+  "symbol_audit": {
+    "drivers": {
+      "Sm8750Platform": [
+        {
+          "symbol": "__ZN5dodge6sm87504Tlmm4readEjRb",
+          "native_vmaddr": "0xfffffff007c1f440",
+          "fileset_vmaddr": "0xfffffff00b5d3440"
+        }
+      ],
+      "Ufs": [
+        {
+          "symbol": "__ZN5dodge3ufs10Controller5startERKNS0_6ConfigE",
+          "native_vmaddr": "0xfffffff007c20924",
+          "fileset_vmaddr": "0xfffffff00b5d4924"
+        }
+      ],
+      "Power": [
+        {
+          "symbol": "__ZNK5dodge5power17DodgePmgrSecurity5queryENS0_13SecurityQueryERNS0_13SecurityStateE",
+          "native_vmaddr": "0xfffffff007c2b518",
+          "fileset_vmaddr": "0xfffffff00b5df518"
+        }
+      ],
+      "Security27": [
+        {
+          "symbol": "__ZN5dodge10security2711DodgeTrng274openEjjRNS1_7SessionE",
+          "native_vmaddr": "0xfffffff007c2f7c8",
+          "fileset_vmaddr": "0xfffffff00b5e37c8"
+        }
+      ],
+      "Display27": [
+        {
+          "symbol": "__ZN15dodge_display2715DodgeDpuScanout5startEv",
+          "native_vmaddr": "0xfffffff007c33c7c",
+          "fileset_vmaddr": "0xfffffff00b5e7c7c"
+        }
+      ],
+      "Gpu27": [
+        {
+          "symbol": "__ZN10DodgeGpu2716DodgeA830Board275startERKNS_8BoardOpsEPKNS_8FirmwareE",
+          "native_vmaddr": "0xfffffff007c353b0",
+          "fileset_vmaddr": "0xfffffff00b5e93b0"
+        }
+      ],
+      "Video27": [
+        {
+          "symbol": "__ZN5dodge6iris274Ring3getEPjjRj",
+          "native_vmaddr": "0xfffffff007c424d8",
+          "fileset_vmaddr": "0xfffffff00b5f64d8"
+        }
+      ],
+      "Input27": [
+        {
+          "symbol": "__ZN5dodge7input279S3910Geni5startEv",
+          "native_vmaddr": "0xfffffff007c48154",
+          "fileset_vmaddr": "0xfffffff00b5fc154"
+        }
+      ],
+      "HapticsIr27": [
+        {
+          "symbol": "__ZN5dodge11hapticsir277Buttons4pollERKNS0_9ButtonBusEyRNS0_12ButtonUpdateE",
+          "native_vmaddr": "0xfffffff007c4cc08",
+          "fileset_vmaddr": "0xfffffff00b600c08"
+        }
+      ],
+      "Usb27": [
+        {
+          "symbol": "__ZN5dodge5usb273Phy5startEPKNS0_6PhyOpsE",
+          "native_vmaddr": "0xfffffff007c52654",
+          "fileset_vmaddr": "0xfffffff00b606654"
+        }
+      ],
+      "Wifi27": [
+        {
+          "symbol": "__ZN5dodge6wifi275Board5startEPKNS0_8BoardOpsEj",
+          "native_vmaddr": "0xfffffff007c531d8",
+          "fileset_vmaddr": "0xfffffff00b6071d8"
+        }
+      ],
+      "Bluetooth27": [
+        {
+          "symbol": "__ZN5dodge2bt5Board5startEv",
+          "native_vmaddr": "0xfffffff007c5dc44",
+          "fileset_vmaddr": "0xfffffff00b611c44"
+        }
+      ],
+      "Baseband27": [
+        {
+          "symbol": "__ZN5dodge5modem9probeEsimENS0_7VariantENS0_9EsimProbeE",
+          "native_vmaddr": "0xfffffff007c63090",
+          "fileset_vmaddr": "0xfffffff00b617090"
+        }
+      ],
+      "Audio27": [
+        {
+          "symbol": "__ZN5dodge5audio22DodgeSoundWireAwinic275startEv",
+          "native_vmaddr": "0xfffffff007c690f0",
+          "fileset_vmaddr": "0xfffffff00b61d0f0"
+        },
+        {
+          "symbol": "__ZN5dodge5audio22DodgeSoundWireAwinic27C1ENS0_11SoundWireIoEh",
+          "native_vmaddr": "0xfffffff007c69054",
+          "fileset_vmaddr": "0xfffffff00b61d054"
+        }
+      ],
+      "Sensors27": [
+        {
+          "symbol": "__ZN5dodge7sensors20DodgeCoreMotionHid274tickEy",
+          "native_vmaddr": "0xfffffff007c6aab4",
+          "fileset_vmaddr": "0xfffffff00b61eab4"
+        },
+        {
+          "symbol": "__ZN5dodge7sensors20DodgeCoreMotionHid275drainEb",
+          "native_vmaddr": "0xfffffff007c6a874",
+          "fileset_vmaddr": "0xfffffff00b61e874"
+        },
+        {
+          "symbol": "__ZN5dodge7sensors20DodgeCoreMotionHid27C1ENS0_10SensorModeENS0_12HidEventSinkEPNS0_13DodgeSscQmi27E",
+          "native_vmaddr": "0xfffffff007c6a158",
+          "fileset_vmaddr": "0xfffffff00b61e158"
+        }
+      ],
+      "Camera27": [
+        {
+          "symbol": "__ZN5dodge8camera279CciMaster10initializeEv",
+          "native_vmaddr": "0xfffffff007c6ed9c",
+          "fileset_vmaddr": "0xfffffff00b622d9c"
+        }
+      ],
+      "NfcFp27": [
+        {
+          "symbol": "__ZN5dodge7nfcfp278Sn220Nfc7powerOnEv",
+          "native_vmaddr": "0xfffffff007c72814",
+          "fileset_vmaddr": "0xfffffff00b626814"
+        }
+      ]
+    },
+    "board_glue": [
+      "_dodge_board_glue27_boot_proof",
+      "_dodge_board_glue27_init"
+    ],
+    "native_undefined_symbols": 0,
+    "duplicate_symbol_errors": 0,
+    "fileset_entries": 32
+  },
+  "drivers_linked_count": 17,
+  "artifacts": {
+    "kernel.native": {
+      "bytes": 24480056,
+      "sha256": "0a5cf2f2a06d27e380acab612a9b1c5d39b27115c5edf04a97d68892f276365a"
+    },
+    "kernel.macho": {
+      "bytes": 95338496,
+      "sha256": "988864de8ab31e8f853fcd8fcfc1a267d0c9ac6c62b59cca7151154c4b68fe86"
+    },
+    "libDodgeBoardGlue27.a": {
+      "bytes": 344720,
+      "sha256": "6fafa7299ea651c46569d55a110ce4b5f6d7f157fba51fd927659b001304d33c"
+    },
+    "libDodgeQemuStorage.a": {
+      "bytes": 2619680,
+      "sha256": "807a49289f3dffd99cbe19e930c708026c131f97be8f21f0607d966e09ebba51"
+    }
+  },
+  "boot_img": {
+    "header_version": 4,
+    "signature_placeholder_bytes": 4096,
+    "ramdisk_encoding": "uefi-chunks",
+    "ramdisk_bytes": 29944216,
+    "slot_capacity_bytes": 100663296,
+    "slot_headroom_bytes": 67907584,
+    "bytes": 32755712,
+    "sha256": "2e0769045b06b7b6ff8d13355e45e0de5b7535a78ced2bf49d5b35125d4c30dd"
+  },
+  "boot_img_bytes": 32755712,
+  "qemu": {
+    "version": "QEMU emulator version 9.2.2",
+    "machine": "virt,virtualization=off,secure=off,gic-version=3",
+    "cpu": "max,pauth-impdef=on",
+    "fault_monitor": "board hook through _bsd_init",
+    "log_capture": "live IOLog argument",
+    "cases": {
+      "default": {
+        "result": "PASS",
+        "checkpoints": [
+          {
+            "symbol": "_arm_init",
+            "exception_level": 1,
+            "pstate": "0x600003c4",
+            "registers": {
+              "SCTLR_EL1": "0xfc54793d",
+              "TCR_EL1": "0x80022a51a251a",
+              "TTBR0_EL1": "0x40dfb000",
+              "TTBR1_EL1": "0x40dfc000",
+              "ID_AA64ISAR1_EL1": "0x11211110211502"
+            },
+            "mmu_enabled": true,
+            "tg0_4k": true,
+            "tg1_4k": true,
+            "t0sz": 26,
+            "t1sz": 26,
+            "ttbr0_walks_enabled": true,
+            "pauth_cpu": true,
+            "pac_enable_bits": "0xc8002000",
+            "pac_keys_nonzero": {
+              "APIA": true,
+              "APIB": true,
+              "APDA": true,
+              "APDB": true,
+              "APGA": true
+            }
+          },
+          {
+            "symbol": "_kernel_bootstrap",
+            "exception_level": 1,
+            "pstate": "0x604003c4",
+            "registers": {
+              "SCTLR_EL1": "0xfc54793d",
+              "TCR_EL1": "0x80022a51a2511",
+              "TTBR0_EL1": "0x45b0c000",
+              "TTBR1_EL1": "0x45b0d000",
+              "ID_AA64ISAR1_EL1": "0x11211110211502"
+            },
+            "mmu_enabled": true,
+            "tg0_4k": true,
+            "tg1_4k": true,
+            "t0sz": 17,
+            "t1sz": 26,
+            "ttbr0_walks_enabled": true,
+            "pauth_cpu": true,
+            "pac_enable_bits": "0xc8002000",
+            "pac_keys_nonzero": {
+              "APIA": true,
+              "APIB": true,
+              "APDA": true,
+              "APDB": true,
+              "APGA": true
+            }
+          },
+          {
+            "symbol": "_InitIOKit",
+            "exception_level": 1,
+            "pstate": "0x804003c4",
+            "registers": {
+              "SCTLR_EL1": "0xfc54793d",
+              "TCR_EL1": "0x80022a51a2511",
+              "TTBR0_EL1": "0x45b0c000",
+              "TTBR1_EL1": "0x45b0d000",
+              "ID_AA64ISAR1_EL1": "0x11211110211502"
+            },
+            "mmu_enabled": true,
+            "tg0_4k": true,
+            "tg1_4k": true,
+            "t0sz": 17,
+            "t1sz": 26,
+            "ttbr0_walks_enabled": true,
+            "pauth_cpu": true,
+            "pac_enable_bits": "0xc8002000",
+            "pac_keys_nonzero": {
+              "APIA": true,
+              "APIB": true,
+              "APDA": true,
+              "APDB": true,
+              "APGA": true
+            }
+          },
+          {
+            "symbol": "_dodge_board_glue27_init",
+            "exception_level": 1,
+            "pstate": "0x60400204",
+            "registers": {
+              "SCTLR_EL1": "0xfc54793d",
+              "TCR_EL1": "0x80022a51a2511",
+              "TTBR0_EL1": "0x45b0c000",
+              "TTBR1_EL1": "0x45b0d000",
+              "ID_AA64ISAR1_EL1": "0x11211110211502"
+            },
+            "mmu_enabled": true,
+            "tg0_4k": true,
+            "tg1_4k": true,
+            "t0sz": 17,
+            "t1sz": 26,
+            "ttbr0_walks_enabled": true,
+            "pauth_cpu": true,
+            "pac_enable_bits": "0xc8002000",
+            "pac_keys_nonzero": {
+              "APIA": true,
+              "APIB": true,
+              "APDA": true,
+              "APDB": true,
+              "APGA": true
+            }
+          },
+          {
+            "symbol": "_IOLog",
+            "exception_level": 1,
+            "pstate": "0x60400204",
+            "registers": {
+              "SCTLR_EL1": "0xfc54793d",
+              "TCR_EL1": "0x80022a51a2511",
+              "TTBR0_EL1": "0x45b0c000",
+              "TTBR1_EL1": "0x45b0d000",
+              "ID_AA64ISAR1_EL1": "0x11211110211502"
+            },
+            "mmu_enabled": true,
+            "tg0_4k": true,
+            "tg1_4k": true,
+            "t0sz": 17,
+            "t1sz": 26,
+            "ttbr0_walks_enabled": true,
+            "pauth_cpu": true,
+            "pac_enable_bits": "0xc8002000",
+            "pac_keys_nonzero": {
+              "APIA": true,
+              "APIB": true,
+              "APDA": true,
+              "APDB": true,
+              "APGA": true
+            }
+          },
+          {
+            "symbol": "_bsd_init",
+            "exception_level": 1,
+            "pstate": "0x60400204",
+            "registers": {
+              "SCTLR_EL1": "0xfc54793d",
+              "TCR_EL1": "0x80022a51a2511",
+              "TTBR0_EL1": "0x45b0c000",
+              "TTBR1_EL1": "0x45b0d000",
+              "ID_AA64ISAR1_EL1": "0x11211110211502"
+            },
+            "mmu_enabled": true,
+            "tg0_4k": true,
+            "tg1_4k": true,
+            "t0sz": 17,
+            "t1sz": 26,
+            "ttbr0_walks_enabled": true,
+            "pauth_cpu": true,
+            "pac_enable_bits": "0xc8002000",
+            "pac_keys_nonzero": {
+              "APIA": true,
+              "APIB": true,
+              "APDA": true,
+              "APDB": true,
+              "APGA": true
+            }
+          }
+        ],
+        "mac_policy_counts": {
+          "AppleImage4": 1,
+          "AMFI": 1,
+          "Sandbox": 1,
+          "vnguard": 1
+        },
+        "user_t0sz": 17,
+        "board": "absent",
+        "registered_count": 17,
+        "cold_skip_count": 17,
+        "mmio_map_attempts": 0,
+        "mmio_reads": 0,
+        "mmio_writes": 0,
+        "boot_hook_runs": 1,
+        "panics": 0,
+        "synchronous_faults": 0,
+        "log": "DodgeBoardGlue27: 17/17 subsystems registered; hardware=absent (QEMU/virt graceful skip)"
+      },
+      "disabled": {
+        "result": "PASS",
+        "checkpoints": [
+          {
+            "symbol": "_arm_init",
+            "exception_level": 1,
+            "pstate": "0x600003c4",
+            "registers": {
+              "SCTLR_EL1": "0xfc54793d",
+              "TCR_EL1": "0x80022a51a251a",
+              "TTBR0_EL1": "0x40dfb000",
+              "TTBR1_EL1": "0x40dfc000",
+              "ID_AA64ISAR1_EL1": "0x11211110211502"
+            },
+            "mmu_enabled": true,
+            "tg0_4k": true,
+            "tg1_4k": true,
+            "t0sz": 26,
+            "t1sz": 26,
+            "ttbr0_walks_enabled": true,
+            "pauth_cpu": true,
+            "pac_enable_bits": "0xc8002000",
+            "pac_keys_nonzero": {
+              "APIA": true,
+              "APIB": true,
+              "APDA": true,
+              "APDB": true,
+              "APGA": true
+            }
+          },
+          {
+            "symbol": "_kernel_bootstrap",
+            "exception_level": 1,
+            "pstate": "0x604003c4",
+            "registers": {
+              "SCTLR_EL1": "0xfc54793d",
+              "TCR_EL1": "0x80022a51a2511",
+              "TTBR0_EL1": "0x45b0c000",
+              "TTBR1_EL1": "0x45b0d000",
+              "ID_AA64ISAR1_EL1": "0x11211110211502"
+            },
+            "mmu_enabled": true,
+            "tg0_4k": true,
+            "tg1_4k": true,
+            "t0sz": 17,
+            "t1sz": 26,
+            "ttbr0_walks_enabled": true,
+            "pauth_cpu": true,
+            "pac_enable_bits": "0xc8002000",
+            "pac_keys_nonzero": {
+              "APIA": true,
+              "APIB": true,
+              "APDA": true,
+              "APDB": true,
+              "APGA": true
+            }
+          },
+          {
+            "symbol": "_InitIOKit",
+            "exception_level": 1,
+            "pstate": "0x804003c4",
+            "registers": {
+              "SCTLR_EL1": "0xfc54793d",
+              "TCR_EL1": "0x80022a51a2511",
+              "TTBR0_EL1": "0x45b0c000",
+              "TTBR1_EL1": "0x45b0d000",
+              "ID_AA64ISAR1_EL1": "0x11211110211502"
+            },
+            "mmu_enabled": true,
+            "tg0_4k": true,
+            "tg1_4k": true,
+            "t0sz": 17,
+            "t1sz": 26,
+            "ttbr0_walks_enabled": true,
+            "pauth_cpu": true,
+            "pac_enable_bits": "0xc8002000",
+            "pac_keys_nonzero": {
+              "APIA": true,
+              "APIB": true,
+              "APDA": true,
+              "APDB": true,
+              "APGA": true
+            }
+          },
+          {
+            "symbol": "_dodge_board_glue27_init",
+            "exception_level": 1,
+            "pstate": "0x60400204",
+            "registers": {
+              "SCTLR_EL1": "0xfc54793d",
+              "TCR_EL1": "0x80022a51a2511",
+              "TTBR0_EL1": "0x45b0c000",
+              "TTBR1_EL1": "0x45b0d000",
+              "ID_AA64ISAR1_EL1": "0x11211110211502"
+            },
+            "mmu_enabled": true,
+            "tg0_4k": true,
+            "tg1_4k": true,
+            "t0sz": 17,
+            "t1sz": 26,
+            "ttbr0_walks_enabled": true,
+            "pauth_cpu": true,
+            "pac_enable_bits": "0xc8002000",
+            "pac_keys_nonzero": {
+              "APIA": true,
+              "APIB": true,
+              "APDA": true,
+              "APDB": true,
+              "APGA": true
+            }
+          },
+          {
+            "symbol": "_IOLog",
+            "exception_level": 1,
+            "pstate": "0x80400204",
+            "registers": {
+              "SCTLR_EL1": "0xfc54793d",
+              "TCR_EL1": "0x80022a51a2511",
+              "TTBR0_EL1": "0x45b0c000",
+              "TTBR1_EL1": "0x45b0d000",
+              "ID_AA64ISAR1_EL1": "0x11211110211502"
+            },
+            "mmu_enabled": true,
+            "tg0_4k": true,
+            "tg1_4k": true,
+            "t0sz": 17,
+            "t1sz": 26,
+            "ttbr0_walks_enabled": true,
+            "pauth_cpu": true,
+            "pac_enable_bits": "0xc8002000",
+            "pac_keys_nonzero": {
+              "APIA": true,
+              "APIB": true,
+              "APDA": true,
+              "APDB": true,
+              "APGA": true
+            }
+          },
+          {
+            "symbol": "_bsd_init",
+            "exception_level": 1,
+            "pstate": "0x60400204",
+            "registers": {
+              "SCTLR_EL1": "0xfc54793d",
+              "TCR_EL1": "0x80022a51a2511",
+              "TTBR0_EL1": "0x45b0c000",
+              "TTBR1_EL1": "0x45b0d000",
+              "ID_AA64ISAR1_EL1": "0x11211110211502"
+            },
+            "mmu_enabled": true,
+            "tg0_4k": true,
+            "tg1_4k": true,
+            "t0sz": 17,
+            "t1sz": 26,
+            "ttbr0_walks_enabled": true,
+            "pauth_cpu": true,
+            "pac_enable_bits": "0xc8002000",
+            "pac_keys_nonzero": {
+              "APIA": true,
+              "APIB": true,
+              "APDA": true,
+              "APDB": true,
+              "APGA": true
+            }
+          }
+        ],
+        "mac_policy_counts": {
+          "AppleImage4": 1,
+          "AMFI": 1,
+          "Sandbox": 1,
+          "vnguard": 1
+        },
+        "user_t0sz": 17,
+        "board": "disabled",
+        "registered_count": 17,
+        "cold_skip_count": 0,
+        "mmio_map_attempts": 0,
+        "mmio_reads": 0,
+        "mmio_writes": 0,
+        "boot_hook_runs": 1,
+        "panics": 0,
+        "synchronous_faults": 0,
+        "log": "DodgeBoardGlue27: 17/17 subsystems registered; probes disabled"
+      }
+    }
+  }
+}
