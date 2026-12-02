@@ -1,0 +1,118 @@
+{
+  "result": "PASS",
+  "hardware_tested": false,
+  "base_model": "iPad17,3",
+  "base_sha256": "0fbcae7e0f98e0cb55f447704f1350f2f4df2bbfd1e886d5e035b80d0e89be70",
+  "sha256": "14de8bbdd3184f1bea6dfce80d70a3bd09b59c3aad0eb7401c95b8b4b295b078",
+  "bytes": 26180,
+  "capture_sha256": "f961f2596c31c51b8db5be7b9e680aa35c86b71694820a7b5844f9829a3e7d11",
+  "installed_ram_bytes": 25769803776,
+  "subsystems_injected": 17,
+  "apple_property_records_preserved": true,
+  "root_compatible_appended_if_missing": true,
+  "capture_basis": "Dodge JSON inventories and their SHA-256-verified runtime FDT",
+  "subsystems": {
+    "Sm8750Platform": {
+      "compatible": "qcom,sm8750-gcc",
+      "mmio_ranges": 29,
+      "interrupt_cells": 372,
+      "smmu_streams": 0
+    },
+    "Ufs": {
+      "compatible": "qcom,sm8750-ufshc",
+      "mmio_ranges": 5,
+      "interrupt_cells": 3,
+      "smmu_streams": 1
+    },
+    "Power": {
+      "compatible": "oplus,mms_gauge",
+      "mmio_ranges": 10,
+      "interrupt_cells": 75,
+      "smmu_streams": 0
+    },
+    "Security27": {
+      "compatible": "qcom,trng",
+      "mmio_ranges": 1,
+      "interrupt_cells": 0,
+      "smmu_streams": 0
+    },
+    "Display27": {
+      "compatible": "qcom,sm8750-mdss",
+      "mmio_ranges": 17,
+      "interrupt_cells": 5,
+      "smmu_streams": 2
+    },
+    "Gpu27": {
+      "compatible": "qcom,adreno-gpu-gen8-0-1",
+      "mmio_ranges": 10,
+      "interrupt_cells": 90,
+      "smmu_streams": 3
+    },
+    "Video27": {
+      "compatible": "qcom,sm8750-vidc",
+      "mmio_ranges": 2,
+      "interrupt_cells": 3,
+      "smmu_streams": 5
+    },
+    "Input27": {
+      "compatible": "synaptics,tcm-spi-hbp",
+      "mmio_ranges": 1,
+      "interrupt_cells": 5,
+      "smmu_streams": 1
+    },
+    "HapticsIr27": {
+      "compatible": "qcom,pmih010x-swr-haptics",
+      "mmio_ranges": 1,
+      "interrupt_cells": 15,
+      "smmu_streams": 0
+    },
+    "Usb27": {
+      "compatible": "qcom,dwc-usb3-msm",
+      "mmio_ranges": 7,
+      "interrupt_cells": 16,
+      "smmu_streams": 2
+    },
+    "Wifi27": {
+      "compatible": "qcom,cnss-peach",
+      "mmio_ranges": 8,
+      "interrupt_cells": 15,
+      "smmu_streams": 2
+    },
+    "Bluetooth27": {
+      "compatible": "qcom,peach-bt",
+      "mmio_ranges": 1,
+      "interrupt_cells": 7,
+      "smmu_streams": 0
+    },
+    "Baseband27": {
+      "compatible": "qcom,sun-modem-pas",
+      "mmio_ranges": 3,
+      "interrupt_cells": 43,
+      "smmu_streams": 4
+    },
+    "Audio27": {
+      "compatible": "qcom,sun-adsp-pas",
+      "mmio_ranges": 1,
+      "interrupt_cells": 40,
+      "smmu_streams": 2
+    },
+    "Sensors27": {
+      "compatible": "oplus,sensor-devinfo",
+      "mmio_ranges": 0,
+      "interrupt_cells": 0,
+      "smmu_streams": 0
+    },
+    "Camera27": {
+      "compatible": "qcom,cam-req-mgr",
+      "mmio_ranges": 31,
+      "interrupt_cells": 81,
+      "smmu_streams": 6
+    },
+    "NfcFp27": {
+      "compatible": "nxp,sn-vbat",
+      "mmio_ranges": 0,
+      "interrupt_cells": 4,
+      "smmu_streams": 0
+    }
+  }
+}

@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: BSD-2-Clause-Patent
 #include "DodgeBoardXnu27.h"
+#include "DodgeUserClients27.h"
+#include "DodgeAdtAuditInput27.h"
 #include <IOKit/IOLib.h>
 #include <IOKit/IOWorkLoop.h>
 #include <IOKit/IODeviceTreeSupport.h>
 #include <libkern/libkern.h>
+#include <libkern/crypto/sha2.h>
 #include <libkern/c++/OSData.h>
 #include <pexpert/device_tree.h>
 #include <pexpert/pexpert.h>
@@ -19,8 +22,12 @@ struct BootProof {
     uint32_t mmioReads;
     uint32_t mmioWrites;
     uint32_t runs;
+    uint32_t adtNodesMatched;
+    uint32_t adtBytes;
+    uint32_t services;
 };
-static_assert(sizeof(BootProof) == 36);
+static_assert(sizeof(BootProof) == 48);
+static_assert(sizeof(DodgeAdtAuditLayout) / sizeof(DodgeAdtAuditLayout[0]) == Count);
 
 Property property(Node node, const char *name) {
     const void *value = nullptr;
@@ -60,6 +67,56 @@ Node findNode(Node root, const Descriptor &descriptor) {
             return nullptr;
     }
     return match.selected();
+}
+
+uint32_t auditProductionTree(DTEntry virtualRoot, uint32_t &auditedBytes) {
+    if (!containsCompatible(property(virtualRoot, "compatible"), "qemu,virt")) return 0;
+    const Property blob = property(virtualRoot, "dodge-production-adt");
+    if (!blob.data || blob.size != DodgeAdtAuditBytes) return 0;
+    // SecureDT accepts a search point inside the live tree's bounds. Verify
+    // the complete packaged blob before handing an opaque property to it.
+    SHA256_CTX hash;
+    uint8_t digest[32];
+    SHA256_Init(&hash);
+    SHA256_Update(&hash, blob.data, blob.size);
+    SHA256_Final(digest, &hash);
+    if (memcmp(digest, DodgeAdtAuditSha256, sizeof(digest))) return 0;
+
+    const auto productionRoot = static_cast<DTEntry>(blob.data);
+    DTEntry container = nullptr;
+    if (!isDodge(property(productionRoot, "compatible")) ||
+        SecureDTLookupEntry(productionRoot, "/dodge-hardware", &container) != kSuccess)
+        return 0;
+    uint64_t ram = 0;
+    const Property installed = property(container, "dodge-installed-ram");
+    if (installed.size != sizeof(ram)) return 0;
+    memcpy(&ram, installed.data, sizeof(ram));
+    if (ram != (24ull << 30)) return 0;
+
+    uint32_t matched = 0;
+    for (const auto &entry : descriptors()) {
+        DTEntry node = nullptr;
+        if (SecureDTLookupEntry(container, entry.name, &node) != kSuccess ||
+            findNode(container, entry) != node)
+            continue;
+        const Property compatible = property(node, "compatible");
+        const auto &layout = DodgeAdtAuditLayout[static_cast<unsigned>(entry.id)];
+        const Property resources[] = {
+            property(node, "reg"), property(node, "interrupts"), property(node, "smmu-stream"),
+        };
+        if (compatible.size != strlen(entry.compatible) + 1 ||
+            !containsCompatible(compatible, entry.compatible) ||
+            resources[0].size != layout.reg || resources[1].size != layout.interrupts ||
+            resources[2].size != layout.streams)
+            continue;
+        SHA256_Init(&hash);
+        for (const auto &resource : resources)
+            if (resource.size) SHA256_Update(&hash, resource.data, resource.size);
+        SHA256_Final(digest, &hash);
+        if (!memcmp(digest, layout.sha256, sizeof(digest))) ++matched;
+    }
+    auditedBytes = static_cast<uint32_t>(blob.size);
+    return matched;
 }
 
 } // namespace
@@ -241,6 +298,8 @@ extern "C" void dodge_board_glue27_init() {
 
     unsigned enabled = 1;
     PE_parse_boot_argn("dodge-drivers", &enabled, sizeof(enabled));
+    unsigned audit = 0;
+    PE_parse_boot_argn("dodge-adt-audit", &audit, sizeof(audit));
     DTEntry root = nullptr;
     if (enabled) (void)SecureDTLookupEntry(nullptr, "/", &root);
     const Property compatible = property(root, "compatible");
@@ -253,6 +312,10 @@ extern "C" void dodge_board_glue27_init() {
             IOLog("DodgeBoardGlue27: 17/17 subsystems registered; hardware=absent (QEMU/virt graceful skip)\n");
         else
             IOLog("DodgeBoardGlue27: hardware=absent; failed cold probes=0x%x\n", proof.result.failed);
+        if (enabled) {
+            if (audit == 1) proof.adtNodesMatched = auditProductionTree(root, proof.adtBytes);
+            proof.services = dodge_user_clients27_register();
+        }
         return;
     }
 
@@ -269,4 +332,5 @@ extern "C" void dodge_board_glue27_init() {
     if (!started) proof.result = {Count, BoardState::Present, 0, 0, AllSubsystems};
     IOLog("DodgeBoardGlue27: %u/17 subsystems registered; hardware=present routed=0x%x skipped=0x%x failed=0x%x\n",
           proof.result.registered, proof.result.routed, proof.result.skipped, proof.result.failed);
+    proof.services = dodge_user_clients27_register();
 }

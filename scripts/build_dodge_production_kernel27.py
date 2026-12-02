@@ -4,6 +4,7 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -18,10 +19,13 @@ import time
 import tomllib
 
 import build_dodge_power as power
+import build_dodge_adt27 as adt
 import build_dodge_qemu_storage as storage
 import build_ipados27_payload as payload
 import check_qemu_ipados27_entry as qemu
 from check_qemu_ipados27_storage_userspace import prepare_policies
+from image4_boot_policy import encode_tree, prepare_policy
+from prepare_device_tree import parse_adt
 from qemu_entry_observer import registered_policies
 from unixnu.util import Error, sha256_file
 from validate_ipados27_kernel import (CORE, PROFILE, ROOT, Image, artifact, check_fileset,
@@ -47,10 +51,19 @@ COUNT = 17
 ALL_SUBSYSTEMS = (1 << COUNT) - 1
 INIT = '_dodge_board_glue27_init'
 PROOF = '_dodge_board_glue27_boot_proof'
+WIFI_CHECKPOINT = '_dodge_wifi_control27_checkpoint'
+WIFI_RESULT = '_dodge_wifi_control27_result'
 SUMMARY = 'DodgeBoardGlue27: 17/17 subsystems registered; hardware=absent (QEMU/virt graceful skip)'
 DISABLED = 'DodgeBoardGlue27: 17/17 subsystems registered; probes disabled'
 PRELINK = 'mach.development.bcm2837'
 HEADERS = storage.OBJECTS.parent / 'EXPORT_HDRS'
+GPU_ABI = CORE / 'drivers/Adreno740'
+WIFI_ABI = ROOT / 'sources/refs/Ath12kWifi'
+SERVICES = ('Audio', 'Wifi', 'Bluetooth', 'Gpu', 'Security', 'NfcFp')
+USER_CLIENT_CLASSES = tuple(
+    [f'Dodge{name}Service27' for name in SERVICES] +
+    [f'Dodge{name}UserClient27' for name in SERVICES[:4]] +
+    ['DodgeAudio27', 'DodgeBluetooth27', 'NativeAdrenoGpuPublished'])
 
 
 def run(*args, **kwargs):
@@ -101,11 +114,40 @@ def verify_archive(ar, archive):
     return members
 
 
-def compile_glue(directory, ar):
+def compile_glue(directory, ar, board):
     require((HEADERS / 'iokit/IOKit/IOService.h').is_file(), 'XNU EXPORT_HDRS are required')
+    # The HAL wire header only uses stdint's global types. XNU's freestanding
+    # C++ build has no libc++ headers in its include path.
+    headers = directory / 'glue-headers'
+    headers.mkdir()
+    (headers / 'cstdint').write_text('#include <stdint.h>\n')
+    nodes = adt.parse_adt(board)
+    layout = [nodes[f'/{adt.CONTAINER}/{name}'].properties for name, _, _ in DRIVERS]
+
+    def digest(data):
+        return '{' + ', '.join(map(str, hashlib.sha256(data).digest())) + '}'
+
+    def resource_record(properties):
+        resources = [properties.get(key, b'') for key in ('reg', 'interrupts', 'smmu-stream')]
+        return '    {' + ', '.join([*(str(len(value)) for value in resources), digest(b''.join(resources))]) + '}'
+
+    sizes = ',\n'.join(map(resource_record, layout))
+    (headers / 'DodgeAdtAuditInput27.h').write_text(
+        f'constexpr unsigned DodgeAdtAuditBytes = {len(board)};\n'
+        f'constexpr unsigned char DodgeAdtAuditSha256[] = {digest(board)};\n'
+        'constexpr struct { unsigned reg, interrupts, streams; unsigned char sha256[32]; } '
+        'DodgeAdtAuditLayout[] = {\n'
+        f'{sizes}\n}};\n')
+    wifi_include = WIFI_ABI / 'include'
+    wifi_codec = WIFI_ABI / 'src/nw_control_wire.c'
+    wifi_report = json.loads((ROOT / 'reports/public/ipados27-dodge-wifi.json').read_text())
+    expected = wifi_report['references']['sources_sha256']
+    for path in (wifi_include / 'nw_control.h', wifi_codec):
+        require(sha256_file(path) == expected[f'Ath12kWifi/{path.name}'], 'Pinned Wi-Fi wire source changed')
     flags = ['-std=c++17', '-mgeneral-regs-only', '-Wframe-larger-than=3072',
              '-Wno-unnecessary-virtual-specifier', '-Wno-c99-designator', '-Wno-reorder-init-list',
-             '-I', str(CORE / 'drivers/QcomGeniSpi')]
+             '-I', str(CORE / 'drivers/QcomGeniSpi'),
+             '-I', str(headers), '-I', str(wifi_include), '-I', str(GPU_ABI)]
     sources = sorted(GLUE.glob('*.cpp'))
     with ThreadPoolExecutor(max_workers=JOB_COUNT) as jobs:
         objects = list(jobs.map(lambda source: storage.compile_storage_object(
@@ -114,17 +156,24 @@ def compile_glue(directory, ar):
     run(ar, 'rcsD', archive, *objects)
     verify_archive(ar, archive)
 
-    host = directory / 'DodgeBoardGlue27Test'
-    run('clang++-14', '-std=c++17', '-Wall', '-Wextra', '-Werror', '-O1', '-g',
-        '-fno-omit-frame-pointer', '-fno-pie', '-no-pie', '-fno-sanitize-recover=all',
-        '-fsanitize=address,undefined', ROOT / 'tests/DodgeBoardGlue27Test.cpp',
-        GLUE / 'DodgeBoardRegistry27.cpp', '-o', host)
-    test = run(host, capture_output=True, text=True, env={**os.environ,
-               'ASAN_OPTIONS': 'halt_on_error=1:detect_leaks=1', 'UBSAN_OPTIONS': 'halt_on_error=1'})
-    require(test.stdout.strip() == 'PASS 5 board registry suites' and not test.stderr,
-            'Host registry tests did not complete cleanly')
-    return archive, {'result': 'PASS', 'suites': 5, 'sanitizers': ['address', 'undefined'],
-                     'leak_detection': True, 'model_virtual_mmio_touches': 0}
+    host_flags = ['-Wall', '-Wextra', '-Werror', '-O1', '-g', '-fno-omit-frame-pointer', '-fno-pie',
+                  '-fno-sanitize-recover=all', '-fsanitize=address,undefined']
+    codec = directory / 'host-nw-control.o'
+    run('clang-14', '-std=c11', *host_flags, '-I', wifi_include, '-c', wifi_codec, '-o', codec)
+    cases = (
+        ('DodgeBoardGlue27Test', 'DodgeBoardRegistry27', 'board registry', []),
+        ('DodgeUserClients27Test', 'DodgeUserClients27', 'Dodge user-client', [codec]),
+    )
+    for test_name, source, label, extras in cases:
+        host = directory / test_name
+        run('clang++-14', '-std=c++17', *host_flags, '-no-pie', '-I', wifi_include, '-I', GPU_ABI,
+            ROOT / f'tests/{test_name}.cpp', GLUE / f'{source}.cpp', *extras, '-o', host)
+        test = run(host, capture_output=True, text=True, env={**os.environ,
+                   'ASAN_OPTIONS': 'halt_on_error=1:detect_leaks=1', 'UBSAN_OPTIONS': 'halt_on_error=1'})
+        require(test.stdout.strip() == f'PASS 5 {label} suites' and not test.stderr,
+                f'{test_name} did not complete cleanly')
+    return archive, {'result': 'PASS', 'board_registry_suites': 5, 'user_client_suites': 5,
+                     'sanitizers': ['address', 'undefined', 'leak'], 'model_virtual_mmio_touches': 0}
 
 
 def stage_power(directory, ar, nm, archive, members):
@@ -179,17 +228,32 @@ def compile_boot_hook(directory):
                                           ['-iquote', str(original.parent)], directory, kernel_source=True)
 
 
+def compile_wifi_hook(directory):
+    original = storage.TREE / '.cache/xnu-work/bsd/kern/bsd_init.c'
+    text = original.read_text()
+    site = '\tdomaininit();\n'
+    require(text.count(site) == 1, 'XNU BSD domain initialization hook site changed')
+    source = directory / original.name
+    source.write_text(text.replace(site, site + '\tdodge_wifi_control27_init();\n'
+                                   '\tdodge_wifi_control27_checkpoint();\n', 1).replace(
+        '#include <sys/protosw.h>', 'extern void dodge_wifi_control27_init(void);\n'
+        'extern void dodge_wifi_control27_checkpoint(void);\n#include <sys/protosw.h>', 1))
+    return storage.compile_storage_object(source, 'bsd/DEVELOPMENT/bsd_init.o.json',
+                                          ['-iquote', str(original.parent)], directory, kernel_source=True)
+
+
 def link_kernel(directory, archives):
     objdir = storage.OBJECTS
     records = objdir / (PRELINK + '.link')
     arguments = shlex.split((records / (PRELINK + '.linkarguments')).read_text())
     arguments.remove('-Wl,-rename_segment,__LASTDATA_CONST,__LAST')
     base_archives = shlex.split((records / (PRELINK + '.linkarchives')).read_text())
-    replacement = compile_boot_hook(directory)
-    site = str(objdir / 'iokit/DEVELOPMENT/IOStartIOKit.cpo')
     lines = (objdir / 'link.filelist').read_text().splitlines()
-    require(lines.count(site) == 1, 'Expected one XNU IOStartIOKit object')
-    lines[lines.index(site)] = str(replacement)
+    for original, rebuild in (('iokit/DEVELOPMENT/IOStartIOKit.cpo', compile_boot_hook),
+                              ('bsd/DEVELOPMENT/bsd_init.o', compile_wifi_hook)):
+        site = str(objdir / original)
+        require(lines.count(site) == 1, f'Expected one XNU {Path(site).name} object')
+        lines[lines.index(site)] = str(rebuild(directory))
     filelist = directory / 'link.filelist'
     filelist.write_text('\n'.join(lines) + '\n')
     toolchain = Path(os.environ.get('UNIXNU_TOOLCHAIN', ROOT / '.toolchains/xnu-linux'))
@@ -226,6 +290,17 @@ def audit_symbols(directory, nm, native, kernel, archives, glue):
     native_names = names_in(native_image)
     names = names_in(embedded)
     native_symbols = storage.symbols(nm, native, '--defined-only')
+    # llvm-nm 14 does not read MH_FILESET. Present the unmodified kernel
+    # member header at offset zero. Its symbol-table offsets are absolute.
+    size = 32 + struct.unpack_from('<I', raw, embedded.at + 20)[0]
+    nm_view = directory / 'fileset-symbol-view.macho'
+    with nm_view.open('wb') as stream:
+        stream.write(raw[embedded.at:embedded.at + size])
+        stream.write(memoryview(raw)[size:])
+    try:
+        fileset_symbols = storage.symbols(nm, nm_view, '--defined-only')
+    finally:
+        nm_view.unlink()
     references = storage.symbols(nm, directory / 'DodgeBoardDrivers27.o', '--undefined-only')
     evidence = {}
     for name, archive in archives.items():
@@ -233,19 +308,27 @@ def audit_symbols(directory, nm, native, kernel, archives, glue):
         # The proof symbols are called by the actual runtime cold probes.
         called = sorted(symbols & references)
         require(called, f'Board glue has no live reference into {archive.name}')
-        require(set(called) <= native_symbols & native_names.keys() & names.keys(),
+        require(set(called) <= native_symbols & native_names.keys() & names.keys() & fileset_symbols,
                 f'{archive.name} lost live symbols during linking or Fileset emission')
         evidence[name] = [{'symbol': symbol, 'native_vmaddr': hex(native_names[symbol]),
                            'fileset_vmaddr': hex(names[symbol])} for symbol in called]
-    needed = {INIT, PROOF}
-    require(needed <= storage.symbols(nm, glue, '--defined-only') & native_symbols & names.keys(),
+    needed = {INIT, PROOF, WIFI_CHECKPOINT, WIFI_RESULT}
+    glue_symbols = storage.symbols(nm, glue, '--defined-only')
+    linked = glue_symbols & native_symbols & names.keys() & fileset_symbols
+    require(needed <= linked,
             'DodgeBoardGlue27 entry or telemetry was lost')
+    classes = {}
+    for name in USER_CLIENT_CLASSES:
+        vtable = f'__ZTV{len(name)}{name}'
+        require(vtable in linked, f'Missing linked IOKit vtable for {name}')
+        classes[name] = {'symbol': vtable, 'fileset_vmaddr': hex(names[vtable])}
     return names, {'drivers': evidence, 'board_glue': sorted(needed),
+                   'user_client_classes': classes, 'fileset_symbol_tool': Path(nm).name,
                    'native_undefined_symbols': len(undef), 'duplicate_symbol_errors': 0,
                    'fileset_entries': len(fileset.entries)}
 
 
-def build_payload(kernel, directory):
+def build_payload(kernel, directory, board, seed):
     firmware = json.loads(payload.FIRMWARE_REPORT.read_text())
     lock = json.loads((ROOT / 'upstream.lock.json').read_text())
     require(firmware['returncode'] == 0 and firmware['parallel_jobs_confirmed'] and
@@ -264,20 +347,38 @@ def build_payload(kernel, directory):
     board_cfg = tomllib.loads((ROOT / 'board.toml').read_text())
     require(capacities == {'boot_a': payload.SLOT_BYTES, 'boot_b': payload.SLOT_BYTES} and
             board_cfg['bootimg']['max_image_bytes'] == payload.SLOT_BYTES, 'Dodge boot slot capacity changed')
-    seed = os.environ.get('UNIXNU_UNIQUE_CHIP_ID')
-    if not seed:
-        seed = json.loads((ROOT / '.cache/platform.json').read_text())['unique_chip_id']
     package = directory / 'payload'
     package.mkdir()
-    evidence, _, boot = payload.assemble(kernel, fd, package, seed)
-    adt = package / 'readback/kernel.macho.adt'
-    require(artifact(adt) == evidence['adt'] and boot.stat().st_size <= payload.SLOT_BYTES,
+    env = dict(os.environ, UNIXNU_UNIQUE_CHIP_ID=seed)
+    env['PATH'] = os.pathsep.join([str(payload.UEFI / 'Mu_Basecore/BaseTools/Source/C/bin'), env.get('PATH', '')])
+    out = package / 'unixnu'
+    payload.run_unixnu('payload', '-j', str(JOB_COUNT), '--out', str(out), '--kernel', str(kernel), env=env)
+    fat = next(out.glob('dodge/*/*/payload/payload.img'))
+    manifest = json.loads((fat.parent / 'payload.json').read_text())
+    require(artifact(fat) == {'bytes': manifest['payload_bytes'], 'sha256': manifest['payload_sha256']},
+            'Generated FAT failed checksum')
+    board_path = package / 'production.adt'
+    adt.write_private(board_path, board)
+    os.utime(board_path, (315532800, 315532800))
+    run('mcopy', '-o', '-m', '-i', fat, board_path, payload.FAT_DIR + 'Payloads/kernel.macho.adt',
+        env={**env, 'TZ': 'UTC'})
+    manifest['adt_sha256'] = sha256_file(board_path)
+    menu = payload.verify_fat(fat, kernel, manifest, package, seed)
+    boot = package / 'boot.img'
+    dtb = payload.UEFI / 'Resources/DTBs/dodge.dtb'
+    payload.run_unixnu('bootimg', '-j', str(JOB_COUNT), '--out', str(out), '--fd', str(fd), '--dtb', str(dtb),
+                       '--ramdisk', str(fat), '--output', str(boot), env=env)
+    evidence = payload.verify_android(boot, fd, dtb, fat, package)
+    readback = (package / 'readback/kernel.macho.adt').read_bytes()
+    require(readback == board and boot.stat().st_size <= payload.SLOT_BYTES,
             'Packaged ADT or Android boot image failed readback')
     boot.replace(directory / 'boot.img')
-    return adt.read_bytes(), evidence['boot_image']
+    return readback, evidence, menu['adt']
 
 
-def observe(remote, names, layout, disabled):
+def observe(remote, names, layout, case, board):
+    disabled = case == 'disabled'
+    audit = case == 'adt-audit'
     remote.packet('qSupported')
     require(remote.packet('?').startswith('T'), 'QEMU GDB did not enter the initial stop')
     remote.discover_registers()
@@ -321,23 +422,44 @@ def observe(remote, names, layout, disabled):
             require(remote.memory(values[0], len(expected_log) + 2) == expected_log.encode() + b'\n\0',
                     'Wrong live IOLog checkpoint')
         rows.append({'symbol': name, **row})
-        print(f'QEMU {"disabled" if disabled else "default"} {name} EL1 T0SZ={row["t0sz"]}', flush=True)
+        print(f'QEMU {case} {name} EL1 T0SZ={row["t0sz"]}', flush=True)
 
-    registered, board, skipped, routed, failed, maps, reads, writes, runs = struct.unpack(
-        '<9I', remote.memory(names[PROOF], 36))
+    (registered, state, skipped, routed, failed, maps, reads, writes, runs,
+     adt_nodes, adt_bytes, services) = struct.unpack('<12I', remote.memory(names[PROOF], 48))
     expected = (COUNT, 0, 0, 0, 0, 0, 0, 0, 1) if disabled else (COUNT, 1, ALL_SUBSYSTEMS, 0, 0, 0, 0, 0, 1)
-    require((registered, board, skipped, routed, failed, maps, reads, writes, runs) == expected,
+    require((registered, state, skipped, routed, failed, maps, reads, writes, runs) == expected,
             'Live board proof did not confirm all cold probes or the disabled override')
+    require((adt_nodes, adt_bytes) == ((COUNT, len(board)) if audit else (0, 0)),
+            f'Live SecureDT audit matched {adt_nodes}/{COUNT} nodes over {adt_bytes} bytes')
+    require(services == (0 if disabled else (1 << len(SERVICES)) - 1),
+            f'Live IORegistry class matching failed (mask {services:#x})')
     user_t0sz, = struct.unpack('<Q', remote.memory(names['_gT0Sz'], 8))
     require(user_t0sz == 17, 'Kernel does not advertise T0SZ_USER=17')
     counts = Counter(row['name'] for row in registered_policies(remote, names, layout) if row['registered'])
     require(all(counts[name] == count for name, count in qemu.POLICIES.items()),
             'AppleImage4, AMFI, and Sandbox must each register once')
-    return {'result': 'PASS', 'checkpoints': rows, 'mac_policy_counts': dict(counts), 'user_t0sz': user_t0sz,
+    evidence = {'result': 'PASS', 'checkpoints': rows, 'mac_policy_counts': dict(counts), 'user_t0sz': user_t0sz,
             'board': 'disabled' if disabled else 'absent', 'registered_count': registered,
             'cold_skip_count': skipped.bit_count(), 'mmio_map_attempts': maps, 'mmio_reads': reads,
             'mmio_writes': writes, 'boot_hook_runs': runs, 'panics': 0, 'synchronous_faults': 0,
+            'adt_nodes_matched': adt_nodes, 'adt_bytes_authenticated': adt_bytes,
+            'iokit_services_matched': [name for bit, name in enumerate(SERVICES) if services & (1 << bit)],
             'log': DISABLED if disabled else SUMMARY}
+    if audit:
+        evidence['packaged_adt_sha256'] = hashlib.sha256(board).hexdigest()
+        evidence['adt_resource_values_verified'] = True
+    if not disabled:
+        # BSD can take ordinary VM faults. Keep the panic watch while BSD
+        # initializes the Darwin control socket used by the signed supplicant.
+        breakpoint(names['_sleh_synchronous'], 'z')
+        breakpoint(names[WIFI_CHECKPOINT], 'Z')
+        require(remote.packet('c').startswith('T05'), 'QEMU stopped before Wi-Fi control registration')
+        values = struct.unpack_from('<33QI', bytes.fromhex(remote.packet('g')))
+        require(values[32] == names[WIFI_CHECKPOINT], 'QEMU failed during BSD domain initialization')
+        errno, = struct.unpack('<i', remote.memory(names[WIFI_RESULT], 4))
+        require(errno == 0, f'Wi-Fi control registration returned errno {errno}')
+        evidence['wifi_control_socket_registered'] = True
+    return evidence
 
 
 def boot_qemu(directory, kernel, board, names, timeout):
@@ -349,12 +471,23 @@ def boot_qemu(directory, kernel, board, names, timeout):
     evidence = {'version': version, 'machine': qemu.MACHINE, 'cpu': qemu.CPU,
                 'fault_monitor': 'board hook through _bsd_init', 'log_capture': 'live IOLog argument',
                 'cases': {}}
-    for case in ('default', 'disabled'):
+    for case in ('default', 'disabled', 'adt-audit'):
         work = directory / case
         esp = qemu.esp_for(work, 'entry', components, board)
-        if case == 'disabled':
+        if case != 'default':
             config = esp / 'EFI/UniXNU/unixnu.toml'
-            config.write_text(config.read_text().replace(qemu.BOOT_ARGS, qemu.BOOT_ARGS + ' dodge-drivers=0'))
+            argument = 'dodge-drivers=0' if case == 'disabled' else 'dodge-adt-audit=1'
+            config.write_text(config.read_text().replace(qemu.BOOT_ARGS, f'{qemu.BOOT_ARGS} {argument}'))
+        if case == 'adt-audit':
+            # Keep QEMU's virtual interrupt controller and memory topology.
+            # XNU audits the entire byte-for-byte production ADT in place.
+            nodes = qemu.virtual_tree(board)
+            nodes['/']['dodge-production-adt'] = board
+            live_tree, manifest = prepare_policy(encode_tree(nodes), components, identity=qemu.IDENTITY)
+            require(parse_adt(live_tree)['/']['dodge-production-adt'] == board,
+                    'QEMU did not receive the exact boot image ADT')
+            (esp / 'EFI/UniXNU/Payloads/kernel.macho.adt').write_bytes(live_tree)
+            write_json(work / 'owner-manifest.json', manifest)
         serial = work / 'serial.log'
         variables = work / 'vars.fd'
         shutil.copyfile(qemu.AAVMF / 'AAVMF_VARS.fd', variables)
@@ -379,7 +512,7 @@ def boot_qemu(directory, kernel, board, names, timeout):
 
                 with qemu.connect(gdb, process, end) as stream:
                     evidence['cases'][case] = observe(qemu.Observer(stream, end, idle), names, layout,
-                                                       case == 'disabled')
+                                                       case, board)
             finally:
                 process.terminate()
                 try:
@@ -401,9 +534,18 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     directory = Path(tempfile.mkdtemp(prefix='run-', dir=OUT))
     report = {'result': 'FAIL', 'profile': PROFILE, 'target': storage.TRIPLE,
-              'xnu': '12377.121.6', 'hardware_tested': False}
+              'xnu': '12377.121.6', 'hardware_tested': False,
+              'signed_addons_executed_in_qemu': False}
     step = 'archive input verification'
     try:
+        step = 'Dodge Apple device tree generation'
+        seed = os.environ.get('UNIXNU_UNIQUE_CHIP_ID')
+        if not seed:
+            seed = json.loads((ROOT / '.cache/platform.json').read_text())['unique_chip_id']
+        base = adt.base_adt(directory / 'adt-base', seed)
+        board, adt_report = adt.build(base)
+        adt.write_private(directory / 'production.adt', board)
+        step = 'archive input verification'
         ar = storage.llvm_tool('llvm-ar', 'llvm-ar-18', 'llvm-ar-14')
         nm = storage.llvm_tool('llvm-nm', 'llvm-nm-18', 'llvm-nm-14')
         inputs = archive_records()
@@ -416,7 +558,7 @@ def main():
         print('Verified 17 arm64e (PAC00) driver archives', flush=True)
 
         step = 'board glue compilation and sanitizer tests'
-        glue, report['host_tests'] = compile_glue(directory, ar)
+        glue, report['host_tests'] = compile_glue(directory, ar, board)
         step = 'source-backed storage support'
         profile = tomllib.loads(storage.OS_PROFILE.read_text())
         policy = directory / 'owner-policy'
@@ -437,16 +579,19 @@ def main():
         step = 'native and Fileset symbol audit'
         names, report['symbol_audit'] = audit_symbols(directory, nm, native, kernel, archives, glue)
         report['drivers_linked_count'] = len(report['symbol_audit']['drivers'])
+        report['user_clients_linked'] = True
         report['artifacts'] = {path.name: artifact(path) for path in (native, kernel, glue, support)}
 
         step = 'Android v4 boot image readback'
-        board, report['boot_img'] = build_payload(kernel, directory)
+        board, report['boot_img'], report['production_adt'] = build_payload(kernel, directory, board, seed)
         report['boot_img_bytes'] = report['boot_img']['bytes']
         step = 'QEMU coexistence'
         report['qemu'] = boot_qemu(directory, kernel, board, names, args.timeout)
+        report['adt_subsystems_verified_in_qemu'] = report['qemu']['cases']['adt-audit']['adt_nodes_matched']
         step = 'publishing verified artifacts'
-        for path in (native, kernel, glue, directory / 'boot.img'):
+        for path in (native, kernel, glue, directory / 'boot.img', directory / 'production.adt'):
             path.replace(OUT / path.name)
+        adt.write_report(adt.REPORT, adt_report)
         report['result'] = 'PASS'
     except (Error, OSError, ValueError, KeyError, StopIteration, struct.error, subprocess.CalledProcessError) as error:
         print(f'{step}: {error}', file=sys.stderr)
@@ -462,7 +607,8 @@ def main():
     local.replace(REPORT)
     if report['result'] == 'PASS':
         print(f'PASS: {report["drivers_linked_count"]} drivers; zero prelink regressions; '
-              f'boot.img {report["boot_img_bytes"]:,} bytes; QEMU 9.2.2 reached _bsd_init', flush=True)
+              f'boot.img {report["boot_img_bytes"]:,} bytes; QEMU 9.2.2 audited '
+              f'{report["adt_subsystems_verified_in_qemu"]}/17 subsystem nodes and reached _bsd_init', flush=True)
     else:
         print(f'FAIL: {step} ({directory.relative_to(ROOT)})', flush=True)
     return report['result'] != 'PASS'
