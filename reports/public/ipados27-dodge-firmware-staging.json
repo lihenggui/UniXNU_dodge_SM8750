@@ -1,0 +1,20 @@
+{
+  "families": [
+    "audio_adsp_pil",
+    "bluetooth_peach_wcn7851",
+    "gpu_adreno830",
+    "modem_mpss_pil",
+    "sensors_slpi_pil",
+    "touch_geni_spi",
+    "video_iris_vpu35",
+    "wifi_peach_wcn7851"
+  ],
+  "hardware_tested": false,
+  "pinned_firmware_entries": 5,
+  "result": "PASS",
+  "schema_version": 1,
+  "scope": "Host synthetic fixtures and captured inventory comparison",
+  "stock_build": "CPH2653_16.0.1.304(EX01)",
+  "tests_passed": 22,
+  "tests_run": 22
+}

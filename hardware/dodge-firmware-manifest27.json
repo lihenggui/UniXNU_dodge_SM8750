@@ -1,0 +1,806 @@
+{
+  "schema_version": 1,
+  "device": "OnePlus 13 PJZ110 (CN) / dodge / SM8750",
+  "stock_build": "CPH2653_16.0.1.304(EX01)",
+  "target_root": "/private/var/ngpu/firmware/dodge",
+  "layout": "Put extracted files at <source>/<partition>/<path> using unsuffixed names for the matching active slot. Output is a dedicated snapshot rooted at the logical system root. Strip the leading slash from target_path to find the output file.",
+  "device_extract_recorded": "Phase 8 must confirm partition paths and record actual file SHA-256 and byte count. Structural checks do not authenticate an OEM signature or establish device compatibility.",
+  "format_rules": {
+    "raw-gpu": "Word-aligned raw little-endian GPU microcode with exact stock size and SHA-256.",
+    "elf-mbn": "ELF magic 7f454c46 with a bounded header, tables and file spans. Qualcomm monolithic MBN images use this ELF container.",
+    "pil-mdt": "Little-endian ELF32 MDT with Qualcomm hash metadata. Split .bNN suffixes are decimal ELF program-header indices. Loaded segments and any detached hash segment must match their exact p_filesz.",
+    "peach-amss": "Peach MHI image with an ELF boot header, or a structurally valid 40-byte Qualcomm v3 MBN header.",
+    "bdf-elf": "Stock Peach ELF board-data container. Its name identifies the stock form, not an ath12k board-2.bin archive.",
+    "raw-data": "Opaque stock data with nonzero content and declared size bounds.",
+    "qca-rampatch": "QCA type 1 TLV with little-endian 24-bit payload length and bounded 24-byte patch header.",
+    "qca-nvm": "QCA type 2 NVM with bounded 12-byte tag headers, or a type 4 container of NVM sets.",
+    "geni-sefw": "SEFW magic 53454657 and v1 QUP4 SPI layout. Extracted by offset from the hash-pinned stock UEFI SPI PE module.",
+    "s3910-image": "Synaptics TouchCom image magic 2b471848, area magic 16e5057c and per-area CRC32.",
+    "bdf-board": "Stock board-ID-specific Peach BDF. Validate ELF structure if wrapped in ELF. Otherwise check bounds and nonblank data because raw BDF has no established public magic."
+  },
+  "families": {
+    "gpu_adreno830": {
+      "inventory": [
+        "hardware/dodge-gpu-firmware.json"
+      ],
+      "target_directory": "/private/var/ngpu/firmware/dodge/gpu",
+      "notes": "Four file-level SHA-256 pins from the matching OEM vendor image.",
+      "files": {
+        "gen80000_gmu.bin": {
+          "source": {
+            "partition": "vendor",
+            "path": "firmware/gen80000_gmu.bin"
+          },
+          "source_status": "captured-stock",
+          "target_path": "/private/var/ngpu/firmware/dodge/gpu/gen80000_gmu.bin",
+          "digest_policy": "pinned-sha256",
+          "sha256": "1ad8175e6cd01ea76c64d20b83600038c52dd29844b48d57b11b769b038863a5",
+          "format": "raw-gpu",
+          "min_bytes": 88896,
+          "max_bytes": 88896
+        },
+        "gen80000_sqe.fw": {
+          "source": {
+            "partition": "vendor",
+            "path": "firmware/gen80000_sqe.fw"
+          },
+          "source_status": "captured-stock",
+          "target_path": "/private/var/ngpu/firmware/dodge/gpu/gen80000_sqe.fw",
+          "digest_policy": "pinned-sha256",
+          "sha256": "30ee3301534f95799d4afaf73864f3c369baa5a5dea8481e7f0cb8cc941f396c",
+          "format": "raw-gpu",
+          "min_bytes": 111476,
+          "max_bytes": 111476
+        },
+        "gen80000_aqe.fw": {
+          "source": {
+            "partition": "vendor",
+            "path": "firmware/gen80000_aqe.fw"
+          },
+          "source_status": "captured-stock",
+          "target_path": "/private/var/ngpu/firmware/dodge/gpu/gen80000_aqe.fw",
+          "digest_policy": "pinned-sha256",
+          "sha256": "67562ad5baae3a133c92a6e48a9d1b1a9a867fe2f85b49324e244e963f3b89c5",
+          "format": "raw-gpu",
+          "min_bytes": 25044,
+          "max_bytes": 25044
+        },
+        "gen80000_zap.mbn": {
+          "source": {
+            "partition": "vendor",
+            "path": "firmware/gen80000_zap.mbn"
+          },
+          "source_status": "captured-stock",
+          "target_path": "/private/var/ngpu/firmware/dodge/gpu/gen80000_zap.mbn",
+          "digest_policy": "pinned-sha256",
+          "sha256": "c11cc4f383a0b2a7aecab36aee59174d766530bdcef2d37ed8b082598ca8aeb1",
+          "format": "elf-mbn",
+          "min_bytes": 12088,
+          "max_bytes": 12088
+        }
+      },
+      "required_sets": {
+        "stock": [
+          "gen80000_gmu.bin",
+          "gen80000_sqe.fw",
+          "gen80000_aqe.fw",
+          "gen80000_zap.mbn"
+        ]
+      }
+    },
+    "video_iris_vpu35": {
+      "inventory": [
+        "hardware/dodge-video.json"
+      ],
+      "target_directory": "/private/var/ngpu/firmware/dodge/video",
+      "notes": "The SM8750 reference gives the Linux lookup path. The signed stock image is under vendor/firmware, confirmed in the matching OTA vendor partition. Its inventory has no file pin.",
+      "files": {
+        "vpu35_4v.mbn": {
+          "source": {
+            "partition": "vendor",
+            "path": "firmware/vpu35_4v.mbn"
+          },
+          "source_status": "stock-path-observed",
+          "target_path": "/private/var/ngpu/firmware/dodge/video/vpu35_4v.mbn",
+          "digest_policy": "device-extract-recorded",
+          "format": "elf-mbn",
+          "min_bytes": 4096,
+          "max_bytes": 16777216
+        }
+      },
+      "required_sets": {
+        "stock": [
+          "vpu35_4v.mbn"
+        ]
+      },
+      "references": [
+        "https://github.com/wuxianlin/hakios_devices_dodge/blob/a13be6fe2fc40fbb902229fea040fef010f9b9d7/pull-firmware.sh"
+      ]
+    },
+    "wifi_peach_wcn7851": {
+      "inventory": [
+        "hardware/dodge-wifi.json"
+      ],
+      "target_directory": "/private/var/ngpu/firmware/dodge/wifi",
+      "notes": "Peach revisions use distinct MHI, TMEL and ucode names. Select stock ODM BDF and regdb for the physical board. Phase 8 must confirm the revision and board ID for this handset.",
+      "files": {
+        "regdb.bin": {
+          "source": {
+            "partition": "odm",
+            "path": "etc/wifi/peach/regdb.bin"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/board/regdb.bin",
+          "digest_policy": "device-extract-recorded",
+          "format": "raw-data",
+          "min_bytes": 32,
+          "max_bytes": 1048576
+        },
+        "amss.bin": {
+          "source": {
+            "partition": "modem",
+            "path": "image/peach/amss.bin"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/peach/amss.bin",
+          "digest_policy": "device-extract-recorded",
+          "format": "peach-amss",
+          "min_bytes": 4096,
+          "max_bytes": 33554432
+        },
+        "tmel_peach_10.elf": {
+          "source": {
+            "partition": "modem",
+            "path": "image/tmel_peach_10.elf"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/peach/tmel_peach_10.elf",
+          "digest_policy": "device-extract-recorded",
+          "format": "elf-mbn",
+          "min_bytes": 84,
+          "max_bytes": 2097152
+        },
+        "phy_ucode.elf": {
+          "source": {
+            "partition": "modem",
+            "path": "image/peach/phy_ucode.elf"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/peach/phy_ucode.elf",
+          "digest_policy": "device-extract-recorded",
+          "format": "elf-mbn",
+          "min_bytes": 84,
+          "max_bytes": 4194304
+        },
+        "aux_ucode.elf": {
+          "source": {
+            "partition": "modem",
+            "path": "image/peach/aux_ucode.elf"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/peach/aux_ucode.elf",
+          "digest_policy": "device-extract-recorded",
+          "format": "elf-mbn",
+          "min_bytes": 84,
+          "max_bytes": 4194304
+        },
+        "qdss_trace_config_v1.cfg": {
+          "source": {
+            "partition": "modem",
+            "path": "image/peach/qdss_trace_config_v1.cfg"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/peach/qdss_trace_config_v1.cfg",
+          "digest_policy": "device-extract-recorded",
+          "format": "raw-data",
+          "min_bytes": 16,
+          "max_bytes": 1048576
+        },
+        "bdwlang.elf": {
+          "source": {
+            "partition": "odm",
+            "path": "etc/wifi/peach/bdwlang.elf"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/peach/bdwlang.elf",
+          "digest_policy": "device-extract-recorded",
+          "format": "bdf-elf",
+          "min_bytes": 84,
+          "max_bytes": 2097152
+        },
+        "bdwlang.b0a": {
+          "source": {
+            "partition": "odm",
+            "path": "etc/wifi/peach/bdwlang.b0a"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/peach/bdwlang.b0a",
+          "digest_policy": "device-extract-recorded",
+          "format": "bdf-board",
+          "min_bytes": 84,
+          "max_bytes": 2097152
+        },
+        "bdwlang.b0c": {
+          "source": {
+            "partition": "odm",
+            "path": "etc/wifi/peach/bdwlang.b0c"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/peach/bdwlang.b0c",
+          "digest_policy": "device-extract-recorded",
+          "format": "bdf-board",
+          "min_bytes": 84,
+          "max_bytes": 2097152
+        },
+        "bdwlang.b0e": {
+          "source": {
+            "partition": "odm",
+            "path": "etc/wifi/peach/bdwlang.b0e"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/peach/bdwlang.b0e",
+          "digest_policy": "device-extract-recorded",
+          "format": "bdf-board",
+          "min_bytes": 84,
+          "max_bytes": 2097152
+        },
+        "bdwlang.b0i": {
+          "source": {
+            "partition": "odm",
+            "path": "etc/wifi/peach/bdwlang.b0i"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/peach/bdwlang.b0i",
+          "digest_policy": "device-extract-recorded",
+          "format": "bdf-board",
+          "min_bytes": 84,
+          "max_bytes": 2097152
+        },
+        "amss20.bin": {
+          "source": {
+            "partition": "modem",
+            "path": "image/peach/amss20.bin"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/peach_v2/amss20.bin",
+          "digest_policy": "device-extract-recorded",
+          "format": "peach-amss",
+          "min_bytes": 4096,
+          "max_bytes": 33554432
+        },
+        "tmel_peach_20.elf": {
+          "source": {
+            "partition": "modem",
+            "path": "image/tmel_peach_20.elf"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/peach_v2/tmel_peach_20.elf",
+          "digest_policy": "device-extract-recorded",
+          "format": "elf-mbn",
+          "min_bytes": 84,
+          "max_bytes": 2097152
+        },
+        "phy_ucode20.elf": {
+          "source": {
+            "partition": "modem",
+            "path": "image/peach/phy_ucode20.elf"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/peach_v2/phy_ucode20.elf",
+          "digest_policy": "device-extract-recorded",
+          "format": "elf-mbn",
+          "min_bytes": 84,
+          "max_bytes": 4194304
+        },
+        "aux_ucode20.elf": {
+          "source": {
+            "partition": "modem",
+            "path": "image/peach/aux_ucode20.elf"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/peach_v2/aux_ucode20.elf",
+          "digest_policy": "device-extract-recorded",
+          "format": "elf-mbn",
+          "min_bytes": 84,
+          "max_bytes": 4194304
+        },
+        "qdss_trace_config_v2.cfg": {
+          "source": {
+            "partition": "modem",
+            "path": "image/peach/qdss_trace_config_v2.cfg"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/peach_v2/qdss_trace_config_v2.cfg",
+          "digest_policy": "device-extract-recorded",
+          "format": "raw-data",
+          "min_bytes": 16,
+          "max_bytes": 1048576
+        },
+        "bdwlan.elf": {
+          "source": {
+            "partition": "odm",
+            "path": "etc/wifi/peach/bdwlan.elf"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/peach_v2/bdwlan.elf",
+          "digest_policy": "device-extract-recorded",
+          "format": "bdf-elf",
+          "min_bytes": 84,
+          "max_bytes": 2097152
+        },
+        "bdwlan.b0a": {
+          "source": {
+            "partition": "odm",
+            "path": "etc/wifi/peach/bdwlan.b0a"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/peach_v2/bdwlan.b0a",
+          "digest_policy": "device-extract-recorded",
+          "format": "bdf-board",
+          "min_bytes": 84,
+          "max_bytes": 2097152
+        },
+        "bdwlan.b0c": {
+          "source": {
+            "partition": "odm",
+            "path": "etc/wifi/peach/bdwlan.b0c"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/peach_v2/bdwlan.b0c",
+          "digest_policy": "device-extract-recorded",
+          "format": "bdf-board",
+          "min_bytes": 84,
+          "max_bytes": 2097152
+        },
+        "bdwlan.b0e": {
+          "source": {
+            "partition": "odm",
+            "path": "etc/wifi/peach/bdwlan.b0e"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/peach_v2/bdwlan.b0e",
+          "digest_policy": "device-extract-recorded",
+          "format": "bdf-board",
+          "min_bytes": 84,
+          "max_bytes": 2097152
+        },
+        "bdwlan.b0i": {
+          "source": {
+            "partition": "odm",
+            "path": "etc/wifi/peach/bdwlan.b0i"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/wifi/peach_v2/bdwlan.b0i",
+          "digest_policy": "device-extract-recorded",
+          "format": "bdf-board",
+          "min_bytes": 84,
+          "max_bytes": 2097152
+        }
+      },
+      "required_sets": {
+        "peach": [
+          "regdb.bin",
+          "amss.bin",
+          "tmel_peach_10.elf",
+          "phy_ucode.elf",
+          "aux_ucode.elf",
+          "qdss_trace_config_v1.cfg",
+          "bdwlang.elf"
+        ],
+        "peach_v2": [
+          "regdb.bin",
+          "amss20.bin",
+          "tmel_peach_20.elf",
+          "phy_ucode20.elf",
+          "aux_ucode20.elf",
+          "qdss_trace_config_v2.cfg",
+          "bdwlan.elf"
+        ]
+      },
+      "references": [
+        "https://github.com/wuxianlin/hakios_devices_dodge/blob/a13be6fe2fc40fbb902229fea040fef010f9b9d7/pull-firmware.sh",
+        "https://github.com/LineageOS/android_device_oneplus_dodge/blob/75c3a614086d78db259a5794ec38b3e929d80554/proprietary-files.txt"
+      ]
+    },
+    "bluetooth_peach_wcn7851": {
+      "inventory": [
+        "hardware/dodge-bluetooth.json"
+      ],
+      "target_directory": "/private/var/ngpu/firmware/dodge/bluetooth",
+      "notes": "Stock Android /vendor/bt_firmware is the bluetooth partition. A complete ROM-specific rampatch and default NVM pair is required. Board NVM variants are staged when present.",
+      "files": {
+        "hmtbtfw10.tlv": {
+          "source": {
+            "partition": "bluetooth",
+            "path": "image/hmtbtfw10.tlv"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/bluetooth/hmtbtfw10.tlv",
+          "digest_policy": "device-extract-recorded",
+          "format": "qca-rampatch",
+          "min_bytes": 29,
+          "max_bytes": 2097152
+        },
+        "hmtnv10.bin": {
+          "source": {
+            "partition": "bluetooth",
+            "path": "image/hmtnv10.bin"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/bluetooth/hmtnv10.bin",
+          "digest_policy": "device-extract-recorded",
+          "format": "qca-nvm",
+          "min_bytes": 17,
+          "max_bytes": 524288,
+          "board_nvm_suffix": "b[0-9a-f]{2,4}"
+        },
+        "hmtbtfw20.tlv": {
+          "source": {
+            "partition": "bluetooth",
+            "path": "image/hmtbtfw20.tlv"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/bluetooth/hmtbtfw20.tlv",
+          "digest_policy": "device-extract-recorded",
+          "format": "qca-rampatch",
+          "min_bytes": 29,
+          "max_bytes": 2097152
+        },
+        "hmtnv20.bin": {
+          "source": {
+            "partition": "bluetooth",
+            "path": "image/hmtnv20.bin"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/bluetooth/hmtnv20.bin",
+          "digest_policy": "device-extract-recorded",
+          "format": "qca-nvm",
+          "min_bytes": 17,
+          "max_bytes": 524288,
+          "board_nvm_suffix": "b[0-9a-f]{2,4}"
+        }
+      },
+      "required_sets": {
+        "rom_10": [
+          "hmtbtfw10.tlv",
+          "hmtnv10.bin"
+        ],
+        "rom_20": [
+          "hmtbtfw20.tlv",
+          "hmtnv20.bin"
+        ]
+      },
+      "references": [
+        "https://github.com/wuxianlin/hakios_devices_dodge/blob/a13be6fe2fc40fbb902229fea040fef010f9b9d7/pull-firmware.sh"
+      ]
+    },
+    "audio_adsp_pil": {
+      "inventory": [
+        "hardware/dodge-audio.json"
+      ],
+      "target_directory": "/private/var/ngpu/firmware/dodge/audio",
+      "notes": "Both firmware-name values come from the captured Sun ADSP PAS node. Android mounts the modem partition at /vendor/firmware_mnt.",
+      "files": {
+        "adsp.mdt": {
+          "source": {
+            "partition": "modem",
+            "path": "image/adsp.mdt"
+          },
+          "source_status": "captured-firmware-name",
+          "target_path": "/private/var/ngpu/firmware/dodge/audio/adsp.mdt",
+          "digest_policy": "device-extract-recorded",
+          "format": "pil-mdt",
+          "min_bytes": 116,
+          "max_bytes": 1048576,
+          "split_segment_max_bytes": 134217728
+        },
+        "adsp_dtb.mdt": {
+          "source": {
+            "partition": "modem",
+            "path": "image/adsp_dtb.mdt"
+          },
+          "source_status": "captured-firmware-name",
+          "target_path": "/private/var/ngpu/firmware/dodge/audio/adsp_dtb.mdt",
+          "digest_policy": "device-extract-recorded",
+          "format": "pil-mdt",
+          "min_bytes": 116,
+          "max_bytes": 1048576,
+          "split_segment_max_bytes": 134217728
+        }
+      },
+      "required_sets": {
+        "stock": [
+          "adsp.mdt",
+          "adsp_dtb.mdt"
+        ]
+      },
+      "references": [
+        "https://github.com/wuxianlin/hakios_devices_dodge/blob/a13be6fe2fc40fbb902229fea040fef010f9b9d7/pull-firmware.sh"
+      ]
+    },
+    "sensors_slpi_pil": {
+      "inventory": [
+        "hardware/dodge-sensors.json",
+        "hardware/dodge-audio.json"
+      ],
+      "target_directory": "/private/var/ngpu/firmware/dodge/sensors",
+      "notes": "The captured SSC topology uses the adspslpi region that the ADSP PAS node references. Stage the shared ADSP pair for SSC. A standalone SLPI image is a Phase 8 candidate and is accepted as an alternative if found.",
+      "files": {
+        "adsp.mdt": {
+          "source": {
+            "partition": "modem",
+            "path": "image/adsp.mdt"
+          },
+          "source_status": "captured-firmware-name",
+          "target_path": "/private/var/ngpu/firmware/dodge/sensors/adsp.mdt",
+          "digest_policy": "device-extract-recorded",
+          "format": "pil-mdt",
+          "min_bytes": 116,
+          "max_bytes": 1048576,
+          "split_segment_max_bytes": 134217728
+        },
+        "adsp_dtb.mdt": {
+          "source": {
+            "partition": "modem",
+            "path": "image/adsp_dtb.mdt"
+          },
+          "source_status": "captured-firmware-name",
+          "target_path": "/private/var/ngpu/firmware/dodge/sensors/adsp_dtb.mdt",
+          "digest_policy": "device-extract-recorded",
+          "format": "pil-mdt",
+          "min_bytes": 116,
+          "max_bytes": 1048576,
+          "split_segment_max_bytes": 134217728
+        },
+        "slpi.mdt": {
+          "source": {
+            "partition": "modem",
+            "path": "image/slpi.mdt"
+          },
+          "source_status": "phase8-candidate",
+          "target_path": "/private/var/ngpu/firmware/dodge/sensors/slpi.mdt",
+          "digest_policy": "device-extract-recorded",
+          "format": "pil-mdt",
+          "min_bytes": 116,
+          "max_bytes": 1048576,
+          "split_segment_max_bytes": 134217728
+        },
+        "slpi_dtb.mdt": {
+          "source": {
+            "partition": "modem",
+            "path": "image/slpi_dtb.mdt"
+          },
+          "source_status": "phase8-candidate",
+          "target_path": "/private/var/ngpu/firmware/dodge/sensors/slpi_dtb.mdt",
+          "digest_policy": "device-extract-recorded",
+          "format": "pil-mdt",
+          "min_bytes": 116,
+          "max_bytes": 1048576,
+          "split_segment_max_bytes": 134217728
+        }
+      },
+      "required_sets": {
+        "shared_adspslpi": [
+          "adsp.mdt",
+          "adsp_dtb.mdt"
+        ],
+        "standalone_slpi": [
+          "slpi.mdt"
+        ]
+      },
+      "references": [
+        "https://github.com/wuxianlin/hakios_devices_dodge/blob/a13be6fe2fc40fbb902229fea040fef010f9b9d7/pull-firmware.sh"
+      ]
+    },
+    "modem_mpss_pil": {
+      "inventory": [
+        "hardware/dodge-modem-gnss.json"
+      ],
+      "target_directory": "/private/var/ngpu/firmware/dodge/modem",
+      "notes": "Both firmware-name values are from the captured Sun MPSS PAS node. GNSS is exposed by the modem QMI LOC service. No separate loadable GNSS image is evidenced.",
+      "files": {
+        "modem.mdt": {
+          "source": {
+            "partition": "modem",
+            "path": "image/modem.mdt"
+          },
+          "source_status": "captured-firmware-name",
+          "target_path": "/private/var/ngpu/firmware/dodge/modem/modem.mdt",
+          "digest_policy": "device-extract-recorded",
+          "format": "pil-mdt",
+          "min_bytes": 116,
+          "max_bytes": 1048576,
+          "split_segment_max_bytes": 134217728
+        },
+        "modem_dtb.mdt": {
+          "source": {
+            "partition": "modem",
+            "path": "image/modem_dtb.mdt"
+          },
+          "source_status": "captured-firmware-name",
+          "target_path": "/private/var/ngpu/firmware/dodge/modem/modem_dtb.mdt",
+          "digest_policy": "device-extract-recorded",
+          "format": "pil-mdt",
+          "min_bytes": 116,
+          "max_bytes": 1048576,
+          "split_segment_max_bytes": 134217728
+        }
+      },
+      "required_sets": {
+        "stock": [
+          "modem.mdt",
+          "modem_dtb.mdt"
+        ]
+      }
+    },
+    "touch_geni_spi": {
+      "inventory": [
+        "hardware/dodge-spi-firmware.json",
+        "hardware/dodge-input.json"
+      ],
+      "target_directory": "/private/var/ngpu/firmware/dodge/touch",
+      "notes": "The stock UEFI SPI module contains the pinned GENI transport firmware. Use the S3910 image for the actual ODM panel. Phase 8 must confirm the catalog path against this handset.",
+      "files": {
+        "stock-spi-sefw.bin": {
+          "source": {
+            "partition": "uefi",
+            "path": "7a32bd23-f735-4f57-aa1a-447d2fe3be0d/f0777383073f8699a021814bb74b907ae27ab8f7ff145f780c24fcb3717997ed.efi",
+            "bytes": 61440,
+            "sha256": "f0777383073f8699a021814bb74b907ae27ab8f7ff145f780c24fcb3717997ed",
+            "offset": 51324,
+            "capture_path": ".cache/stock-cph2653-16.0.1.304/boot-firmware/modules/uefi/7a32bd23-f735-4f57-aa1a-447d2fe3be0d/f0777383073f8699a021814bb74b907ae27ab8f7ff145f780c24fcb3717997ed.efi",
+            "file_guid": "7a32bd23-f735-4f57-aa1a-447d2fe3be0d"
+          },
+          "source_status": "captured-stock",
+          "target_path": "/private/var/ngpu/firmware/dodge/touch/stock-spi-sefw.bin",
+          "digest_policy": "pinned-sha256",
+          "sha256": "3ea1a3aa89bd68e76491e3a2a55f46ba674cf4f96f11b1eb10a46c5fe853951e",
+          "format": "geni-sefw",
+          "min_bytes": 2141,
+          "max_bytes": 2141
+        },
+        "FW_S3910_BOE.img": {
+          "source": {
+            "partition": "odm",
+            "path": "firmware/tp/23821/FW_S3910_BOE.img"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/touch/FW_S3910_BOE.img",
+          "digest_policy": "device-extract-recorded",
+          "format": "s3910-image",
+          "min_bytes": 48,
+          "max_bytes": 16777216
+        },
+        "FW_S3910_BOEB8_HBP.img": {
+          "source": {
+            "partition": "odm",
+            "path": "firmware/tp/23821/FW_S3910_BOEB8_HBP.img"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/touch/FW_S3910_BOEB8_HBP.img",
+          "digest_policy": "device-extract-recorded",
+          "format": "s3910-image",
+          "min_bytes": 48,
+          "max_bytes": 16777216
+        },
+        "FW_S3910_BOEB8_HBP_FAE.img": {
+          "source": {
+            "partition": "odm",
+            "path": "firmware/tp/23821/FW_S3910_BOEB8_HBP_FAE.img"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/touch/FW_S3910_BOEB8_HBP_FAE.img",
+          "digest_policy": "device-extract-recorded",
+          "format": "s3910-image",
+          "min_bytes": 48,
+          "max_bytes": 16777216
+        },
+        "FW_S3910_BOE_HBP.img": {
+          "source": {
+            "partition": "odm",
+            "path": "firmware/tp/23821/FW_S3910_BOE_HBP.img"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/touch/FW_S3910_BOE_HBP.img",
+          "digest_policy": "device-extract-recorded",
+          "format": "s3910-image",
+          "min_bytes": 48,
+          "max_bytes": 16777216
+        },
+        "FW_S3910_BOE_HBP_FAE.img": {
+          "source": {
+            "partition": "odm",
+            "path": "firmware/tp/23821/FW_S3910_BOE_HBP_FAE.img"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/touch/FW_S3910_BOE_HBP_FAE.img",
+          "digest_policy": "device-extract-recorded",
+          "format": "s3910-image",
+          "min_bytes": 48,
+          "max_bytes": 16777216
+        },
+        "FW_S3910_SAMSUNG.img": {
+          "source": {
+            "partition": "odm",
+            "path": "firmware/tp/23821/FW_S3910_SAMSUNG.img"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/touch/FW_S3910_SAMSUNG.img",
+          "digest_policy": "device-extract-recorded",
+          "format": "s3910-image",
+          "min_bytes": 48,
+          "max_bytes": 16777216
+        },
+        "FW_S3910_TIANMA.img": {
+          "source": {
+            "partition": "odm",
+            "path": "firmware/tp/23821/FW_S3910_TIANMA.img"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/touch/FW_S3910_TIANMA.img",
+          "digest_policy": "device-extract-recorded",
+          "format": "s3910-image",
+          "min_bytes": 48,
+          "max_bytes": 16777216
+        },
+        "FW_S3910_TIANMA_HBP.img": {
+          "source": {
+            "partition": "odm",
+            "path": "firmware/tp/23821/FW_S3910_TIANMA_HBP.img"
+          },
+          "source_status": "phase8-confirm",
+          "target_path": "/private/var/ngpu/firmware/dodge/touch/FW_S3910_TIANMA_HBP.img",
+          "digest_policy": "device-extract-recorded",
+          "format": "s3910-image",
+          "min_bytes": 48,
+          "max_bytes": 16777216
+        }
+      },
+      "required_sets": {
+        "BOE": [
+          "stock-spi-sefw.bin",
+          "FW_S3910_BOE.img"
+        ],
+        "BOEB8_HBP": [
+          "stock-spi-sefw.bin",
+          "FW_S3910_BOEB8_HBP.img"
+        ],
+        "BOEB8_HBP_FAE": [
+          "stock-spi-sefw.bin",
+          "FW_S3910_BOEB8_HBP_FAE.img"
+        ],
+        "BOE_HBP": [
+          "stock-spi-sefw.bin",
+          "FW_S3910_BOE_HBP.img"
+        ],
+        "BOE_HBP_FAE": [
+          "stock-spi-sefw.bin",
+          "FW_S3910_BOE_HBP_FAE.img"
+        ],
+        "SAMSUNG": [
+          "stock-spi-sefw.bin",
+          "FW_S3910_SAMSUNG.img"
+        ],
+        "TIANMA": [
+          "stock-spi-sefw.bin",
+          "FW_S3910_TIANMA.img"
+        ],
+        "TIANMA_HBP": [
+          "stock-spi-sefw.bin",
+          "FW_S3910_TIANMA_HBP.img"
+        ]
+      },
+      "references": [
+        "https://github.com/LineageOS/android_device_oneplus_dodge/blob/75c3a614086d78db259a5794ec38b3e929d80554/proprietary-files.txt"
+      ],
+      "independent_stock_module": {
+        "path": ".cache/stock-cph2653-16.0.1.304/boot-firmware/modules/uefi/04de8591-d2b3-4077-bbbe-b12070094eb6/bd5f804774194d7b4930ddcf624d88000090aed1934c584dc64b165cdf414830.efi",
+        "sha256": "bd5f804774194d7b4930ddcf624d88000090aed1934c584dc64b165cdf414830",
+        "offset": "0xc87c",
+        "payload_identical": true
+      },
+      "uefi_donor_list": "proprietary-files.txt",
+      "uefi_donor_entry": "QcomPkg/Drivers/SPIDxe/SPIDxe.efi"
+    }
+  }
+}
