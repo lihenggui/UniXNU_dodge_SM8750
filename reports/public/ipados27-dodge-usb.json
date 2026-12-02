@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "target": "arm64e-apple-ios27.0",
+  "xnu": "xnu-12377.121.6",
+  "device": "OnePlus 13 (dodge)",
+  "soc": "SM8750",
+  "hardware_tested": false,
+  "archive": {
+    "path": "build/ipados27-dodge-usb/libDodgeUsb27.a",
+    "sha256": "23091246301742f3d8753e673b76efd94095dc963a24cdb72533a968b874d65c",
+    "object_format": "Mach-O 64-bit arm64e (PAC00)",
+    "members": [
+      "DodgeUsbDwc327.o",
+      "DodgeUsbLockdown27.o",
+      "DodgeUsbPhy27.o"
+    ]
+  },
+  "host_tests": {
+    "passed": 10,
+    "total": 10,
+    "percent_passed": 100,
+    "compiler": "clang++-14",
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "cases": [
+      "SM8750 M31 eUSB2 and v8 QMP initialization",
+      "PHY timeout, rollback and power ownership",
+      "UCSI DRP, device and host role transitions",
+      "DP pin C/D/E, two/four lanes and HPD",
+      "24A446 xDCI/xHCI ABI and DWC3 host selection",
+      "EP0 setup, data, status, address and configuration",
+      "Bulk TRB ring wrap, suspend and reset recovery",
+      "Apple USB composite descriptor and bounds",
+      "usbmux v1/v2 negotiation and bulk framing",
+      "Lockdown plist stream framing"
+    ]
+  },
+  "kernelcache_sha256": "38e6d9fa5f789b8228f4617ef4c6d2a3fd8ab564abdc9b62920f1db53fc1780a",
+  "abi_24A446": {
+    "xdci": {
+      "fixture": "usb-xdci-24A446.json",
+      "sha256": "cb10c5cfd2ad707d4e165ad64622776ab46090239ebb53e410ca1d8fab96eb64",
+      "instance_bytes": 9808,
+      "slots": 280,
+      "pac_slots_checked": 112
+    },
+    "xhci": {
+      "fixture": "usb-xhci-24A446.json",
+      "sha256": "6b886fe9f38e7f71deedb9c998cdeb35012df01ad9d647904277604b8b4dcbc6",
+      "instance_bytes": 3976,
+      "slots": 323,
+      "pac_slots_checked": 155
+    }
+  },
+  "references": {
+    "m31_eusb2": "https://github.com/torvalds/linux/blob/v7.0/drivers/phy/qualcomm/phy-qcom-m31-eusb2.c",
+    "sm8750_qmp": "https://github.com/torvalds/linux/blob/v7.0/drivers/phy/qualcomm/phy-qcom-qmp-combo.c",
+    "usb_mux": "https://github.com/libimobiledevice/usbmuxd/blob/master/src/device.c"
+  },
+  "hardware_capture_sha256": "29ca8e121287bac5125e434fdda6d81c844a5c76937f877d1f378fd487413fd9",
+  "kernel_boot_tested": false,
+  "qemu_boot_tested": false,
+  "scope": "Host-tested PHY, USB role and DMA contracts, EP0, composite descriptors, and usbmux/Lockdown framing. Native Apple stack binding, GLINK, DMA, and display callbacks require platform integration.",
+  "source_sha256": {
+    "drivers/DodgeUsb27/DodgeUsbDwc327.cpp": "318e0a41f2f728f8bc1462406fdcc72142e9ffdc752d824d076a441d54429faf",
+    "drivers/DodgeUsb27/DodgeUsbDwc327.h": "837b89604cc037c1b0ecef41ba4fda8e1979be480067c5423e37b1ac6050984a",
+    "drivers/DodgeUsb27/DodgeUsbLockdown27.cpp": "71ba423937c1f4434cdd2b9d1561b19a2a532d87ad30342a4e34c27ae52ed583",
+    "drivers/DodgeUsb27/DodgeUsbLockdown27.h": "a1a82e2d64f438758e0fe4939345a6dd6df33b1cf9486fd1ce0543225208bc78",
+    "drivers/DodgeUsb27/DodgeUsbPhy27.cpp": "0dcbeb2fd29e454d52f3334545b5b5addeff12553b0f3348d224c6efeb49d618",
+    "drivers/DodgeUsb27/DodgeUsbPhy27.h": "4dc565f10e7981d90915f19d70eb68187981fd1164baaf3fbffa6098548a17c7",
+    "drivers/DodgeUsb27/DodgeUsbQmp27.h": "f4f56ff744a204c6c1e4db706ca763f2f9ae18c986429a4dd19940d4210080dd",
+    "scripts/build_dodge_security27.py": "f91f648cf70db484db26dcab1f397fe989de463741db2c121bb7a3afd9f23309",
+    "scripts/build_dodge_usb27.py": "6ee077d476c6a77f5452fc188e843eaebff6d91acc5bf828db2ababaf4a9f733",
+    "tests/DodgeUsb27Test.cpp": "c35b9f79d32535aa911eab1b75c4031664d170f9bbb08a326ac1f1a67c9e404a"
+  }
+}

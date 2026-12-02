@@ -1,0 +1,57 @@
+{
+  "result": "PASS",
+  "target": "arm64e-apple-ios27.0",
+  "xnu": "xnu-12377.121.6",
+  "device": "OnePlus 13 (dodge)",
+  "soc": "SM8750",
+  "hardware_tested": false,
+  "qemu_boot_tested": false,
+  "archive": {
+    "path": "build/ipados27-dodge-baseband/libDodgeBaseband27.a",
+    "sha256": "56f48d7b9681fda18fb1250a1384be1f3cf371f22cdb9752d45601d1be09189c",
+    "object_format": "Mach-O 64-bit arm64e (PAC00)",
+    "members": [
+      "DodgeModemTransport27.o",
+      "DodgeQmiCellular27.o",
+      "DodgeQmiGnss27.o"
+    ]
+  },
+  "host_tests": {
+    "passed": 8,
+    "total": 8,
+    "percent_passed": 100,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "cases": [
+      "pil_smp2p_and_ssr_inflight_recovery",
+      "smem_glink_channels_and_qrtr_service_routing",
+      "qmi_ctl_qmux_and_service_codec_validation",
+      "pjz110_dual_sim_uim_nas_dms_and_esim_probe",
+      "wds_ipv4_ipv6_bearers_and_rollback",
+      "ipa_rmnet_aggregation_and_ring_backpressure",
+      "qmi_loc_fixes_satellites_geofence_nmea_and_corelocation",
+      "qemu_no_modem_fallback"
+    ]
+  },
+  "references": {
+    "QcomBaseband": "dd0199c",
+    "inventory": "hardware/dodge-modem-gnss.json"
+  },
+  "validation_scope": [
+    "Host fixtures model PAS/SMP2P, GLINK/QRTR, QMI and IPA QMAP.",
+    "Native PAS, SMEM/GLINK, IPA/GSI and CoreLocation bindings are supplied by the platform.",
+    "GNSS is a runtime QMI LOC service on modem QRTR and has no standalone DTB node."
+  ],
+  "source_sha256": {
+    "drivers/DodgeBaseband27/DodgeModemTransport27.cpp": "3dc47280f26d30168c95d4dd47d6bb3172f7ed09969548ab05ef0ea8d215c2c1",
+    "drivers/DodgeBaseband27/DodgeModemTransport27.h": "a03ddeb77f4213a70cbaea68ba7462a083e24edc6ef812fe52671ada7447a629",
+    "drivers/DodgeBaseband27/DodgeQmiCellular27.cpp": "272c6dd8adecec14323ecbe42952785541d98f139f6870a848877916834d0c5b",
+    "drivers/DodgeBaseband27/DodgeQmiCellular27.h": "7a1ad4cb386813aee504a55ed1b3dbd6c7147485f28034486afd6d269ab2e6df",
+    "drivers/DodgeBaseband27/DodgeQmiGnss27.cpp": "e48d0266dca70d009317ea883ec373bd6e37a9881478c8e7f42a29a73f2ed56f",
+    "drivers/DodgeBaseband27/DodgeQmiGnss27.h": "0b7a5b7dc8699c4b61dcfea3b805484175d1c18854749da465f3f167e01888ea",
+    "scripts/build_dodge_baseband27.py": "f89ea1ef361b0b1655bcb29b0465bf5062c07fe4fa35f26c13e50407e645d24d",
+    "tests/DodgeBaseband27Test.cpp": "9daa66d83c16c0327dd0a42ede0db2610e72134c5863d9b6734bfefab96abeb9"
+  }
+}

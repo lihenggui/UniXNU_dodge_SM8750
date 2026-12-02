@@ -1,0 +1,56 @@
+{
+  "result": "PASS",
+  "target": "arm64e-apple-ios27.0",
+  "xnu": "xnu-12377.121.6",
+  "device": "OnePlus 13 (dodge)",
+  "soc": "SM8750",
+  "hardware_tested": false,
+  "qemu_boot_tested": false,
+  "archive": {
+    "path": "build/ipados27-dodge-bluetooth/libDodgeBluetooth27.a",
+    "sha256": "4534a74942e70a083ff8cce3be82ab9eb72490f2d3172079176823f78d46009e",
+    "object_format": "Mach-O 64-bit arm64e (PAC00)",
+    "members": [
+      "DodgeBtBoard27.o",
+      "DodgeBtHciQca27.o",
+      "DodgeBtUserspaceBridge27.o"
+    ]
+  },
+  "host_tests": {
+    "passed": 8,
+    "total": 8,
+    "percent_passed": 100,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "cases": [
+      "shared_wifi_bt_rails_and_concurrent_clients",
+      "regulator_rollback_and_retry",
+      "geni_rates_flow_control_tlv_and_bd_addr",
+      "firmware_validation_and_reply_errors",
+      "h4_acl_sco_le_iso_and_queue_backpressure",
+      "ibs_and_uart_recovery_with_wifi_active",
+      "btaudiohal_ipc_profiles_and_pcm_ring",
+      "qemu_no_bluetooth_fallback"
+    ]
+  },
+  "references": {
+    "QcaBluetooth": "a474093",
+    "inventory": "hardware/dodge-bluetooth.json"
+  },
+  "validation_scope": [
+    "Host fixtures model Peach UART, firmware, IBS and IPC.",
+    "Native regulator, GENI and daemon bindings are supplied by the platform."
+  ],
+  "source_sha256": {
+    "drivers/DodgeBluetooth27/DodgeBtBoard27.cpp": "329f1592f7e97a7e4b784f87579bb6bf2bcd5bc84d481bde67e4089e1a4c510d",
+    "drivers/DodgeBluetooth27/DodgeBtBoard27.h": "494f977a9e60b9eaecd9395fe5207b3521b4de09fa156e530051aea7907f7169",
+    "drivers/DodgeBluetooth27/DodgeBtHciQca27.cpp": "9e8880b852c58de651ccd6c71baa876b8631d2612dfb11e544da4bb18cfeeb20",
+    "drivers/DodgeBluetooth27/DodgeBtHciQca27.h": "3d3cf2779a853a56bc053486c59357e9ddd0a5458230a22c28e2ecca2c6ceec1",
+    "drivers/DodgeBluetooth27/DodgeBtUserspaceBridge27.cpp": "07b7480fd86c065242fc46f61bf54211433a9a115f05aff11ec3e8f9334abb42",
+    "drivers/DodgeBluetooth27/DodgeBtUserspaceBridge27.h": "79380b98f9563f53edb6b06c7188b976bc5d7fb4624edb1a112113daf11f7db3",
+    "scripts/build_dodge_bluetooth27.py": "d73c550601e778b8b56a197ed7cab3bf1fbe67802eb375cdba5298d3b1c013e8",
+    "tests/DodgeBluetooth27Test.cpp": "34e82bfd1f93716cd33c4dc4121c67393f8b794e17b90d5ed620c0a8421c5c74"
+  }
+}

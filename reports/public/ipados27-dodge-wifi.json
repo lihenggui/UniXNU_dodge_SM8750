@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "target": "arm64e-apple-ios27.0",
+  "xnu": "xnu-12377.121.6",
+  "device": "OnePlus 13 (dodge)",
+  "soc": "SM8750",
+  "hardware_tested": false,
+  "archive": {
+    "path": "build/ipados27-dodge-wifi/libDodgeWifi27.a",
+    "sha256": "9866e3f215363feb51b3d43fba43ce4eedc7458db413d55a8b68bff4c7bf5e6a",
+    "object_format": "Mach-O 64-bit arm64e (PAC00)",
+    "members": [
+      "DodgeWifiBoard27.o",
+      "DodgeWifiMac27.o",
+      "DodgeWifiTransport27.o",
+      "WifiBringup.o",
+      "DodgeWifi.o",
+      "nw_control_wire.o"
+    ]
+  },
+  "host_tests": {
+    "passed": 10,
+    "total": 10,
+    "percent_passed": 100,
+    "compiler": "clang++-14",
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "cases": [
+      "Pinned SM8750 PCIe0 bring-up fixture",
+      "Dodge six rails, eight pins and 128 PHY writes",
+      "S7I and PCI identity admission",
+      "PCIe link-down fence and restart",
+      "Peach firmware and regional BDF staging contract",
+      "MHI/CE DMA rings, SMMU bounds and MSI worker",
+      "2.4/5/6 GHz scan and regulatory policy",
+      "Open, WPA1-TKIP, WPA2-CCMP and WPA3-SAE association policy",
+      "Supplicant owner, generation and control wire contract",
+      "AWDL peer discovery, window timing and channel schedule"
+    ]
+  },
+  "references": {
+    "pagani": "c888efd3ce1b817d13f28783a77cf689cb2255c9",
+    "ath12k_wifi": "61c3fac122ccfdc54c4adc70eae93c545918928c",
+    "six_rail_patch_sha256": "6d202c3e86dc090ce67e0862081a0ab4eb87c21619b4cc79548397f084b50b70",
+    "sources_sha256": {
+      "PaganiWifi/PaganiWifiTables.h": "bbba73b89d5468e3acbdd42b721fe464291a134b65ce8e32d4ef5ba82c6314bc",
+      "PaganiWifi/WifiBringup.h": "a4691328c53bbf4d1bf45e15a086d3b6b21ee21b1262f39cb0b70869c6f66cf6",
+      "PaganiWifi/WifiBringup.cpp": "bb40a62361e06870348cd66eecca0634fb0e48d36a60afcb3f3acb0035ab3cd2",
+      "PaganiWifi/WifiUtil.h": "e24429b27a110b3714b94a19f4c013ed8b1d0c864b1d843d127315213484a1bc",
+      "PaganiWifi/Test/bringup.cpp": "bdb29faf8f38961d2b13a7ad406aa42ffba0e22a59114e7b3cc2c273ce3285c9",
+      "Ath12kWifi/nw_control.h": "a76f9ecbe38da4dd3d202192cce5cd4d61b5d8ec1b03982995203b97c4423c32",
+      "Ath12kWifi/nw_control_wire.c": "5296e45b05703da453f41972a21db917b894adf6d133ee85fc676047e0a6f792",
+      "drivers/DodgeWifi/DodgeWifi.cpp": "668cb4d06644f2e77b9c3769727b2c45dbbfdb0115620535d9dadec344070b65",
+      "drivers/DodgeWifi/DodgeWifi.h": "80a3b43d687ae2be0e20b071dc80d3934286c8d00d9cf98731505ea4d9d88c71"
+    },
+    "awdl_wire": "https://github.com/seemoo-lab/owl"
+  },
+  "hardware_capture_sha256": "97d54d02ecdb56f7aecc0900dd8f737fa1e3a406abadd66f0d0cce5fc04a934c",
+  "launchd": {
+    "label": "org.unixnu.wifi.supplicant",
+    "manifest_sha256": "ffef2730b1ae51bb0efa95187192c1a1e1c32bb36a76c8dc3ed7da7dc2bbf8bc",
+    "control_service": "org.unixnu.wifi.control"
+  },
+  "board": {
+    "pci_device": "17cb:110e",
+    "regulator_rails": 6,
+    "pins": 8,
+    "qmp_phy_writes": 128
+  },
+  "kernel_boot_tested": false,
+  "qemu_boot_tested": false,
+  "awdl_interoperability_tested": false,
+  "scope": "Offline board bring-up and recovery, DMA/MSI and firmware contracts, station policy, Ath12kWifi user control framing, and AWDL peer scheduling. Radio firmware, native network registration, supplicant service installation and AWDL interoperability require platform integration.",
+  "source_sha256": {
+    "drivers/DodgeWifi27/DodgeWifiBoard27.cpp": "38181d0b8ba8fdb0dbd210dd3830f857436144a4184892123d510b45bf169b26",
+    "drivers/DodgeWifi27/DodgeWifiBoard27.h": "8b3536b42d2369dfe5b0c519c6993fbd534391f2d114d4f71bb3ef9b81cc855c",
+    "drivers/DodgeWifi27/DodgeWifiMac27.cpp": "ed315c1e229b849d7682619961f7a682e49272970948798048fd7d96ff2a2036",
+    "drivers/DodgeWifi27/DodgeWifiMac27.h": "b08674d8a04b61530c90012408608eb01a59bb3b435c20a1e8b2b78a85a6f219",
+    "drivers/DodgeWifi27/DodgeWifiTransport27.cpp": "1cf34bcf467a39f4bbe5db1487c4bbe4ce5a68ac5980a769b6f5a80a421e42a0",
+    "drivers/DodgeWifi27/DodgeWifiTransport27.h": "f935edfc2d838dd1d236552acf27adb399c2473a6dfc4688f0f9cc6cc443998a",
+    "scripts/build_dodge_security27.py": "f91f648cf70db484db26dcab1f397fe989de463741db2c121bb7a3afd9f23309",
+    "scripts/build_dodge_usb27.py": "6ee077d476c6a77f5452fc188e843eaebff6d91acc5bf828db2ababaf4a9f733",
+    "scripts/build_dodge_wifi27.py": "66c33c6b166b44d94527daf558643b654a4d11f3688bf6b70ce30e19ece951c5",
+    "tests/DodgeWifi27Test.cpp": "0dd86d81b2bd501870c7ea239607dcbb253adaff51851d9690aa4f072f671838"
+  }
+}
