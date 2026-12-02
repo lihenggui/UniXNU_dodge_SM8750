@@ -1,0 +1,55 @@
+{
+  "result": "PASS",
+  "target": "arm64e-apple-ios27.0",
+  "xnu": "xnu-12377.121.6",
+  "device": "OnePlus 13 (dodge)",
+  "soc": "SM8750",
+  "hardware_tested": false,
+  "kernel_boot_tested": false,
+  "archive": {
+    "path": "build/ipados27-dodge-haptics-ir/libDodgeHapticsIr27.a",
+    "sha256": "89471da67a0aee3581a27fa0b9a5ed99251b6b661f341b01d9741651280ee800",
+    "object_format": "Mach-O 64-bit arm64e (PAC00)",
+    "members": [
+      "DodgeButtonsSlider27.o",
+      "DodgeKookongIr27.o",
+      "DodgePmihHaptics27.o"
+    ]
+  },
+  "host_tests": {
+    "passed": 8,
+    "total": 8,
+    "percent_passed": 100,
+    "sanitizers": [
+      "address",
+      "undefined",
+      "leak"
+    ],
+    "cases": [
+      "buttons-independent-debounce-and-gpio-error-liftoff",
+      "button-long-press-screenshot-and-force-reboot",
+      "three-axis-slider-hysteresis-and-ringer-mapping",
+      "ak09970-i2c-id-sample-and-standby",
+      "pmih010x-fifo-refill-resonance-and-idle",
+      "pmih010x-overdrive-voltage-thermal-busy-and-abort",
+      "ir-nec-rc5-and-rc6-framing",
+      "ir-raw-carrier-duty-limit-cooldown-and-recovery"
+    ]
+  },
+  "verification": {
+    "scope": "host models for SPMI, Hall I2C and Kookong SPI",
+    "hall_centers": "supplied by board calibration",
+    "actuator_limits": "supplied by board qualification"
+  },
+  "source_sha256": {
+    "drivers/DodgeHapticsIr27/DodgeButtonsSlider27.cpp": "4aa0f38e44f2f4b196c5d65d0c3d9689538738ce721f648407e81cce06971fa1",
+    "drivers/DodgeHapticsIr27/DodgeButtonsSlider27.h": "3a671fd44828c9def3c2d1cacba32e5476b0013c00598129f5cc501d50baca6c",
+    "drivers/DodgeHapticsIr27/DodgeKookongIr27.cpp": "9139f0cba9944ff5541aea42b8d1da46e429e26b3c44c51d89200f3ec054519a",
+    "drivers/DodgeHapticsIr27/DodgeKookongIr27.h": "f92a9a1b1be7513cf847c7f394248b9d94eb85dc11fcaffb8c06595aae3a4e97",
+    "drivers/DodgeHapticsIr27/DodgePmihHaptics27.cpp": "915cf636d0efce77929d6723340b6b8851ce5bfc81e3db47b5ac2f8967e01f79",
+    "drivers/DodgeHapticsIr27/DodgePmihHaptics27.h": "758e65c3020bea63901b7d9f88cca6ab3fc4a677321d03d74b43fb27656f0f0b",
+    "scripts/build_dodge_haptics_ir27.py": "7c14870d0826da2d0a6c3ac923c993aeb5dfd66dfa918d3e53effef85d4449fa",
+    "scripts/build_dodge_input27.py": "510ac9937a79dc7ca792dd13d1ff26e8bbda31c32250ae6cbe5a3b91aafb8822",
+    "tests/DodgeHapticsIr27Test.cpp": "b2c32371c0f5331567d2d3e209a979c0b869653a34d2cdfca270cbe971459924"
+  }
+}

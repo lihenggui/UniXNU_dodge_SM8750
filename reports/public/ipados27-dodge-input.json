@@ -1,0 +1,75 @@
+{
+  "result": "PASS",
+  "target": "arm64e-apple-ios27.0",
+  "xnu": "xnu-12377.121.6",
+  "device": "OnePlus 13 (dodge)",
+  "soc": "SM8750",
+  "hardware_tested": false,
+  "kernel_boot_tested": false,
+  "archive": {
+    "path": "build/ipados27-dodge-input/libDodgeInput27.a",
+    "sha256": "e7a63a5df6a0b3bb9b355a73226e61c0ba213cf50f4a336372126e74f902e85d",
+    "object_format": "Mach-O 64-bit arm64e (PAC00)",
+    "members": [
+      "DodgeHidLifecycle27.o",
+      "DodgeS3910Geni27.o",
+      "DodgeS3910Touch27.o",
+      "GeniSpi.o",
+      "S3910.o"
+    ]
+  },
+  "host_tests": {
+    "passed": 12,
+    "total": 12,
+    "percent_passed": 100,
+    "sanitizers": [
+      "address",
+      "undefined",
+      "leak"
+    ],
+    "cases": [
+      "shared-clock-and-vdd-release",
+      "start-failure-rollback-and-foreign-owner",
+      "dma-reset-hard-reset-fence-and-detach-retry",
+      "touchcomm-negotiation-attention-and-restart",
+      "ten-contacts-validation-and-hid-liftoff",
+      "four-orientations-and-home-gesture",
+      "hid-gate-reentry-and-local-terminate-defer",
+      "hid-recursive-gate-depth-and-will-terminate",
+      "hid-concurrent-open-and-deferred-termination",
+      "hid-termination-reentered-from-stop",
+      "hid-partial-parent-allocation-finalizers",
+      "hid-final-release-with-leak-check"
+    ]
+  },
+  "verification": {
+    "hid_abi_fixture": {
+      "build": "24A446",
+      "device_slots_verified": 207,
+      "fixture_sha256": "333190ebe02cc39a5fb33ce6e61bfb680cd8acab8a3173be67f7ccd532b4051a",
+      "event_driver_slot_signature_verified": 220,
+      "partial_init_free_layouts_verified": 3,
+      "native_report_bridge_compiled": true,
+      "native_personality_linked": false,
+      "parent_callbacks": "host reference-counted peers"
+    },
+    "transport": "GENI register and S3910 protocol models",
+    "board_power_dma_bindings": "provided by platform callbacks at integration"
+  },
+  "source_sha256": {
+    "drivers/DodgeInput/geni/GeniSpi.c": "c8926a67f8119b2c8caaa6ac711e8cd5a21f1d5b6eacc4d08b55df99e65b25a3",
+    "drivers/DodgeInput27/DodgeHidLifecycle27.cpp": "db84035a4d5cc64ff2e1bc8a1edb719ceca0b75fae48b07bff03c90f765c2885",
+    "drivers/DodgeInput27/DodgeHidLifecycle27.h": "5e8f867d5b701d14ae130507aa6824d3e7d68edec18c5cf26d0443c563213750",
+    "drivers/DodgeInput27/DodgeS3910Geni27.cpp": "9debc432529bd1e78a0aa6e916b336c4052f944a8dda2734f8357ab88be5ad1b",
+    "drivers/DodgeInput27/DodgeS3910Geni27.h": "c732706746f19a3b67c32361ef55b80024cfbe76d2f245aaa7de2ba8384d8d00",
+    "drivers/DodgeInput27/DodgeS3910Touch27.cpp": "c9ec7c7324011e6c95918c1e4ff17f0d2685f6b87be3451f736d21798a041bd3",
+    "drivers/DodgeInput27/DodgeS3910Touch27.h": "500e10571eb9b0ccae8c6949c340c5f812b4302fd11968ba0385a8c309b7f224",
+    "scripts/build_dodge_input27.py": "510ac9937a79dc7ca792dd13d1ff26e8bbda31c32250ae6cbe5a3b91aafb8822",
+    "sources/IOHIDFamily-ios16/IOHIDFamily/IOHIDDeviceTypes.h": "ebd3f9c6960b1287ad28b7e6e6f26ce91620b99abf323b21ce9d026833cb9d44",
+    "sources/UniXNU-Pagani-Drivers/drivers/PaganiInput/S3910.c": "08f077408f77d12a46a4a1f55cf23fc80f796a87be054dbf64f7d5b99d6242b8",
+    "sources/UniXNU-Pagani-Drivers/drivers/PaganiInput/S3910.h": "41a73e2619820a9239559bc4324ddb001d7be1f4f8b56bddb117371844dce99b",
+    "sources/UniXNU-sm8750-common/kits/Sm8750Platform/PeripheralIO.h": "876b2720292383f264a54e68cccba74fc721fb65d47774197c97643de896af35",
+    "sources/UniXNU/drivers/QcomGeniSpi/GeniSpi.h": "e73891e4571c5323bca27aaf987bafa002856dfa1dcee156ff31b119e2d3ae3c",
+    "tests/DodgeInput27Test.cpp": "c8d7c9e77d1dde090da9cb6b739340bffa8198d7aac62723eb3c0fae4c200ac6"
+  }
+}
