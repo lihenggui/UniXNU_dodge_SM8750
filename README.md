@@ -11,14 +11,26 @@ reservations over the pinned architecture, OS profile and source feeds.
 XnuPrelink builds an arm64e Fileset from the source kernel and the matched
 24A446 kernelcache. The Android v4 boot image carries the Fileset, iPad ADT,
 Mu-Silicium and DarwinBoot. QEMU 9.2.2 uses AAVMF and a virtual ADT with VirtIO
-for storage and input. The board drivers and userspace adapters have separate
-arm64e builds and host fixtures. Their runtime bindings and verification scope
-are tracked in [porting.toml](porting.toml).
+for storage and input. Runtime bindings and verification scope are tracked in
+[porting.toml](porting.toml).
 
-All 24 Phase 0–7 reports pass and record `hardware_tested: false`. The QEMU
-desktop checkpoint covers the XNU text console and virtual input. Full graphical
-userspace, physical boot and peripheral operation remain unverified. See the
-[Phase 8 checklist](docs/bring-up.md#phase-8-real-device-bring-up-checklist).
+All 29 Phase 0–7.5 reports pass and record `hardware_tested: false`. Phase 7.5
+adds the following checks.
+
+- **I1** built four signed arm64e PAC00 userspace binaries for Audio HAL, Wi-Fi
+  and Bluetooth with 4 KiB signature pages, three Owner TrustCache bundles and
+  two `launchd` cache manifests. All 21 host ASan/UBSan tests passed.
+- **I2** checked the eight-family stock firmware manifest and fail-closed
+  staging with 22 passing host tests.
+- **I3** linked all 17 driver archives with XNU/IOKit board glue into one
+  `kernel.native` and a 32-entry `kernel.macho` Fileset with zero prelink
+  regressions. The unified `boot.img` is 32,755,712 bytes (31.24 MiB). In the
+  QEMU 9.2.2 fixture the Fileset reached `bsd_init` with PAC in both the default
+  17/17 graceful-skip run and the `dodge-drivers=0` run.
+
+The QEMU desktop checkpoint covers the XNU text console and virtual input.
+Full graphical userspace, add-on loading, physical boot and peripheral operation
+remain unverified. See the [Phase 8 checklist](docs/bring-up.md#phase-8-real-device-bring-up-checklist).
 
 ## Getting started
 
@@ -36,7 +48,7 @@ cp local.toml.example local.toml
 
 Builds use four jobs by default and inherit the host's resource limits.
 
-## Phase 0–7 build and verification matrix
+## Phase 0–7.5 build and verification matrix
 
 Run commands from the repository root. In the table, `$py` refers to
 `.venv-uefi/bin/python`. The build guide covers the local inputs for the
@@ -46,6 +58,7 @@ and the [patched QEMU 9.2.2 emulator](docs/bring-up.md#ipados-27-qemu-entry).
 ```sh
 py=.venv-uefi/bin/python
 "$py" sources/UniXNU/scripts/porting-record.py check --device .
+"$py" sources/UniXNU/scripts/porting-record.py check --device . --base origin/main
 ```
 
 | Phase | Task | Verified scope | Build or test command | Evidence |
@@ -79,6 +92,11 @@ py=.venv-uefi/bin/python
 | 7 | T26 | SSC sensors, fusion and Core Motion HID | `$py scripts/build_dodge_sensors27.py` | [Sensors](reports/public/ipados27-dodge-sensors.json) |
 | 7 | T27 | Four camera paths, PM8550 flash and AVCapture bridge | `$py scripts/build_dodge_camera27.py` | [Camera](reports/public/ipados27-dodge-camera.json) |
 | 7 | T28 | SN220T NFC reader and diagnostic ultrasonic fingerprint transport | `$py scripts/build_dodge_nfc_fp27.py` | [NFC/fingerprint](reports/public/ipados27-dodge-nfc-fp.json) |
+| 7.5 | I1 | Signed `DodgeAudioHAL.driver`, Owner TrustCache and 4 host sanitizer tests | `$py scripts/build_dodge_audio_hal27.py` | [Audio HAL](reports/public/ipados27-dodge-audio-hal.json) |
+| 7.5 | I1 | Signed `dodge-wifid`, Owner TrustCache, `launchd` cache manifest and 8 host sanitizer tests | `$py scripts/build_dodge_wifi_userspace27.py` | [Wi-Fi userspace](reports/public/ipados27-dodge-wifi-userspace.json) |
+| 7.5 | I1 | Signed `dodge-btd` and `DodgeBTAudioHAL.driver`, Owner TrustCache, `launchd` cache manifest and 9 host sanitizer tests | `$py scripts/build_dodge_bluetooth_userspace27.py` | [Bluetooth userspace](reports/public/ipados27-dodge-bluetooth-userspace.json) |
+| 7.5 | I2 | Eight stock firmware families, five captured pins and 22 fail-closed staging tests | `$py scripts/stage_dodge_firmware27.py --self-test` | [Firmware staging](reports/public/ipados27-dodge-firmware-staging.json) |
+| 7.5 | I3 | Unified 17-driver link and symbol audit, 32-entry Fileset, Android v4 readback and two QEMU PAC boot cases | `$py scripts/build_dodge_production_kernel27.py` | [Production kernel integration](reports/public/ipados27-production-kernel-integration.json) |
 
 T11–T28 cover host tests and cross-builds, including explicit hardware-absent
 fixtures where recorded. Native platform callbacks, Apple framework bindings
@@ -130,7 +148,7 @@ and the [current upstream review](docs/bring-up.md#upstream-review).
 | Path | Contents |
 | --- | --- |
 | `board.toml`, `configs/`, `dts/`, `targets/` | Dodge board and OS target configuration |
-| `drivers/`, `profiles/`, `patches/` | Drivers, OS-specific interfaces and source patches |
+| `drivers/`, `userspace/`, `profiles/`, `patches/` | Drivers, userspace add-ons, OS-specific interfaces and source patches |
 | `scripts/`, `tests/`, `tools/` | Setup, builds, extraction tools and tests |
 | `hardware/`, `proprietary-files.txt` | Hardware data and input hashes |
 | `upstream.lock.json`, `unixnu.lock`, dependency locks | Source and dependency versions |

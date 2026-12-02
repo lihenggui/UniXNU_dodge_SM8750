@@ -1,7 +1,7 @@
 # Build guide
 
 Commands below run from the repository root. The active target uses host and
-QEMU verification through Phase 7.
+QEMU verification through Phase 7.5.
 
 ## Active target
 
@@ -128,16 +128,31 @@ The shared regression policy names two branches used by the Sheng Legacy
 framebuffer and HID adapters. Dodge declares those branches inactive in
 `board.toml`, and the regression check rejects their presence in this build.
 The production menu uses firmware GOP. The Dodge Display27 and Input27
-archives have separate builds and host fixtures. Native registration remains
-open.
+archives have independent host fixtures. Their physical service activation
+and operation remain unverified.
 
 The packager reads the validated `build/ipados27-uefi/SILICIUM_UEFI.fd` with
 DarwinBoot `98f528dd` and the local platform seed. Its FAT readback checks the
 iPad17,3 ADT and exactly three entries for iPadOS, verbose diagnostics, and a
 cold reset to the stock boot chain. The Android v4 readback checks the whole
 shim and firmware, Dodge DTB, decoded FAT and the 100,663,296-byte boot slot
-limit. A successful run keeps the production FAT and `boot.img` together under
+limit. A successful baseline run keeps the FAT and `boot.img` together under
 `build/ipados27-payload/<boot-image-sha256>/`.
+
+With the baseline kernel, verified Dodge UEFI build and QEMU inputs prepared,
+run the Phase 7.5 production kernel builder.
+
+```sh
+.venv-uefi/bin/python scripts/build_dodge_production_kernel27.py
+```
+
+The builder verifies the 17 driver archives, then links and audits them with
+XNU/IOKit board glue in `kernel.native` and the 32-entry `kernel.macho`. It
+packages and reads back the Android v4 image on the host. QEMU 9.2.2 boots
+the unified Fileset in its AAVMF fixture with PAC through `bsd_init` using
+the default 17/17 graceful-skip path and `dodge-drivers=0`. The verified image
+is published locally at `build/ipados27-production-kernel/boot.img`.
+[Production kernel integration report](../reports/public/ipados27-production-kernel-integration.json)
 
 ### iPadOS 27 QEMU entry
 
@@ -176,7 +191,7 @@ dyld, launchd, keybagd and usermanagerd in EL0, and recovered a Data marker
 after SIGKILL and cold resume. The desktop checker captures the XNU text
 console over GOP and injects VirtIO keyboard and tablet events. The SMP checker
 observes two online vCPUs with single-thread TCG, PSCI, GICv3, timers and IPIs.
-See the [Phase 0–7 matrix](../README.md#phase-07-build-and-verification-matrix)
+See the [Phase 0–7.5 matrix](../README.md#phase-075-build-and-verification-matrix)
 for commands and published reports.
 
 ### 24A446 import identities
@@ -260,14 +275,14 @@ or `libpthread-kernel`.
 
 ### Production host verification
 
-The final arm64e Fileset passed the pinned policy with 2 missing sites across
+The baseline arm64e Fileset passed the pinned policy with 2 missing sites across
 2 targets and 19 reporting-trap sites across 18 targets. Both excess counts
 were zero. The global matcher named 2,614 of 3,046 targets. The retained
 Mach-O entries account for 1,876 of those original chained import targets,
 of which 1,856 were named. The validator read back all 1,491 retained chained
 pointers to the 364 newly reviewed targets and verified their PAC metadata.
 
-`kernel.macho` is 95,125,504 bytes. The published Android v4 `boot.img` is
+The baseline `kernel.macho` is 95,125,504 bytes. Its Android v4 `boot.img` is
 32,452,608 bytes with 68,210,688 bytes of slot headroom. Production FAT and Android
 readback passed with the source-built Fileset, iPad17,3 ADT and pinned
 `SILICIUM_UEFI.fd`. The separate QEMU package passed DarwinBoot handoff.
@@ -1211,8 +1226,8 @@ images and original inputs stay local; no phone operation is part of this phase.
 
 Build and test scripts write reports under `reports/` and `build/`.
 Published reports in `reports/public/` omit local machine paths. The
-[iPadOS 27 matrix](../README.md#phase-07-build-and-verification-matrix) links
-all 24 Phase 0–7 reports. The [iOS 16 index](../reports/public/index.json)
+[iPadOS 27 matrix](../README.md#phase-075-build-and-verification-matrix) links
+all 29 Phase 0–7.5 reports. The [iOS 16 index](../reports/public/index.json)
 stores original and published hashes for that target. Dependency hashes
 refer to the original local reports. The index links earlier snapshots.
 Snapshots record the source and host settings of their original run; CI checks
@@ -1225,14 +1240,15 @@ local directories. See [NOTICE.md](../NOTICE.md) for licenses and source credits
 
 ## Phase 8 Real-Device Bring-Up Checklist
 
-Phase 8 is a future device session. The Phase 0–7 reports cover host and QEMU
+Phase 8 is a future device session. The Phase 0–7.5 reports cover host and QEMU
 verification and all record `hardware_tested: false`.
 
 1. **Run a RAM-only PAC/EL1 probe.** Match the PJZ110 board and CPH2653 firmware
-   to the recorded inputs. Use the validated local `boot.img` from
-   `build/ipados27-payload/<boot-image-sha256>/` and verify its size and SHA-256
-   against the [payload report](../reports/public/ipados27-uefi-payload.json).
-   The recorded image is 32,452,608 bytes (about 32.45 MB or 30.95 MiB).
+   to the recorded inputs. Use the unified 17-driver image at
+   `build/ipados27-production-kernel/boot.img`. Verify its size of 32,755,712
+   bytes (31.24 MiB) and its SHA-256 against the published `boot_img` entry.
+   [Production kernel integration report](../reports/public/ipados27-production-kernel-integration.json)
+
    Use only `fastboot boot /path/to/boot.img` for the one-shot load. Keep
    storage writes disabled, with no flashing, partition writes or GPT changes.
    Keep the probe single-core and stop at the earliest checkpoint that can
@@ -1245,14 +1261,50 @@ verification and all record `hardware_tested: false`.
    DXE buffer via OneSend QR. Record the image digest and first failure or last
    passing checkpoint, then verify a cold return to stock. Sanitize logs before
    publishing them.
-3. **Enable one hardware path at a time.** After the RAM probe and recovery
+3. **Stage the matching stock firmware on the host.** Use
+   `scripts/stage_dodge_firmware27.py --check-manifest` to validate the
+   eight-family manifest. Arrange the local CPH2653_16.0.1.304(EX01) extracts
+   under `build/dodge-stock-extracts/<partition>/<path>`. Confirm the stock
+   paths and board variants, especially Peach board data and the S3910 panel
+   variant, then stage into a separate ignored directory.
+
+   ```sh
+   .venv-uefi/bin/python scripts/stage_dodge_firmware27.py --stage \
+     --source build/dodge-stock-extracts --output build/dodge-firmware-staged
+   ```
+
+   Keep the staged snapshot and its `staged-manifest.json` local. The host
+   fixtures cover captured pins and structure checks. OEM authentication and
+   live firmware loading remain Phase 8 checks.
+   [Firmware manifest](../hardware/dodge-firmware-manifest27.json),
+   [staging report](../reports/public/ipados27-dodge-firmware-staging.json)
+4. **Enable one hardware path at a time.** After the RAM probe and recovery
    pass, check static display scanout, touch IRQs and geometry, then read-only
    UFS discovery with the GPT untouched. Verify GPU submission and recovery
    after scanout and DMA ownership are stable. Continue in order with Wi-Fi,
    Bluetooth, audio, camera with flash disabled, modem discovery, then passive
    NFC reader mode. Record each physical result before advancing to the next
    subsystem.
-4. **Preserve the SEP/BiometricKit boundary.** Ultrasonic fingerprint capture
+5. **Qualify the four signed arm64e add-ons as their hardware paths pass.**
+   Use each report's artifacts and Owner TrustCache metadata. The host builds
+   verify 4 KiB code-signing pages and emit `launchd` cache manifests for the
+   Wi-Fi and Bluetooth daemons. Record actual iPadOS loading and operation for
+   each add-on.
+
+   - **Metal/Turnip** (`NativeAdrenoMetal.bundle` with
+     `libvulkan_freedreno.dylib`). Check bundle loading and render/present.
+     [Metal report](../reports/public/ipados27-dodge-metal.json)
+   - **Audio HAL** (`DodgeAudioHAL.driver`). Check `AudioServerPlugIn` loading
+     and playback/capture through the native IOKit endpoint.
+     [Audio HAL report](../reports/public/ipados27-dodge-audio-hal.json)
+   - **Wi-Fi** (`dodge-wifid`). Check `launchd` startup and native `nw_control`
+     association before testing AWDL over the air.
+     [Wi-Fi userspace report](../reports/public/ipados27-dodge-wifi-userspace.json)
+   - **Bluetooth/BTAudioHAL** (`dodge-btd` and `DodgeBTAudioHAL.driver`). Check
+     `launchd`, XPC and `AudioServerPlugIn` startup, then pairing and audio.
+     [Bluetooth userspace report](../reports/public/ipados27-dodge-bluetooth-userspace.json)
+
+6. **Preserve the SEP/BiometricKit boundary.** Ultrasonic fingerprint capture
    is diagnostic only. Keep enrollment and Apple biometric authorization
    disabled. BiometricKit, device unlock and Apple Pay require Apple's
    authenticated sensor-to-SEP path and hardware keys. The Dodge adapter
