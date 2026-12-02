@@ -290,9 +290,8 @@ def production_inputs(directory):
     return board.read_bytes(), trust
 
 
-def guest_tree(board, fdt, root_uuid, chip_id, *, cpus=1, desktop=False):
+def virtual_smp_tree(board, entries, cpus):
     nodes = virtual_tree(board)
-    entries = list(read_fdt(fdt).walk())
     if cpus > 1:
         topology = sorted(int.from_bytes(entry.properties['reg'], 'big') for entry in entries
                           if entry.strings('device_type') == ['cpu'])
@@ -305,6 +304,12 @@ def guest_tree(board, fdt, root_uuid, chip_id, *, cpus=1, desktop=False):
             name = f'cpu{affinity}'
             nodes[f'/cpus/{name}'] = {**nodes['/cpus/cpu0'], 'name': name.encode() + b'\0',
                                      'reg': struct.pack('<I', affinity), 'state': b'stopped\0'}
+    return nodes
+
+
+def guest_tree(board, fdt, root_uuid, chip_id, *, cpus=1, desktop=False):
+    entries = list(read_fdt(fdt).walk())
+    nodes = virtual_smp_tree(board, entries, cpus)
     for path in ('/', '/arm-io'):
         nodes[path]['#address-cells'] = struct.pack('<I', 2)
         nodes[path]['#size-cells'] = struct.pack('<I', 2)

@@ -112,11 +112,10 @@ def check_user_translation(sample):
             'Expected 47-bit TTBR0 with walks enabled and the 38-bit TTBR1 bootstrap geometry')
 
 
-def trust_bundle():
+def trust_bundle(extra_modules=()):
     verification = json.loads((IPSW / 'verification.json').read_text())
     require(Path(verification['profile']).parent.name == PROFILE, 'Verify the 24A446 IPSW inputs first')
     members, modules = {}, []
-    offsets, cursor = [], 4 * (len(TRUST_COMPONENTS) + 1)
     for name in TRUST_COMPONENTS:
         record = verification['members'][name]
         path = IPSW / Path(record['file']).name
@@ -131,11 +130,14 @@ def trust_bundle():
         hashes = [entry[:20] for entry in entries]
         require(all(1 <= entry[20] <= 4 for entry in entries) and
                 hashes == sorted(set(hashes)), f'Invalid {name} entry order or hash type')
-        offsets.append(cursor)
-        cursor += len(module)
         modules.append(module)
         members[name] = {'entries': count, 'img4_sha256': record['sha256']}
-    return struct.pack('<4I', len(modules), *offsets) + b''.join(modules), members
+    modules.extend(extra_modules)
+    offsets, cursor = [], 4 * (len(modules) + 1)
+    for module in modules:
+        offsets.append(cursor)
+        cursor += len(module)
+    return struct.pack(f'<{len(modules) + 1}I', len(modules), *offsets) + b''.join(modules), members
 
 
 def virtual_tree(production_adt):
@@ -201,7 +203,7 @@ def policy_layout(directory):
     return dict(zip(fields, values))
 
 
-def esp_for(directory, case, components, board):
+def esp_for(directory, case, components, board, *, tree=None, boot_args=BOOT_ARGS):
     esp = directory / 'esp'
     payloads = esp / 'EFI/UniXNU/Payloads'
     drivers = esp / 'EFI/UniXNU/Drivers'
@@ -212,7 +214,8 @@ def esp_for(directory, case, components, board):
     shutil.copyfile(EFI / 'DarwinBoot.efi', drivers / 'DarwinBoot.efi')
     for name, blob in components.items():
         (payloads / name).write_bytes(blob)
-    tree, manifest = prepare_policy(encode_tree(virtual_tree(board)), components, identity=IDENTITY)
+    tree, manifest = prepare_policy(encode_tree(virtual_tree(board) if tree is None else tree),
+                                    components, identity=IDENTITY)
     (directory / 'owner-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     nodes = parse_adt(tree)
     if case == 'missing-entropy':
@@ -225,7 +228,7 @@ def esp_for(directory, case, components, board):
     (esp / 'EFI/UniXNU/unixnu.toml').write_text(
         'version = 1\n[boot]\ntimeout = 0\ndefault = "xnu"\n[kits]\nautoload = false\n'
         '[[driver]]\npath = "Drivers/DarwinBoot.efi"\n[[entry]]\nid = "xnu"\ntype = "xnu"\n'
-        f'path = "Payloads/kernel.macho"\nargs = "{BOOT_ARGS}"\n')
+        f'path = "Payloads/kernel.macho"\nargs = "{boot_args}"\n')
     return esp
 
 

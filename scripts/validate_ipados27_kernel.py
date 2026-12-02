@@ -63,10 +63,10 @@ def read_image(data, kind, name, at=0, page_aligned=False):
     return image
 
 
-def check_fileset(data):
+def check_fileset(data, extra_kexts=()):
     image = read_image(data, 12, 'Fileset', page_aligned=True)
     require(image.command(LC_DYLD_CHAINED_FIXUPS), 'Fileset has no chained fixups')
-    required = KEXTS | {'com.apple.kernel'}
+    required = KEXTS | {'com.apple.kernel'} | set(extra_kexts)
     require(required <= image.entries.keys(), f'Missing Fileset entries {sorted(required - image.entries.keys())}')
     for name in sorted(required):
         va, offset = image.entries[name]

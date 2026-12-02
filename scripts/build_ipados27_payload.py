@@ -31,12 +31,54 @@ def run_unixnu(*args, env=None):
     subprocess.run([ROOT / 'unixnu', *args], env=env, check=True)
 
 
-def verify_fat(fat, kernel, payload_manifest, scratch, seed):
+def boot_menu(board):
+    normal = board['kernel_args']
+    diagnostic = board['diagnostics']['kernel_args']
+
+    def entry(id_, title, args):
+        line = ' '.join(args)
+        require(len(line.encode()) < board['command_line_length'] and
+                len({arg.split('=', 1)[0] for arg in args}) == len(args),
+                f'Invalid DarwinBoot arguments for {id_}')
+        return {'id': id_, 'title': title, 'type': 'xnu', 'path': 'Payloads/kernel.macho', 'args': line}
+
+    entries = [entry('xnu', board['title'], normal)]
+    if internal := board.get('internal_ufs'):
+        keys = {'dodge-usb-root', 'dodge-ufs-block', 'native-ufs-root'}
+        internal_args = [arg for arg in normal if arg.split('=', 1)[0] not in keys]
+        entries.append(entry('internal-ufs', internal['title'], internal_args + internal['kernel_args']))
+    else:
+        keys = {arg.split('=', 1)[0] for arg in diagnostic}
+        diagnostic = diagnostic + [arg for arg in normal if arg.split('=', 1)[0] not in keys]
+    entries.extend([entry('diagnostics', board['diagnostics']['title'], diagnostic),
+                    {'id': 'reset', 'title': board['reset_title'], 'type': 'action', 'action': 'reset'}])
+    return entries
+
+
+def stage_boot_menu(fat, scratch):
+    board = tomllib.loads((ROOT / 'board.toml').read_text())['payload']
+    if 'internal_ufs' not in board:
+        return
+    menu = scratch / 'unixnu.toml'
+    config = ['version = 1', '[boot]', f'timeout = {board["timeout"]}', 'default = "xnu"',
+              '[kits]', 'autoload = false']
+    for entry in boot_menu(board):
+        config.append('[[entry]]')
+        config.extend(f'{key} = {json.dumps(value)}' for key, value in entry.items())
+    menu.write_text('\n'.join(config) + '\n')
+    os.utime(menu, (315532800, 315532800))
+    subprocess.run(['mcopy', '-o', '-m', '-i', fat, menu, FAT_DIR + menu.name],
+                   env={**os.environ, 'TZ': 'UTC'}, check=True)
+
+
+def verify_fat(fat, kernel, payload_manifest, scratch, seed, *, components=None):
     from prepare_device_tree import parse_adt
 
     stage = scratch / 'readback'
     stage.mkdir()
-    for relative in ('unixnu.toml', 'Payloads/kernel.macho', 'Payloads/kernel.macho.adt'):
+    components = components or {}
+    for relative in ('unixnu.toml', 'Payloads/kernel.macho', 'Payloads/kernel.macho.adt',
+                     *(f'Payloads/{name}' for name in components)):
         subprocess.run(['mcopy', '-i', fat, FAT_DIR + relative, stage / Path(relative).name],
                        capture_output=True, text=True, check=True)
     require(sha256_file(stage / 'kernel.macho') == sha256_file(kernel) ==
@@ -44,6 +86,11 @@ def verify_fat(fat, kernel, payload_manifest, scratch, seed):
     adt = stage / 'kernel.macho.adt'
     require(sha256_file(adt) == payload_manifest['adt_sha256'], 'FAT ADT differs from its input')
     nodes = parse_adt(adt.read_bytes())
+    memory_map = nodes['/chosen/memory-map']
+    for name, record in components.items():
+        marker = {'kernel.macho.gpuaddon': 'GpuAddon', 'kernel.macho.trustcache': 'TrustCache'}[name]
+        require(artifact(stage / name) == record and memory_map.get(marker) == bytes(16),
+                f'FAT {name} or its DarwinBoot ADT marker differs from its input')
     root, chosen = nodes['/'], nodes['/chosen']
     require(root['model'] == b'iPad17,3\0' and root['target-type'] == b'J820\0' and
             root['compatible'].split(b'\0')[:3] == [b'J820AP', b'oneplus,dodge', b'qcom,sm8750'],
@@ -57,18 +104,9 @@ def verify_fat(fat, kernel, payload_manifest, scratch, seed):
     config = tomllib.loads((stage / 'unixnu.toml').read_text())
     board = tomllib.loads((ROOT / 'board.toml').read_text())['payload']
     entries = config['entry']
-    normal = ' '.join(board['kernel_args'])
-    diagnostic = ' '.join(board['diagnostics']['kernel_args'] + board['kernel_args'])
     require(config['boot']['default'] == 'xnu' and config['boot']['timeout'] == board['timeout'] and
             not config['kits']['autoload'] and not config.get('driver'), 'FAT menu boot defaults changed')
-    expected = [
-        {'id': 'xnu', 'title': board['title'], 'type': 'xnu',
-         'path': 'Payloads/kernel.macho', 'args': normal},
-        {'id': 'diagnostics', 'title': board['diagnostics']['title'], 'type': 'xnu',
-         'path': 'Payloads/kernel.macho', 'args': diagnostic},
-        {'id': 'reset', 'title': board['reset_title'], 'type': 'action', 'action': 'reset'},
-    ]
-    require(entries == expected and max(len(normal.encode()), len(diagnostic.encode())) < board['command_line_length'],
+    require(entries == boot_menu(board),
             'FAT menu entries or DarwinBoot arguments differ from the board contract')
     return {'adt': artifact(adt), 'product': 'iPad17,3', 'default': config['boot']['default'],
             'menu': entries, 'reset_action': 'UEFI cold reset to the stock boot chain'}
@@ -107,6 +145,7 @@ def assemble(kernel, fd, scratch, seed):
     require(artifact(fat) == {'bytes': payload_manifest['payload_bytes'],
                              'sha256': payload_manifest['payload_sha256']},
             'FAT image differs from its report')
+    stage_boot_menu(fat, scratch)
     menu = verify_fat(fat, kernel, payload_manifest, scratch, seed)
     boot = scratch / 'boot.img'
     dtb = UEFI / 'Resources/DTBs/dodge.dtb'

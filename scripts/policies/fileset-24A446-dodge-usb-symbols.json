@@ -1,0 +1,367 @@
+{
+  "inputs": {
+    "kernelcache_sha256": "38e6d9fa5f789b8228f4617ef4c6d2a3fd8ab564abdc9b62920f1db53fc1780a",
+    "entry": "com.apple.kernel"
+  },
+  "provenance": {
+    "comparison_profile": "iPhone18,2 24A446",
+    "comparison_sha256": "349c4692a6a85df0d396681f28d2d48dc04b95c6d60df0f94d84501e3d0c57e3",
+    "comparison_records_revision": "293a8faf573b379afbdd5b186c56d3b56600b3d6"
+  },
+  "functions": [
+    {
+      "original": "0xfffffe000b3dff64",
+      "native_symbol": "__ZN10OSIteratorD2Ev",
+      "evidence": "same kext GOT section and slot at comparison address 0xfffffe000b2727a8",
+      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef"
+    },
+    {
+      "original": "0xfffffe000b40953c",
+      "native_symbol": "__ZN8OSNumber10withNumberEPKcj",
+      "evidence": "same kext GOT section and slot, unique stock checked shape at comparison address 0xfffffe000b29bd98",
+      "original_sha256": "3a73285a3ab13f22196269c259b8a83f5671f0ed9eab139e0b52b868fe521f62"
+    },
+    {
+      "original": "0xfffffe000b409730",
+      "native_symbol": "__ZNK12OSOrderedSet9isEqualToEPKS_",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29bf8c",
+      "original_sha256": "6041790289f1943c6aec13d8829d7b09e45ff2ca4dbe809905ae366f9c5ad39d"
+    },
+    {
+      "original": "0xfffffe000b40982c",
+      "native_symbol": "__ZN12OSOrderedSet14getOrderingRefEv",
+      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ec4328, slot 38 of __ZTV12OSOrderedSet. Independently identified 0 other entries agree; tables checked for consistent inherited implementations.",
+      "original_sha256": "dc8e9afd348a80d12cda8cb1dc37d30bf8b0bf7740d5400715a80970442261a7"
+    },
+    {
+      "original": "0xfffffe000b409838",
+      "native_symbol": "__ZNK12OSOrderedSet9getObjectEj",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29c094",
+      "original_sha256": "9130718627557ddffda6bcbb705c11448b19d095ddd690479b6fb9290f7a8bc5"
+    },
+    {
+      "original": "0xfffffe000b409874",
+      "native_symbol": "__ZN12OSOrderedSet9setObjectEjPK15OSMetaClassBase",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29c0d0",
+      "original_sha256": "bedd9e4e1c807a05b663bc658143cc580fabc841a379e8236923086931469f95"
+    },
+    {
+      "original": "0xfffffe000b409a60",
+      "native_symbol": "__ZN12OSOrderedSet11orderObjectEPK15OSMetaClassBase",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29c2bc",
+      "original_sha256": "8773bf7c621934414a2ebb653f246db1523752d02a16dc21a27a26c8d18ceca5"
+    },
+    {
+      "original": "0xfffffe000b409a88",
+      "native_symbol": "__ZNK12OSOrderedSet13getLastObjectEv",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29c2e4",
+      "original_sha256": "7146aa87e5d5a179ebc1fab45919f8dba2ef5e71b1bfb3391f43183f377296f3"
+    },
+    {
+      "original": "0xfffffe000b409ac4",
+      "native_symbol": "__ZNK12OSOrderedSet14getFirstObjectEv",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29c320",
+      "original_sha256": "d141053eb6973c8363e49cd601b982e4b78a216b09141df1cf36c727db68aa3f"
+    },
+    {
+      "original": "0xfffffe000b409ae4",
+      "native_symbol": "__ZNK12OSOrderedSet6memberEPK15OSMetaClassBase",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29c340",
+      "original_sha256": "17933bca5d8d640f2848e68ec34af9114868479d0bd163aeb3ec9991b240964f"
+    },
+    {
+      "original": "0xfffffe000b409b24",
+      "native_symbol": "__ZNK12OSOrderedSet14containsObjectEPK15OSMetaClassBase",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29c380",
+      "original_sha256": "75ce11c1fff5c1495ac7b2182f388526ffdb7bfef56ea33de7c352a53e8c958e"
+    },
+    {
+      "original": "0xfffffe000b409b64",
+      "native_symbol": "__ZN12OSOrderedSet12removeObjectEPK15OSMetaClassBase",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29c3c0",
+      "original_sha256": "f094eeacbe9ec718dab663b5b4a2740dbe3b80f3e95dba5bd0ce15d55a8bce25"
+    },
+    {
+      "original": "0xfffffe000b409c78",
+      "native_symbol": "__ZN12OSOrderedSet13setLastObjectEPK15OSMetaClassBase",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29c4d4",
+      "original_sha256": "bb2b066d5f6a7db29d9a38de32f1b49c054e8c7b2438e7787c425b84ed703746"
+    },
+    {
+      "original": "0xfffffe000b409cb4",
+      "native_symbol": "__ZN12OSOrderedSet14setFirstObjectEPK15OSMetaClassBase",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29c510",
+      "original_sha256": "3fbdb5fc4ac4afe2ddb9ebe1747065bbceb26ee0458a123d3f3bd528faf83a4f"
+    },
+    {
+      "original": "0xfffffe000b409cf0",
+      "native_symbol": "__ZN12OSOrderedSet9setObjectEPK15OSMetaClassBase",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29c54c",
+      "original_sha256": "ac1c36313be9ea73f6bb4fa297d77da758e05094956a1fec7a9481c37283844f"
+    },
+    {
+      "original": "0xfffffe000b409da4",
+      "native_symbol": "__ZN12OSOrderedSet16initWithCapacityEjPFiPK15OSMetaClassBaseS2_PvES3_",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29c600",
+      "original_sha256": "542710c090b733cebb24c640d160ea1e41d92fae7fc2255a28bec406d91615f1"
+    },
+    {
+      "original": "0xfffffe000b409e54",
+      "native_symbol": "__ZN12OSOrderedSet14copyCollectionEP12OSDictionary",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29c6b0",
+      "original_sha256": "3c235093587ebba3b80f9547f66e878921453b7774961810f40bd5fbe50e6fde"
+    },
+    {
+      "original": "0xfffffe000b40a110",
+      "native_symbol": "__ZN12OSOrderedSet10setOptionsEjjPv",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29c96c",
+      "original_sha256": "63d8a41d26aadca767355e2de0cee54443250137d72b14cee8d2c8f3054ecaf6"
+    },
+    {
+      "original": "0xfffffe000b40a298",
+      "native_symbol": "__ZN12OSOrderedSet14ensureCapacityEj",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29caf4",
+      "original_sha256": "ef247020e34bc3ef28b7c17b118d486709cb52518fa912c4c1d6f4308e1be671"
+    },
+    {
+      "original": "0xfffffe000b40a34c",
+      "native_symbol": "__ZN12OSOrderedSet20setCapacityIncrementEj",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29cba8",
+      "original_sha256": "3c451225bf16a3f3c7979be2ce81ee1d53f46636cecf75265ac38c10b72d33fe"
+    },
+    {
+      "original": "0xfffffe000b40a368",
+      "native_symbol": "__ZNK12OSOrderedSet20getCapacityIncrementEv",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29cbc4",
+      "original_sha256": "40bdfd7606f307b4ee9eeff5eb933b2c8a4387a7cb863ce0aa2ccc818a46a884"
+    },
+    {
+      "original": "0xfffffe000b40a374",
+      "native_symbol": "__ZNK12OSOrderedSet11getCapacityEv",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29cbd0",
+      "original_sha256": "611758de7f621ec38d1f522043163952f95c65fd09fc77be1b3cef5cb8d8be0d"
+    },
+    {
+      "original": "0xfffffe000b40a380",
+      "native_symbol": "__ZNK12OSOrderedSet8getCountEv",
+      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ec4328, slot 18 of __ZTV12OSOrderedSet. Independently identified 0 other entries agree; tables checked for consistent inherited implementations.",
+      "original_sha256": "0552b7c5026d35fa47a36a4610bd12aa2e84d540caf3ea25207e281e5834b75e"
+    },
+    {
+      "original": "0xfffffe000b40a38c",
+      "native_symbol": "__ZNK12OSOrderedSet24getNextObjectForIteratorEPvPP8OSObject",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29cbe8",
+      "original_sha256": "ceb316cb55ff077da2f58d56bd7702d3a709126664ae0aa7353b4d057bcab017"
+    },
+    {
+      "original": "0xfffffe000b40a3e0",
+      "native_symbol": "__ZNK12OSOrderedSet12initIteratorEPv",
+      "evidence": "Identical complete PAC slot layout at 0xfffffe0007ec4328, slot 16 of __ZTV12OSOrderedSet. Independently identified 0 other entries agree; tables checked for consistent inherited implementations.",
+      "original_sha256": "f7a1ce48eeb5d3d1634289f977b83f1c3b92cde86f83aa7590c4060baea2fc5c"
+    },
+    {
+      "original": "0xfffffe000b40a3fc",
+      "native_symbol": "__ZN12OSOrderedSet4freeEv",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29cc58",
+      "original_sha256": "e1be37b5977134ae0fe53866cba49754294f87808ff698ec46097770241efa40"
+    },
+    {
+      "original": "0xfffffe000b40a4c8",
+      "native_symbol": "__ZNK12OSOrderedSet9isEqualToEPK15OSMetaClassBase",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b29cd24",
+      "original_sha256": "d56f741c54e8a11d20da4ebffeac93b570ef1956cbf1523354ba32e733641e63"
+    },
+    {
+      "original": "0xfffffe000b40ab60",
+      "native_symbol": "__ZN12OSOrderedSetC2EPK11OSMetaClass",
+      "evidence": "same kext GOT section and slot at comparison address 0xfffffe000b29d3bc",
+      "original_sha256": "b4449a551f0ef1fbb2b989a6942e5bb2ccd9486b4af9fd1df3a3ecdbf2ec074f"
+    },
+    {
+      "original": "0xfffffe000b40abb8",
+      "native_symbol": "__ZN12OSOrderedSetD2Ev",
+      "evidence": "same kext GOT section and slot at comparison address 0xfffffe000b29d414",
+      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef"
+    },
+    {
+      "original": "0xfffffe000b40d9c0",
+      "native_symbol": "__ZN12OSSerializer9withBlockEU13block_pointerFbP11OSSerializeE",
+      "evidence": "same kext GOT section and slot, unique stock checked shape at comparison address 0xfffffe000b2a021c",
+      "original_sha256": "73425e2193c14a6e26503ba17a1e298bdefb2acc1633c58041bbe270dc38651d"
+    },
+    {
+      "original": "0xfffffe000b40f430",
+      "native_symbol": "__ZN5OSSet11withObjectsEPPK8OSObjectjj",
+      "evidence": "same kext GOT section and slot, unique stock checked shape at comparison address 0xfffffe000b2a1c8c",
+      "original_sha256": "0549587914124d6453a7f32ac48f7277c7c1bb4a842e30e7dc7c8520d162cc9b"
+    },
+    {
+      "original": "0xfffffe000b430cf0",
+      "native_symbol": "__ZN9IOService20ClientCrashed_InvokeE5IORPCP15OSMetaClassBasePFiS2_PS_yE",
+      "evidence": "same kext GOT section and slot, unique stock checked shape at comparison address 0xfffffe000b2c3554",
+      "original_sha256": "e99182a3dd408dea59631d370cd5870a253c9ae66c83ef0bd80b62b02567b8e5"
+    },
+    {
+      "original": "0xfffffe000b451a44",
+      "native_symbol": "__ZN15IORegistryEntry8getPlaneEPKc",
+      "evidence": "same kext GOT section and slot, unique stock checked shape at comparison address 0xfffffe000b2e42a8",
+      "original_sha256": "acb9cee85a5992f4b87c601e11da01b3895dc4136f467620015e60f204196f9a"
+    },
+    {
+      "original": "0xfffffe000b451f28",
+      "native_symbol": "__ZNK15IORegistryEntry14propertyExistsEPK8OSSymbolPK15IORegistryPlanej",
+      "evidence": "same kext GOT section and slot, unique stock checked shape at comparison address 0xfffffe000b2e478c",
+      "original_sha256": "83b3eba437e531be690c6964286423c0ed96dd67452561016d454cd0135b1213"
+    },
+    {
+      "original": "0xfffffe000b470204",
+      "native_symbol": "__ZN9IOService16registerInterestEPK8OSSymbolU13block_pointerFijPS_PvmE",
+      "evidence": "same kext GOT section and slot, unique stock checked shape at comparison address 0xfffffe000b302a5c",
+      "original_sha256": "338ae023c5585ce917aad9443845138da50dbda09a11c3f16f1a25833731b421"
+    },
+    {
+      "original": "0xfffffe000b49d688",
+      "native_symbol": "__ZN22IOInterruptEventSource24disableInterruptOccurredEPvP9IOServicei",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b330044",
+      "original_sha256": "b6dc610764d628f009e2a5ddea689641613d53adf42223610c3ea0bba29bdc0d"
+    },
+    {
+      "original": "0xfffffe000b49d774",
+      "native_symbol": "__ZN22IOInterruptEventSource23normalInterruptOccurredEPvP9IOServicei",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b330130",
+      "original_sha256": "0c0dc3f6da034602ab6ad45f2da14b42e7ab9ab65ecbace1b44dcaffe49aca9f"
+    },
+    {
+      "original": "0xfffffe000b49d888",
+      "native_symbol": "__ZN22IOInterruptEventSource4initEP8OSObjectPFvS1_PS_iEP9IOServicei",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b330244",
+      "original_sha256": "9b03f481be945614e53092df9706078438d0b16f950310dcdad97383e49b5f51"
+    },
+    {
+      "original": "0xfffffe000b49e7a4",
+      "native_symbol": "__ZN22IOInterruptEventSourceD2Ev",
+      "evidence": "same kext GOT section and slot at comparison address 0xfffffe000b331160",
+      "original_sha256": "36c614153927e889ba546ff5d63d9e12d41556108c9ba5f965a537c849f64fef"
+    },
+    {
+      "original": "0xfffffe000b49ed00",
+      "native_symbol": "__ZN13IOCommandGate13attemptActionEPFiP8OSObjectPvS2_S2_S2_ES2_S2_S2_S2_",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b3316bc",
+      "original_sha256": "a0a3a245dbd80d06fd36b69cc4c2955ba4f7e3bfb0d8664b060ceb101caaf010"
+    },
+    {
+      "original": "0xfffffe000b49ee6c",
+      "native_symbol": "__ZN13IOCommandGate9runActionEPFiP8OSObjectPvS2_S2_S2_ES2_S2_S2_S2_",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b331828",
+      "original_sha256": "317c621e6b6c1543f4f6dafec5cc296aba5e8678b0b0c9f2d4fb3cd803141f28"
+    },
+    {
+      "original": "0xfffffe000b4a06bc",
+      "native_symbol": "__ZN13IOCommandPool18gatedReturnCommandEP9IOCommand",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b333078",
+      "original_sha256": "828be883a759b4492c363bad705a3d20b187217ee21eaf3e66356317495f7e75"
+    },
+    {
+      "original": "0xfffffe000b4a0760",
+      "native_symbol": "__ZN13IOCommandPool15gatedGetCommandEPP9IOCommandb",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b33311c",
+      "original_sha256": "420f5293c71bc7235b44c04d4542933420b2cae84fd19f0e0baa4eadbd1fa41c"
+    },
+    {
+      "original": "0xfffffe000b4a084c",
+      "native_symbol": "__ZN13IOCommandPool13returnCommandEP9IOCommand",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b333208",
+      "original_sha256": "f960d8d51eb1c2f5601bcf29c65dd54bd9b66746d8fc086211afe8a9efbb8830"
+    },
+    {
+      "original": "0xfffffe000b4a0900",
+      "native_symbol": "__ZN13IOCommandPool10getCommandEb",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b3332bc",
+      "original_sha256": "71dee48f14a8629e40c26153ae2c6fc627dde64a5a9c34363d34cf7ed497d5f5"
+    },
+    {
+      "original": "0xfffffe000b4a09d4",
+      "native_symbol": "__ZN13IOCommandPool4initEP9IOServiceP10IOWorkLoopj",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b333390",
+      "original_sha256": "6646debed527da6364e40d6975ee6c18ea058da908de163458789907dd31711e"
+    },
+    {
+      "original": "0xfffffe000b4a0a04",
+      "native_symbol": "__ZN13IOCommandPool16initWithWorkLoopEP10IOWorkLoop",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b3333c0",
+      "original_sha256": "e03fdfc77f7a791fa274afb2e0cf79780dec56d2f9e1efc5915f4bd06f687029"
+    },
+    {
+      "original": "0xfffffe000b4a3a04",
+      "native_symbol": "__ZN18IOTimerEventSource13cancelTimeoutEv",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b3363c0",
+      "original_sha256": "90dd576d2b5e690f0ed4a0be99b27870c9815161f1726f0474909e7686edd071"
+    },
+    {
+      "original": "0xfffffe000b4a3ac8",
+      "native_symbol": "__ZN18IOTimerEventSource10wakeAtTimeEy",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b336484",
+      "original_sha256": "c3147f8bee60620c01712932ed8f46c4f92f8fe1a33e5ec3829a5a175ec9c03c"
+    },
+    {
+      "original": "0xfffffe000b4a4238",
+      "native_symbol": "__ZN18IOTimerEventSource7disableEv",
+      "evidence": "unique stock checked shape at comparison address 0xfffffe000b336bf4",
+      "original_sha256": "3451a87514626bc2843c179409cfd20ade69709cf9242f008d6d789cba7a6639"
+    },
+    {
+      "original": "0xfffffe000b4a686c",
+      "native_symbol": "__ZN24IOBufferMemoryDescriptor22inTaskWithPhysicalMaskEP4taskjyy",
+      "evidence": "same kext GOT section and slot, unique stock checked shape at comparison address 0xfffffe000b339228",
+      "original_sha256": "443f459f9b0d1dc5523880ebd4e53230c45da8c9212eb1ddc371d0792309169b"
+    },
+    {
+      "original": "0xfffffe000b4a9f74",
+      "native_symbol": "__ZN12IODMACommand17withSpecificationEPFbPS_NS_9Segment64EPvjEPKNS_14SegmentOptionsEjP8IOMapperS2_",
+      "evidence": "same kext GOT section and slot, unique stock checked shape at comparison address 0xfffffe000b33c930",
+      "original_sha256": "0e3f3ff8a4f0580ca6726a800351032f4e94f30a21eb9d2c3b46bc2a131b36ed"
+    },
+    {
+      "original": "0xfffffe000b4ee430",
+      "native_symbol": "__ZN12IOUserClient26removeMappingForDescriptorEP18IOMemoryDescriptor",
+      "evidence": "same kext GOT section and slot at comparison address 0xfffffe000b380e44",
+      "original_sha256": "cf22626f28a83e4d2b1b38a5acf947e27cdd58f02cec811dccc3ba5d23a77e66"
+    },
+    {
+      "original": "0xfffffe000b4ffbe0",
+      "native_symbol": "_strtoq",
+      "evidence": "same kext GOT section and slot, unique stock checked shape at comparison address 0xfffffe000b3925f4",
+      "original_sha256": "a2c9f2aed3fefc75c1ba68a6a993850686a8563961e74e0930502e4670c244b8"
+    },
+    {
+      "original": "0xfffffe000b54c174",
+      "native_symbol": "_acknowledgeSleepWakeNotification",
+      "evidence": "same kext GOT section and slot, unique stock checked shape at comparison address 0xfffffe000b3dec10",
+      "original_sha256": "e31ca9551662853642c649fd539451bf5eff16fae4c303afa572b733641f8c88"
+    },
+    {
+      "original": "0xfffffe000b554604",
+      "native_symbol": "__ZN14IOPMrootDomain18releasePMAssertionEy",
+      "evidence": "same kext GOT section and slot, unique stock checked shape at comparison address 0xfffffe000b3e70c4",
+      "original_sha256": "e929a1713150a0478eb4260e009f5da7f53e161d9ec7711a61dde1104a71585d"
+    },
+    {
+      "original": "0xfffffe000b554660",
+      "native_symbol": "__ZN14IOPMrootDomain19setPMAssertionLevelEyj",
+      "evidence": "same kext GOT section and slot, unique stock checked shape at comparison address 0xfffffe000b3e7120",
+      "original_sha256": "e3c4bb81cc9c050fdcdb23c994cf772c85929b9e8a75a421e13a2e6ebd4efac5"
+    }
+  ],
+  "data": [
+    {
+      "original": "0xfffffe000b92a1a0",
+      "native_symbol": "_gIOInterruptControllersKey",
+      "evidence": "corresponding operands of unique matched stock bodies at comparison address 0xfffffe000b7b1ae0"
+    },
+    {
+      "original": "0xfffffe000b92b6c8",
+      "native_symbol": "_gIOInterruptSpecifiersKey",
+      "evidence": "corresponding operands of unique matched stock bodies at comparison address 0xfffffe000b7b3008"
+    }
+  ]
+}

@@ -539,7 +539,7 @@ def link_native(directory, archive, replacements, armcpu):
     return output
 
 
-def prelink(directory, native, profile):
+def prelink(directory, native, profile, *, tool=None):
     plan = profile['kernel']['prelink']
     policy = json.loads((CORE / plan['regression_policy']).read_text())
     donor = IPSW / 'kernelcache.decompressed'
@@ -549,7 +549,7 @@ def prelink(directory, native, profile):
     kernel = directory / 'kernel.macho'
     with tempfile.TemporaryDirectory(dir=directory, prefix='prelink-') as staging:
         candidate = Path(staging) / kernel.name
-        args = [sys.executable, TREE / plan['tool'], '--kernel', native, '--prelinked', donor,
+        args = [sys.executable, tool or TREE / plan['tool'], '--kernel', native, '--prelinked', donor,
                 f'--slide={plan["slide"]}', '--early-security-init', plan['early_security_init'],
                 *plan['extra_args'], '--output', candidate]
         for root in plan['roots']:
@@ -559,6 +559,7 @@ def prelink(directory, native, profile):
             result = subprocess.run(args, cwd=TREE, stdout=stream, stderr=stream)
         require(result.returncode == 0, log.read_text(errors='replace')[-6000:])
         record = json.loads(candidate.with_suffix('.json').read_text())
+        (directory / 'prelink-audit.json').write_text(json.dumps(record, indent=2) + '\n')
         check_prelink_regressions(record, policy, inactive)
         image = check_fileset(candidate.read_bytes())
         require({'com.apple.iokit.IOStorageFamily', 'com.apple.filesystems.apfs'} <= image.entries.keys(),
@@ -570,7 +571,7 @@ def prelink(directory, native, profile):
     return kernel, site_counts(record, policy)
 
 
-def prepare_qemu_armcpu(directory):
+def prepare_qemu_armcpu(directory, *, shared=False):
     # The architectural CPU controller services the boot CPU's IOCPU vector.
     # ArmCpu installs the other vectors directly on their PSCI-started cores.
     # Waiting for those cores in registerInterrupt deadlocks before CPU_ON.
@@ -587,14 +588,45 @@ def prepare_qemu_armcpu(directory):
             'Pinned ArmCpu initialization changed')
     for site in unused:
         text = text.replace(site, '')
-    # QEMU virt reserves INTIDs 272–279 above its assigned board interrupts.
-    # Verify that the GIC implements the chosen range before using it.
+    # QEMU virt uses INTIDs 272–279, above its assigned board interrupts.
+    # A shared kernel selects the range from the GIC distributor address.
+    if shared:
+        physical = '  OSSharedPtr<IOMemoryDescriptor> distMemory (IOMemoryDescriptor::withPhysicalAddress ('
+        register = ('  setCPUNumber (info.log_id);\n'
+                    '  armcpu_smp_step[logicalId] = 2;\n'
+                    '  setCPUState (kIOCPUStateUninitalized);\n')
+        finish = ('  __atomic_fetch_or (&gCoreSeen, 1U << (logicalId & 7), __ATOMIC_RELEASE);\n'
+                  '  perfmon_interrupt_handler_func pmi = nullptr;\n'
+                  '  kern_return_t status = ml_processor_register (&info, &machProcessor, &ipi_handler, &pmi);\n'
+                  '  if (status != KERN_SUCCESS) { armcpu_smp_fail[logicalId] = 4; return false; }\n')
+        start_step = '  armcpu_smp_step[self->logicalId] = 3;'
+        require(all(text.count(site) == 1 for site in (physical, register, finish, start_step)),
+                'Pinned ArmCpu GIC or secondary registration changed')
+        text = text.replace(physical, '  if (bus[1] + regions[0] - bus[0] == 0x08000000) { kIpiSpiBase = 272; }\n'
+                            + physical)
+        # XNU may start the CPU during registration. Publish the initial CPU
+        # state before that call and never overwrite the new core's progress.
+        text = text.replace(register, '').replace(finish, register + finish)
+        text = text.replace(start_step, '  uint32_t registered = 2;\n'
+                            '  __atomic_compare_exchange_n (&armcpu_smp_step[self->logicalId], &registered, 3,\n'
+                            '                               false, __ATOMIC_RELAXED, __ATOMIC_RELAXED);')
+        started_replacement = ('  if (self->getCPUState () != kIOCPUStateRunning) {\n'
+                               '    processor_start (self->machProcessor);\n'
+                               '  }')
+    else:
+        started_replacement = started
     local.write_text(text.replace(count, 'unsigned cpuCount = 1;')
-                     .replace(base, 'static const uint32_t kIpiSpiBase = 272;')
+                     .replace(base, 'static uint32_t kIpiSpiBase = 1008;' if shared else
+                              'static const uint32_t kIpiSpiBase = 272;')
                      .replace(publication, '  startSecondary ();')
-                     .replace(started, started + '\n  if (self->getCPUState () == kIOCPUStateRunning) { self->registerService (); }')
+                     .replace(started, started_replacement +
+                              '\n  if (self->getCPUState () == kIOCPUStateRunning) { self->registerService (); }')
+                     .replace('armcpu_smp_running = armcpu_smp_running + 1;',
+                              '__atomic_add_fetch (&armcpu_smp_running, 1, __ATOMIC_RELEASE);')
+                     .replace('(mpidr & 0xffff) != (affinity & 0xffff)',
+                              '(mpidr & 0xff00ffffffULL) != (affinity & 0xff00ffffffULL)')
                      .replace(gic, '  if (gSpiIpi && ((read32 (dist, 4) & 31) + 1) * 32 < kIpiSpiBase + 8) {\n'
-                              '    panic ("ArmCpu: QEMU GIC does not implement the reserved IPI interrupts");\n'
+                              '    panic ("ArmCpu: GIC does not implement the reserved IPI interrupts");\n'
                               '  }\n' + gic))
     flags = ['-I', str(source.parent), '-I', str(TREE / '.cache/xnu-work/osfmk'), '-DARMCPU_PLATFORM_SLEEP=0',
              '-Wno-c99-designator', '-Wno-reorder-init-list',
