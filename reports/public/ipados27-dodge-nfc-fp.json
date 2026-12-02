@@ -1,0 +1,64 @@
+{
+  "result": "PASS",
+  "target": "arm64e-apple-ios27.0",
+  "xnu": "xnu-12377.121.6",
+  "device": "OnePlus 13 (dodge)",
+  "soc": "SM8750",
+  "hardware_tested": false,
+  "kernel_boot_tested": false,
+  "qemu_boot_tested": false,
+  "qemu_no_hardware_fallback": "host-tested with unbound controller backends",
+  "coverage": {
+    "nfc": "mocked I2C/GPIO, NCI 2.x A/B/F polling, Type 4 NDEF",
+    "fingerprint": "mocked SPI/IRQ and sensor profile",
+    "apple_frameworks": "Core NFC adapter contract tested on host",
+    "apple_sep_biometrics": "denied for every capture and claim"
+  },
+  "hardware_reference": {
+    "path": "hardware/dodge-haptics-nfc-fp.json",
+    "sha256": "67ff3a6f04693b9d154da03df0fd2e658f332383929212f3924720ebd60b367c"
+  },
+  "archive": {
+    "path": "build/ipados27-dodge-nfc-fp/libDodgeNfcFp27.a",
+    "object_format": "Mach-O 64-bit arm64e (PAC00)",
+    "sha256": "c165a0b753db0f393a6301ae4ee385b102ed9a5b9450ac9da309f3d4182ff202",
+    "members": [
+      "DodgeSn220Nfc27.o",
+      "DodgeUltrasonicFp27.o"
+    ]
+  },
+  "host_tests": {
+    "passed": 11,
+    "total": 11,
+    "percent_passed": 100,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "cases": [
+      "SN220T VEN/VBAT/DWL_REQ sequence, IRQ reads and NCI 2.x initialization",
+      "Type A/B/F RF discovery, selection and Type F frame exchange",
+      "ISO-DEP data fragmentation, credits, overflow and tag removal",
+      "Type 4 NDEF read/write chunks, access checks and interrupted write",
+      "NCI version, malformed packet, I2C/IRQ failure and power recovery",
+      "Core NFC session event delivery and invalidation",
+      "GENI SPI command/read chip-select ownership and timeout recovery",
+      "ultrasonic fingerprint calibration, SPI/IRQ capture and zeroization",
+      "fingerprint identity, stale IRQ, timeout, partial SPI and rail faults",
+      "SEP/BiometricKit and Apple Pay reject capture and forged claims",
+      "QEMU without NFC or fingerprint hardware"
+    ]
+  },
+  "source_sha256": {
+    "drivers/DodgeNfcFp27/DodgeNfcFp27.h": "a21fef8de15d35f567003a2889bd54a8044ca5dcaa64040354d12df43ed47c0e",
+    "drivers/DodgeNfcFp27/DodgeSn220Nfc27.cpp": "3c16ddd441fcfcd53b784497b7c14da52a9785b57e2391c0d12ebcc62fa11f39",
+    "drivers/DodgeNfcFp27/DodgeSn220Nfc27.h": "8919ec52cee017e699f3fe2207dc3ddb36b675bb3c9786f917a63bd1e9ec0f25",
+    "drivers/DodgeNfcFp27/DodgeUltrasonicFp27.cpp": "599d36ad8283d027e53ab873ed9b91b8ad78db57d89478d198d647c287531f26",
+    "drivers/DodgeNfcFp27/DodgeUltrasonicFp27.h": "e52293539fe56a65a389c6a09ff6c7f74949c8442ecb1462428d32a3adb6fc9a",
+    "drivers/DodgeNfcFp27/README.md": "8e30a6155c95260c0c0cb71abac5981bd6201ed4e4f85593255ad9473a7be493",
+    "scripts/build_dodge_camera27.py": "29f428fed04ca3ba4416d01ea420148778c5b2cb5bb128fecd4921abb9b9b14c",
+    "scripts/build_dodge_nfc_fp27.py": "3ef106ce6ee79889b4e7d75ed7b2eb0e09832a2ab968eaab205bca2330ba920c",
+    "scripts/build_dodge_security27.py": "f91f648cf70db484db26dcab1f397fe989de463741db2c121bb7a3afd9f23309",
+    "tests/DodgeNfcFp27Test.cpp": "0ee898ba39318d1e1c08af39beeb399a475a2bb9e10d3b6d525b9bd67afc24d9"
+  }
+}

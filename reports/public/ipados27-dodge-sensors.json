@@ -1,0 +1,56 @@
+{
+  "result": "PASS",
+  "target": "arm64e-apple-ios27.0",
+  "ipados_build": "24A446",
+  "xnu": "xnu-12377.121.6",
+  "device": "OnePlus 13 (dodge)",
+  "soc": "SM8750",
+  "hardware_tested": false,
+  "kernel_boot_tested": false,
+  "qemu_boot_tested": false,
+  "verification_scope": "arm64e archive and sanitizer-backed host tests with injected transports",
+  "platform_bindings_required": [
+    "SLPI QRTR service lookup and SSC clock correlation",
+    "Application processor Hall interrupt and vendor flicker sample provider",
+    "IOHIDEventService registration and iPadOS event dispatch"
+  ],
+  "archive": {
+    "path": "build/ipados27-dodge-sensors/libDodgeSensors27.a",
+    "sha256": "041c184c7e9fff653a5434eaeb3db9bae736a8c9c846aaabbc9ee74a80dfd7fa",
+    "object_format": "Mach-O 64-bit arm64e (PAC00)",
+    "members": [
+      "DodgeCoreMotionHid27.o",
+      "DodgeSensorsFusion27.o",
+      "DodgeSscQmi27.o"
+    ]
+  },
+  "host_tests": {
+    "passed": 7,
+    "total": 7,
+    "percent_passed": 100,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "cases": [
+      "QRTR service and SUID discovery, QMI config and hardware watermark",
+      "SLPI SSR, late-generation rejection, retries and SUID replacement",
+      "Malformed QMI and protobuf rejection and FIFO overflow",
+      "Apple portrait matrix, per-axis calibration and QTimer conversion",
+      "All eight sensor types through CoreMotion HID serialization",
+      "Local Hall sleep/wake, rate clamping and monotonic SSR timestamps",
+      "QEMU idle and flagged synthetic reports without cover or proximity"
+    ]
+  },
+  "source_sha256": {
+    "drivers/DodgeSensors27/DodgeCoreMotionHid27.cpp": "a5389cc9df6145ddde727653e6cadd2dc8c2e4df6292d71642224298932b398b",
+    "drivers/DodgeSensors27/DodgeCoreMotionHid27.h": "30c32750c8c260f4d66b53dd3041d301fad4a334e1ab6f6390671795a476ffab",
+    "drivers/DodgeSensors27/DodgeSensorsFusion27.cpp": "adafd407e52e01f73a885b15a810cd9f81e3cbb823295a1fc4eeb59d547a96e0",
+    "drivers/DodgeSensors27/DodgeSensorsFusion27.h": "498786ab33b4e31a889b4edc0716706477f90728d6eec2a08ddb9e8bcb4581bb",
+    "drivers/DodgeSensors27/DodgeSscQmi27.cpp": "bfd8ef8ca30d10f330663c46559cc5691393f9474601fa9772a94dd3fc1bd9e5",
+    "drivers/DodgeSensors27/DodgeSscQmi27.h": "d0fdcbeb3c1f32c03eb7b698774ef8933f466faefbb59406721360cce533afd4",
+    "scripts/build_dodge_audio27.py": "10477660245c473fab404fd2badd6e888ba8e3d570fe3f3a0e83a77c43552957",
+    "scripts/build_dodge_sensors27.py": "a2f13f27c774df2f860a4427f9e5e7f891f10e4355f14abecaae679b44f57954",
+    "tests/DodgeSensors27Test.cpp": "5d140e092f34c17245d3beef4e79aedeab2ce0b97f59c760e9a1cee8325d0096"
+  }
+}

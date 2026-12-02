@@ -1,0 +1,57 @@
+{
+  "result": "PASS",
+  "target": "arm64e-apple-ios27.0",
+  "ipados_build": "24A446",
+  "xnu": "xnu-12377.121.6",
+  "device": "OnePlus 13 (dodge)",
+  "soc": "SM8750",
+  "hardware_tested": false,
+  "kernel_boot_tested": false,
+  "qemu_boot_tested": false,
+  "verification_scope": "arm64e archive and sanitizer-backed host tests with injected transports",
+  "platform_bindings_required": [
+    "ADSP PIL/PAS, GPR GLINK, Dodge AudioReach topology and DMA mappings",
+    "LPASS SoundWire controller, Awinic I2C profiles and live amp telemetry",
+    "AudioServerPlugIn registration and USB-C audio provider"
+  ],
+  "archive": {
+    "path": "build/ipados27-dodge-audio/libDodgeAudio27.a",
+    "sha256": "032ddd3e9c7e9fd18c6b999ef3d3787d97f8c1360a7124238b90bfe7d0ab44e8",
+    "object_format": "Mach-O 64-bit arm64e (PAC00)",
+    "members": [
+      "DodgeAdspAudioReach27.o",
+      "DodgeCoreAudioHal27.o",
+      "DodgeSoundWireAwinic27.o"
+    ]
+  },
+  "host_tests": {
+    "passed": 9,
+    "total": 9,
+    "percent_passed": 100,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "cases": [
+      "AudioReach graph lifecycle and ordering",
+      "AudioReach rejected control and SSR replay",
+      "Playback DMA wraparound, completion ordering and watchdog",
+      "Capture DMA partial reads and malformed completions",
+      "SoundWire enumeration and dual Awinic stereo limiter and ramp",
+      "Four DMIC bias, gain and delay-and-sum matrix",
+      "HAL IOProc formats, controls, timestamps and USB ring wraparound",
+      "HAL live USB handoff, rollback and built-in SSR",
+      "QEMU no-hardware silent sink and capture"
+    ]
+  },
+  "source_sha256": {
+    "drivers/DodgeAudio27/DodgeAdspAudioReach27.cpp": "26e247462a1b29c7f687c84895f4eb2ef7c4f926ec51630f46ff889e24d85fe2",
+    "drivers/DodgeAudio27/DodgeAdspAudioReach27.h": "7607bdfaaafbca66c695cb6b68c79055787f86577cb2f1d18518d0b2ac08f9b7",
+    "drivers/DodgeAudio27/DodgeCoreAudioHal27.cpp": "626780692dfb00397b0e64572d6df965ce55d4432bf512f9181d00a5f593b6d7",
+    "drivers/DodgeAudio27/DodgeCoreAudioHal27.h": "658051c2f92b736f6df35cffefef2d026f0a9c4bb27a0533c8040372f64f7d58",
+    "drivers/DodgeAudio27/DodgeSoundWireAwinic27.cpp": "8ff20138e235cec6d43648544ee7391343d8d85941e4cbd49dcdfed3354bffe7",
+    "drivers/DodgeAudio27/DodgeSoundWireAwinic27.h": "547612a804d93a64c7449a22bc2a5446589d21e988a3b080a814b8ef8ba392cf",
+    "scripts/build_dodge_audio27.py": "10477660245c473fab404fd2badd6e888ba8e3d570fe3f3a0e83a77c43552957",
+    "tests/DodgeAudio27Test.cpp": "debff141fc4340379ec6b04bd6936419f351dad35a96f5dfc90cbdc20a3c5d97"
+  }
+}

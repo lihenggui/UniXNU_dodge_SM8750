@@ -1,0 +1,62 @@
+{
+  "result": "PASS",
+  "target": "arm64e-apple-ios27.0",
+  "xnu": "xnu-12377.121.6",
+  "device": "OnePlus 13 (dodge)",
+  "soc": "SM8750",
+  "hardware_tested": false,
+  "kernel_boot_tested": false,
+  "qemu_boot_tested": false,
+  "qemu_no_hardware_fallback": "host-tested with unbound controller backends",
+  "coverage": {
+    "camss": "mocked MMIO CCI and injected CSIPHY/CSID/IFE bindings",
+    "flash": "mocked SPMI and thermal inputs",
+    "apple_frameworks": "userspace adapter contract tested on host"
+  },
+  "hardware_reference": {
+    "path": "hardware/dodge-camera-flash.json",
+    "sha256": "60335b7b710b129373f5af9aeeb1cd6b7a9c0fa6cf5fb551573e0e1550f6d6d9"
+  },
+  "archive": {
+    "path": "build/ipados27-dodge-camera/libDodgeCamera27.a",
+    "object_format": "Mach-O 64-bit arm64e (PAC00)",
+    "sha256": "c17c7f0f7d3eecf9e0a90b520b62c9cf64e0e92e2492ec828d1fda685018e3d5",
+    "members": [
+      "DodgeCamssCci27.o",
+      "DodgePm8550Flash27.o",
+      "DodgeAvCaptureBridge27.o"
+    ]
+  },
+  "host_tests": {
+    "passed": 9,
+    "total": 9,
+    "percent_passed": 100,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "cases": [
+      "four-slot camera power sequence and register I2C",
+      "power rollback, chip identification and teardown retry",
+      "dual CSIPHY/CSID/IFE routes and VCM/OIS teardown",
+      "CCI queue words, FIFO, NACK and timeout recovery",
+      "continuous torch color balance and thermal derating",
+      "flash peak limits, hardware safety timer and emergency off",
+      "NV12/RAW layout, IFE queue overflow and stale completions",
+      "AVCapture controls, frame delivery and asynchronous leases",
+      "QEMU without camera or flash hardware"
+    ]
+  },
+  "source_sha256": {
+    "drivers/DodgeCamera27/DodgeAvCaptureBridge27.cpp": "9f64a10841d9b5d25d11e732cfb24faf59aea328d570c07d66dd9c3d6d304eb4",
+    "drivers/DodgeCamera27/DodgeAvCaptureBridge27.h": "e176d603f07a111e0d8128bf2e4fb2ed0aea810ee45c760b4f1c04d45bbbe7fa",
+    "drivers/DodgeCamera27/DodgeCamssCci27.cpp": "a88bdf13e3c575b292d812b2443191b0e1810bca32ebd8025e61fd64963a40f8",
+    "drivers/DodgeCamera27/DodgeCamssCci27.h": "43222a381e4ef473c7b57aa47a0d201fb8b897f01d7969a71f986e083fc06369",
+    "drivers/DodgeCamera27/DodgePm8550Flash27.cpp": "aaf737b83ee5c76d8a25dd482fb95db504f9e6bec83c36593bf3d3bb27c4e738",
+    "drivers/DodgeCamera27/DodgePm8550Flash27.h": "cbf577e57c7fac239dfe58c59006ec6dfcfb31614b8c95bbd3e91c70167fa75f",
+    "drivers/DodgeCamera27/README.md": "ecebedad117a3cd60576230e88c39bd1f7e1ebc167abd9343bb7f4af57902a78",
+    "scripts/build_dodge_camera27.py": "29f428fed04ca3ba4416d01ea420148778c5b2cb5bb128fecd4921abb9b9b14c",
+    "scripts/build_dodge_security27.py": "f91f648cf70db484db26dcab1f397fe989de463741db2c121bb7a3afd9f23309",
+    "tests/DodgeCamera27Test.cpp": "ad81928749af8dfc6be9c90d30bd4f404ce513233ea2222b4f5e37d0cdd25005"
+  }
+}
