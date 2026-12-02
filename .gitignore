@@ -261,3 +261,18 @@ Thumbs.db
 !/tests/DodgeCamera27Test.cpp
 !/tests/DodgeNfcFp27Test.cpp
 .worktrees/
+
+# Phase 7.5 full kernel integration, arm64e userspace addons, and firmware staging
+!/drivers/DodgeBoardGlue27/
+!/drivers/DodgeBoardGlue27/**
+!/userspace/
+/userspace/*
+!/userspace/DodgeAudioHal27/
+!/userspace/DodgeAudioHal27/**
+!/userspace/DodgeWifiUserspace27/
+!/userspace/DodgeWifiUserspace27/**
+!/userspace/DodgeBluetoothUserspace27/
+!/userspace/DodgeBluetoothUserspace27/**
+!/tests/DodgeBoardGlue27Test.cpp
+!/tests/DodgeUserspaceAddons27Test.cpp
+!/tests/test_stage_dodge_firmware27.py
