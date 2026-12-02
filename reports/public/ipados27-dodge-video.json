@@ -1,0 +1,137 @@
+{
+  "result": "PASS",
+  "target": "arm64e-apple-ios27.0",
+  "xnu": "xnu-12377.121.6",
+  "hardware_tested": false,
+  "runtime_bound": false,
+  "scope": "Freestanding kernel archive with platform-owned power, PAS, SMMU, workloop and IOSurface callbacks. The host firmware peer exercises Gen2 packets; the device and VideoToolbox integration remain untested.",
+  "archive": "build/ipados27-dodge-video/libDodgeVideo27.a",
+  "archive_sha256": "037f9ab50cbf3e5d5994c5144ec96d838b96fd33942f6394dcc9ad8557287a66",
+  "object_format": "Mach-O 64-bit arm64e (PAC00)",
+  "members": [
+    "DodgeIrisHfi27.o",
+    "DodgeIrisVtBridge27.o"
+  ],
+  "kernel_imports": [
+    "___stack_chk_fail",
+    "___stack_chk_guard",
+    "_bzero",
+    "_memcpy"
+  ],
+  "inventory": {
+    "compatible": "qcom,sm8750-vidc-v2",
+    "codec": [
+      178257920,
+      983040
+    ],
+    "video_cc": [
+      179240960,
+      65536
+    ],
+    "firmware_memory": [
+      2620391424,
+      8388608
+    ],
+    "interrupt": 206,
+    "streams": [
+      6471,
+      6464,
+      6468,
+      6465,
+      6467
+    ],
+    "secure_bitstream_mask": 4,
+    "clocks": [
+      [
+        "gcc_video_axi1_clk",
+        1048576,
+        169
+      ],
+      [
+        "gcc_video_axi0_clk",
+        1048576,
+        168
+      ],
+      [
+        "video_cc_mvs0c_freerun_clk",
+        179240960,
+        9
+      ],
+      [
+        "video_cc_mvs0_freerun_clk",
+        179240960,
+        5
+      ],
+      [
+        "video_cc_mvs0c_clk",
+        179240960,
+        7
+      ],
+      [
+        "video_cc_mvs0_clk",
+        179240960,
+        2
+      ],
+      [
+        "video_cc_mvs0_clk_src",
+        179240960,
+        3
+      ]
+    ],
+    "domains": [
+      [
+        "iris-ctl",
+        179240960,
+        1
+      ],
+      [
+        "vcodec",
+        179240960,
+        0
+      ]
+    ],
+    "resets": [
+      [
+        "video_axi1_reset",
+        1048576,
+        32
+      ],
+      [
+        "video_axi0_reset",
+        1048576,
+        31
+      ],
+      [
+        "video_mvs0c_freerun_reset",
+        179240960,
+        5
+      ],
+      [
+        "video_mvs0_freerun_reset",
+        179240960,
+        2
+      ]
+    ]
+  },
+  "inventory_sha256": "11e8a4db74b1d53e8eb8e44d9ca816466859f10a7ad13aeaefe2123b463e14f7",
+  "references": {
+    "UniXNU-sheng": "9a69dc2de2a8aade744b2187693e9c69c03625a0",
+    "Thxsry-unixnu-elden": "7f992b5d20440f6d6264022e26c037ea8313fe0f"
+  },
+  "host_tests": {
+    "passed": 732,
+    "total": 732,
+    "suites": [
+      "HFI ring and wraparound",
+      "H.264, HEVC and AV1 parameters",
+      "HEVC EOS",
+      "H.264 EOS",
+      "IOSurface bounds, encode and teardown",
+      "fault, timeout and reset recovery"
+    ],
+    "sanitizers": [
+      "address",
+      "undefined"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "result": "PASS",
+  "task": "T16",
+  "board": "OnePlus 13 CPH2653 (dodge, SM8750)",
+  "target": "arm64e-apple-ios27.0",
+  "xnu": "xnu-12377.121.6",
+  "references": {
+    "Adreno740": "18384cb4f5ed73538c05c16ee5e66b8015f39028",
+    "AdrenoMetal": "a4f768f65f08cd7c1b1e33588a1d600774641049",
+    "ArmSmmu4K": "83969cd874503e65997ff7639f7dcf3d0a92cd17",
+    "Adreno830-native": "1a1321056ffc5428ae925f4680093718b46ca7c2",
+    "AdrenoPM4": "282606b528b2595bc4274ea7490b62b323f35a5f"
+  },
+  "board_capture_sha256": "55d02be6f27f62f2815ac015ee6ff4a37d489da0a8ba11e5fc3fe9b8be15d419",
+  "firmware_capture_sha256": "c5a8b6adb8c6f3137c6d0eceb6500c7c85b490a2d2067bfedc68fcf34f17ec3f",
+  "stock_firmware_digests_verified": 4,
+  "archive": "build/ipados27-dodge-gpu/libDodgeGpu27.a",
+  "archive_sha256": "57f1157708944c70c0eb14dad126455ad1d5155d4fb6e00f3a699186f956d74c",
+  "object_format": "Mach-O 64-bit arm64e (PAC00)",
+  "objects_verified": 13,
+  "maximum_kernel_frame_bytes": 608,
+  "host": {
+    "compiler": "clang++-14",
+    "sanitizers": [
+      "ASan",
+      "UBSan"
+    ],
+    "passed": 12,
+    "total": 12,
+    "pass_percent": 100,
+    "cases": [
+      "board_firmware",
+      "board_dcvs",
+      "smmu_ttbr0_isolation",
+      "smmu_alias_teardown",
+      "smmu_timeout_retention",
+      "manifest_and_surface_generation",
+      "ring_fifo_and_validation",
+      "status_preemption_fallback",
+      "display_watch",
+      "surface_fault_recovery",
+      "terminal_dma_drain",
+      "qemu_no_hardware_model"
+    ]
+  },
+  "hardware_tested": false,
+  "qemu_boot_tested": false,
+  "kernel_service_link_tested": false,
+  "basis": "Cross-compiled static archive and host tests with simulated MMIO, DMA, task lookup, and absent hardware."
+}

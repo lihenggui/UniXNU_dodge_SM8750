@@ -1,0 +1,204 @@
+{
+  "result": "PASS",
+  "target": "arm64e-apple-ios27.0",
+  "hardware_tested": false,
+  "scope": "Cross-built userspace addon, offline shader translation and host cache tests. iPadOS loading, Objective-C callback execution, scanout and GPU rendering require device validation.",
+  "sources": {
+    "adreno_metal": "a4f768f65f08cd7c1b1e33588a1d600774641049",
+    "metal2vulkan": "87a869f7fc4b73265d4812c40d8cccb6a83c7b17",
+    "metal2vulkan_patched_tree": "bc325ab89dbc22fcd76acf113a61eb5cbe10057a",
+    "metal2vulkan_runtime_patches": {
+      "0001-runtime-phase1-observation.patch": "31e7684b0f3a24a6a6545398799fa556031dd2db2ae4a2cf97e34079bdcb0665",
+      "0002-runtime-obs5-correlation-and-fusion.patch": "4ebc0ed567bc8ae920a568a1286618d311012bf23469bfb2d5b62ef899ea0bc2",
+      "0003-runtime-opt-b1-dynamic-feedback-loop.patch": "a3f7babb5f9d8aa533bddb4868ad68eaee284947e1f4c150e80c783039d4c599",
+      "0004-runtime-obs3-manifest-and-inv-im.patch": "08a524c704c1343356015dfa520a092f393d27c44ec0724123de8edbc9b28603",
+      "0005-runtime-opt-fe-state-dedup.patch": "67935cd85f534d2533d3a3032feaf5382bf5700c3506cdfff3fdbd5a024eeb7e",
+      "0006-runtime-opt-pf-pass-fusion.patch": "5efa865d190857da27c0d6b6ae3849b044d46649c6fd393f06a6e333218bc9ff",
+      "0007-runtime-opt-fb-inpass.patch": "a767ea1da5dccde88b9fbe5a30121daa7098ad299a598ef2960b35c8fb3d68a0",
+      "0008-runtime-m4-6-safety-cpuprof-ic3.patch": "60a1004ef5a836a832501bed535d0afc48cc39ced2e8d9d1e9d23690d3982d22",
+      "0009-runtime-m4-7-cpu-ic3-dontcare.patch": "d6bbf2a57ba4eaae65f68fbb84f7a8b077594037d5660b688d87988fd616680d",
+      "0010-runtime-m4-8-impw-seed-skip-and-over-gpu-gen.patch": "e5c7ee21e75d4023410077eb6932a7d80d398c87edd363341a97e3db40a590e5",
+      "0011-runtime-m4-8-obs3-fast-reject.patch": "c0c6de3c6f24020ee29907d025542f4ec104dca15598760bf7ee12db52ad2b08",
+      "0012-runtime-m6-wired-memory-reclaim.patch": "1e088e12ac769681139ad1ad642286ece4e885cd0d0483c25b8f8e33e59c57b6",
+      "0013-runtime-m49-over-seed-audit-fixes.patch": "850eb661e1012bf60e242bb5e6f12f8fffb9471e3f895a8fbf8023b6b17bf866",
+      "0014-runtime-m65-compact-descriptor-pool-and-slabs.patch": "34560044053d6bf4179e7129fae622d9fcfe81c96853fe720e571320357f3f2e"
+    },
+    "mesa": "85fda3b36405bcaea8bffc64aa4f2651dc90770d",
+    "sdk": {
+      "source": "xybp888/iOS-SDKs mirror",
+      "revision": "4a48e5409f8ea6ac422c44d91b86fa0f8ae010ff",
+      "version": "27.0",
+      "settings_sha256": "2227b37c40c85b24d2b9ade62cdf8f6a889f1ff36e79019a2d5136264768f112",
+      "linker_adapter": "Removed paired arm64e.x1-ios aliases from staged TAPI stubs for the Linux linker."
+    },
+    "lld_release": "24~++20261117042646+59551e9f844e-1~exp1~20261117042658.3439",
+    "rust_dependency_locks": {
+      "bridge": "011204c16f81adce0d475744764ab92785e6143451404b454d2a8d8e6b0afdf2",
+      "offline_consumer": "dcd42ada83b056c251ff4106d29756a3e75eb1f9e7e4c8589a84ef912c07b7dc"
+    },
+    "dodge_gpu": {
+      "chip_id": "0x44050001",
+      "ubwc_mode": 5,
+      "inventory_sha256": {
+        "dodge-native-a830.json": "55d02be6f27f62f2815ac015ee6ff4a37d489da0a8ba11e5fc3fe9b8be15d419",
+        "dodge-gpu-firmware.json": "c5a8b6adb8c6f3137c6d0eceb6500c7c85b490a2d2067bfedc68fcf34f17ec3f"
+      }
+    }
+  },
+  "client_contract": {
+    "method_19_entry_bytes": [
+      16,
+      24
+    ],
+    "method_20_query_reply_bytes": [
+      8,
+      8
+    ],
+    "ios_barrier_scope": "Compiled from a4f768f6 against the iOS 27 headers",
+    "failed_command_buffer": {
+      "host_transition_cases": 2,
+      "darwin_fixture": "cross-compiled",
+      "scope": "Scheduled handler order and exactly-once delivery on refusal."
+    },
+    "layout": "The bridge requests Vulkan optimal tiling and Turnip selects TILED/UBWC for eligible images. Imported IOSurface scanout layout was not exercised.",
+    "cached_host_import": true
+  },
+  "shader_translation": {
+    "pipelines": {
+      "compute-buffer": [
+        {
+          "entry": "main",
+          "sha256": "ce2a77ea8ead691d4bf617ca18b48d80366e442733ff8c964eda30ecd62e0775"
+        }
+      ],
+      "compute-texture": [
+        {
+          "entry": "main",
+          "sha256": "402b9b73619ca99a82e41c96f12463d212dcec656be48c0af6771ec80e7293d2"
+        }
+      ],
+      "render-colored": [
+        {
+          "entry": "main",
+          "sha256": "d7528a41faa8c02bba2423381719775d77b82263db02d3eacab028da07665fa0"
+        },
+        {
+          "entry": "main",
+          "sha256": "5a85814f27463b01f61cc1afbfccc5cf846ba23909ed13a6e54afb82fd142543"
+        }
+      ],
+      "scanout-opaque": [
+        {
+          "entry": "main",
+          "sha256": "48fb9f7f9ffdc3033aff05ac74ab09a16be566ef8ae9ec1a02b9aa72390ef477"
+        }
+      ],
+      "scanout-convert": [
+        {
+          "entry": "main",
+          "sha256": "8149bdb68ae99e841e11f5d6183b2644443a9ff51479346216b48bc6ffc33541"
+        }
+      ],
+      "tile-word": [
+        {
+          "entry": "main",
+          "sha256": "f31754c2038f3be96c7b10d59736f19a69649d8a89ff7b2e4b1c81d8c3bdc096"
+        }
+      ],
+      "tile-attachment": [
+        {
+          "entry": "main",
+          "sha256": "6f56d9490de48a1dbc7964a624124aa0db3418ce91ea1b2a2c6c82c009513ab0"
+        }
+      ]
+    },
+    "negative_controls": 5,
+    "profile_sha256": "bc665adc0f7e699e3de885272ae810715dc0d8c32a307b3556a86f2321d449d9",
+    "tile_policy": "Offline resident-table policy for imageblock fixtures",
+    "gpu_execution": false
+  },
+  "glslang_smoke_shaders": {
+    "smoke_fill.comp": "0fe34b90a31411b95d390684fdd97218bd9b1757dca7289c4248c414194d9b22",
+    "smoke_swap.vert": "e37d0dca1f6fccefef89a4b49735ed6e99e4997d806d7c5e8b4a8f2945d83646",
+    "smoke_swap_fetch.frag": "e2ad5ddb90756652efdaae65dafbc60a196aeb838dc71ce3cdff94e6748d7d79",
+    "smoke_triangle.frag": "e8798b9d6d840ba0512a9362500ac231c97d4d1dc6e66d7e26867f0bd4b2f06c",
+    "smoke_triangle.vert": "f781f6b6a97ead18408f11be94011be54193397e9e2577743cae367456fadc5b"
+  },
+  "turnip_cache_host": {
+    "cases": 19,
+    "concurrent_lookups": 800,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "scope": "Pipeline-cache lookup/insert and fence/retirement functions match the built Turnip. The BO-allocation cases use the existing Dodge A830 overlay.",
+    "source_sha256": {
+      "check_native_a830_cache.py": "067486484851fee31f9ae8d6e970fc97c5782a48d8880e3f06afb64b802407af",
+      "DodgeTurnipCacheTest.cpp": "533207e75d56a9280cd9b3c4de077653eef364c8719dd5181a257f4883927e21",
+      "tu_pipeline.cc": "a73006a38f0a07b322dc76413bc8db1af6465b27011f08849a52f4f47eeac0ac",
+      "tu_knl_darwin.cc": "6cd0436ec9bbf5e2d2b4a4ed16576af162732b27539e0cc807d2edf58a53ff6b",
+      "0012-turnip-shared-cache-and-retirement.patch": "6c3337f91d471936739f9b9ef6c992280a2b2c6a59c406227e2d36826a4b793a"
+    }
+  },
+  "arm64e_binaries": {
+    "NativeAdrenoMetal": {
+      "cdhash": "e4f4df9483367a7fa61d3484cadbdafc87486e8e",
+      "hash_page_bytes": 4096,
+      "signed_pages": 3448,
+      "macho_uuid": "4c4c44f155553144a11c66f750d51f74",
+      "sha256": "15765ab7242340b7e6246dccc16620ee0de76f12eb949b2a11730d2c20cc52db",
+      "tamper_control": "rejected"
+    },
+    "libvulkan_freedreno.dylib": {
+      "cdhash": "150ba4cb81054cddf933dbee6260d31ad3f8d0c4",
+      "hash_page_bytes": 4096,
+      "signed_pages": 4372,
+      "macho_uuid": "4c4c449455553144a1696a79a228b1e9",
+      "sha256": "b39c2c9ac6f634362fc2e77f16e5e5d75a9db5b31f7e8c6d147c57de9c64a9a9",
+      "tamper_control": "rejected"
+    }
+  },
+  "rust_bridge_sha256": "16a7a25c233c11b7338ec551c473bb55e751ed6e3664f864b2c54815e06e3910",
+  "addon": {
+    "format": "NGPUADD2",
+    "sha256": "37868cffed649bed6befd2f350475779cc18d29346c6317cee9d251286e59413",
+    "files": {
+      "addons/NativeAdrenoMetal.bundle/Info.plist": {
+        "mode": 420,
+        "bytes": 622,
+        "sha256": "826d9cd33b776048fa1b061f7363c380b450555e4fc0a27fcdf7c02831a832d9"
+      },
+      "addons/NativeAdrenoMetal.bundle/NativeAdrenoMetal": {
+        "mode": 493,
+        "bytes": 14231632,
+        "sha256": "15765ab7242340b7e6246dccc16620ee0de76f12eb949b2a11730d2c20cc52db"
+      },
+      "addons/NativeAdrenoMetal.bundle/gpu-build.json": {
+        "mode": 420,
+        "bytes": 603,
+        "sha256": "d5818390a6208a986efa770b57be3aa2dc495cb5f879225d639dee03d324b443"
+      },
+      "addons/NativeAdrenoMetal.bundle/libvulkan_freedreno.dylib": {
+        "mode": 493,
+        "bytes": 18046160,
+        "sha256": "b39c2c9ac6f634362fc2e77f16e5e5d75a9db5b31f7e8c6d147c57de9c64a9a9"
+      },
+      "addons/NativeAdrenoMetal.publish": {
+        "mode": 420,
+        "bytes": 2,
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      }
+    },
+    "trust_cache": {
+      "cdhash": "e4f4df9483367a7fa61d3484cadbdafc87486e8e",
+      "turnip_cdhash": "150ba4cb81054cddf933dbee6260d31ad3f8d0c4",
+      "bundle": "NativeAdrenoMetal.bundle",
+      "trust_cache_version": 2,
+      "hash_page_bytes": 4096,
+      "modules": 1,
+      "entries": 2,
+      "sha256": "0bc000f32411a3d9f977087803e950d3c58265efd743e9c2c4188b8cbccf0616"
+    }
+  },
+  "architecture_comparison": "AdrenoMetal uses metal2vulkan and Turnip. NativeMetal on Sheng lowers AIR directly to Mesa NIR/IR3 and emits Adreno PM4."
+}

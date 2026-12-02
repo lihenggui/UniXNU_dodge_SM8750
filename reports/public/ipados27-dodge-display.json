@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "hardware_tested": false,
+  "scope": "Offline arm64e archive, reference ABI layout, and simulated hardware peers under ASan/UBSan",
+  "device": "OnePlus 13 (dodge), SM8750",
+  "panel": {
+    "compatible": "qcom,mdss_dsi_panel_AA569_P_3_A0019_dsc_cmd",
+    "width": 1440,
+    "height": 3168,
+    "refresh_hz": 120
+  },
+  "os_build": "24A446",
+  "xnu": "xnu-12377.121.6",
+  "target": "arm64e-apple-ios27.0",
+  "gop_framebuffer_revision": "96c183498769aadd9af774ee71588570afb9b5e3",
+  "legacy_abi_sha256": "3cc258a11b527975fd1901cdee9b667b9b671df502e6a58774c7a1df4dd33d6e",
+  "archive": {
+    "path": "build/ipados27-dodge-display/libDodgeDisplay27.a",
+    "sha256": "5cc5f0899d9000a01725928aa8320ef7bf439b4daebff6c439ce5c42ee57eaf9",
+    "object_format": "Mach-O 64-bit arm64e (PAC00)",
+    "objects": {
+      "DodgeAa569Panel.o": "687cb76f5acb42d8d39ff9e87675b1bb55bb3555f686989359c178eca97b6570",
+      "DodgeDisplayFencePll.o": "a6cd93cfb152feafb55c6362077a85fd959272e6d4d616b87f3593911a431722",
+      "DodgeDpuScanout.o": "4dc44b1a32e30db2ad5fc0116abca36ce71c4b5581affa67970012decf7c6bad",
+      "DodgeLegacyDisplay27.o": "b380e52b56298c6997df1d30d5f5da0d90fa9611464b0e4f98243d99d55b9d24"
+    },
+    "external_symbols": [
+      "___stack_chk_fail",
+      "___stack_chk_guard"
+    ]
+  },
+  "host_tests": {
+    "compiler": "clang++-14",
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "passed": 7,
+    "total": 7,
+    "pass_percent": 100,
+    "cases": [
+      "aa569_power_dcs_backlight",
+      "dpu_geometry_iova_te_commit",
+      "pll_120hz_drift_self_healing",
+      "producer_fence_irq_and_gpu_recovery",
+      "scanout_fault_timeout_and_drain",
+      "snapshot_teardown_and_scan_return",
+      "legacy_24A446_frame_swap_info_and_timed_present"
+    ]
+  },
+  "source_sha256": {
+    "drivers/DodgeDisplay27/DodgeAa569Panel.cpp": "80c807c3571d797d33db34441e543c01c4525e912d6f0685be4a424a9b9b34d3",
+    "drivers/DodgeDisplay27/DodgeDisplayFencePll.cpp": "f226acb95e2311673fc3397faac1abe1fa574606adbbdb69ae9c0ec5c70d4d88",
+    "drivers/DodgeDisplay27/DodgeDpuScanout.cpp": "278f8fe51a17110233e9acac0dde7e816041e53b16cf858d6a97e9da9ee5b0d2",
+    "drivers/DodgeDisplay27/DodgeLegacyDisplay27.cpp": "dbada95c44b271615998e2c7f24dd8d5e305e6d7e23cb29ab5db5dcd72a3e4ad",
+    "drivers/DodgeDisplay27/DodgeAa569Panel.h": "2e780b9c51e55dfc1fbe6e1b0e31b052dbecfe7ff52ef47287105042d51b57a4",
+    "drivers/DodgeDisplay27/DodgeDisplayFencePll.h": "f4a5b92fbfa152dce02366b5dc099b69abe058473a5bcd45563d09e21d01e289",
+    "drivers/DodgeDisplay27/DodgeDpuScanout.h": "9d4a5644cea9c0c7ca1a0319d79dfa1fe44f711c469a8f78e0c09301bafcb716",
+    "drivers/DodgeDisplay27/DodgeLegacyDisplay27.h": "08ee2518c3f2040a105b547b47a67945351f19e88559f0164cbe096ae1da2836",
+    "tests/DodgeDisplay27Test.cpp": "91747826ee1fbb5719c29ed1b474867af35c607dea1d73ae17442dcf14d21f63",
+    "scripts/build_dodge_display27.py": "94c8a5a7059e248d287ccca6cafeedfdd4014c4be0de0d73a4d588dfa07d4b92"
+  }
+}
