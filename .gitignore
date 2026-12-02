@@ -279,3 +279,4 @@ Thumbs.db
 !/tests/test_dodge_adt27.py
 !/tests/test_dodge_data_addon27.py
 !/tests/DodgeUserClients27Test.cpp
+!/tests/test_dodge_usb_boot27.py
