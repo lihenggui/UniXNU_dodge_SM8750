@@ -47,7 +47,8 @@ class Remote:
 
     def memory(self, address, size):
         reply = self.packet(f'm{address:x},{size:x}')
-        require(not reply.startswith('E'), 'QEMU refused a bounded memory read')
+        require(not reply.startswith('E'),
+                f'QEMU refused a bounded memory read at {address:#x} ({size} bytes): {reply}')
         data = bytes.fromhex(reply)
         require(len(data) == size, 'Short QEMU memory read')
         return data

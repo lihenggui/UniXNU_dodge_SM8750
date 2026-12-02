@@ -22,16 +22,16 @@
   ],
   "artifacts": {
     "native": {
-      "bytes": 23700808,
-      "sha256": "048fda7dc241709bbce59e14f4bb7c96be285bd8ad8ae47c7dd1e0a5c7780f92"
+      "bytes": 23718880,
+      "sha256": "f9c02e306bfffa4ba94f51fe8042959e91e04c9e2abc0c8bdd155c30de39dfbf"
     },
     "release_reference": {
-      "bytes": 17186904,
-      "sha256": "ebba185585a80a3c81eb2cb72c44f34af26ba2a02c4462ba3bca974fc61d5ee1"
+      "bytes": 17205040,
+      "sha256": "75356f2e00cfde504c2a9d4217c4b070ab45a315a88c6d83aada07bb9b839580"
     },
     "prelinked": {
       "bytes": 95125504,
-      "sha256": "7c1fc672af1b2496cb6c20240afc0a89d815112519bd13965ae830ec7e1c4a52"
+      "sha256": "df465ec28261db2066bac177446cfeadccd1b39fb95f263911c9998722c4a247"
     }
   },
   "architecture": "arm64e",

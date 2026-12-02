@@ -1,5 +1,5 @@
 {
-  "result": "INCOMPLETE",
+  "result": "PASS",
   "os_profile": "ipados-27.0.1-24A446",
   "product": "iPad17,3",
   "hardware_tested": false,
@@ -44,15 +44,34 @@
     },
     "result": "PASS"
   },
-  "qemu_storage_userspace_result": "NOT_RUN",
+  "qemu_storage_userspace_result": "PASS",
   "host_transport_build": {
     "result": "PASS",
     "target": "arm64e-apple-ios27.0",
+    "storage_source_revision": "7edb88fbae296fb7c8ce2f64e115e116e566d51c",
     "compiled_objects": [
-      "NativeVirtioBlock.o",
+      "IOBlockStorageDevice.late.o",
+      "NativeVirtioBlock.late.o",
+      "NativeRamBlock.late.o",
+      "DodgeQemuRootPolicies.o",
+      "DodgeQemuSourceStorage.o",
+      "DodgeQemuStore.o",
       "verified_root.o",
-      "xnu_crypto.o"
+      "xnu_crypto.o",
+      "DodgeQemuRootAnchor.o",
+      "DodgeQemuServices.o",
+      "NativeAES.late.o",
+      "NativeKeyStoreEvents.late.o",
+      "NativeGOPPresenter.late.o",
+      "DodgeQemuDesktop.o",
+      "DodgeQemuDataProbe.o",
+      "aes-bindings.o",
+      "aes-addresses.o"
     ],
+    "archive": {
+      "bytes": 2619760,
+      "sha256": "98a8936a5ac2fcec8769b9d3e0a798c1ca19f084f38f75eaa7c14a3ca36467dc"
+    },
     "original_iostoragefamily_imports": [
       "__ZN20IOBlockStorageDevice10gMetaClassE",
       "__ZN20IOBlockStorageDevice11requestIdleEv",
@@ -66,12 +85,1579 @@
       "__ZNK20IOBlockStorageDevice11getPropertyEPK8OSSymbol",
       "__ZTV20IOBlockStorageDevice"
     ],
+    "source_definitions_verified": 11,
     "original_abi": {
       "instance_bytes": 144,
       "vtable_slots": 190,
       "pac_slots_matched": 190
     },
-    "linked": false
+    "aes_original_abi": {
+      "vtable_slots": 181,
+      "instance_bytes": 288,
+      "original_calls": 10
+    },
+    "component_sources": {
+      "SoftwareAES": "e060206f9128b40569edf12b46991828fa4633d3",
+      "AppleKeyStoreState": "309cf58559f4671cc8541c9375440801a698c671",
+      "GopFramebuffer": "96c183498769aadd9af774ee71588570afb9b5e3"
+    },
+    "linked": true,
+    "native_kernel": {
+      "bytes": 23973000,
+      "sha256": "f9f51499b0b337a40a2436187d2ef493e8525ebaee7109ef7e311f31c59eda7d"
+    },
+    "kernel": {
+      "bytes": 95240192,
+      "sha256": "f966b3a20703cbb56760dc3f92fc855e90f94421722d4f8f589faa6b2c8c167f"
+    },
+    "missing_sites": 2,
+    "missing_targets": 2,
+    "missing_sites_above_policy": 0,
+    "missing_targets_above_policy": 0,
+    "stubbed_sites": 19,
+    "stubbed_targets": 18,
+    "stubbed_sites_above_policy": 0,
+    "stubbed_targets_above_policy": 0,
+    "prelink_regressions": 0,
+    "closure_bundles": 39,
+    "native_original_branches": 10
   },
-  "blocker": "The checked transport still needs link bindings to 24A446 IOStorageFamily and a persistent Data mount path before the QEMU userspace run."
+  "qemu": {
+    "version": "QEMU emulator version 9.2.2",
+    "cpu": "max,pauth-impdef=on",
+    "machine": "virt,virtualization=off,secure=off,gic-version=3",
+    "timeout_seconds": 1200,
+    "emulator": {
+      "bytes": 107507488,
+      "sha256": "8f2bf4a1a4c8f53988244ad1264bcd33afc31e92ab1c578d10ddd300c6a2ccf7"
+    },
+    "cases": {
+      "fresh": {
+        "result": "PASS",
+        "case": "fresh",
+        "checkpoints": [
+          "_bsd_init",
+          "_dodge_qemu_source_storage_start",
+          "_dodge_qemu_services_ready",
+          "_native_owner_root_checkpoint",
+          "_load_init_program",
+          "_native_verified_block_volume_device",
+          "_mount",
+          "_native_owner_publish_boot_manifest",
+          "_native_owner_cache_checkpoint",
+          "_dodge_qemu_data_probe_checkpoint",
+          "_load_init_program_at_path",
+          "load init Mach-O",
+          "loaded init Mach-O",
+          "init exec return",
+          "_shared_region_map_and_slide_2_np",
+          "shared-region mapping return"
+        ],
+        "accelerator": "tcg",
+        "EL0_processes": {
+          "launchd": {
+            "pid": 1,
+            "uuid": "ca54230d400531318dc3ccb7e7ef18e6",
+            "user_pc": "0x10145be04",
+            "exception_level": 0,
+            "pac": {
+              "exception_level": 1,
+              "pstate": "0x60402204",
+              "registers": {
+                "SCTLR_EL1": "0xfc54793d",
+                "TCR_EL1": "0x80022a51a2511",
+                "TTBR0_EL1": "0x300005d376800",
+                "TTBR1_EL1": "0x4cf81000",
+                "ID_AA64ISAR1_EL1": "0x11211110211502"
+              },
+              "mmu_enabled": true,
+              "tg0_4k": true,
+              "tg1_4k": true,
+              "t0sz": 17,
+              "t1sz": 26,
+              "ttbr0_walks_enabled": true,
+              "pauth_cpu": true,
+              "pac_enable_bits": "0xc8002000",
+              "pac_keys_nonzero": {
+                "APIA": true,
+                "APIB": true,
+                "APDA": true,
+                "APDB": true,
+                "APGA": true
+              }
+            },
+            "syscalls": 6365
+          },
+          "keybagd": {
+            "pid": 12,
+            "uuid": "a0632fedb4243979bfc60310292cefa5",
+            "user_pc": "0x100dbbe04",
+            "exception_level": 0,
+            "pac": {
+              "exception_level": 1,
+              "pstate": "0x60402204",
+              "registers": {
+                "SCTLR_EL1": "0xfc54793d",
+                "TCR_EL1": "0x80022a51a2511",
+                "TTBR0_EL1": "0x500005d45d800",
+                "TTBR1_EL1": "0x4cf81000",
+                "ID_AA64ISAR1_EL1": "0x11211110211502"
+              },
+              "mmu_enabled": true,
+              "tg0_4k": true,
+              "tg1_4k": true,
+              "t0sz": 17,
+              "t1sz": 26,
+              "ttbr0_walks_enabled": true,
+              "pauth_cpu": true,
+              "pac_enable_bits": "0xc8002000",
+              "pac_keys_nonzero": {
+                "APIA": true,
+                "APIB": true,
+                "APDA": true,
+                "APDB": true,
+                "APGA": true
+              }
+            },
+            "syscalls": 829
+          },
+          "usermanagerd": {
+            "pid": 13,
+            "uuid": "25af11835b5c3642b60834efa38f7717",
+            "user_pc": "0x101151e04",
+            "exception_level": 0,
+            "pac": {
+              "exception_level": 1,
+              "pstate": "0x60402204",
+              "registers": {
+                "SCTLR_EL1": "0xfc54793d",
+                "TCR_EL1": "0x80022a51a2511",
+                "TTBR0_EL1": "0x500005d376000",
+                "TTBR1_EL1": "0x4cf81000",
+                "ID_AA64ISAR1_EL1": "0x11211110211502"
+              },
+              "mmu_enabled": true,
+              "tg0_4k": true,
+              "tg1_4k": true,
+              "t0sz": 17,
+              "t1sz": 26,
+              "ttbr0_walks_enabled": true,
+              "pauth_cpu": true,
+              "pac_enable_bits": "0xc8002000",
+              "pac_keys_nonzero": {
+                "APIA": true,
+                "APIB": true,
+                "APDA": true,
+                "APDB": true,
+                "APGA": true
+              }
+            },
+            "syscalls": 10
+          }
+        },
+        "last_stop": {
+          "name": "_unix_syscall",
+          "pc": "0xfffffff00b3d97b0",
+          "pstate": "0x60402204",
+          "x0": "0xfffffff2edbc01a0",
+          "x1": "0xfffffff2ed9853b0",
+          "x2": "0xfffffff2eda7d008"
+        },
+        "EL1": {
+          "exception_level": 1,
+          "pstate": "0x60400204",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x4cf80000",
+            "TTBR1_EL1": "0x4cf81000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        "security": {
+          "aes_registered": 1,
+          "aes_kat_status": 1,
+          "aes_interface_status": 1,
+          "aks_opens": 1,
+          "aks_calls": 3
+        },
+        "storage": {
+          "root": {
+            "accepted": 1,
+            "decision": 1,
+            "readonly": 1
+          },
+          "SystemOS": {
+            "status": 0,
+            "stage": 6,
+            "readonly": 1,
+            "authorized": 1,
+            "root_recheck": 1,
+            "native_union": 1
+          },
+          "Data": {
+            "status": 0,
+            "stage": 4,
+            "readonly": 0
+          },
+          "overlay": {
+            "state": 3,
+            "header": 1,
+            "loaded": 1,
+            "writes": 83,
+            "syncs": 39,
+            "present": 69,
+            "errors": 0
+          },
+          "VirtIO": {
+            "verified_devices": 2,
+            "integrity_failures": 0
+          },
+          "root_binding": {
+            "root_uuid_match": 1,
+            "wrong_uuid_refused": 1
+          },
+          "boot_manifest_status": 0,
+          "platform": {
+            "configured": 1,
+            "device_count": 4
+          }
+        },
+        "persistence_probe": {
+          "phase": 1,
+          "error": 0
+        },
+        "launchd_header": "0x101045000",
+        "dyld_entry_from_loader": "0x10145aa90",
+        "init_exec_errno": 0,
+        "first_user_stop": {
+          "pc": "0x10145aa90",
+          "pstate": "0x0",
+          "instruction_sha256": "976f7151c554d4e02583d518ba21b67b03657233def7226a908151140ea70f6a"
+        },
+        "dyld": {
+          "exception_level": 0,
+          "entry": "0x10145aa90",
+          "uuid": "d3f59b02ee07371bb0913f150a078ed8",
+          "original_entry_sha256": "976f7151c554d4e02583d518ba21b67b03657233def7226a908151140ea70f6a",
+          "pac": {
+            "exception_level": 0,
+            "pstate": "0x0",
+            "registers": {
+              "SCTLR_EL1": "0xfc54793d",
+              "TCR_EL1": "0x80022a51a2511",
+              "TTBR0_EL1": "0x300005d376800",
+              "TTBR1_EL1": "0x4cf81000",
+              "ID_AA64ISAR1_EL1": "0x11211110211502"
+            },
+            "mmu_enabled": true,
+            "tg0_4k": true,
+            "tg1_4k": true,
+            "t0sz": 17,
+            "t1sz": 26,
+            "ttbr0_walks_enabled": true,
+            "pauth_cpu": true,
+            "pac_enable_bits": "0xc8002000",
+            "pac_keys_nonzero": {
+              "APIA": true,
+              "APIB": true,
+              "APDA": true,
+              "APDB": true,
+              "APGA": true
+            }
+          },
+          "shared_region_map_syscall": true,
+          "shared_region_map_results": [
+            0
+          ]
+        },
+        "syscall_counts": {
+          "372": 13,
+          "38": 11,
+          "427": 11,
+          "294": 9,
+          "20": 7,
+          "381": 10,
+          "202": 139,
+          "5": 97,
+          "4": 36,
+          "6": 111,
+          "463": 80,
+          "339": 87,
+          "153": 91,
+          "92": 86,
+          "197": 81,
+          "73": 87,
+          "536": 1,
+          "345": 7,
+          "74": 76,
+          "169": 30,
+          "338": 18,
+          "550": 2,
+          "366": 2,
+          "266": 2,
+          "54": 13,
+          "116": 348,
+          "500": 60,
+          "535": 1,
+          "327": 8,
+          "398": 5,
+          "396": 1,
+          "399": 2,
+          "33": 6,
+          "336": 34,
+          "97": 4,
+          "98": 2,
+          "90": 3,
+          "75": 4704,
+          "3": 7,
+          "340": 33,
+          "41": 1,
+          "368": 304,
+          "367": 1,
+          "374": 37,
+          "375": 71,
+          "440": 1,
+          "446": 1,
+          "147": 1,
+          "12": 1,
+          "50": 1,
+          "46": 21,
+          "24": 2,
+          "25": 5,
+          "43": 3,
+          "322": 2,
+          "494": 1,
+          "331": 5,
+          "361": 5,
+          "360": 1,
+          "423": 1,
+          "329": 2,
+          "36": 203,
+          "410": 9,
+          "244": 12,
+          "37": 10,
+          "400": 10,
+          "475": 1,
+          "15": 1,
+          "16": 1,
+          "216": 2,
+          "544": 1,
+          "516": 1,
+          "199": 9,
+          "286": 1,
+          "397": 126,
+          "220": 3,
+          "221": 1,
+          "194": 1,
+          "128": 1,
+          "470": 14,
+          "154": 1,
+          "10": 2,
+          "136": 1,
+          "1": 1
+        },
+        "recent_syscalls": [
+          {
+            "process": "launchd",
+            "number": 340,
+            "user_pc": "0x238e48624"
+          },
+          {
+            "process": "launchd",
+            "number": 375,
+            "user_pc": "0x238e42a54"
+          },
+          {
+            "process": "launchd",
+            "number": 4,
+            "user_pc": "0x238e47030"
+          },
+          {
+            "process": "launchd",
+            "number": 75,
+            "user_pc": "0x238e4804c"
+          },
+          {
+            "process": "launchd",
+            "number": 75,
+            "user_pc": "0x238e4804c"
+          },
+          {
+            "process": "launchd",
+            "number": 75,
+            "user_pc": "0x238e4804c"
+          },
+          {
+            "process": "launchd",
+            "number": 368,
+            "user_pc": "0x238e42a80"
+          },
+          {
+            "process": "launchd",
+            "number": 244,
+            "user_pc": "0x238e4f0fc"
+          },
+          {
+            "process": "launchd",
+            "number": 36,
+            "user_pc": "0x238e512b0"
+          },
+          {
+            "process": "launchd",
+            "number": 338,
+            "user_pc": "0x238e48844"
+          },
+          {
+            "process": "launchd",
+            "number": 75,
+            "user_pc": "0x238e4804c"
+          },
+          {
+            "process": "launchd",
+            "number": 75,
+            "user_pc": "0x238e4804c"
+          },
+          {
+            "process": "launchd",
+            "number": 169,
+            "user_pc": "0x238e47e38"
+          },
+          {
+            "process": "launchd",
+            "number": 169,
+            "user_pc": "0x238e47e38"
+          },
+          {
+            "process": "launchd",
+            "number": 37,
+            "user_pc": "0x238e471b8"
+          },
+          {
+            "process": "launchd",
+            "number": 336,
+            "user_pc": "0x238e48414"
+          },
+          {
+            "process": "launchd",
+            "number": 336,
+            "user_pc": "0x238e48414"
+          },
+          {
+            "process": "launchd",
+            "number": 336,
+            "user_pc": "0x238e48414"
+          },
+          {
+            "process": "launchd",
+            "number": 400,
+            "user_pc": "0x238e523b8"
+          },
+          {
+            "process": "launchd",
+            "number": 116,
+            "user_pc": "0x238e4926c"
+          },
+          {
+            "process": "launchd",
+            "number": 368,
+            "user_pc": "0x238e42a80"
+          },
+          {
+            "process": "usermanagerd",
+            "number": 372,
+            "user_pc": "0x101151e04"
+          },
+          {
+            "process": "usermanagerd",
+            "number": 38,
+            "user_pc": "0x1011559d8"
+          },
+          {
+            "process": "usermanagerd",
+            "number": 38,
+            "user_pc": "0x1011559d8"
+          },
+          {
+            "process": "launchd",
+            "number": 36,
+            "user_pc": "0x238e512b0"
+          },
+          {
+            "process": "usermanagerd",
+            "number": 427,
+            "user_pc": "0x101154a94"
+          },
+          {
+            "process": "usermanagerd",
+            "number": 294,
+            "user_pc": "0x101154b1c"
+          },
+          {
+            "process": "usermanagerd",
+            "number": 20,
+            "user_pc": "0x101157d20"
+          },
+          {
+            "process": "usermanagerd",
+            "number": 20,
+            "user_pc": "0x101157d20"
+          },
+          {
+            "process": "usermanagerd",
+            "number": 336,
+            "user_pc": "0x10116a26c"
+          },
+          {
+            "process": "usermanagerd",
+            "number": 372,
+            "user_pc": "0x1813ace04"
+          },
+          {
+            "process": "usermanagerd",
+            "number": 38,
+            "user_pc": "0x1813b09d8"
+          }
+        ],
+        "launchd_entry_fetch_retries": [
+          {
+            "before": "0x10105d458",
+            "after": "0xfffffff00af01400",
+            "after_pstate": "0x4023c5"
+          }
+        ],
+        "launchd_main": {
+          "exception_level": 0,
+          "pc": "0x10105d458",
+          "uuid": "ca54230d400531318dc3ccb7e7ef18e6",
+          "pac": {
+            "exception_level": 0,
+            "pstate": "0x60000800",
+            "registers": {
+              "SCTLR_EL1": "0xfc54793d",
+              "TCR_EL1": "0x80022a51a2511",
+              "TTBR0_EL1": "0x300005d376800",
+              "TTBR1_EL1": "0x4cf81000",
+              "ID_AA64ISAR1_EL1": "0x11211110211502"
+            },
+            "mmu_enabled": true,
+            "tg0_4k": true,
+            "tg1_4k": true,
+            "t0sz": 17,
+            "t1sz": 26,
+            "ttbr0_walks_enabled": true,
+            "pauth_cpu": true,
+            "pac_enable_bits": "0xc8002000",
+            "pac_keys_nonzero": {
+              "APIA": true,
+              "APIB": true,
+              "APDA": true,
+              "APDB": true,
+              "APGA": true
+            }
+          }
+        },
+        "signature_checks": {
+          "bytes": 29409280,
+          "read_ticks": 7866824120,
+          "hash_ticks": 5521533844,
+          "full_blocks": 1795,
+          "page_checks": 4107,
+          "lazy_blocks": 1795,
+          "lazy_bad": 0,
+          "lazy_errors": 0,
+          "lazy_unready": 0
+        },
+        "qemu_returncode": -9,
+        "APFS_readback": {
+          "generation": 1,
+          "saved_pages": 69,
+          "seed_sha256": "1231f4c83ac6145d6b9cdde9c81d5c576f45c527e1a00e4dd1d7d45a998bf438",
+          "overlay_sha256": "31e645b608effec921ed5245335c1fcd02263a334d00f20d836face03db46512",
+          "snapshot_sha256": "20193dc2816dd7606ca1d466015bd474874a4199267e9b5a4b5ab6c04ef6cd06",
+          "volume_uuid": "187A1D3E-E81A-558D-BCA9-37B65B07745E",
+          "entries": 22,
+          "persistence_marker_sha256": "406a50408a94fb4d42217572024b6e0d83662167bdfa9aa6b3f53400fe8ddd88"
+        }
+      },
+      "resumed": {
+        "result": "PASS",
+        "case": "resumed",
+        "checkpoints": [
+          "_bsd_init",
+          "_dodge_qemu_source_storage_start",
+          "_dodge_qemu_services_ready",
+          "_native_owner_root_checkpoint",
+          "_load_init_program",
+          "_native_verified_block_volume_device",
+          "_mount",
+          "_native_owner_publish_boot_manifest",
+          "_native_owner_cache_checkpoint",
+          "_dodge_qemu_data_probe_checkpoint",
+          "_load_init_program_at_path",
+          "load init Mach-O",
+          "loaded init Mach-O",
+          "init exec return",
+          "_shared_region_map_and_slide_2_np",
+          "shared-region mapping return"
+        ],
+        "accelerator": "tcg",
+        "EL0_processes": {
+          "launchd": {
+            "pid": 1,
+            "uuid": "ca54230d400531318dc3ccb7e7ef18e6",
+            "user_pc": "0x100f8ce04",
+            "exception_level": 0,
+            "pac": {
+              "exception_level": 1,
+              "pstate": "0x60402204",
+              "registers": {
+                "SCTLR_EL1": "0xfc54793d",
+                "TCR_EL1": "0x80022a51a2511",
+                "TTBR0_EL1": "0x300005d376800",
+                "TTBR1_EL1": "0x4cf81000",
+                "ID_AA64ISAR1_EL1": "0x11211110211502"
+              },
+              "mmu_enabled": true,
+              "tg0_4k": true,
+              "tg1_4k": true,
+              "t0sz": 17,
+              "t1sz": 26,
+              "ttbr0_walks_enabled": true,
+              "pauth_cpu": true,
+              "pac_enable_bits": "0xc8002000",
+              "pac_keys_nonzero": {
+                "APIA": true,
+                "APIB": true,
+                "APDA": true,
+                "APDB": true,
+                "APGA": true
+              }
+            },
+            "syscalls": 6405
+          },
+          "keybagd": {
+            "pid": 12,
+            "uuid": "a0632fedb4243979bfc60310292cefa5",
+            "user_pc": "0x10077ce04",
+            "exception_level": 0,
+            "pac": {
+              "exception_level": 1,
+              "pstate": "0x60402204",
+              "registers": {
+                "SCTLR_EL1": "0xfc54793d",
+                "TCR_EL1": "0x80022a51a2511",
+                "TTBR0_EL1": "0x500005d43f800",
+                "TTBR1_EL1": "0x4cf81000",
+                "ID_AA64ISAR1_EL1": "0x11211110211502"
+              },
+              "mmu_enabled": true,
+              "tg0_4k": true,
+              "tg1_4k": true,
+              "t0sz": 17,
+              "t1sz": 26,
+              "ttbr0_walks_enabled": true,
+              "pauth_cpu": true,
+              "pac_enable_bits": "0xc8002000",
+              "pac_keys_nonzero": {
+                "APIA": true,
+                "APIB": true,
+                "APDA": true,
+                "APDB": true,
+                "APGA": true
+              }
+            },
+            "syscalls": 703
+          },
+          "usermanagerd": {
+            "pid": 13,
+            "uuid": "25af11835b5c3642b60834efa38f7717",
+            "user_pc": "0x1008f0e04",
+            "exception_level": 0,
+            "pac": {
+              "exception_level": 1,
+              "pstate": "0x60402204",
+              "registers": {
+                "SCTLR_EL1": "0xfc54793d",
+                "TCR_EL1": "0x80022a51a2511",
+                "TTBR0_EL1": "0x500005d376000",
+                "TTBR1_EL1": "0x4cf81000",
+                "ID_AA64ISAR1_EL1": "0x11211110211502"
+              },
+              "mmu_enabled": true,
+              "tg0_4k": true,
+              "tg1_4k": true,
+              "t0sz": 17,
+              "t1sz": 26,
+              "ttbr0_walks_enabled": true,
+              "pauth_cpu": true,
+              "pac_enable_bits": "0xc8002000",
+              "pac_keys_nonzero": {
+                "APIA": true,
+                "APIB": true,
+                "APDA": true,
+                "APDB": true,
+                "APGA": true
+              }
+            },
+            "syscalls": 10
+          }
+        },
+        "last_stop": {
+          "name": "_unix_syscall",
+          "pc": "0xfffffff00b3d97b0",
+          "pstate": "0x60402204",
+          "x0": "0xfffffff29c1df960",
+          "x1": "0xfffffff54f601690",
+          "x2": "0xfffffff29c328008"
+        },
+        "EL1": {
+          "exception_level": 1,
+          "pstate": "0x60400204",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x4cf80000",
+            "TTBR1_EL1": "0x4cf81000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        "security": {
+          "aes_registered": 1,
+          "aes_kat_status": 1,
+          "aes_interface_status": 1,
+          "aks_opens": 1,
+          "aks_calls": 3
+        },
+        "storage": {
+          "root": {
+            "accepted": 1,
+            "decision": 1,
+            "readonly": 1
+          },
+          "SystemOS": {
+            "status": 0,
+            "stage": 6,
+            "readonly": 1,
+            "authorized": 1,
+            "root_recheck": 1,
+            "native_union": 1
+          },
+          "Data": {
+            "status": 0,
+            "stage": 4,
+            "readonly": 0
+          },
+          "overlay": {
+            "state": 2,
+            "header": 0,
+            "loaded": 34,
+            "writes": 31,
+            "syncs": 16,
+            "present": 88,
+            "errors": 0
+          },
+          "VirtIO": {
+            "verified_devices": 2,
+            "integrity_failures": 0
+          },
+          "root_binding": {
+            "root_uuid_match": 1,
+            "wrong_uuid_refused": 1
+          },
+          "boot_manifest_status": 0,
+          "platform": {
+            "configured": 1,
+            "device_count": 4
+          }
+        },
+        "persistence_probe": {
+          "phase": 2,
+          "error": 0
+        },
+        "launchd_header": "0x100c5b000",
+        "dyld_entry_from_loader": "0x100f8ba90",
+        "first_user_stop": {
+          "pc": "0x100f8ba90",
+          "pstate": "0x0",
+          "instruction_sha256": "976f7151c554d4e02583d518ba21b67b03657233def7226a908151140ea70f6a"
+        },
+        "dyld": {
+          "exception_level": 0,
+          "entry": "0x100f8ba90",
+          "uuid": "d3f59b02ee07371bb0913f150a078ed8",
+          "original_entry_sha256": "976f7151c554d4e02583d518ba21b67b03657233def7226a908151140ea70f6a",
+          "pac": {
+            "exception_level": 0,
+            "pstate": "0x0",
+            "registers": {
+              "SCTLR_EL1": "0xfc54793d",
+              "TCR_EL1": "0x80022a51a2511",
+              "TTBR0_EL1": "0x300005d376800",
+              "TTBR1_EL1": "0x4cf81000",
+              "ID_AA64ISAR1_EL1": "0x11211110211502"
+            },
+            "mmu_enabled": true,
+            "tg0_4k": true,
+            "tg1_4k": true,
+            "t0sz": 17,
+            "t1sz": 26,
+            "ttbr0_walks_enabled": true,
+            "pauth_cpu": true,
+            "pac_enable_bits": "0xc8002000",
+            "pac_keys_nonzero": {
+              "APIA": true,
+              "APIB": true,
+              "APDA": true,
+              "APDB": true,
+              "APGA": true
+            }
+          },
+          "shared_region_map_syscall": true,
+          "shared_region_map_results": [
+            0
+          ]
+        },
+        "init_exec_errno": 0,
+        "syscall_counts": {
+          "372": 15,
+          "38": 12,
+          "427": 12,
+          "294": 9,
+          "20": 6,
+          "381": 11,
+          "202": 138,
+          "5": 100,
+          "4": 38,
+          "6": 111,
+          "463": 81,
+          "339": 86,
+          "153": 95,
+          "92": 84,
+          "197": 80,
+          "73": 87,
+          "536": 1,
+          "345": 6,
+          "74": 91,
+          "169": 26,
+          "338": 18,
+          "550": 2,
+          "366": 2,
+          "266": 2,
+          "54": 11,
+          "116": 356,
+          "500": 69,
+          "535": 1,
+          "327": 9,
+          "398": 5,
+          "396": 1,
+          "399": 2,
+          "33": 6,
+          "336": 34,
+          "97": 4,
+          "98": 2,
+          "90": 3,
+          "75": 4731,
+          "3": 7,
+          "340": 36,
+          "41": 1,
+          "368": 290,
+          "367": 1,
+          "374": 45,
+          "375": 59,
+          "440": 1,
+          "446": 1,
+          "147": 1,
+          "12": 1,
+          "50": 1,
+          "46": 22,
+          "24": 2,
+          "25": 4,
+          "43": 3,
+          "322": 2,
+          "494": 1,
+          "331": 7,
+          "361": 7,
+          "516": 4,
+          "544": 4,
+          "360": 1,
+          "329": 1,
+          "423": 1,
+          "410": 11,
+          "36": 191,
+          "244": 11,
+          "37": 10,
+          "400": 9,
+          "475": 1,
+          "470": 1,
+          "199": 9,
+          "286": 1,
+          "397": 14,
+          "220": 3,
+          "221": 1,
+          "194": 1,
+          "128": 1,
+          "216": 1,
+          "10": 2,
+          "1": 1
+        },
+        "recent_syscalls": [
+          {
+            "process": "launchd",
+            "number": 75,
+            "user_pc": "0x23956004c"
+          },
+          {
+            "process": "launchd",
+            "number": 75,
+            "user_pc": "0x23956004c"
+          },
+          {
+            "process": "launchd",
+            "number": 75,
+            "user_pc": "0x23956004c"
+          },
+          {
+            "process": "launchd",
+            "number": 36,
+            "user_pc": "0x2395692b0"
+          },
+          {
+            "process": "launchd",
+            "number": 75,
+            "user_pc": "0x23956004c"
+          },
+          {
+            "process": "launchd",
+            "number": 368,
+            "user_pc": "0x23955aa80"
+          },
+          {
+            "process": "launchd",
+            "number": 244,
+            "user_pc": "0x2395670fc"
+          },
+          {
+            "process": "launchd",
+            "number": 116,
+            "user_pc": "0x23956126c"
+          },
+          {
+            "process": "launchd",
+            "number": 368,
+            "user_pc": "0x23955aa80"
+          },
+          {
+            "process": "launchd",
+            "number": 338,
+            "user_pc": "0x239560844"
+          },
+          {
+            "process": "launchd",
+            "number": 75,
+            "user_pc": "0x23956004c"
+          },
+          {
+            "process": "launchd",
+            "number": 75,
+            "user_pc": "0x23956004c"
+          },
+          {
+            "process": "launchd",
+            "number": 169,
+            "user_pc": "0x23955fe38"
+          },
+          {
+            "process": "launchd",
+            "number": 169,
+            "user_pc": "0x23955fe38"
+          },
+          {
+            "process": "launchd",
+            "number": 37,
+            "user_pc": "0x23955f1b8"
+          },
+          {
+            "process": "launchd",
+            "number": 336,
+            "user_pc": "0x239560414"
+          },
+          {
+            "process": "launchd",
+            "number": 336,
+            "user_pc": "0x239560414"
+          },
+          {
+            "process": "launchd",
+            "number": 336,
+            "user_pc": "0x239560414"
+          },
+          {
+            "process": "launchd",
+            "number": 400,
+            "user_pc": "0x23956a3b8"
+          },
+          {
+            "process": "usermanagerd",
+            "number": 372,
+            "user_pc": "0x1008f0e04"
+          },
+          {
+            "process": "usermanagerd",
+            "number": 38,
+            "user_pc": "0x1008f49d8"
+          },
+          {
+            "process": "usermanagerd",
+            "number": 38,
+            "user_pc": "0x1008f49d8"
+          },
+          {
+            "process": "usermanagerd",
+            "number": 427,
+            "user_pc": "0x1008f3a94"
+          },
+          {
+            "process": "usermanagerd",
+            "number": 294,
+            "user_pc": "0x1008f3b1c"
+          },
+          {
+            "process": "launchd",
+            "number": 36,
+            "user_pc": "0x2395692b0"
+          },
+          {
+            "process": "usermanagerd",
+            "number": 20,
+            "user_pc": "0x1008f6d20"
+          },
+          {
+            "process": "usermanagerd",
+            "number": 336,
+            "user_pc": "0x10090926c"
+          },
+          {
+            "process": "usermanagerd",
+            "number": 372,
+            "user_pc": "0x181ac4e04"
+          },
+          {
+            "process": "launchd",
+            "number": 116,
+            "user_pc": "0x23956126c"
+          },
+          {
+            "process": "launchd",
+            "number": 368,
+            "user_pc": "0x23955aa80"
+          },
+          {
+            "process": "usermanagerd",
+            "number": 38,
+            "user_pc": "0x181ac89d8"
+          },
+          {
+            "process": "usermanagerd",
+            "number": 38,
+            "user_pc": "0x181ac89d8"
+          }
+        ],
+        "launchd_entry_fetch_retries": [
+          {
+            "before": "0x100c73458",
+            "after": "0xfffffff00af01400",
+            "after_pstate": "0x4023c5"
+          }
+        ],
+        "launchd_main": {
+          "exception_level": 0,
+          "pc": "0x100c73458",
+          "uuid": "ca54230d400531318dc3ccb7e7ef18e6",
+          "pac": {
+            "exception_level": 0,
+            "pstate": "0x60000800",
+            "registers": {
+              "SCTLR_EL1": "0xfc54793d",
+              "TCR_EL1": "0x80022a51a2511",
+              "TTBR0_EL1": "0x300005d376800",
+              "TTBR1_EL1": "0x4cf81000",
+              "ID_AA64ISAR1_EL1": "0x11211110211502"
+            },
+            "mmu_enabled": true,
+            "tg0_4k": true,
+            "tg1_4k": true,
+            "t0sz": 17,
+            "t1sz": 26,
+            "ttbr0_walks_enabled": true,
+            "pauth_cpu": true,
+            "pac_enable_bits": "0xc8002000",
+            "pac_keys_nonzero": {
+              "APIA": true,
+              "APIB": true,
+              "APDA": true,
+              "APDB": true,
+              "APGA": true
+            }
+          }
+        },
+        "signature_checks": {
+          "bytes": 24543232,
+          "read_ticks": 5373297823,
+          "hash_ticks": 3950094992,
+          "full_blocks": 1498,
+          "page_checks": 3238,
+          "lazy_blocks": 1498,
+          "lazy_bad": 0,
+          "lazy_errors": 0,
+          "lazy_unready": 0
+        },
+        "qemu_returncode": -9,
+        "APFS_readback": {
+          "generation": 1,
+          "saved_pages": 88,
+          "seed_sha256": "1231f4c83ac6145d6b9cdde9c81d5c576f45c527e1a00e4dd1d7d45a998bf438",
+          "overlay_sha256": "ae18c9dee9f27474b127acfb3105e32cd8acf5fe0fe2d2b5bce4714b4b7c8f50",
+          "snapshot_sha256": "2856a105b72d94bf3ffad8f762f35ba3a2cdd045ef2048785fda33b6f4b6be71",
+          "volume_uuid": "187A1D3E-E81A-558D-BCA9-37B65B07745E",
+          "entries": 22,
+          "persistence_marker_sha256": "406a50408a94fb4d42217572024b6e0d83662167bdfa9aa6b3f53400fe8ddd88"
+        }
+      },
+      "foreign-overlay": {
+        "result": "REJECTED",
+        "case": "foreign-overlay",
+        "checkpoints": [
+          "_bsd_init",
+          "_dodge_qemu_source_storage_start",
+          "_dodge_qemu_services_ready",
+          "_native_owner_root_checkpoint",
+          "_load_init_program",
+          "_native_verified_block_volume_device",
+          "_mount",
+          "_native_owner_publish_boot_manifest",
+          "_native_owner_cache_checkpoint"
+        ],
+        "accelerator": "tcg",
+        "EL0_processes": {},
+        "last_stop": {
+          "name": "_panic",
+          "pc": "0xfffffff00b5e5fc8",
+          "pstate": "0x20402204",
+          "x0": "0xfffffff0072723c5",
+          "x1": "0xfffffff7eb1ccaed",
+          "x2": "0x0"
+        },
+        "EL1": {
+          "exception_level": 1,
+          "pstate": "0x60400204",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x4cf80000",
+            "TTBR1_EL1": "0x4cf81000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        "security": {
+          "aes_registered": 1,
+          "aes_kat_status": 1,
+          "aes_interface_status": 1,
+          "aks_opens": 0,
+          "aks_calls": 0
+        },
+        "storage": {
+          "root": {
+            "accepted": 1,
+            "decision": 1,
+            "readonly": 1
+          },
+          "SystemOS": {
+            "status": 0,
+            "stage": 6,
+            "readonly": 1,
+            "authorized": 1,
+            "root_recheck": 1,
+            "native_union": 1
+          },
+          "Data": {
+            "status": 2,
+            "stage": 0,
+            "readonly": -1
+          },
+          "overlay": {
+            "state": 7,
+            "header": 3,
+            "loaded": 1,
+            "writes": 0,
+            "syncs": 0,
+            "present": 0,
+            "errors": 0
+          },
+          "VirtIO": {
+            "verified_devices": 2,
+            "integrity_failures": 0
+          },
+          "root_binding": {
+            "root_uuid_match": 1,
+            "wrong_uuid_refused": 1
+          },
+          "boot_manifest_status": 0,
+          "platform": {
+            "configured": 1,
+            "device_count": 4
+          }
+        },
+        "panic": "offline scratch Data mount failed: %d @%s:%d",
+        "panic_lr": "0xfffffff00b239d64",
+        "panic_arguments": [
+          "0x2",
+          "0xfffffff007272067",
+          "0x23d6",
+          "0x0",
+          "0xfffffff4486a6df8"
+        ],
+        "signature_checks": {
+          "bytes": 0,
+          "read_ticks": 0,
+          "hash_ticks": 0,
+          "full_blocks": 0,
+          "page_checks": 0,
+          "lazy_blocks": 0,
+          "lazy_bad": 0,
+          "lazy_errors": 0,
+          "lazy_unready": 0
+        },
+        "error": "offline scratch Data mount failed: %d @%s:%d",
+        "qemu_returncode": -9,
+        "unchanged": true
+      },
+      "wrong-uuid": {
+        "result": "REJECTED",
+        "case": "wrong-uuid",
+        "checkpoints": [
+          "_bsd_init",
+          "_dodge_qemu_source_storage_start",
+          "_dodge_qemu_services_ready",
+          "_native_owner_root_checkpoint",
+          "_load_init_program",
+          "_native_verified_block_volume_device",
+          "_native_owner_cache_checkpoint"
+        ],
+        "accelerator": "tcg",
+        "EL0_processes": {},
+        "last_stop": {
+          "name": "_panic",
+          "pc": "0xfffffff00b5e5fc8",
+          "pstate": "0x20402204",
+          "x0": "0xfffffff007272396",
+          "x1": "0x0",
+          "x2": "0xfffffff00b85f0d0"
+        },
+        "EL1": {
+          "exception_level": 1,
+          "pstate": "0x60400204",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x4cf80000",
+            "TTBR1_EL1": "0x4cf81000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        "security": {
+          "aes_registered": 1,
+          "aes_kat_status": 1,
+          "aes_interface_status": 1,
+          "aks_opens": 0,
+          "aks_calls": 0
+        },
+        "storage": {
+          "root": {
+            "accepted": 1,
+            "decision": 1,
+            "readonly": 1
+          },
+          "SystemOS": {
+            "status": 80,
+            "stage": 1,
+            "readonly": 0,
+            "authorized": 0,
+            "root_recheck": 1,
+            "native_union": 0
+          },
+          "Data": {
+            "status": -1,
+            "stage": 0,
+            "readonly": -1
+          },
+          "overlay": {
+            "state": 0,
+            "header": 9,
+            "loaded": 0,
+            "writes": 0,
+            "syncs": 0,
+            "present": 0,
+            "errors": 0
+          },
+          "VirtIO": {
+            "verified_devices": 2,
+            "integrity_failures": 0
+          },
+          "root_binding": {
+            "root_uuid_match": 1,
+            "wrong_uuid_refused": 1
+          },
+          "boot_manifest_status": -1,
+          "platform": {
+            "configured": 1,
+            "device_count": 4
+          }
+        },
+        "panic": "offline owner SystemOS mount failed: %d @%s:%d",
+        "panic_lr": "0xfffffff00b239d44",
+        "panic_arguments": [
+          "0x50",
+          "0xfffffff007272067",
+          "0x23d0",
+          "0xfffffff00b835518",
+          "0xfffffff36d1a41a8"
+        ],
+        "signature_checks": {
+          "bytes": 0,
+          "read_ticks": 0,
+          "hash_ticks": 0,
+          "full_blocks": 0,
+          "page_checks": 0,
+          "lazy_blocks": 0,
+          "lazy_bad": 0,
+          "lazy_errors": 0,
+          "lazy_unready": 0
+        },
+        "error": "offline owner SystemOS mount failed: %d @%s:%d",
+        "qemu_returncode": -9
+      },
+      "tampered-block": {
+        "result": "REJECTED",
+        "case": "tampered-block",
+        "checkpoints": [
+          "_bsd_init",
+          "_dodge_qemu_source_storage_start"
+        ],
+        "accelerator": "tcg",
+        "EL0_processes": {},
+        "last_stop": {
+          "name": "_panic",
+          "pc": "0xfffffff00b5e5fc8",
+          "pstate": "0x402204",
+          "x0": "0xfffffff0072e25df",
+          "x1": "0xf4240",
+          "x2": "0xfffffff795c84c08"
+        },
+        "EL1": {
+          "exception_level": 1,
+          "pstate": "0x60400204",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x4cf80000",
+            "TTBR1_EL1": "0x4cf81000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        "panic": "Dodge QEMU storage: %s failed to start @%s:%d",
+        "panic_lr": "0xfffffff00b5da89c",
+        "panic_arguments": [
+          "0xfffffff0072e1e21",
+          "0xfffffff0072e223f",
+          "0x1e",
+          "0xfffffff007df0e78",
+          "0xfffffff0072e1e21"
+        ],
+        "device": "NativeVirtioBlock",
+        "storage": {
+          "root": {
+            "accepted": 0,
+            "decision": -1,
+            "readonly": -1
+          },
+          "SystemOS": {
+            "status": -1,
+            "stage": 0,
+            "readonly": 0,
+            "authorized": 0,
+            "root_recheck": 0,
+            "native_union": 0
+          },
+          "Data": {
+            "status": -1,
+            "stage": 0,
+            "readonly": -1
+          },
+          "overlay": {
+            "state": 0,
+            "header": 9,
+            "loaded": 0,
+            "writes": 0,
+            "syncs": 0,
+            "present": 0,
+            "errors": 0
+          },
+          "VirtIO": {
+            "verified_devices": 1,
+            "integrity_failures": 1
+          },
+          "root_binding": {
+            "root_uuid_match": 0,
+            "wrong_uuid_refused": 0
+          },
+          "boot_manifest_status": -1,
+          "platform": {
+            "configured": 1,
+            "device_count": 4
+          }
+        },
+        "signature_checks": {
+          "bytes": 0,
+          "read_ticks": 0,
+          "hash_ticks": 0,
+          "full_blocks": 0,
+          "page_checks": 0,
+          "lazy_blocks": 0,
+          "lazy_bad": 0,
+          "lazy_errors": 0,
+          "lazy_unready": 0
+        },
+        "error": "Dodge QEMU storage: %s failed to start @%s:%d",
+        "qemu_returncode": -9
+      }
+    },
+    "original_executables": {
+      "dyld": {
+        "path": "/usr/lib/dyld",
+        "uuid": "d3f59b02ee07371bb0913f150a078ed8",
+        "cpu_subtype": 2,
+        "bytes": 1447088,
+        "sha256": "ab9887ed96c9c08ad68d4c6a5c27e8289fb0c9e55ec3e134547292a1ec579608",
+        "entry": 23184,
+        "entry_sha256": "976f7151c554d4e02583d518ba21b67b03657233def7226a908151140ea70f6a"
+      },
+      "launchd": {
+        "path": "/sbin/launchd",
+        "uuid": "ca54230d400531318dc3ccb7e7ef18e6",
+        "cpu_subtype": 2,
+        "bytes": 639376,
+        "sha256": "c640246d38aaeb2d2372aff1e5aa0de59dec267f53c0dfc155f7837e717af68b",
+        "entry_offset": 99416,
+        "entry_sha256": "679e569a20c76ef2d79c6b2ca3af05968dcdae4dd9dee1edcccb19aa9101ab53"
+      },
+      "keybagd": {
+        "path": "/usr/libexec/keybagd",
+        "uuid": "a0632fedb4243979bfc60310292cefa5",
+        "cpu_subtype": 2,
+        "bytes": 317536,
+        "sha256": "ee65d507635b000406086c6c9cac672a95c3201c6211d731f152b8a9b153e733",
+        "entry_offset": 75424,
+        "entry_sha256": "224e0db376348317b9c17f6471a56c17625e6c09fcc616acc97c66b9eb8eb5c9"
+      },
+      "usermanagerd": {
+        "path": "/usr/libexec/usermanagerd",
+        "uuid": "25af11835b5c3642b60834efa38f7717",
+        "cpu_subtype": 2,
+        "bytes": 1023968,
+        "sha256": "376309780d1a3deaa0c1b85a837900f4b73b4b4ee421c110a47e9d5a79552d17",
+        "entry_offset": 38424,
+        "entry_sha256": "ecbefd4c7bb3429917d8ef3af283c5e4e8e5c2d91ee3861c06d01864cb1083b3"
+      }
+    },
+    "provider_bindings": {
+      "SoftwareAES": true,
+      "AppleKeyStoreState": true
+    },
+    "crash_recovery": {
+      "same_overlay": true,
+      "first_vm_sigkill": true,
+      "same_generation": true,
+      "saved_guest_pages": 69,
+      "marker_read_in_second_vm": true,
+      "marker_preserved": true,
+      "persona_state_preserved": false,
+      "result": "PASS"
+    }
+  }
 }

@@ -83,29 +83,29 @@
     "memory_patch_sha256": "e1704c5fb2f9ae254d723fd0390f7fbe02e77c97fd8d1dae5ccb9c515bfa380f",
     "container_readback": "PASS: header, sizes, gzip, shim, FD, DTB and ramdisk match"
   },
-  "output": "build/ipados27-payload/579d1f0ee60970d9184e09702bd676b8eec5d57ef472cd4290bb18b302e510ac",
+  "output": "build/ipados27-payload/87a78bf39d30628ee3c7a9f7c9855f7ef59b10da1e78f93ef12e818a67f82b3b",
   "payload": {
     "kernel": {
       "bytes": 95125504,
-      "sha256": "7c1fc672af1b2496cb6c20240afc0a89d815112519bd13965ae830ec7e1c4a52"
+      "sha256": "df465ec28261db2066bac177446cfeadccd1b39fb95f263911c9998722c4a247"
     },
     "fat": {
       "bytes": 167772160,
-      "sha256": "1934cfde2626aa871f06cf571cb606b8b61e9893a9c7d635d8aeb10cc44e72df"
+      "sha256": "f97b1f90a4098208f3ddf8294c1badff367429eee6f70baad1665478ee699cb9"
     },
     "boot_image": {
       "header_version": 4,
       "signature_placeholder_bytes": 4096,
       "ramdisk_encoding": "uefi-chunks",
-      "ramdisk_bytes": 29637056,
+      "ramdisk_bytes": 29642304,
       "slot_capacity_bytes": 100663296,
-      "slot_headroom_bytes": 68214784,
-      "bytes": 32448512,
-      "sha256": "579d1f0ee60970d9184e09702bd676b8eec5d57ef472cd4290bb18b302e510ac"
+      "slot_headroom_bytes": 68210688,
+      "bytes": 32452608,
+      "sha256": "87a78bf39d30628ee3c7a9f7c9855f7ef59b10da1e78f93ef12e818a67f82b3b"
     },
     "adt": {
       "bytes": 11304,
-      "sha256": "19b619e4944f84e01e704bcecbc930183c736591125165b27afea3a4d3ddd0b0"
+      "sha256": "9da164ceb0f14e76b20fc398e085eace4ef0e7220ca566209c07e71e18439317"
     },
     "product": "iPad17,3",
     "default": "xnu",

@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shlex
 import shutil
 import struct
@@ -35,9 +36,13 @@ CPP_RECIPE = 'iokit/DEVELOPMENT/IOPlatformExpert.cpo.json'
 C_RECIPE = 'security/DEVELOPMENT/mac_base.o.json'
 DRIVER = ROOT / 'drivers/DodgeStorage'
 TRIPLE = 'arm64e-apple-ios27.0'
+CS_PATCHES = CORE / 'profiles/os/macos-27.3-26C5035r/patches/xnu-12377'
+CS_SERIES = ('cshash-native4k-stats', 'cshash-native4k-parallel',
+             'cshash-native4k-lazy', 'memwired-cs-lazy-page-chunks')
+SECURITY_REVISIONS = {'SoftwareAES': 'e060206f', 'AppleKeyStoreState': '309cf585'}
 
 
-def compile_storage_object(source, recipe, flags, directory, *, kernel_source=False):
+def compile_storage_object(source, recipe, flags, directory, *, kernel_source=False, headers=()):
     record, _ = json.JSONDecoder().raw_decode((OBJECTS / recipe).read_text())
     arguments = iter(record['arguments'])
     command = []
@@ -54,6 +59,7 @@ def compile_storage_object(source, recipe, flags, directory, *, kernel_source=Fa
     if not kernel_source:
         command += ['-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter',
                     '-Wno-missing-designated-field-initializers', '-I', str(VROOT / 'include')]
+    command[1:1] = [flag for header in headers for flag in ('-I', str(header))]
     command += [*flags, '-o', str(output)]
     log = output.with_suffix('.log')
     output.with_suffix('.command.json').write_text(json.dumps(command, indent=2) + '\n')
@@ -106,42 +112,66 @@ def compare_storage_vtable(object_file, nm):
             original_vtable + 8 * BLOCK_STORAGE_SLOTS not in chain,
             'Original IOBlockStorageDevice vtable bounds or class identity changed')
 
+    slots = authenticated_vtable(object_file, nm, '__ZTV17NativeVirtioBlock', original)
+    return {'instance_bytes': BLOCK_STORAGE_BYTES, 'vtable_slots': BLOCK_STORAGE_SLOTS, 'pac_slots_matched': len(slots)}
+
+
+def authenticated_vtable(object_file, nm, symbol, original):
     output = subprocess.check_output([nm, '--defined-only', object_file], text=True)
     table, = [int(line.split()[0], 16) for line in output.splitlines()
-              if line.split() and line.split()[-1] == '__ZTV17NativeVirtioBlock']
+              if line.split() and line.split()[-1] == symbol]
     native = object_file.read_bytes()
     count, = struct.unpack_from('<I', native, 16)
     command_offset = 32
     sections = []
+    symtab = None
     for _ in range(count):
         command, length = struct.unpack_from('<II', native, command_offset)
         if command == 0x19:
             section_count, = struct.unpack_from('<I', native, command_offset + 64)
             sections += [struct.unpack_from('<2Q4I', native, command_offset + 104 + 80 * index)
                          for index in range(section_count)]
+        if command == 2:
+            symtab = struct.unpack_from('<4I', native, command_offset + 8)
         command_offset += length
+    require(symtab is not None, f'Missing symbol table in {object_file.name}')
+    symbol_offset, symbol_count, strings, strings_size = symtab
     (address, _, file_offset, _, relocations, entries), = [
         section for section in sections if section[0] <= table < section[0] + section[1]]
     slots = {}
     for index in range(entries):
         offset, info = struct.unpack_from('<2I', native, relocations + 8 * index)
         slot_offset = address + offset - table - 16
-        if 0 <= slot_offset < 8 * BLOCK_STORAGE_SLOTS:
+        if 0 <= slot_offset < 8 * len(original):
             slot = slot_offset // 8
-            require(info >> 28 == 11 and slot_offset % 8 == 0 and slot not in slots,
+            require(info >> 24 == 0xbe and slot_offset % 8 == 0 and slot not in slots,
                     'Expected a unique ARM64e authenticated vtable relocation')
             encoded, = struct.unpack_from('<Q', native, file_offset + offset)
             authenticated = encoded >> 63
             key = (encoded >> 49) & 3
             discriminator = (encoded >> 32) & 0xffff
             address_diversity = (encoded >> 48) & 1
-            slots[slot] = (authenticated, key, discriminator, address_diversity)
-    require(len(slots) == BLOCK_STORAGE_SLOTS and
-            all(slots[index] == source[1:] for index, source in enumerate(original)),
-            'NativeVirtioBlock vtable authentication differs from the original class')
-    return {'instance_bytes': BLOCK_STORAGE_BYTES, 'vtable_slots': BLOCK_STORAGE_SLOTS, 'pac_slots_matched': len(slots)}
+            index = info & 0xffffff
+            require(index < symbol_count, f'Invalid symbol reference in {symbol}')
+            string, = struct.unpack_from('<I', native, symbol_offset + 16 * index)
+            require(string < strings_size, f'Invalid string offset in {symbol}')
+            name = native[strings + string:native.index(b'\0', strings + string, strings + strings_size)].decode()
+            slots[slot] = (name, (authenticated, key, discriminator, address_diversity))
+        elif slot_offset == 8 * len(original):
+            require(info >> 28 != 11, f'{symbol} exceeds the original vtable extent')
+    require(len(slots) == len(original) and
+            all(slots[index][1] == source[1:] for index, source in enumerate(original)),
+            f'{symbol} authentication differs from the original class')
+    return [slots[index][0] for index in range(len(original))]
 
 
+def deferred_initializer(obj, source, nm, objcopy):
+    late = obj.with_suffix('.late.o')
+    init = f'__GLOBAL__sub_I_{source.name}'
+    subprocess.run([objcopy, '--remove-section=__DATA,__mod_init_func',
+                    f'--globalize-symbol={init}', obj, late], check=True)
+    require(init in symbols(nm, late, '--extern-only'), f'Missing deferred initializer for {source.name}')
+    return late
 
 
 def adopt_source_base(source, directory):
@@ -207,6 +237,73 @@ def bundle_policies(directory, policy_dir, profile):
     return anchor
 
 
+def component(name, revision):
+    directory = CORE / 'drivers' / name
+    head = subprocess.check_output(['git', '-C', directory, 'rev-parse', 'HEAD'], text=True).strip()
+    require(head.startswith(revision) and not subprocess.check_output(
+        ['git', '-C', directory, 'status', '--porcelain', '--untracked-files=no'], text=True),
+        f'{name} must use the pinned source {revision}')
+    return directory, head
+
+
+def prepare_aes_bindings(directory, obj, nm, profile):
+    plan = profile['kernel']['prelink']
+    raw = (IPSW / 'kernelcache.decompressed').read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == plan['kernelcache_sha256'], 'Wrong AES ABI donor')
+    donor = Image(raw)
+    owner = 'com.apple.iokit.IOCryptoAcceleratorFamily'
+    module = Image(raw, donor.entries[owner][1])
+    functions = set(module.function_starts())
+    # Exact 24A446 anchors, qualified against the class registration,
+    # getMetaClass method and original authenticated virtual table.
+    setup = 0xfffffe000a0aabac
+    meta = 0xfffffe000bb3ddf0
+    label = 0xfffffe000797f660
+    ctor = 0xfffffe000a0a7e14
+    dtor = 0xfffffe000a0a7e84
+    table = 0xfffffe0008312678
+    require({setup, ctor, dtor} <= functions and donor.read(label, 17) == b'IOAESAccelerator\0',
+            'The original AES class identity changed')
+    require({meta, label} <= {target for _, target, kind in scan(donor.read(setup, 48), setup)[1] if kind == 'add'}
+            and int.from_bytes(donor.read(setup + 40, 4), 'little') == (0x52800003 | (0x120 << 5)),
+            'The original AES class registration changed')
+    fixups = donor.fixups()
+    original = [fixups.get(table + index * 8) for index in range(181)]
+    require(all(original) and table + 8 * len(original) not in fixups, 'The original AES table changed')
+    get_meta = original[7][0]
+    require(meta in {target for _, target, kind in scan(donor.read(get_meta, 16), get_meta)[1] if kind == 'add'}
+            and table - 16 in {target for _, target, kind in scan(donor.read(ctor, 56), ctor)[1] if kind == 'add'}
+            and scan(donor.read(dtor, 8), dtor)[0][0][1] ==
+                scan(donor.read(original[0][0], 8), original[0][0])[0][0][1],
+            'Original AES structors or virtual class metadata changed')
+    names = authenticated_vtable(obj, nm, '__ZTV9NativeAES', original)
+    bindings = {'__ZN16IOAESAcceleratorC2EPK11OSMetaClass': ctor, '__ZN16IOAESAcceleratorD2Ev': dtor}
+    for name, entry in zip(names, original):
+        if name.startswith(('__ZN16IOAESAccelerator', '__ZNK16IOAESAccelerator')):
+            require(entry[0] in functions and bindings.setdefault(name, entry[0]) == entry[0],
+                    f'Unexpected AES dispatch binding for {name}')
+    parent = '__ZN16IOAESAccelerator10gMetaClassE'
+    imports = {name for name in symbols(nm, obj, '--undefined-only') if 'Accelerator' in name}
+    require(imports == set(bindings) | {parent}, 'Unresolved or unqualified AES imports')
+    board_prelink = tomllib.loads((ROOT / 'board.toml').read_text())['kernel']['prelink']
+    native = Image((TREE / board_prelink.get('kernel', plan['kernel'])).read_bytes())
+    slide = native.base - donor.base
+    stubs = '.text\n.p2align 2\n'
+    addresses = f'.globl {parent}\n.set {parent}, {meta + slide:#x}\n'
+    for name, address in sorted(bindings.items()):
+        stubs += f'.globl {name}\n{name}:\n bti c\n b {name}.original\n'
+        addresses += f'.globl {name}.original\n.set {name}.original, {address + slide:#x}\n'
+    toolchain = Path(os.environ.get('UNIXNU_TOOLCHAIN', ROOT / '.toolchains/xnu-linux'))
+    clang = Path(os.environ.get('UNIXNU_CROSS_CLANG', toolchain / 'llvm/bin/clang'))
+    objects = []
+    for stem, code in (('aes-bindings', stubs), ('aes-addresses', addresses)):
+        source, output = directory / f'{stem}.S', directory / f'{stem}.o'
+        source.write_text(code)
+        subprocess.run([clang, '-target', TRIPLE, '-c', source, '-o', output], check=True)
+        objects.append(output)
+    return objects, {'vtable_slots': len(names), 'instance_bytes': 0x120, 'original_calls': len(bindings)}
+
+
 def prepare_archive(directory, policy_dir, profile):
     storage = TREE / 'refer/IOStorageFamily'
     storage_pin, = [source['commit'] for source in profile['source'] if source['name'] == 'IOStorageFamily']
@@ -241,6 +338,24 @@ def prepare_archive(directory, policy_dir, profile):
     policy_flags = ['-DNATIVE_VERIFIED_BLOCK=1', '-DNATIVE_VERIFIED_BLOCK_MULTI_POLICY=1',
                     '-DNATIVE_VERIFIED_BLOCK_VIRTIO_ONLY=1', '-DNATIVE_VERIFIED_POLICY_HANDOFF=1']
     anchor = bundle_policies(directory, policy_dir, profile)
+    components = {name: component(name, revision) for name, revision in SECURITY_REVISIONS.items()}
+    components['GopFramebuffer'] = component('GopFramebuffer', '96c18349')
+    aes = components['SoftwareAES'][0] / 'NativeAES.cpp'
+    key_store = components['AppleKeyStoreState'][0] / 'NativeKeyStoreEvents.cpp'
+    gop_source = components['GopFramebuffer'][0] / 'NativeGOPPresenter.cpp'
+    gop = directory / gop_source.name
+    gop_text = gop_source.read_text()
+    # The ramfb path owns GOP scanout directly. The Legacy GPU completion
+    # hook and its enable switch belong to the original board's GPU adapter.
+    gpu_mode = '    {unsigned v=0;PE_parse_boot_argn("fb-gpu",&v,sizeof v);gpuMode=(v==1);}'
+    complete = 'native_legacy_gpu_complete(done.display,status);'
+    abandon = 'native_legacy_gpu_complete(done.display,kIOReturnAborted);'
+    require(all(gop_text.count(marker) == 1 for marker in (gpu_mode, complete, abandon)),
+            'The upstream GOP GPU handoff hooks changed')
+    gop.write_text(gop_text.replace(gpu_mode, '').replace(complete, '').replace(abandon, ''))
+    component_flags = ['-I', str(TREE / '.cache/xnu-work/osfmk'),
+                       '-Wno-c99-designator', '-Wno-reorder-init-list',
+                       '-Wno-unnecessary-virtual-specifier', '-Wno-deprecated-enum-enum-conversion']
     jobs = [
         (base, CPP_RECIPE, cpp_flags + ['-Wno-deprecated-declarations']),
         (virtio, CPP_RECIPE, cpp_flags + policy_flags),
@@ -253,6 +368,13 @@ def prepare_archive(directory, policy_dir, profile):
         (refs['verified_root_reference'] / 'src/verified_root.c', C_RECIPE, []),
         (refs['verified_root_reference'] / 'adapters/xnu_crypto.c', C_RECIPE, []),
         (anchor, C_RECIPE, []),
+        (DRIVER / 'DodgeQemuServices.cpp', CPP_RECIPE, component_flags +
+         ['-I', str(aes.parent), '-DNATIVE_AES_DARWIN26=1']),
+        (aes, CPP_RECIPE, component_flags + ['-DNATIVE_AES_DARWIN26=1']),
+        (key_store, CPP_RECIPE, component_flags),
+        (gop, CPP_RECIPE, component_flags + ['-I', str(gop_source.parent)]),
+        (ROOT / 'drivers/DodgeDisplay/DodgeQemuDesktop.cpp', CPP_RECIPE, component_flags),
+        (DRIVER / 'DodgeQemuDataProbe.c', 'bsd/DEVELOPMENT/kern_exec.o.json', []),
     ]
     with ThreadPoolExecutor(max_workers=4) as compiler:
         objects = list(compiler.map(lambda job: compile_storage_object(*job, directory), jobs))
@@ -269,21 +391,59 @@ def prepare_archive(directory, policy_dir, profile):
     abi = compare_storage_vtable(transport, nm)
     objcopy = llvm_tool('llvm-objcopy', str(
         ROOT / '.toolchains/rust-gpu/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-objcopy'))
-    for index, source in enumerate((base, virtio, ram)):
-        obj = objects[index]
-        late = obj.with_suffix('.late.o')
-        # As in Sheng, register the classes after original IOStorageFamily loads.
-        init = f'__GLOBAL__sub_I_{source.name}'
-        subprocess.run([objcopy, '--remove-section=__DATA,__mod_init_func',
-                        f'--globalize-symbol={init}', obj, late], check=True)
-        require(init in symbols(nm, late, '--extern-only'), f'Missing deferred initializer for {source.name}')
-        objects[index] = late
+    aes_object, = [obj for obj in objects if obj.stem == aes.stem]
+    aes_objects, aes_abi = prepare_aes_bindings(directory, aes_object, nm, profile)
+    for index, (source, _, _) in enumerate(jobs):
+        if source in (base, virtio, ram, aes, key_store, gop):
+            objects[index] = deferred_initializer(objects[index], source, nm, objcopy)
+    objects.extend(aes_objects)
     archive = directory / 'libDodgeQemuStorage.a'
     subprocess.run([llvm_tool('llvm-ar', 'llvm-ar-18', 'llvm-ar-14'), 'rcsD', archive, *objects], check=True)
     return archive, {'result': 'PASS', 'target': TRIPLE, 'storage_source_revision': storage_pin,
                      'compiled_objects': [path.name for path in objects], 'archive': artifact(archive),
                      'original_iostoragefamily_imports': bindings, 'source_definitions_verified': len(bindings),
-                     'original_abi': abi, 'linked': False}
+                     'original_abi': abi, 'aes_original_abi': aes_abi,
+                     'component_sources': {name: head for name, (_, head) in components.items()},
+                     'linked': False}
+
+
+def rebuild_signature_objects(directory):
+    xnu = TREE / '.cache/xnu-work'
+    staged = directory / 'cs-lazy'
+    patches = {name: (CS_PATCHES / f'{name}.patch').read_text() for name in CS_SERIES}
+    files = {name for patch in patches.values() for name in re.findall(r'^--- a/(\S+)$', patch, re.M)}
+    for name in files:
+        target = staged / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(xnu / name, target)
+    # The macOS hunk uses the preceding, macOS-only NX tail check as
+    # context. Keep the iPadOS tail policy and apply the same hash lookup.
+    lazy = patches['cshash-native4k-lazy']
+    tail = ('@@ -6338,7 +6786,16 @@\n'
+            ' \t\t\t\t\t*tainted = CS_VALIDATE_NX;\n'
+            ' \t\t\t\t\treturn TRUE;\n'
+            ' \t\t\t\t}\n')
+    require(lazy.count(tail) == 1, 'The upstream lazy hash context changed')
+    patches['cshash-native4k-lazy'] = lazy.replace(tail, '@@ -6341,4 +6789,13 @@\n')
+    for name, patch in patches.items():
+        result = subprocess.run(['patch', '--batch', '--forward', '--fuzz=0', '-p1'],
+                                cwd=staged, input=patch, capture_output=True, text=True)
+        require(result.returncode == 0, f'{name}: {result.stdout}{result.stderr}')
+    sources = {
+        'bsd/kern/ubc_subr.c': 'bsd/DEVELOPMENT/ubc_subr.o',
+        'bsd/kern/mach_loader.c': 'bsd/DEVELOPMENT/mach_loader.o',
+        'osfmk/vm/vm_fault.c': 'osfmk/DEVELOPMENT/vm_fault.o',
+    }
+
+    def compile_one(item):
+        source, obj = item
+        path = compile_storage_object(staged / source, obj + '.json',
+                                      ['-iquote', str((xnu / source).parent)], directory,
+                                      kernel_source=True, headers=(staged / 'bsd', staged / 'osfmk'))
+        return str(OBJECTS / obj), str(path)
+
+    with ThreadPoolExecutor(max_workers=4) as compiler:
+        return dict(compiler.map(compile_one, sources.items()))
 
 
 def rebuild_boot_objects(directory, profile, data_uuid):
@@ -315,6 +475,11 @@ def rebuild_boot_objects(directory, profile, data_uuid):
             require(source.count(hook) == 1, 'The upstream source storage startup site changed')
             source = source.replace(hook, hook + '\textern void dodge_qemu_source_storage_start(void);\n'
                                     '\tdodge_qemu_source_storage_start();\n')
+        if original.name == 'kern_exec.c':
+            hook = '\tif (!error) native_owner_data_stage = 4;\n'
+            require(source.count(hook) == 1, 'The upstream Data mount checkpoint changed')
+            source = source.replace(hook, hook + '\textern int dodge_qemu_data_probe(vnode_t);\n'
+                                    '\tif (!error) error = dodge_qemu_data_probe(data_root);\n')
         if original.name == 'IOKitBSDInit.cpp':
             collision = '\t\tchosen->release();\n\t\tnative_owner_boot_manifest_status = 3;'
             require(source.count(collision) == 1, 'The upstream manifest collision check changed')
@@ -339,7 +504,7 @@ def rebuild_boot_objects(directory, profile, data_uuid):
     return replacements
 
 
-def link_native(directory, archive, replacements):
+def link_native(directory, archive, replacements, armcpu):
     toolchain = Path(os.environ.get('UNIXNU_TOOLCHAIN', ROOT / '.toolchains/xnu-linux'))
     compiler = Path(os.environ.get('UNIXNU_CROSS_CLANG', toolchain / 'llvm/bin/clang'))
     linker = toolchain / 'CommandLineTools/usr/bin/ld'
@@ -349,6 +514,9 @@ def link_native(directory, archive, replacements):
     # This argument belongs to the optional static kernel-collection link.
     arguments.remove('-Wl,-rename_segment,__LASTDATA_CONST,__LAST')
     archives = shlex.split((records / f'{kernel}.linkarchives').read_text())
+    armcpu_argument = f'-Wl,-force_load,{TREE / "build/armcpu/libArmCpu.a"}'
+    require(archives.count(armcpu_argument) == 1, 'Expected one baseline ArmCpu archive')
+    archives[archives.index(armcpu_argument)] = f'-Wl,-force_load,{armcpu}'
     filelist = directory / 'link.filelist'
     baseline = (OBJECTS / 'link.filelist').read_text().splitlines()
     require(all(baseline.count(source) == 1 for source in replacements), 'Cannot replace a unique XNU object')
@@ -402,12 +570,49 @@ def prelink(directory, native, profile):
     return kernel, site_counts(record, policy)
 
 
+def prepare_qemu_armcpu(directory):
+    # The architectural CPU controller services the boot CPU's IOCPU vector.
+    # ArmCpu installs the other vectors directly on their PSCI-started cores.
+    # Waiting for those cores in registerInterrupt deadlocks before CPU_ON.
+    source = TREE / 'drivers/ArmCpu/ArmCpu.cpp'
+    local = directory / source.name
+    text = source.read_text()
+    count = 'unsigned cpuCount = static_cast<unsigned> (ml_get_max_cpu_number ()) + 1;'
+    base = 'static const uint32_t kIpiSpiBase = 1008;'
+    gic = '  gGicShared = 1;'
+    publication = '  registerService ();\n  startSecondary ();'
+    started = '  processor_start (self->machProcessor);'
+    unused = ('static IOCPUInterruptController *gController = nullptr;\n', '  gController = controller;\n')
+    require(all(text.count(site) == 1 for site in (count, base, gic, publication, started, *unused)),
+            'Pinned ArmCpu initialization changed')
+    for site in unused:
+        text = text.replace(site, '')
+    # QEMU virt reserves INTIDs 272–279 above its assigned board interrupts.
+    # Verify that the GIC implements the chosen range before using it.
+    local.write_text(text.replace(count, 'unsigned cpuCount = 1;')
+                     .replace(base, 'static const uint32_t kIpiSpiBase = 272;')
+                     .replace(publication, '  startSecondary ();')
+                     .replace(started, started + '\n  if (self->getCPUState () == kIOCPUStateRunning) { self->registerService (); }')
+                     .replace(gic, '  if (gSpiIpi && ((read32 (dist, 4) & 31) + 1) * 32 < kIpiSpiBase + 8) {\n'
+                              '    panic ("ArmCpu: QEMU GIC does not implement the reserved IPI interrupts");\n'
+                              '  }\n' + gic))
+    flags = ['-I', str(source.parent), '-I', str(TREE / '.cache/xnu-work/osfmk'), '-DARMCPU_PLATFORM_SLEEP=0',
+             '-Wno-c99-designator', '-Wno-reorder-init-list',
+             '-Wno-deprecated-enum-enum-conversion', '-Wno-unnecessary-virtual-specifier']
+    obj = compile_storage_object(local, CPP_RECIPE, flags, directory)
+    archive = directory / 'libArmCpuQemu.a'
+    subprocess.run([llvm_tool('llvm-ar', 'llvm-ar-18', 'llvm-ar-14'), 'rcsD', archive, obj], check=True)
+    return archive
+
+
 def build_kernel(directory, policy_dir, data_uuid):
     directory.mkdir(parents=True, exist_ok=True)
     profile = tomllib.loads(OS_PROFILE.read_text())
     archive, report = prepare_archive(directory, policy_dir, profile)
     (directory / 'build-report.json').write_text(json.dumps(report, indent=2) + '\n')
-    native = link_native(directory, archive, rebuild_boot_objects(directory, profile, data_uuid))
+    replacements = rebuild_boot_objects(directory, profile, data_uuid)
+    replacements.update(rebuild_signature_objects(directory))
+    native = link_native(directory, archive, replacements, prepare_qemu_armcpu(directory))
     report.update(linked=True, native_kernel=artifact(native))
     (directory / 'build-report.json').write_text(json.dumps(report, indent=2) + '\n')
     kernel, counts = prelink(directory, native, profile)

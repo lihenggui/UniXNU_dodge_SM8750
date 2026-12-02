@@ -1,0 +1,65 @@
+{
+  "result": "PASS",
+  "os_profile": "ipados-27.0.1-24A446",
+  "hardware_tested": false,
+  "requested_vcpus": 2,
+  "appsync_policy": {
+    "result": "PASS",
+    "environment": "host ASan/UBSan with mocked trust cache runtime",
+    "summary": "PASS: dynamic user trust, unlisted apps/updates/frameworks, concurrency, disabled scope and failures"
+  },
+  "prelink_regressions": 0,
+  "kernel": {
+    "bytes": 95240192,
+    "sha256": "f966b3a20703cbb56760dc3f92fc855e90f94421722d4f8f589faa6b2c8c167f"
+  },
+  "qemu_version": "QEMU emulator version 9.2.2",
+  "guest": {
+    "result": "PASS",
+    "case": "fresh",
+    "checkpoints": [
+      "_arm_init",
+      "_kernel_bootstrap",
+      "_InitIOKit",
+      "_bsd_init",
+      "services ready"
+    ],
+    "accelerator": "tcg,thread=single",
+    "services": {
+      "AES_KAT": 1,
+      "AES_registered": 1,
+      "AES_0x899_roundtrip": 1,
+      "AES_0x899_calls": 2,
+      "AKS_per_user_returns": [
+        "0xe00002f0",
+        "0xe00002f0"
+      ]
+    },
+    "ArmCpu": {
+      "qemu_cpu_count": 2,
+      "requested": 1,
+      "running_secondaries": 1,
+      "startup_steps": [
+        0,
+        7
+      ],
+      "conduit": 2,
+      "GICv3_ready": 1,
+      "PSCI_CPU_ON_status": 0,
+      "secondary_mpidr": 1,
+      "timer_interrupts": [
+        9623,
+        191
+      ],
+      "IPI_interrupts": [
+        6,
+        902
+      ],
+      "failures": [
+        0,
+        0
+      ]
+    },
+    "qemu_returncode": -9
+  }
+}

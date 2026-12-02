@@ -1,0 +1,39 @@
+{
+  "result": "PASS",
+  "os_profile": "ipados-27.0.1-24A446",
+  "hardware_tested": false,
+  "prelink_regressions": 0,
+  "kernel": {
+    "bytes": 95240192,
+    "sha256": "f966b3a20703cbb56760dc3f92fc855e90f94421722d4f8f589faa6b2c8c167f"
+  },
+  "qemu_version": "QEMU emulator version 9.2.2",
+  "guest": {
+    "result": "PASS",
+    "case": "fresh",
+    "checkpoints": [
+      "before",
+      "ready"
+    ],
+    "accelerator": "tcg",
+    "screen": {
+      "width": 800,
+      "height": 600,
+      "stride_bytes": 3200,
+      "unique_colors": 23,
+      "changed_pixels": 3328,
+      "pixel_sha256": "562f3acb09320b79d17ca9bb0e60fd1d6b41595382b4312e7355d59e86539d5a",
+      "presentation": "XNU text console over GOP ramfb"
+    },
+    "input": {
+      "ready": 3,
+      "errors": 0,
+      "key_down": 1,
+      "key_up": 1,
+      "x": 8192,
+      "y": 16384,
+      "frames": 1
+    },
+    "qemu_returncode": -9
+  }
+}

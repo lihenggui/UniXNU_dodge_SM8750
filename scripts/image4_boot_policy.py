@@ -178,7 +178,7 @@ def canonical_tree(nodes):
     chosen['mix-n-match-prevention-status'] = struct.pack('<I', 1)
     require(len(chosen.get('random-seed', b'')) == 256, 'Owner policy requires the entropy reservation')
     chosen['random-seed'] = bytes(256)
-    for key in ('TrustCache', 'GpuAddon', 'RAMDisk', 'PackedRAMDisk'):
+    for key in ('TrustCache', 'GpuAddon', 'RootPolicies', 'RAMDisk', 'PackedRAMDisk'):
         value = nodes.get('/chosen/memory-map', {}).get(key)
         if value is not None:
             require(len(value) == 16, 'Malformed loader memory-map placeholder')
@@ -189,7 +189,7 @@ def canonical_tree(nodes):
 
 def component_records(components):
     require({'kernel.macho', 'kernel.macho.trustcache'} <= components.keys() <=
-            {'kernel.macho', 'kernel.macho.trustcache', 'kernel.macho.gpuaddon', 'scratch-data.img'},
+            {'kernel.macho', 'kernel.macho.trustcache', 'kernel.macho.gpuaddon', 'kernel.macho.vroot', 'scratch-data.img'},
             'Unexpected owner boot components')
     require(all(isinstance(data, bytes) and data for data in components.values()), 'Empty owner boot component')
     return {name: {'bytes': len(data), 'sha384': hashlib.sha384(data).hexdigest()} for name, data in sorted(components.items())}

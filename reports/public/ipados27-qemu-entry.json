@@ -14,7 +14,7 @@
       "checkpoints": [
         {
           "symbol": "_arm_init",
-          "pc": "0xfffffff00b5d63a8",
+          "pc": "0xfffffff00b5dac54",
           "exception_level": 1,
           "pstate": "0x600003c4",
           "registers": {
@@ -27,6 +27,9 @@
           "mmu_enabled": true,
           "tg0_4k": true,
           "tg1_4k": true,
+          "t0sz": 26,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
           "pauth_cpu": true,
           "pac_enable_bits": "0xc8002000",
           "pac_keys_nonzero": {
@@ -39,12 +42,12 @@
         },
         {
           "symbol": "_kernel_bootstrap",
-          "pc": "0xfffffff00ad27644",
+          "pc": "0xfffffff00ad27748",
           "exception_level": 1,
           "pstate": "0x604003c4",
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
-            "TCR_EL1": "0x80022a51a251a",
+            "TCR_EL1": "0x80022a51a2511",
             "TTBR0_EL1": "0x45ad8000",
             "TTBR1_EL1": "0x45ad9000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
@@ -52,6 +55,9 @@
           "mmu_enabled": true,
           "tg0_4k": true,
           "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
           "pauth_cpu": true,
           "pac_enable_bits": "0xc8002000",
           "pac_keys_nonzero": {
@@ -64,12 +70,12 @@
         },
         {
           "symbol": "_InitIOKit",
-          "pc": "0xfffffff00b44c930",
+          "pc": "0xfffffff00b4511f0",
           "exception_level": 1,
           "pstate": "0x804003c4",
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
-            "TCR_EL1": "0x80022a51a251a",
+            "TCR_EL1": "0x80022a51a2511",
             "TTBR0_EL1": "0x45ad8000",
             "TTBR1_EL1": "0x45ad9000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
@@ -77,6 +83,9 @@
           "mmu_enabled": true,
           "tg0_4k": true,
           "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
           "pauth_cpu": true,
           "pac_enable_bits": "0xc8002000",
           "pac_keys_nonzero": {
@@ -89,12 +98,12 @@
         },
         {
           "symbol": "_bsd_init",
-          "pc": "0xfffffff00b1fc27c",
+          "pc": "0xfffffff00b1ff994",
           "exception_level": 1,
           "pstate": "0x60400204",
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
-            "TCR_EL1": "0x80022a51a251a",
+            "TCR_EL1": "0x80022a51a2511",
             "TTBR0_EL1": "0x45ad8000",
             "TTBR1_EL1": "0x45ad9000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
@@ -102,6 +111,9 @@
           "mmu_enabled": true,
           "tg0_4k": true,
           "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
           "pauth_cpu": true,
           "pac_enable_bits": "0xc8002000",
           "pac_keys_nonzero": {
@@ -163,7 +175,7 @@
   },
   "kernel": {
     "bytes": 95125504,
-    "sha256": "7c1fc672af1b2496cb6c20240afc0a89d815112519bd13965ae830ec7e1c4a52"
+    "sha256": "df465ec28261db2066bac177446cfeadccd1b39fb95f263911c9998722c4a247"
   },
   "prelink_regressions": 0,
   "darwinboot_revision": "98f528dd3c367c22de8635254494b52a0d67e343",

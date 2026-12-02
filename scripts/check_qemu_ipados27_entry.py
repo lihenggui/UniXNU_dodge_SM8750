@@ -97,10 +97,19 @@ class Observer(Remote):
             'mmu_enabled': bool(values['SCTLR_EL1'] & 1),
             'tg0_4k': (values['TCR_EL1'] >> 14) & 3 == 0,
             'tg1_4k': (values['TCR_EL1'] >> 30) & 3 == 2,
+            't0sz': values['TCR_EL1'] & 63,
+            't1sz': (values['TCR_EL1'] >> 16) & 63,
+            'ttbr0_walks_enabled': not bool(values['TCR_EL1'] & (1 << 7)),
             'pauth_cpu': None if isar1 is None else bool(isar1 & 0xff0),
             'pac_enable_bits': hex(values['SCTLR_EL1'] & PAC_MASK),
             'pac_keys_nonzero': keys,
         }
+
+
+def check_user_translation(sample):
+    require(sample['tg0_4k'] and sample['tg1_4k'] and sample['t0sz'] == 17 and
+            sample['t1sz'] == 26 and sample['ttbr0_walks_enabled'],
+            'Expected 47-bit TTBR0 with walks enabled and the 38-bit TTBR1 bootstrap geometry')
 
 
 def trust_bundle():
@@ -276,6 +285,7 @@ def observe(remote, case, names, layout, result):
                 'Checkpoint did not run at EL1 with the MMU and both 4 KiB granules')
         require(remote.packet(f'z1,{pc:x},4') == 'OK', 'QEMU refused to release checkpoint')
         if name == '_bsd_init':
+            check_user_translation(row)
             policies = registered_policies(remote, names, layout)
             result['mac_policy_counts'] = dict(Counter(row['name'] for row in policies if row['registered']))
             require(all(result['mac_policy_counts'].get(name) == count for name, count in POLICIES.items()),
