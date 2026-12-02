@@ -1,0 +1,105 @@
+{
+  "boot_tested": false,
+  "build": "24A446",
+  "checks": {
+    "apfs_checker_and_readback": true,
+    "backup_gpt_crc32": true,
+    "dev_and_symlink_refused": true,
+    "fat32_mcopy_readback": true,
+    "partition_sha256_readback": true,
+    "primary_gpt_crc32": true,
+    "protective_mbr": true,
+    "verified_root_signatures_and_blocks": true
+  },
+  "device": "OnePlus 13 (dodge)",
+  "disk_bytes": 577765376,
+  "disk_guid": "91903330-b62b-5ec3-925a-396f663ee9e7",
+  "gpu_metal_addon_staged": true,
+  "hardware_tested": false,
+  "layout": [
+    {
+      "bytes": 36700160,
+      "files": {
+        "dodge-addon27.bin": {
+          "bytes": 9828928,
+          "sha256": "3962aba1c4f9143ae7bb485010bc7b0832996ffb1acf88068fb81a362a034f23"
+        },
+        "launchd-cache.plist": {
+          "bytes": 555,
+          "sha256": "7bd70ea2b04177ca2e57e58e63b40940a836dbd5d6e8b70f785c972f6ca54855"
+        },
+        "owner-trust.bundle": {
+          "bytes": 176,
+          "sha256": "922a381e229288ba3977158ada8949e8bbd5ac06a3212f23d8b0376bb3446f16"
+        }
+      },
+      "filesystem": "FAT32",
+      "first_lba": 2048,
+      "last_lba": 73727,
+      "name": "UNIXNU_EFI",
+      "partition_guid": "c29f33d3-0033-5e42-92cc-dafcc3a2b922",
+      "partition_sha256": "adfc7cadeb359b2d27e877fc13704793eb12a1ce45cdfcc49900d9ea89f849b9",
+      "read_only": false,
+      "type_guid": "c12a7328-f81f-11d2-ba4b-00a0c93ec93b"
+    },
+    {
+      "bytes": 9216,
+      "filesystem": "synthetic root",
+      "first_lba": 73728,
+      "image_bytes": 8192,
+      "image_sha256": "dc404a613fedaeb54034514bc6505f56b933caa5250299ba7d094377a51caa46",
+      "last_lba": 73745,
+      "name": "iPadOS27-OS",
+      "partition_guid": "dd02022e-5fb4-54e5-97da-ec6d42dd35af",
+      "partition_sha256": "b658120bcdedc1f20d8ef4f989b3a45670f846b10817564dedd4f95bf061fe76",
+      "read_only": true,
+      "trusted_key_sha256": "0a713eef565da590518e9661b99cb1b1e0ff5d0e394b7a828be24f1c92cce091",
+      "type_guid": "7c3457ef-0000-11aa-aa11-00306543ecac",
+      "volume_uuid": "2F8E6EED-68D5-4261-B8A3-12571BAA2DD4",
+      "vroot_bytes": 608,
+      "vroot_offset_bytes": 8192,
+      "vroot_sha256": "33d7fbc50420f648ca8634a12f883b6f7f8377dd50a2b9f4c67bc2ecc4554268"
+    },
+    {
+      "bytes": 13312,
+      "filesystem": "synthetic root",
+      "first_lba": 75776,
+      "image_bytes": 12288,
+      "image_sha256": "2c3995db8d545b6cdee29dd8c2eef4e5903d129bdce89008d66111abc8bafaed",
+      "last_lba": 75801,
+      "name": "iPadOS27-SystemOS",
+      "partition_guid": "8e4f92ec-0bb9-5439-9de9-94b5356c5292",
+      "partition_sha256": "8d36842886770699b7921102a8f07a29773496e49644e380fa107581b59249d6",
+      "read_only": true,
+      "trusted_key_sha256": "0a713eef565da590518e9661b99cb1b1e0ff5d0e394b7a828be24f1c92cce091",
+      "type_guid": "7c3457ef-0000-11aa-aa11-00306543ecac",
+      "volume_uuid": "F914C62A-AD00-47C6-8281-5746291C339A",
+      "vroot_bytes": 640,
+      "vroot_offset_bytes": 12288,
+      "vroot_sha256": "5d0269a4aa294c1952179dcce6f4bb555b6a367c23ad0e03494e05324e74820a"
+    },
+    {
+      "addon_directory": "/private/var/ngpu",
+      "bytes": 536870912,
+      "container_uuid": "47f64be4-6d00-5283-83a9-eeaa93d084b9",
+      "filesystem": "APFS",
+      "firmware_families": [],
+      "first_lba": 77824,
+      "image_sha256": "68056c9f5404d98f80e0da082c9c781bb1644b07554cc949a7fda43e7d6d2744",
+      "last_lba": 1126399,
+      "name": "iPadOS27-Data",
+      "partition_guid": "617662b6-f273-51f7-9470-9d540992a692",
+      "partition_sha256": "68056c9f5404d98f80e0da082c9c781bb1644b07554cc949a7fda43e7d6d2744",
+      "read_only": false,
+      "type_guid": "7c3457ef-0000-11aa-aa11-00306543ecac",
+      "volume_uuid": "67269a41-7f32-5ce7-a2cf-378c8b3908af"
+    }
+  ],
+  "logical_sector_bytes": 512,
+  "partitions": 4,
+  "result": "PASS",
+  "schema_version": 1,
+  "scope": "Host test with synthetic OS and SystemOS bytes and a synthetic APFS Data seed",
+  "soc": "SM8750",
+  "trust_cache_entries": 6
+}
