@@ -1,0 +1,276 @@
+diff --git a/package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.c b/package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.c
+index 9541009..fb9fb54 100644
+--- a/package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.c
++++ b/package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.c
+@@ -11,6 +11,7 @@
+ #include <Library/FdtLib.h>
+ #include <Library/HobLib.h>
+ #include <Library/MemoryAllocationLib.h>
++#include <Library/PcdLib.h>
+ #include <Library/UefiBootServicesTableLib.h>
+ #include <Protocol/BlockIo.h>
+ #include <Protocol/DevicePath.h>
+@@ -210,39 +211,16 @@ STATIC EFI_BLOCK_IO_PROTOCOL  mBlockIo = {
+ 
+ STATIC
+ VOID
+-PublishInitrd (
+-  IN CONST VOID  *Fdt
++PublishRange (
++  IN UINT64  Start,
++  IN UINT64  End
+   )
+ {
+   EFI_STATUS  Status;
+-  INT32       Chosen;
+-  CONST VOID  *StartProp;
+-  CONST VOID  *EndProp;
+-  INT32       StartLength;
+-  INT32       EndLength;
+-  UINT64      Start;
+-  UINT64      End;
+   EFI_HANDLE  Handle;
+ 
+-  Chosen = FdtPathOffset (Fdt, "/chosen");
+-  if (Chosen < 0) {
+-    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no /chosen\n"));
+-    return;
+-  }
+-
+-  StartProp = FdtGetProp (Fdt, Chosen, "linux,initrd-start", &StartLength);
+-  EndProp   = FdtGetProp (Fdt, Chosen, "linux,initrd-end", &EndLength);
+-  if ((StartProp == NULL) || (EndProp == NULL) ||
+-      ((StartLength != 4) && (StartLength != 8)) || ((EndLength != 4) && (EndLength != 8)))
+-  {
+-    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no initrd in /chosen\n"));
+-    return;
+-  }
+-
+-  Start = ReadCells (StartProp, StartLength / 4);
+-  End   = ReadCells (EndProp, EndLength / 4);
+   if (End <= Start) {
+-    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: empty initrd 0x%lx-0x%lx\n", Start, End));
++    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: empty range 0x%lx-0x%lx\n", Start, End));
+     return;
+   }
+ 
+@@ -312,6 +290,43 @@ PublishInitrd (
+                   NULL
+                   );
+   DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: initrd block device 0x%lx size 0x%lx %r\n", Start, End - Start, Status));
++  if (!EFI_ERROR (Status)) {
++    gBS->ConnectController (Handle, NULL, NULL, TRUE);
++  }
++}
++
++STATIC
++VOID
++PublishInitrd (
++  IN CONST VOID  *Fdt
++  )
++{
++  INT32       Chosen;
++  CONST VOID  *StartProp;
++  CONST VOID  *EndProp;
++  INT32       StartLength;
++  INT32       EndLength;
++  UINT64      Start;
++  UINT64      End;
++
++  Chosen = FdtPathOffset (Fdt, "/chosen");
++  if (Chosen < 0) {
++    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no /chosen\n"));
++    return;
++  }
++
++  StartProp = FdtGetProp (Fdt, Chosen, "linux,initrd-start", &StartLength);
++  EndProp   = FdtGetProp (Fdt, Chosen, "linux,initrd-end", &EndLength);
++  if ((StartProp == NULL) || (EndProp == NULL) ||
++      ((StartLength != 4) && (StartLength != 8)) || ((EndLength != 4) && (EndLength != 8)))
++  {
++    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no initrd in /chosen\n"));
++    return;
++  }
++
++  Start = ReadCells (StartProp, StartLength / 4);
++  End   = ReadCells (EndProp, EndLength / 4);
++  PublishRange (Start, End);
+ }
+ 
+ EFI_STATUS
+@@ -324,6 +339,20 @@ UniXNURamDiskDxeEntry (
+   EFI_HOB_GUID_TYPE  *Hob;
+   UINT64             Dtb;
+ 
++  if (FixedPcdGet64 (PcdUniXNURamDiskHandoff) != 0) {
++    CONST UINT64  *Handoff = (CONST UINT64 *)(UINTN)FixedPcdGet64 (PcdUniXNURamDiskHandoff);
++    UINT64        Size     = Handoff[1];
++    if ((Handoff[0] == 0x554E49584E555241ULL) &&
++        (Size >= PACKED_HEADER_SIZE) &&
++        (Size <= 256ULL * 1024 * 1024 - EFI_PAGE_SIZE))
++    {
++      UINT64  PayloadBase = FixedPcdGet64 (PcdUniXNURamDiskHandoff) + EFI_PAGE_SIZE;
++      DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: embedded handoff 0x%lx size 0x%lx\n", PayloadBase, Size));
++      PublishRange (PayloadBase, PayloadBase + Size);
++      return EFI_SUCCESS;
++    }
++  }
++
+   Hob = GetFirstGuidHob (&mEntryArgHobGuid);
+   if (Hob == NULL) {
+     DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no entry argument HOB\n"));
+diff --git a/package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf b/package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf
+index 1cf1f5c..6396f21 100644
+--- a/package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf
++++ b/package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf
+@@ -11,6 +11,7 @@
+ 
+ [Packages]
+   MdePkg/MdePkg.dec
++  UniXNUPkg/UniXNUPkg.dec
+ 
+ [LibraryClasses]
+   BaseLib
+@@ -19,6 +20,7 @@
+   FdtLib
+   HobLib
+   MemoryAllocationLib
++  PcdLib
+   UefiBootServicesTableLib
+   UefiDriverEntryPoint
+ 
+@@ -27,5 +29,8 @@
+   gEfiDevicePathProtocolGuid                    ## PRODUCES
+   gEfiDecompressProtocolGuid                    ## CONSUMES
+ 
++[FixedPcd]
++  gUniXNUPkgTokenSpaceGuid.PcdUniXNURamDiskHandoff
++
+ [Depex]
+   TRUE
+diff --git a/package/UniXNUPkg/UniXNUPkg.dec b/package/UniXNUPkg/UniXNUPkg.dec
+index bdf8d38..5f31475 100644
+--- a/package/UniXNUPkg/UniXNUPkg.dec
++++ b/package/UniXNUPkg/UniXNUPkg.dec
+@@ -50,3 +50,6 @@
+ 
+   ## ASCII model name reported by menu plugins that export device files.
+   gUniXNUPkgTokenSpaceGuid.PcdUniXNUDeviceModel|"UniXNU"|VOID*|0x00000004
++
++  ## Physical address of BootShim embedded-payload handoff header (0 = disabled).
++  gUniXNUPkgTokenSpaceGuid.PcdUniXNURamDiskHandoff|0|UINT64|0x00000005
+diff --git a/scripts/unixnu/bootimg.py b/scripts/unixnu/bootimg.py
+index cd415b6..ae17e21 100644
+--- a/scripts/unixnu/bootimg.py
++++ b/scripts/unixnu/bootimg.py
+@@ -23,22 +23,25 @@ MKBOOTIMG_FLAGS = ('base', 'kernel_offset', 'tags_offset', 'pagesize', 'header_v
+                    'os_patch_level', 'ramdisk_offset', 'second_offset', 'cmdline')
+ 
+ 
+-def compile_shim(uefi, base, size, requires_header, scratch):
++def compile_shim(uefi, base, size, requires_header, scratch, payload_size=0):
+     clang, objcopy, nm = tool('clang'), tool('llvm-objcopy', 'brew install llvm'), tool('llvm-nm', 'brew install llvm')
+     source = uefi / 'BootShim/BootShim.S'
+     if not source.is_file():
+         raise Error(f'{source} missing: --uefi must be a Mu-Silicium checkout')
+     obj = scratch / 'shim.o'
+-    run([clang, '--target=aarch64-none-elf', '-c', f'-DFD_BASE={base}', f'-DFD_SIZE={size}',
+-         f'-DREQUIRES_KERNEL_HEADER={int(requires_header)}', source, '-o', obj], capture=True)
++    flags = [f'-DFD_BASE={base}', f'-DFD_SIZE={size}',
++             f'-DREQUIRES_KERNEL_HEADER={int(requires_header)}']
++    if payload_size:
++        flags.append(f'-DEMBEDDED_PAYLOAD_SIZE={payload_size}')
++    run([clang, '--target=aarch64-none-elf', '-c', *flags, source, '-o', obj], capture=True)
+     run([objcopy, '-O', 'binary', obj, scratch / 'shim.bin'], capture=True)
+     shim = (scratch / 'shim.bin').read_bytes()
+     symbols = run([nm, '-n', obj], capture=True)
+     offset = next((int(line.split()[0], 16) for line in symbols.splitlines() if line.endswith(' _Payload')), None)
+     if offset != len(shim):
+         raise Error('a literal pool or padding separates the _Payload label from the appended firmware volume')
+-    if requires_header and (shim[56:60] != b'ARM\x64' or struct.unpack_from('<QQ', shim, 8) != (base, len(shim) + size)):
+-        raise Error('the ARM64 image header does not describe the shim plus the firmware volume')
++    if requires_header and (shim[56:60] != b'ARM\x64' or struct.unpack_from('<QQ', shim, 8) != (base, len(shim) + size + payload_size)):
++        raise Error('the ARM64 image header does not describe the shim, firmware volume and embedded payload')
+     return shim
+ 
+ 
+@@ -93,26 +96,6 @@ def build(ctx, uefi, fd, dtb, ramdisk=None, output=None):
+     compatibility = {}
+     with tempfile.TemporaryDirectory(prefix='unixnu-bootimg-') as scratch_name:
+         scratch = Path(scratch_name)
+-        if template:
+-            shim, firmware, tree, template_image, compatibility = boot_template.prepare(ctx, template, firmware)
+-            image.update(template_image)
+-            log('bootimg: using qualified firmware transport with the current DarwinBoot loader')
+-        else:
+-            shim = compile_shim(uefi, base, size, requires_header, scratch)
+-            tree = patch_dtb(Path(dtb).read_bytes(), ctx.board.get('bootimg', {}).get('dtb_node', []), scratch)
+-            if tree[:4] != b'\xd0\x0d\xfe\xed' or struct.unpack_from('>I', tree, 4)[0] != len(tree):
+-                raise Error('invalid compiled device tree')
+-        combined = shim + firmware
+-        # [bootimg.image] kernel_compression selects the kernel encoding. The
+-        # default keeps the gzip convention; "none" writes the uncompressed
+-        # BootShim and firmware blob, which is useful when a vendor ABL is
+-        # suspected of mishandling the compressed stream.
+-        compression = str(image.get('kernel_compression', 'gzip')).lower()
+-        if compression not in ('gzip', 'none'):
+-            raise Error(f'unsupported kernel_compression: {compression}')
+-        kernel = (gzip.compress(combined, mtime=0) if compression == 'gzip' else combined) + tree
+-        kernel_path = scratch / (('Image.gz-dtb' if compression == 'gzip' else 'Image-dtb'))
+-        kernel_path.write_bytes(kernel)
+         if ramdisk:
+             ramdisk_path = Path(ramdisk)
+             if not ramdisk_path.is_file():
+@@ -131,8 +114,37 @@ def build(ctx, uefi, fd, dtb, ramdisk=None, output=None):
+         maximum = image.get('ramdisk_max_bytes')
+         if maximum and ramdisk_path.stat().st_size > maximum:
+             raise Error(f'encoded ramdisk exceeds the board limit of {maximum} bytes')
++        embed_payload = bool(ctx.board.get('bootimg', {}).get('embed_payload', False))
++        embedded_bytes = ramdisk_path.read_bytes() if (embed_payload and ramdisk_path.stat().st_size) else b''
++        if template:
++            if embedded_bytes:
++                raise Error('embed_payload cannot be combined with a qualified bootimg template')
++            shim, firmware, tree, template_image, compatibility = boot_template.prepare(ctx, template, firmware)
++            image.update(template_image)
++            log('bootimg: using qualified firmware transport with the current DarwinBoot loader')
++        else:
++            shim = compile_shim(uefi, base, size, requires_header, scratch, payload_size=len(embedded_bytes))
++            tree = patch_dtb(Path(dtb).read_bytes(), ctx.board.get('bootimg', {}).get('dtb_node', []), scratch)
++            if tree[:4] != b'\xd0\x0d\xfe\xed' or struct.unpack_from('>I', tree, 4)[0] != len(tree):
++                raise Error('invalid compiled device tree')
++        combined = shim + firmware + embedded_bytes
++        if embedded_bytes:
++            mkbootimg_ramdisk = scratch / 'empty-ramdisk'
++            mkbootimg_ramdisk.write_bytes(b'')
++        else:
++            mkbootimg_ramdisk = ramdisk_path
++        # [bootimg.image] kernel_compression selects the kernel encoding. The
++        # default keeps the gzip convention; "none" writes the uncompressed
++        # BootShim and firmware blob, which is useful when a vendor ABL is
++        # suspected of mishandling the compressed stream.
++        compression = str(image.get('kernel_compression', 'gzip')).lower()
++        if compression not in ('gzip', 'none'):
++            raise Error(f'unsupported kernel_compression: {compression}')
++        kernel = (gzip.compress(combined, mtime=0) if compression == 'gzip' else combined) + tree
++        kernel_path = scratch / (('Image.gz-dtb' if compression == 'gzip' else 'Image-dtb'))
++        kernel_path.write_bytes(kernel)
+         candidate = scratch / 'boot.img'
+-        command = ['python3', mkbootimg, '--kernel', kernel_path, '--ramdisk', ramdisk_path, '-o', candidate]
++        command = ['python3', mkbootimg, '--kernel', kernel_path, '--ramdisk', mkbootimg_ramdisk, '-o', candidate]
+         for key in MKBOOTIMG_FLAGS:
+             if key in image:
+                 command += [f'--{key}', str(image[key])]
+@@ -140,8 +152,11 @@ def build(ctx, uefi, fd, dtb, ramdisk=None, output=None):
+         limit = ctx.board.get('bootimg', {}).get('max_image_bytes')
+         if limit is not None and (not isinstance(limit, int) or limit <= 0 or candidate.stat().st_size > limit):
+             raise Error(f'boot image is {candidate.stat().st_size} bytes, exceeding the qualified limit {limit}')
+-        report = verify(candidate, combined, tree, ramdisk_path, image, compression)
+-        report.update(ramdisk_encoding=encoding, ramdisk_decoded_bytes=decoded_size)
++        report = verify(candidate, combined, tree, mkbootimg_ramdisk, image, compression)
++        report.update(ramdisk_encoding=encoding, ramdisk_decoded_bytes=decoded_size,
++                      embed_payload=bool(embedded_bytes),
++                      embedded_payload_bytes=len(embedded_bytes),
++                      embedded_payload_sha256=hashlib.sha256(embedded_bytes).hexdigest() if embedded_bytes else None)
+         # Publish only the fully verified image; a failed repack leaves the previous image intact.
+         with tempfile.NamedTemporaryFile(prefix='.boot-', dir=out.parent, delete=False) as handle:
+             pending = Path(handle.name)

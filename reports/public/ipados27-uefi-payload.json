@@ -7,55 +7,55 @@
   "firmware": {
     "target": "DEBUG",
     "darwinboot_revision": "98f528dd3c367c22de8635254494b52a0d67e343",
-    "unixnu_revision": "47657585ad2b357de7d544e7bd94057d0cef6c13",
+    "unixnu_revision": "137740473de6ce9026484f69eb3c5d1703cf77ee",
     "artifacts": [
       {
-        "path": "build/ipados27-uefi/SILICIUM_UEFI.fd",
+        "path": "build/cph2653-uefi-menu/SILICIUM_UEFI.fd",
         "bytes": 3145728,
-        "sha256": "6d11896f5813e383dff356f2638e593dd5b9240d71d0d51b72bc528251cfdfb5"
+        "sha256": "1150e7fa1274f02d7e4c3ab20effef916df24d743e7a0e01d2c42d54c23d68e5"
       },
       {
-        "path": "build/ipados27-uefi/Mu-dodge.img",
-        "bytes": 2813952,
-        "sha256": "0c8da68bd3c2279e2629864fff4977bd23cde580f598709ffaf34e7bfe24801c"
+        "path": "build/cph2653-uefi-menu/Mu-dodge.img",
+        "bytes": 2101248,
+        "sha256": "8a54f6659f99a075f26858e8acad5e6ff27ed267dcc46d86755ca785de6fb1e4"
       }
     ],
     "embedded_modules": [
       {
         "name": "UniXNUDxe",
         "file_guid": "29B950CF-586D-49EA-9D71-F88645CCDAF6",
-        "bytes": 15872,
-        "sha256": "972ce3717e99f403205f5710137297eb41e6f11e239ff8bfa6ff44b9381bde3b"
+        "bytes": 11776,
+        "sha256": "11b03bc3fa02d42acf0d76ab13af9ce2cf2ec95e13d8c338c5e51c4f74248b84"
       },
       {
         "name": "UniXNURamDiskDxe",
         "file_guid": "75CA63AD-FBAE-4A06-92A0-F937C671251D",
-        "bytes": 17408,
-        "sha256": "57dabc1d04b758e55db4e1818d4db837943c7c16df1cd655866753b742a69be8"
+        "bytes": 14848,
+        "sha256": "5112587429761ccd279cc4e9a48ef6a7ec037c36926c19d48d2814159e3ecd86"
       },
       {
         "name": "SimpleFbDxe",
         "file_guid": "DCFD1E6D-788D-4FFC-8E1B-CA2F75651A92",
-        "bytes": 19456,
-        "sha256": "45a0e2c3dcf6e4537506a4cb436d935799c066ab184fc7fc06458000bbc8ed9d"
+        "bytes": 16384,
+        "sha256": "ddb09a34213168a3d7e9f4059608b29eb7d7a925ca71fb5385611b4aa468f0dd"
       },
       {
         "name": "UniXNU",
         "file_guid": "9B665204-A133-47A2-9396-9E2B370A4E25",
-        "bytes": 111104,
-        "sha256": "af88f8cccdbdbed78196a843a0dedc87f0db1dbdc81b7e39ba640744db38004e"
+        "bytes": 103936,
+        "sha256": "d40147d4d0868a47da73b35e2719705429de628112bf090562a122e40a17d8a5"
       },
       {
         "name": "AdvancedLogDxe",
         "file_guid": "8D4E7F50-3A2C-4C9A-9E1B-50C4C8472D41",
-        "bytes": 36352,
-        "sha256": "c220ab4c1fcf695e82e96ca43edecfc250da5a3caffb029857cfb12369c1c001"
+        "bytes": 32256,
+        "sha256": "32d037411c2b339a4ffe10d3af02b3049a0fd46d012ed0a589aff1c197df61f7"
       },
       {
         "name": "DarwinBoot",
         "file_guid": "1B64AF87-8415-4B57-9B16-680D70913B9F",
-        "bytes": 40960,
-        "sha256": "f93dfdc1f97158bcfd9100da0a520dde2906409424a4d21ea76dd97786386e20"
+        "bytes": 36352,
+        "sha256": "1da60eeb7ac2ca2aed4a6539608a6e4062c0f8c5395570ceab0ce7c5b1c73611"
       }
     ],
     "efi_images_verified": 54,
@@ -80,10 +80,10 @@
       "sec_log_captured": false,
       "hardware_capture_tested": false
     },
-    "memory_patch_sha256": "e1704c5fb2f9ae254d723fd0390f7fbe02e77c97fd8d1dae5ccb9c515bfa380f",
+    "memory_patch_sha256": "c6309b6e609c0de4ef374660a7df5d82d8e2352a7c36e36b27ce9bb5f23e029b",
     "container_readback": "PASS: header, sizes, gzip, shim, FD, DTB and ramdisk match"
   },
-  "output": "build/ipados27-payload/87a78bf39d30628ee3c7a9f7c9855f7ef59b10da1e78f93ef12e818a67f82b3b",
+  "output": "build/ipados27-payload/7b4082eb88352852963015488b786306de6abeb48984d46e8b58f2618dfa5fd8",
   "payload": {
     "kernel": {
       "bytes": 95125504,
@@ -91,38 +91,47 @@
     },
     "fat": {
       "bytes": 167772160,
-      "sha256": "f97b1f90a4098208f3ddf8294c1badff367429eee6f70baad1665478ee699cb9"
+      "sha256": "de46d18e0642d431dec82089b25943681840eb6e64585b4fee1f80ad7bcbc4fb"
     },
     "boot_image": {
       "header_version": 4,
       "signature_placeholder_bytes": 4096,
       "ramdisk_encoding": "uefi-chunks",
-      "ramdisk_bytes": 29642304,
+      "ramdisk_bytes": 0,
+      "embed_payload": true,
+      "embedded_payload_bytes": 29643016,
       "slot_capacity_bytes": 100663296,
-      "slot_headroom_bytes": 68210688,
-      "bytes": 32452608,
-      "sha256": "87a78bf39d30628ee3c7a9f7c9855f7ef59b10da1e78f93ef12e818a67f82b3b"
+      "slot_headroom_bytes": 69238784,
+      "bytes": 31424512,
+      "sha256": "7b4082eb88352852963015488b786306de6abeb48984d46e8b58f2618dfa5fd8"
     },
     "adt": {
-      "bytes": 11304,
-      "sha256": "9da164ceb0f14e76b20fc398e085eace4ef0e7220ca566209c07e71e18439317"
+      "bytes": 11384,
+      "sha256": "40ea8b9a7a34a5c3a3bac9c42926412eb99494faf92c5309fcce294bef53ae9f"
     },
     "product": "iPad17,3",
     "default": "xnu",
     "menu": [
       {
         "id": "xnu",
-        "title": "OnePlus 13 iPadOS 27",
+        "title": "Phase 8 USB Boot (8-Core CPU, GPU Accel, USB Root, Internal UFS Blocked)",
         "type": "xnu",
         "path": "Payloads/kernel.macho",
-        "args": "cpus=1"
+        "args": "cpus=8 smp=1 armcpu-spi-ipi=1 armcpu-self-ipi=1 cpufreq=4 gpu-power=9 gpu-metal=1 gpu-dcvs=1 gpu-addon=1 fb-gpu=1 fb-bgra=1 dpu-scanout=2 vsync=120 vsync-fixed=1 offline-mobile-graphics-load=1 offline-mobile-graphics-client=1 offline-legacy-register=1 offline-legacy-gop=1 aks=1 aks-sls=3 appsync=1 usb=1 dodge-usb-root=1 dodge-ufs-block=1"
+      },
+      {
+        "id": "internal-ufs",
+        "title": "Internal UFS Boot (8-Core CPU, GPU Accel, Internal UFS Enabled)",
+        "type": "xnu",
+        "path": "Payloads/kernel.macho",
+        "args": "cpus=8 smp=1 armcpu-spi-ipi=1 armcpu-self-ipi=1 cpufreq=4 gpu-power=9 gpu-metal=1 gpu-dcvs=1 gpu-addon=1 fb-gpu=1 fb-bgra=1 dpu-scanout=2 vsync=120 vsync-fixed=1 offline-mobile-graphics-load=1 offline-mobile-graphics-client=1 offline-legacy-register=1 offline-legacy-gop=1 aks=1 aks-sls=3 appsync=1 usb=1 native-ufs-root=1 dodge-ufs-block=0"
       },
       {
         "id": "diagnostics",
-        "title": "iPadOS 27 Verbose Diagnostics",
+        "title": "Verbose Safe Diagnostics (8-Core, GOP Only, UFS Blocked)",
         "type": "xnu",
         "path": "Payloads/kernel.macho",
-        "args": "-v serial=0 debug=0x14e cpus=1"
+        "args": "-v serial=0 debug=0x14e cpus=8 smp=1 dodge-ufs-block=1"
       },
       {
         "id": "reset",

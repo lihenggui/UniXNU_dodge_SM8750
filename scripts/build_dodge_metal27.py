@@ -23,7 +23,7 @@ OUT = ROOT / "build/ipados27-dodge-metal"
 BUILD = OUT / "upstream"
 REPORT = ROOT / "reports/public/ipados27-dodge-metal.json"
 FRONTEND = UPSTREAM / "drivers/AdrenoMetal"
-COMPONENT = "a4f768f65f08cd7c1b1e33588a1d600774641049"
+COMPONENT = "bfb49d4e7230e03898a51dea0d51c2ba79e69645"
 SDK_REV = "4a48e5409f8ea6ac422c44d91b86fa0f8ae010ff"
 RUST_SOURCE_SHA = "0e977492aed5ff137815bf9b4b796e8a85b80fb2367ed64e82d5c5839870f2bf"
 LLD_RELEASE = "24~++20261117042646+59551e9f844e-1~exp1~20261117042658.3439"
@@ -192,7 +192,7 @@ esac
 
 def prepare_sources():
     require(git(FRONTEND, "rev-parse", "HEAD", text=True).strip() == COMPONENT and
-            not git(FRONTEND, "status", "--porcelain"), "AdrenoMetal checkout must match a4f768f6")
+            not git(FRONTEND, "status", "--porcelain"), "AdrenoMetal checkout must match bfb49d4e")
     stage = BUILD / "scripts"
     (stage / "data").mkdir(parents=True, exist_ok=True)
     (BUILD / ".cache").mkdir(exist_ok=True)
@@ -274,7 +274,7 @@ def check_failed_scheduling(stage, frontend):
     for old, new in (
         ("NSArray *scheduledHandlers=nil;", "Handlers scheduledHandlers;"),
         ("NSArray *completedHandlers;", "Handlers completedHandlers;"),
-        ("@synchronized(self)", ""),
+        ("std::lock_guard<std::mutex> lock(_callbackLock);", "std::lock_guard<std::mutex> lock(_callbackLock);"),
         ("YES", "true"),
         ("[_scheduledHandlers copy]", "_scheduledHandlers"),
         ("[_completedHandlers copy]", "_completedHandlers"),
@@ -289,9 +289,11 @@ def check_failed_scheduling(stage, frontend):
     fixture = stage / "failed-scheduling-host.cpp"
     fixture.write_text("""#include <cassert>
 #include <functional>
+#include <mutex>
 #include <vector>
 using Handlers = std::vector<std::function<void()>>;
 void check(bool alreadyScheduled) {
+    std::mutex _callbackLock;
     bool _schedulingDelivered = alreadyScheduled;
     bool _completionDelivered = false;
     unsigned scheduled = alreadyScheduled, signaled = alreadyScheduled, completed = 0;
@@ -353,7 +355,7 @@ static_assert(60 * sizeof(NativeAdrenoAbiSubmitAccessLegacy) == 40 * sizeof(Nati
          "-o", stage / "scheduled_host.o"], env=env, log=stage / "scheduled-compile.log")
     cases = check_failed_scheduling(stage, frontend)
     return {"method_19_entry_bytes": [16, 24], "method_20_query_reply_bytes": [8, 8],
-            "ios_barrier_scope": "Compiled from a4f768f6 against the iOS 27 headers",
+            "ios_barrier_scope": "Compiled from bfb49d4e against the iOS 27 headers",
             "failed_command_buffer": {"host_transition_cases": cases, "darwin_fixture": "cross-compiled",
                                       "scope": "Scheduled handler order and exactly-once delivery on refusal."},
             "layout": "The bridge requests Vulkan optimal tiling and Turnip selects TILED/UBWC for eligible images. "

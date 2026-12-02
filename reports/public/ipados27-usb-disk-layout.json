@@ -13,7 +13,7 @@
   },
   "device": "OnePlus 13 (dodge)",
   "disk_bytes": 577765376,
-  "disk_guid": "91903330-b62b-5ec3-925a-396f663ee9e7",
+  "disk_guid": "c221e8aa-9ff0-5a26-9c9d-72ef27040b3b",
   "gpu_metal_addon_staged": true,
   "hardware_tested": false,
   "layout": [
@@ -21,8 +21,8 @@
       "bytes": 36700160,
       "files": {
         "dodge-addon27.bin": {
-          "bytes": 9828928,
-          "sha256": "3962aba1c4f9143ae7bb485010bc7b0832996ffb1acf88068fb81a362a034f23"
+          "bytes": 9830416,
+          "sha256": "152865f268d93b2708f8b4fbffee53c413acc1bcaabdf43d4b9506c44d6b0e36"
         },
         "launchd-cache.plist": {
           "bytes": 555,
@@ -30,15 +30,15 @@
         },
         "owner-trust.bundle": {
           "bytes": 176,
-          "sha256": "922a381e229288ba3977158ada8949e8bbd5ac06a3212f23d8b0376bb3446f16"
+          "sha256": "5e519b2adc25c5e2a7fc7ec0e5e9c2764c1cc1ba0e9940ffd12ff50972e7516c"
         }
       },
       "filesystem": "FAT32",
       "first_lba": 2048,
       "last_lba": 73727,
       "name": "UNIXNU_EFI",
-      "partition_guid": "c29f33d3-0033-5e42-92cc-dafcc3a2b922",
-      "partition_sha256": "adfc7cadeb359b2d27e877fc13704793eb12a1ce45cdfcc49900d9ea89f849b9",
+      "partition_guid": "35410fdd-ce18-586f-b997-1fcb6d547085",
+      "partition_sha256": "44ed97b00a8d9b391cac971c5272259564dad7e5bcf6d1ff1f1d889ce0abaf6e",
       "read_only": false,
       "type_guid": "c12a7328-f81f-11d2-ba4b-00a0c93ec93b"
     },
@@ -50,7 +50,7 @@
       "image_sha256": "dc404a613fedaeb54034514bc6505f56b933caa5250299ba7d094377a51caa46",
       "last_lba": 73745,
       "name": "iPadOS27-OS",
-      "partition_guid": "dd02022e-5fb4-54e5-97da-ec6d42dd35af",
+      "partition_guid": "7f4f4376-646e-5759-8cd8-e0f2a9c0698f",
       "partition_sha256": "b658120bcdedc1f20d8ef4f989b3a45670f846b10817564dedd4f95bf061fe76",
       "read_only": true,
       "trusted_key_sha256": "0a713eef565da590518e9661b99cb1b1e0ff5d0e394b7a828be24f1c92cce091",
@@ -68,7 +68,7 @@
       "image_sha256": "2c3995db8d545b6cdee29dd8c2eef4e5903d129bdce89008d66111abc8bafaed",
       "last_lba": 75801,
       "name": "iPadOS27-SystemOS",
-      "partition_guid": "8e4f92ec-0bb9-5439-9de9-94b5356c5292",
+      "partition_guid": "135e48d0-992c-5644-ad7c-4c7a3430cd9c",
       "partition_sha256": "8d36842886770699b7921102a8f07a29773496e49644e380fa107581b59249d6",
       "read_only": true,
       "trusted_key_sha256": "0a713eef565da590518e9661b99cb1b1e0ff5d0e394b7a828be24f1c92cce091",
@@ -85,11 +85,11 @@
       "filesystem": "APFS",
       "firmware_families": [],
       "first_lba": 77824,
-      "image_sha256": "68056c9f5404d98f80e0da082c9c781bb1644b07554cc949a7fda43e7d6d2744",
+      "image_sha256": "52da8746ac10a5e1256da5b8c68392d86573dcc0520901efd3ded70181313040",
       "last_lba": 1126399,
       "name": "iPadOS27-Data",
-      "partition_guid": "617662b6-f273-51f7-9470-9d540992a692",
-      "partition_sha256": "68056c9f5404d98f80e0da082c9c781bb1644b07554cc949a7fda43e7d6d2744",
+      "partition_guid": "adc160cb-8e73-543e-a6fc-5e8ae6165ac2",
+      "partition_sha256": "52da8746ac10a5e1256da5b8c68392d86573dcc0520901efd3ded70181313040",
       "read_only": false,
       "type_guid": "7c3457ef-0000-11aa-aa11-00306543ecac",
       "volume_uuid": "67269a41-7f32-5ce7-a2cf-378c8b3908af"

@@ -60,10 +60,23 @@ def main():
     package = core / 'package/UniXNUPkg'
     if not (package / 'Application/UniXNU/UniXNU.inf').is_file():
         raise SystemExit('The pinned UniXNU package is missing')
+    allowed_pkg = {
+        'package/UniXNUPkg/UniXNUPkg.dec',
+        'package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.c',
+        'package/UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf',
+    }
     changed = subprocess.check_output(
         ['git', '-C', str(core), 'status', '--porcelain', '--', 'package/UniXNUPkg'], text=True)
+    if any(line[3:] not in allowed_pkg for line in changed.splitlines()):
+        raise SystemExit(f'Firmware package has unexpected local changes: {package}')
     if changed:
-        raise SystemExit(f'Firmware package has local changes: {package}')
+        handoff_patch = next(
+            (spec for spec in lock['unixnu']['patches'] if 'embed-payload-and-ramdisk-handoff' in spec['path']),
+            None,
+        )
+        if not handoff_patch or hashlib.sha256((ROOT / handoff_patch['path']).read_bytes()).hexdigest() != handoff_patch['sha256']:
+            raise SystemExit('UniXNUPkg handoff patch hash mismatch')
+        subprocess.run(['git', '-C', str(core), 'apply', '--reverse', '--check', str(ROOT / handoff_patch['path'])], check=True)
     packages = {'UniXNUPkg': package,
                 'DarwinBootPkg': core / 'drivers/DarwinBoot/DarwinBootPkg'}
     for name, target in packages.items():
@@ -75,7 +88,7 @@ def main():
                 raise SystemExit(f'{name} links to a different checkout')
         elif link.exists():
             raise SystemExit(f'Refusing to overwrite an existing {name} directory')
-    series = [lock['menu_patch'], lock['firmware_log_patch'], lock['darwinboot_abi_patch']]
+    series = [lock['menu_patch'], lock['firmware_log_patch'], lock['darwinboot_abi_patch'], lock['pure_opensource_dxe_patch']]
     states = patch_series_state(source, series, args.apply)
     for specification, state in zip(series, states):
         print(specification['path'], state)

@@ -96,7 +96,7 @@ def verify_fat(fat, kernel, payload_manifest, scratch, seed, *, components=None)
             root['compatible'].split(b'\0')[:3] == [b'J820AP', b'oneplus,dodge', b'qcom,sm8750'],
             'ADT has the wrong iPad17,3 or Dodge identity')
     require(chosen['chip-id'] == struct.pack('<I', 0x8142) and
-            chosen['darwinboot-memory-size'] == struct.pack('<Q', 4 << 30) and
+            chosen['darwinboot-memory-size'] == struct.pack('<Q', int(tomllib.loads((ROOT / 'board.toml').read_text())['payload']['adt']['owned_memory_size'], 0)) and
             chosen['unique-chip-id'] == struct.pack('<Q', int(seed, 16)) and
             len(chosen['random-seed']) == 256,
             'ADT has an invalid chip, memory or seed property')
@@ -116,21 +116,39 @@ def verify_android(boot, fd, dtb, fat, scratch):
     from unixnu import bootimg
 
     require(boot.stat().st_size <= SLOT_BYTES, 'Android image exceeds the 96 MiB boot slot')
+    board = tomllib.loads((ROOT / 'board.toml').read_text())
+    embed_payload = bool(board.get('bootimg', {}).get('embed_payload', False))
     image = boot.read_bytes()
     kernel_bytes, ramdisk_bytes, ramdisk_at, signature_at, signature_bytes = bootimg.read_modern_header(image, 4)
-    require(ramdisk_bytes and not any(image[signature_at:]), 'Expected a FAT ramdisk and empty signature placeholder')
+    require(not any(image[signature_at:]), 'Expected empty signature placeholder')
     decoder = zlib.decompressobj(16 + zlib.MAX_WBITS)
     body = decoder.decompress(image[4096:4096 + kernel_bytes])
-    shim = (UEFI / 'BootShim/BootShim.bin').read_bytes()
-    require(decoder.eof and decoder.unused_data == dtb.read_bytes() and body == shim + fd.read_bytes(),
-            'Android image shim, firmware or appended DTB differs from its validated input')
+    fd_bytes = fd.read_bytes()
+    require(decoder.eof and decoder.unused_data == dtb.read_bytes(),
+            'Android image gzip stream or appended DTB differs from its validated input')
     packed, decoded = scratch / 'packed.fat', scratch / 'decoded.fat'
-    packed.write_bytes(image[ramdisk_at:ramdisk_at + ramdisk_bytes])
-    require(ramdisk.packed(packed), 'Android ramdisk is missing the UEFI chunk header')
+    if embed_payload:
+        require(ramdisk_bytes == 0, 'Expected empty Android ramdisk field when embed_payload=true')
+        fd_at = body.find(fd_bytes)
+        require(fd_at > 64 and body[56:60] == b'ARM\x64' and
+                struct.unpack_from('<QQ', body, 8) == (0xA7100000, len(body)),
+                'Embedded-payload BootShim header or FD layout differs from its validated input')
+        embedded = body[fd_at + len(fd_bytes):]
+        require(len(embedded) > 0, 'Embedded payload is empty')
+        packed.write_bytes(embedded)
+        embedded_bytes = len(embedded)
+    else:
+        require(ramdisk_bytes > 0, 'Expected a FAT ramdisk')
+        shim = (UEFI / 'BootShim/BootShim.bin').read_bytes()
+        require(body == shim + fd_bytes, 'Android image shim or firmware differs from its validated input')
+        packed.write_bytes(image[ramdisk_at:ramdisk_at + ramdisk_bytes])
+        embedded_bytes = 0
+    require(ramdisk.packed(packed), 'Android payload is missing the UEFI chunk header')
     ramdisk.decode(packed, decoded, UEFI / 'Mu_Basecore')
-    require(artifact(decoded) == artifact(fat), 'Android ramdisk does not decode to the source FAT')
+    require(artifact(decoded) == artifact(fat), 'Android payload does not decode to the source FAT')
     return {'header_version': 4, 'signature_placeholder_bytes': signature_bytes,
             'ramdisk_encoding': 'uefi-chunks', 'ramdisk_bytes': ramdisk_bytes,
+            'embed_payload': embed_payload, 'embedded_payload_bytes': embedded_bytes,
             'slot_capacity_bytes': SLOT_BYTES, 'slot_headroom_bytes': SLOT_BYTES - len(image), **artifact(boot)}
 
 

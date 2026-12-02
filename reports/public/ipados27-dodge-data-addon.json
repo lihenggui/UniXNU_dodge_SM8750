@@ -3,7 +3,7 @@
     "files": 11,
     "format": "NGPUADD2",
     "name": "dodge-addon27.bin",
-    "sha256": "3962aba1c4f9143ae7bb485010bc7b0832996ffb1acf88068fb81a362a034f23"
+    "sha256": "152865f268d93b2708f8b4fbffee53c413acc1bcaabdf43d4b9506c44d6b0e36"
   },
   "firmware_families": [],
   "firmware_included": false,
@@ -23,12 +23,12 @@
       "signed_pages": 23
     },
     "NativeAdrenoMetal.bundle/NativeAdrenoMetal": {
-      "cdhash": "004f6b905cd502ed4544d73f0e239727f8ed7bfe",
+      "cdhash": "07b55c602de7ac241858b98c130c685fdf700107",
       "info_plist_bound": true,
       "signed_pages": 3448
     },
     "NativeAdrenoMetal.bundle/libvulkan_freedreno.dylib": {
-      "cdhash": "150ba4cb81054cddf933dbee6260d31ad3f8d0c4",
+      "cdhash": "25a52f693ec557159d6fdf0d54c71a8fe06f51d1",
       "info_plist_bound": false,
       "signed_pages": 4372
     },

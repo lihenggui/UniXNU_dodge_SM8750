@@ -12,14 +12,14 @@
   "pip_requirements_sha256": "2aff85508a32c03d6e09dba6433e5e0940dad8944974971f6ec4f8d3f1a0ff65",
   "memory_patch": {
     "path": "patches/mu-silicium/0001-cph2653-16.0.1.304-reserve-memory-holes.patch",
-    "sha256": "e1704c5fb2f9ae254d723fd0390f7fbe02e77c97fd8d1dae5ccb9c515bfa380f",
+    "sha256": "c6309b6e609c0de4ef374660a7df5d82d8e2352a7c36e36b27ce9bb5f23e029b",
     "target": "Platforms/OnePlus/dodgePkg/Library/MemoryMapLib/MemoryMapLib.c",
     "before_sha256": "7516ffe8c689a127ff8cfdb8f1ce31d3df17d327a218c394f9a2df34f245a8bb",
-    "after_sha256": "71e096b88be2700c2bc92eb58f64dbfa2bca585ff5713de78179ca3ade557ab9"
+    "after_sha256": "b09ec0b9e13f329ba14b04be0719ee333523eee30162c30818a5938505712ac2"
   },
   "unixnu": {
     "repository": "https://github.com/UniXNU/UniXNU",
-    "revision": "47657585ad2b357de7d544e7bd94057d0cef6c13",
+    "revision": "137740473de6ce9026484f69eb3c5d1703cf77ee",
     "path": "sources/UniXNU",
     "patches": [
       {
@@ -53,6 +53,10 @@
       {
         "path": "patches/unixnu/0009-select-armcpu-platform-sleep-hook.patch",
         "sha256": "151e131b27af313cd7b8df32bb061ede121912099c1d541a415ab68184064547"
+      },
+      {
+        "path": "patches/unixnu/0010-embed-payload-and-ramdisk-handoff.patch",
+        "sha256": "6ecc5c5801247868809ec16e716faed7ee2fed183a313b5d5b5b1f0e2a7b417e"
       }
     ]
   },
@@ -119,9 +123,10 @@
   },
   "boot_shim_patch": {
     "path": "patches/mu-silicium/0003-bootshim-header-include-shim-size.patch",
-    "sha256": "4f65d92ee0e794ad2008a8f31b48ccbc48844bca27ec108aa9634bdd6d947dcc",
+    "sha256": "149dd8ded0d0537ed9c6bc9db1c6f1eae00189c2a99b26a22f1af918edf5857f",
     "target": "BootShim/BootShim.S",
-    "scope": "The ARM64 header covers shim plus FD; the copy-loop count remains FD_SIZE."
+    "scope": "The ARM64 header covers shim plus FD; the copy-loop count remains FD_SIZE.",
+    "after_sha256": "0aa4d7951bb4a684853103bff54b7266a833e9593c6d45b310c66049898379b4"
   },
   "vfs_backport": {
     "repository": "https://github.com/apple-oss-distributions/xnu",
@@ -1696,5 +1701,10 @@
         "sha256": "72be9495ae6a21dd4df9ccbd1d2fa551c33902a28a14162ff24aafc04f35d57d"
       }
     ]
+  },
+  "pure_opensource_dxe_patch": {
+    "path": "patches/mu-silicium/0007-dodge-pure-opensource-dxe.patch",
+    "sha256": "fbcdd1fb2eeefb78268228c33cbbd75a04ebcbe280814bf45a0cc96af7325962",
+    "scope": "Disable proprietary Qualcomm binary DXEs in dodgePkg in favor of open-source EDK2/Mu drivers, wire PcdUniXNURamDiskHandoff=0xA8000000 and non-halting PcdDebugPropertyMask=0x0E."
   }
 }

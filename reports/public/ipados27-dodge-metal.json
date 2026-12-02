@@ -4,9 +4,9 @@
   "hardware_tested": false,
   "scope": "Cross-built userspace addon, offline shader translation and host cache tests. iPadOS loading, Objective-C callback execution, scanout and GPU rendering require device validation.",
   "sources": {
-    "adreno_metal": "a4f768f65f08cd7c1b1e33588a1d600774641049",
+    "adreno_metal": "bfb49d4e7230e03898a51dea0d51c2ba79e69645",
     "metal2vulkan": "87a869f7fc4b73265d4812c40d8cccb6a83c7b17",
-    "metal2vulkan_patched_tree": "bc325ab89dbc22fcd76acf113a61eb5cbe10057a",
+    "metal2vulkan_patched_tree": "8b79a1cb2da721f7fd7a99fab97fd1e67d1c8b0f",
     "metal2vulkan_runtime_patches": {
       "0001-runtime-phase1-observation.patch": "31e7684b0f3a24a6a6545398799fa556031dd2db2ae4a2cf97e34079bdcb0665",
       "0002-runtime-obs5-correlation-and-fusion.patch": "4ebc0ed567bc8ae920a568a1286618d311012bf23469bfb2d5b62ef899ea0bc2",
@@ -21,7 +21,8 @@
       "0011-runtime-m4-8-obs3-fast-reject.patch": "c0c6de3c6f24020ee29907d025542f4ec104dca15598760bf7ee12db52ad2b08",
       "0012-runtime-m6-wired-memory-reclaim.patch": "1e088e12ac769681139ad1ad642286ece4e885cd0d0483c25b8f8e33e59c57b6",
       "0013-runtime-m49-over-seed-audit-fixes.patch": "850eb661e1012bf60e242bb5e6f12f8fffb9471e3f895a8fbf8023b6b17bf866",
-      "0014-runtime-m65-compact-descriptor-pool-and-slabs.patch": "34560044053d6bf4179e7129fae622d9fcfe81c96853fe720e571320357f3f2e"
+      "0014-runtime-m65-compact-descriptor-pool-and-slabs.patch": "34560044053d6bf4179e7129fae622d9fcfe81c96853fe720e571320357f3f2e",
+      "0096-consumer-worker-start.patch": "eda9b8457f0059495685ef00d8cf5d87f03a814d691bff549266af93964f8917"
     },
     "mesa": "85fda3b36405bcaea8bffc64aa4f2651dc90770d",
     "sdk": {
@@ -54,7 +55,7 @@
       8,
       8
     ],
-    "ios_barrier_scope": "Compiled from a4f768f6 against the iOS 27 headers",
+    "ios_barrier_scope": "Compiled from bfb49d4e against the iOS 27 headers",
     "failed_command_buffer": {
       "host_transition_cases": 2,
       "darwin_fixture": "cross-compiled",
@@ -142,26 +143,26 @@
   },
   "arm64e_binaries": {
     "NativeAdrenoMetal": {
-      "cdhash": "e4f4df9483367a7fa61d3484cadbdafc87486e8e",
+      "cdhash": "a431aa38eb8326fd568488f3ab909a5d3d268eae",
       "hash_page_bytes": 4096,
       "signed_pages": 3448,
-      "macho_uuid": "4c4c44f155553144a11c66f750d51f74",
-      "sha256": "15765ab7242340b7e6246dccc16620ee0de76f12eb949b2a11730d2c20cc52db",
+      "macho_uuid": "4c4c449e55553144a185fd8b610a7a11",
+      "sha256": "f8f0961a5dabc2cda5da571db9d1210a2b280427c30e367ed0031dec335b8047",
       "tamper_control": "rejected"
     },
     "libvulkan_freedreno.dylib": {
-      "cdhash": "150ba4cb81054cddf933dbee6260d31ad3f8d0c4",
+      "cdhash": "25a52f693ec557159d6fdf0d54c71a8fe06f51d1",
       "hash_page_bytes": 4096,
       "signed_pages": 4372,
-      "macho_uuid": "4c4c449455553144a1696a79a228b1e9",
-      "sha256": "b39c2c9ac6f634362fc2e77f16e5e5d75a9db5b31f7e8c6d147c57de9c64a9a9",
+      "macho_uuid": "4c4c44cc55553144a15a2d6b81a23369",
+      "sha256": "91c1fa74bfd0d9a776a4cf0fd0b5ee896b3a4c0b948c124f1b2149820f2b6b6c",
       "tamper_control": "rejected"
     }
   },
-  "rust_bridge_sha256": "16a7a25c233c11b7338ec551c473bb55e751ed6e3664f864b2c54815e06e3910",
+  "rust_bridge_sha256": "316fe351a1d4bf6420426b378ec676c9532ac71048ed790b5917febec9a01507",
   "addon": {
     "format": "NGPUADD2",
-    "sha256": "37868cffed649bed6befd2f350475779cc18d29346c6317cee9d251286e59413",
+    "sha256": "e6c3d6c5ec2b32a0601755e2f68dbaeb2b0c00ae3b07a8d6c368bf39e332cdb9",
     "files": {
       "addons/NativeAdrenoMetal.bundle/Info.plist": {
         "mode": 420,
@@ -170,18 +171,18 @@
       },
       "addons/NativeAdrenoMetal.bundle/NativeAdrenoMetal": {
         "mode": 493,
-        "bytes": 14231632,
-        "sha256": "15765ab7242340b7e6246dccc16620ee0de76f12eb949b2a11730d2c20cc52db"
+        "bytes": 14233008,
+        "sha256": "f8f0961a5dabc2cda5da571db9d1210a2b280427c30e367ed0031dec335b8047"
       },
       "addons/NativeAdrenoMetal.bundle/gpu-build.json": {
         "mode": 420,
         "bytes": 603,
-        "sha256": "d5818390a6208a986efa770b57be3aa2dc495cb5f879225d639dee03d324b443"
+        "sha256": "4d85f1bd4a2b6b6e2ba1c6db540c84ed7f4359b99c8f647d98fbc88c328d95e1"
       },
       "addons/NativeAdrenoMetal.bundle/libvulkan_freedreno.dylib": {
         "mode": 493,
-        "bytes": 18046160,
-        "sha256": "b39c2c9ac6f634362fc2e77f16e5e5d75a9db5b31f7e8c6d147c57de9c64a9a9"
+        "bytes": 18046464,
+        "sha256": "91c1fa74bfd0d9a776a4cf0fd0b5ee896b3a4c0b948c124f1b2149820f2b6b6c"
       },
       "addons/NativeAdrenoMetal.publish": {
         "mode": 420,
@@ -190,14 +191,14 @@
       }
     },
     "trust_cache": {
-      "cdhash": "e4f4df9483367a7fa61d3484cadbdafc87486e8e",
-      "turnip_cdhash": "150ba4cb81054cddf933dbee6260d31ad3f8d0c4",
+      "cdhash": "a431aa38eb8326fd568488f3ab909a5d3d268eae",
+      "turnip_cdhash": "25a52f693ec557159d6fdf0d54c71a8fe06f51d1",
       "bundle": "NativeAdrenoMetal.bundle",
       "trust_cache_version": 2,
       "hash_page_bytes": 4096,
       "modules": 1,
       "entries": 2,
-      "sha256": "0bc000f32411a3d9f977087803e950d3c58265efd743e9c2c4188b8cbccf0616"
+      "sha256": "35f19451956374f9dc088a29b1b3797b092a2809164efe9c21751038d8a024d1"
     }
   },
   "architecture_comparison": "AdrenoMetal uses metal2vulkan and Turnip. NativeMetal on Sheng lowers AIR directly to Mesa NIR/IR3 and emits Adreno PM4."

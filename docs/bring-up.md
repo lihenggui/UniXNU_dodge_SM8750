@@ -9,7 +9,7 @@ QEMU verification through Phase 8 preparation.
 | --- | --- |
 | Board | OnePlus 13 PJZ110, Dodge, SM8750 |
 | Firmware input | CPH2653_16.0.1.304(EX01), with the pinned memory reservation patch |
-| UniXNU | Format 2 at `47657585ad2b357de7d544e7bd94057d0cef6c13` |
+| UniXNU | Format 2 at `137740473de6ce9026484f69eb3c5d1703cf77ee` |
 | iPadOS profile | `ipados-27.0.1-24A446`, iPad17,3 / J820AP |
 | Chip and board IDs | `0x8142` (33090) and 12 |
 | Target ABI | `arm64e-apple-ios27.0`, 4 KiB translation tables |

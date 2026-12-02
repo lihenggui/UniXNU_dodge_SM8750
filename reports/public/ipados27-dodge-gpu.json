@@ -6,7 +6,7 @@
   "xnu": "xnu-12377.121.6",
   "references": {
     "Adreno740": "18384cb4f5ed73538c05c16ee5e66b8015f39028",
-    "AdrenoMetal": "a4f768f65f08cd7c1b1e33588a1d600774641049",
+    "AdrenoMetal": "bfb49d4e7230e03898a51dea0d51c2ba79e69645",
     "ArmSmmu4K": "83969cd874503e65997ff7639f7dcf3d0a92cd17",
     "Adreno830-native": "1a1321056ffc5428ae925f4680093718b46ca7c2",
     "AdrenoPM4": "282606b528b2595bc4274ea7490b62b323f35a5f"
