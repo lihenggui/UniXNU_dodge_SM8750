@@ -1,0 +1,49 @@
+{
+  "addon": {
+    "files": 11,
+    "format": "NGPUADD2",
+    "name": "dodge-addon27.bin",
+    "sha256": "3962aba1c4f9143ae7bb485010bc7b0832996ffb1acf88068fb81a362a034f23"
+  },
+  "firmware_families": [],
+  "firmware_included": false,
+  "hardware_tested": false,
+  "hash_page_bytes": 4096,
+  "launchd_daemons_count": 2,
+  "result": "PASS",
+  "signed_binaries": {
+    "DodgeAudioHAL.driver/DodgeAudioHAL": {
+      "cdhash": "527308f4b530e50421f30c702d1f38ed8f57e912",
+      "info_plist_bound": true,
+      "signed_pages": 23
+    },
+    "DodgeBTAudioHAL.driver/DodgeBTAudioHAL": {
+      "cdhash": "4a8f32825f0149d59ee2d440abeaa080e55c7e65",
+      "info_plist_bound": true,
+      "signed_pages": 23
+    },
+    "NativeAdrenoMetal.bundle/NativeAdrenoMetal": {
+      "cdhash": "004f6b905cd502ed4544d73f0e239727f8ed7bfe",
+      "info_plist_bound": true,
+      "signed_pages": 3448
+    },
+    "NativeAdrenoMetal.bundle/libvulkan_freedreno.dylib": {
+      "cdhash": "150ba4cb81054cddf933dbee6260d31ad3f8d0c4",
+      "info_plist_bound": false,
+      "signed_pages": 4372
+    },
+    "bin/dodge-btd": {
+      "cdhash": "031fa1d48e34380899c2b93abdf0157430b0f48b",
+      "info_plist_bound": false,
+      "signed_pages": 18
+    },
+    "bin/dodge-wifid": {
+      "cdhash": "27d44d481540b044ff6ff5458732d3c75859914d",
+      "info_plist_bound": false,
+      "signed_pages": 174
+    }
+  },
+  "signed_binaries_count": 6,
+  "target": "dodge/SM8750/iPadOS 27 (24A446)",
+  "trust_cache_entries": 6
+}
