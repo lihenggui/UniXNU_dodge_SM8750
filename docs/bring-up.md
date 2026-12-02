@@ -1,7 +1,7 @@
 # Build guide
 
-Commands below run from the repository root. The active target uses host and
-QEMU verification through Phase 7.5.
+Commands below run from the repository root. The active target has host and
+QEMU verification through Phase 8 preparation.
 
 ## Active target
 
@@ -127,14 +127,15 @@ including the guard pages.
 The shared regression policy names two branches used by the Sheng Legacy
 framebuffer and HID adapters. Dodge declares those branches inactive in
 `board.toml`, and the regression check rejects their presence in this build.
-The production menu uses firmware GOP. The Dodge Display27 and Input27
+The baseline snapshot uses firmware GOP. The Dodge Display27 and Input27
 archives have independent host fixtures. Their physical service activation
 and operation remain unverified.
 
 The packager reads the validated `build/ipados27-uefi/SILICIUM_UEFI.fd` with
 DarwinBoot `98f528dd` and the local platform seed. Its FAT readback checks the
-iPad17,3 ADT and exactly three entries for iPadOS, verbose diagnostics, and a
-cold reset to the stock boot chain. The Android v4 readback checks the whole
+iPad17,3 ADT and matches the menu against `board.toml`. The Phase 8 profile
+has entries for USB boot, internal UFS boot, verbose diagnostics and a cold
+reset to the stock boot chain. The Android v4 readback checks the whole
 shim and firmware, Dodge DTB, decoded FAT and the 100,663,296-byte boot slot
 limit. A successful baseline run keeps the FAT and `boot.img` together under
 `build/ipados27-payload/<boot-image-sha256>/`.
@@ -147,9 +148,9 @@ run the Phase 7.5 production kernel builder.
 ```
 
 The builder verifies the 17 driver archives, then links and audits them with
-13 IOKit classes in the 32-entry `kernel.macho`. Host readback verifies the
-exact `production.adt` bytes in the 32,780,288-byte Android v4 image at
-`build/ipados27-production-kernel/boot.img`. QEMU 9.2.2 boots the unified
+13 IOKit classes. In the published Phase 7.5 snapshot, host readback matched
+the exact `production.adt` bytes in the 32,780,288-byte Android v4 image at
+`build/ipados27-production-kernel/boot.img`. QEMU 9.2.2 booted the 32-entry
 Fileset in its AAVMF fixture with PAC through `bsd_init` in the default,
 `dodge-drivers=0` and ADT audit cases. XNU's live `SecureDT` audit checks
 resources for all 17 packaged Dodge nodes with zero MMIO accesses. The
@@ -195,7 +196,7 @@ dyld, launchd, keybagd and usermanagerd in EL0, and recovered a Data marker
 after SIGKILL and cold resume. The desktop checker captures the XNU text
 console over GOP and injects VirtIO keyboard and tablet events. The SMP checker
 observes two online vCPUs with single-thread TCG, PSCI, GICv3, timers and IPIs.
-See the [Phase 0–7.5 matrix](../README.md#phase-075-build-and-verification-matrix)
+See the [Phase 0–8 matrix](../README.md#phase-08-build-and-verification-matrix)
 for commands and published reports.
 
 ### 24A446 import identities
@@ -1230,9 +1231,10 @@ images and original inputs stay local; no phone operation is part of this phase.
 
 Build and test scripts write reports under `reports/` and `build/`.
 Published reports in `reports/public/` omit local machine paths. The
-[iPadOS 27 matrix](../README.md#phase-075-build-and-verification-matrix) links
-all 31 Phase 0–7.5 reports. The [iOS 16 index](../reports/public/index.json)
-stores original and published hashes for that target. Dependency hashes
+[iPadOS 27 matrix](../README.md#phase-08-build-and-verification-matrix) links
+all 33 iPadOS 27 reports through Phase 8 preparation. The
+[iOS 16 index](../reports/public/index.json) stores original and published
+hashes for that target. Dependency hashes
 refer to the original local reports. The index links earlier snapshots.
 Snapshots record the source and host settings of their original run; CI checks
 the current source tree.
@@ -1244,54 +1246,140 @@ local directories. See [NOTICE.md](../NOTICE.md) for licenses and source credits
 
 ## Phase 8 Real-Device Bring-Up Checklist
 
-Phase 8 is a future device session. All 31 Phase 0–7.5 reports cover host or
-QEMU verification and record `hardware_tested: false`.
+The 33 published reports cover host and QEMU verification and record
+`hardware_tested: false`. U1 verifies the disk layout with synthetic inputs.
+U2 verifies read-only USB disk attachment and an IOMobileGraphicsFamily client
+probe in QEMU 9.2.2. Physical boot, USB root mounting and GPU rendering remain
+open checks. The device steps below are for a future authorized session.
+[USB disk layout report](../reports/public/ipados27-usb-disk-layout.json),
+[USB boot report](../reports/public/ipados27-usb-boot-8core-gpu.json)
 
-1. **Run a RAM-only PAC/EL1 probe.** Match the PJZ110 board and CPH2653 firmware
-   to the recorded inputs. Use `build/ipados27-production-kernel/boot.img`,
-   which contains the 17-subsystem `production.adt` and the unified kernel
-   with all 17 drivers and 13 IOKit classes. Verify its size of 32,780,288 B
-   (31.26 MiB) and its SHA-256 against the published `boot_img` entry.
-   [Production ADT report](../reports/public/ipados27-dodge-adt.json),
-   [production kernel integration report](../reports/public/ipados27-production-kernel-integration.json)
+### Zero-Internal-Data-Touch USB Boot
 
-   Use only `fastboot boot /path/to/boot.img` for the one-shot load. Keep
-   storage writes disabled, with no flashing, partition writes or GPT changes.
-   Keep the probe single-core and stop at the earliest checkpoint that can
-   confirm EL1, 4 KiB translation granules and hardware PAC. If RAM boot is
-   rejected or a checkpoint fails, stop and return to the stock boot path.
-2. **Collect UART and QR diagnostics.** Have the board UART capture ready
-   before the RAM boot if available. Select **iPadOS 27 Verbose Diagnostics**
-   and record what the firmware, DarwinBoot and XNU actually reach. Where the
-   firmware menu is reachable, use **Tools > Advanced Logger** to capture the
-   DXE buffer via OneSend QR. Record the image digest and first failure or last
-   passing checkpoint, then verify a cold return to stock. Sanitize logs before
-   publishing them.
-3. **Stage the matching stock firmware on the host.** Use
-   `scripts/stage_dodge_firmware27.py --check-manifest` to validate the
-   eight-family manifest. Arrange the local CPH2653_16.0.1.304(EX01) extracts
-   under `build/dodge-stock-extracts/<partition>/<path>`. Confirm the stock
-   paths and board variants, especially Peach board data and the S3910 panel
-   variant, then stage into a separate ignored directory.
+1. **Build and verify the RAM boot image on the host.** Match the PJZ110
+   board and CPH2653 firmware to the recorded inputs. With the pinned
+   24A446 kernel and validated firmware inputs prepared, build and check
+   the U2 image.
 
    ```sh
-   .venv-uefi/bin/python scripts/stage_dodge_firmware27.py --stage \
-     --source build/dodge-stock-extracts --output build/dodge-firmware-staged
+   .venv-uefi/bin/python scripts/build_dodge_usb_boot27.py
+   .venv-uefi/bin/python scripts/check_qemu_ipados27_usb_boot.py
+   wc -c < build/ipados27-usb-boot/dodge-usb-boot.img
+   sha256sum build/ipados27-usb-boot/dodge-usb-boot.img
    ```
 
-   Keep the staged snapshot and its `staged-manifest.json` local. The host
-   fixtures cover captured pins and structure checks. OEM authentication and
-   live firmware loading remain Phase 8 checks.
+   Confirm the published U2 snapshot's size of 42,274,816 bytes (40.32 MiB)
+   against the 96 MiB slot limit and match its digest to `boot_image.sha256`.
+   A local build must also match its own verified build report and QEMU run.
+   The packaged ADT describes six performance Oryon cores (`0x0` through
+   `0x500` in steps of `0x100`), two prime cores (`0x10000` and `0x10100`),
+   PSCI `cpu-on`, 17 Dodge subsystems and 24 GiB of installed RAM metadata.
+   [Production ADT report](../reports/public/ipados27-dodge-adt.json),
+   [USB boot report](../reports/public/ipados27-usb-boot-8core-gpu.json)
+2. **Build the external disk image on the host.** Build the Data add-on and
+   prepare the same signed OS/SystemOS policies and APFS Data seed used by
+   the storage fixture.
+
+   ```sh
+   .venv-uefi/bin/python scripts/build_dodge_data_addon27.py
+   .venv-uefi/bin/python scripts/check_qemu_ipados27_storage_userspace.py --prepare-only
+   ```
+
+   In the resulting local `report.json`, confirm that `host_inputs.result`
+   is `PASS` and set `usb_inputs` to that report's directory.
+   Set `os_image` and `systemos_image` to the pinned raw 24A446 APFS images
+   from the IPSW inputs. Set `usb_disk_bytes` and `usb_sector_bytes` to the
+   external disk's exact capacity (at least 32 GB) and logical sector size
+   (512 or 4096 bytes).
+
+   ```sh
+   .venv-uefi/bin/python scripts/prepare_dodge_usb_disk27.py --build \
+     --output build/dodge-usb-disk27.img \
+     --disk-size "$usb_disk_bytes" --sector-size "$usb_sector_bytes" \
+     --os-image "$os_image" --os-vroot "$usb_inputs/OS/manifest.bin" \
+     --systemos-image "$systemos_image" --systemos-vroot "$usb_inputs/SystemOS/manifest.bin" \
+     --trusted-key "$usb_inputs/OS/trusted-key.bin" --data-image "$usb_inputs/data-seed.apfs" \
+     --boot-img build/ipados27-usb-boot/dodge-usb-boot.img
+   ```
+
+   Check the four GPT entries `UNIXNU_EFI`, `iPadOS27-OS`,
+   `iPadOS27-SystemOS` and `iPadOS27-Data`. OS and SystemOS carry read-only GPT
+   attributes and VerifiedRoot envelopes. Data is seeded under
+   `/private/var/ngpu` with the six-binary `dodge-addon27.bin`, six-entry
+   `owner-trust.bundle` and merged launchd cache. The FAT32 ESP carries copies
+   of these assets and the reference boot image. The builder refuses
+   `/dev/*` by default. With the phone disconnected, image only the designated
+   external USB-C disk and verify its GPT and partition readback.
+   [USB disk layout report](../reports/public/ipados27-usb-disk-layout.json)
+
+   For optional firmware, validate the manifest with
+   `scripts/stage_dodge_firmware27.py --check-manifest` and append
+   `--firmware-source build/dodge-stock-extracts` to the disk build command.
+   Use local CPH2653_16.0.1.304(EX01) extracts at
+   `<partition>/<path>`. Confirm the board variants, including Peach board
+   data and the S3910 panel, before staging the eight families. Keep the
+   staged snapshot local. OEM authentication and live firmware loading
+   remain open checks.
    [Firmware manifest](../hardware/dodge-firmware-manifest27.json),
-   [staging report](../reports/public/ipados27-dodge-firmware-staging.json)
-4. **Enable one hardware path at a time.** After the RAM probe and recovery
-   pass, check static display scanout, touch IRQs and geometry, then read-only
-   UFS discovery with the GPT untouched. Verify GPU submission and recovery
-   after scanout and DMA ownership are stable. Continue in order with Wi-Fi,
-   Bluetooth, audio, camera with flash disabled, modem discovery, then passive
-   NFC reader mode. Record each physical result before advancing to the next
-   subsystem.
-5. **Qualify the unified Data add-on as its hardware paths pass.**
+   [Firmware staging report](../reports/public/ipados27-dodge-firmware-staging.json)
+3. **Load the image into RAM and select the guarded USB entry.** Have UART
+   capture ready where available. In the future device session, use the
+   one-shot RAM boot below. The phone's partitions and GPT must stay untouched.
+
+   ```sh
+   fastboot boot build/ipados27-usb-boot/dodge-usb-boot.img
+   ```
+
+   When UEFI appears, present the external disk to the phone in USB host
+   mode before selecting
+   **Phase 8 USB Boot (8-Core CPU, GPU Accel, USB Root, Internal UFS
+   Blocked)**. The default UEFI entry has a 10-second timeout. Confirm the
+   effective boot arguments against the profile. [Board configuration](../board.toml)
+
+   - USB root and guard: `usb=1 dodge-usb-root=1 dodge-ufs-block=1`
+   - Full SMP: `cpus=8 smp=1 armcpu-spi-ipi=1 armcpu-self-ipi=1 cpufreq=4`
+   - Adreno 830: `gpu-power=9 gpu-metal=1 gpu-dcvs=1 gpu-addon=1 fb-gpu=1
+     fb-bgra=1 dpu-scanout=2 vsync=120 vsync-fixed=1
+     offline-mobile-graphics-load=1 offline-mobile-graphics-client=1`
+4. **Check the guarded boot and return to stock.** Record DarwinBoot and
+   EL1/PAC checkpoints, the 4 KiB granules, all eight CPU online/timer/IPI
+   counters and the `internal UFS probe blocked by dodge-ufs-block=1` log.
+   Confirm that OS, SystemOS and Data mount from the external disk before
+   testing external Data writes. Check the GPU service and a controlled
+   render/present workload separately. If the RAM load is rejected, the guard
+   cannot be confirmed or external root fails, stop and return to stock.
+   For a diagnostic pass, select **Verbose Safe Diagnostics (8-Core, GOP Only,
+   UFS Blocked)**. Use **Tools > Advanced Logger** to collect the DXE log via
+   OneSend QR when available. Record the image digest and last checkpoint,
+   sanitize the logs and verify a cold return via
+   **Return to Stock Android / Fastboot fallback**.
+
+### Future Internal UFS Enablement
+
+1. Schedule a separate device session after the guarded USB boot and stock
+   recovery have been qualified. Confirm the intended internal volumes and
+   start with read-only discovery with the phone GPT untouched.
+2. RAM-load the same `build/ipados27-usb-boot/dodge-usb-boot.img`. In UEFI
+   select **Internal UFS Boot (8-Core CPU, GPU Accel, Internal UFS Enabled)**.
+   This entry replaces the USB root selection with
+   `dodge-ufs-block=0 native-ufs-root=1` and uses the same `kernel.macho`.
+   The menu switch requires zero kernel rebuilds.
+3. Record the effective flags, UFS discovery and VerifiedRoot checks before
+   qualifying any internal mount or persistence. To resume guarded USB
+   operation, reboot and select the default USB entry with
+   `dodge-ufs-block=1`. QEMU verified both guard states on the same kernel
+   with a synthetic USB disk attached. Native UFS discovery and root mounting
+   still require device evidence. [USB boot report](../reports/public/ipados27-usb-boot-8core-gpu.json)
+
+### Peripheral and Data Add-on Qualification
+
+1. **Enable one hardware path at a time.** After the guarded RAM boot and
+   recovery pass, check static display scanout, touch IRQs and geometry.
+   Verify GPU submission and recovery after scanout and DMA ownership are
+   stable. Continue in order with Wi-Fi, Bluetooth, audio, camera with
+   flash disabled, modem discovery, then passive NFC reader mode. Record
+   each physical result before advancing to the next subsystem.
+2. **Qualify the unified Data add-on as its hardware paths pass.**
    Use `build/ipados27-dodge-data-addon/dodge-addon27.bin` and its companion
    `build/ipados27-dodge-data-addon/stage/owner-trust.bundle`. Verify the image
    SHA-256 against the published `addon` entry. The host packager verifies
@@ -1313,7 +1401,7 @@ QEMU verification and record `hardware_tested: false`.
      `launchd`, XPC and `AudioServerPlugIn` startup, then pairing and audio.
      [Bluetooth userspace report](../reports/public/ipados27-dodge-bluetooth-userspace.json)
 
-6. **Preserve the SEP/BiometricKit boundary.** Ultrasonic fingerprint capture
+3. **Preserve the SEP/BiometricKit boundary.** Ultrasonic fingerprint capture
    is diagnostic only. Keep enrollment and Apple biometric authorization
    disabled. BiometricKit, device unlock and Apple Pay require Apple's
    authenticated sensor-to-SEP path and hardware keys. The Dodge adapter
