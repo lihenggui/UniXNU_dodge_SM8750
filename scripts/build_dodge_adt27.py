@@ -33,6 +33,7 @@ class Entry:
     start: int
     properties_end: int
     children: int
+    end: int
 
 
 def parse_adt(blob):
@@ -74,11 +75,12 @@ def parse_adt(blob):
         path = '/' if parent is None else parent.rstrip('/') + '/' + name
         if path in entries:
             raise ValueError(f'Duplicate ADT node {path}')
-        entries[path] = Entry(values, records, start, offset, child_count)
+        entry = entries[path] = Entry(values, records, start, offset, child_count, offset)
         if child_count > (len(blob) - offset) // 48:
             raise ValueError('Invalid ADT child count')
         for _ in range(child_count):
             offset = read(offset, path, depth + 1)
+        entry.end = offset
         return offset
 
     if read(0, None, 0) != len(blob):
@@ -107,6 +109,50 @@ def cells(values):
 
 def string_list(values):
     return b''.join(value.encode('ascii') + b'\0' for value in values)
+
+
+def property_record(name, value):
+    return struct.pack('<32sI', name.encode(), len(value)) + value + bytes(-len(value) % 4)
+
+
+def cpu_properties():
+    platform = json.loads((ROOT / 'hardware/dodge-platform-memory.json').read_text())
+    topology = platform['cpu_topology']
+    captured = {entry['path']: entry for entry in topology['cpus']}
+    clusters = topology['clusters']
+    if [entry['core_count'] for entry in clusters] != [6, 2] or len(captured) != 8:
+        raise ValueError('Expected eight captured CPUs in the Dodge 6+2 topology')
+    timer, = [entry for entry in platform['components']['psci_timer']['runtime_nodes']
+              if 'arm,armv8-timer' in entry['compatible'] and entry['enabled_in_runtime_tree']]
+    psci, = [entry for entry in platform['components']['psci_timer']['runtime_nodes']
+             if 'arm,psci-1.0' in entry['compatible'] and entry['enabled_in_runtime_tree']]
+    if psci['properties']['method'] != 'smc':
+        raise ValueError('Dodge PSCI requires the captured SMC conduit')
+    frequency = timer['properties']['clock-frequency']
+    cpus = {}
+    for cluster, entries in enumerate(clusters):
+        if len(entries['cpu_paths']) != entries['core_count']:
+            raise ValueError('Dodge CPU inventory has an incomplete cluster')
+        for core, path in enumerate(entries['cpu_paths']):
+            entry = captured.pop(path)
+            affinity = number(entry['mpidr'])
+            if (affinity != (cluster << 16 | core << 8) or not entry['enabled_in_runtime_tree'] or
+                    entry['properties']['enable-method'] != 'psci'):
+                raise ValueError(f'Invalid captured Dodge CPU {path}')
+            cpus[f'cpu{len(cpus)}'] = {
+                'reg': cells([affinity]),
+                'state': b'waiting\0' if cpus else b'running\0',
+                'device_type': b'cpu\0',
+                'compatible': string_list(entry['compatible']),
+                'status': b'okay\0',
+                'enable-method': b'psci\0',
+                'timebase-frequency': cells([frequency]),
+                'cluster-type': cells([ord('P' if cluster else 'M')]),
+                'cluster-id': cells([cluster]),
+                'cluster-core-id': cells([core]),
+            }
+    return cpus, {'compatible': string_list(psci['compatible']), 'method': b'smc\0',
+                  'cpu-on': cells([0xc4000003])}
 
 
 def inventory_resources(capture):
@@ -277,7 +323,7 @@ def subsystem_properties(capture=None):
     return nodes, dram, capture_sha
 
 
-def inject(base, nodes, ram_bytes):
+def inject(base, nodes, ram_bytes, cpus=None, psci=None):
     original = parse_adt(base)
     root = original['/']
     if root.properties.get('model') != b'iPad17,3\0' or not REQUIRED_NODES <= original.keys():
@@ -296,37 +342,79 @@ def inject(base, nodes, ram_bytes):
                                  struct.pack('<I', (flag & 0x80000000) | len(value)) +
                                  value + bytes(-len(value) % 4))
     ram = struct.pack('<Q', ram_bytes)
-    records['dodge-installed-ram'] = struct.pack('<32sI', b'dodge-installed-ram', len(ram)) + ram
+    records['dodge-installed-ram'] = property_record('dodge-installed-ram', ram)
     board = node(CONTAINER, [
         ('compatible', string_list(key.decode() for key in IDENTITY)),
         ('#address-cells', cells([2])), ('#size-cells', cells([2])),
         ('dodge-installed-ram', ram), ('hardware-model', b'PJZ110\0'),
         ('firmware-model', b'CPH2653\0'),
     ], [node(name, props.items()) for name, props in nodes.items()])
-    output = (struct.pack('<II', len(records), root.children + 1) + b''.join(records.values()) +
-              base[root.properties_end:] + board)
+    if cpus is None:
+        cpus, psci = cpu_properties()
+    cpu_root = original['/cpus']
+    old_cpus = {path for path, entry in original.items() if path.startswith('/cpus/') and
+                path.count('/') == 2 and (entry.properties.get('device_type') == b'cpu\0' or
+                                          path.removeprefix('/cpus/') in cpus)}
+    other_children = [base[entry.start:entry.end] for path, entry in original.items()
+                      if path.startswith('/cpus/') and path.count('/') == 2 and path not in old_cpus]
+    cpu_tree = (struct.pack('<II', len(cpu_root.records), len(other_children) + len(cpus)) +
+                b''.join(cpu_root.records.values()) +
+                b''.join(node(name, props.items()) for name, props in cpus.items()) +
+                b''.join(other_children))
+    replacements = [(cpu_root.start, cpu_root.end, cpu_tree)]
+    added = [board]
+    if old_psci := original.get('/psci'):
+        if old_psci.children or any(key in old_psci.properties and old_psci.properties[key] != value
+                                   for key, value in psci.items()):
+            raise ValueError('Base ADT PSCI differs from the Dodge capture')
+        extra = [property_record(key, value) for key, value in psci.items() if key not in old_psci.records]
+        psci_record = (struct.pack('<II', len(old_psci.records) + len(extra), 0) +
+                       b''.join(old_psci.records.values()) + b''.join(extra))
+        replacements.append((old_psci.start, old_psci.end, psci_record))
+    else:
+        added.insert(0, node('psci', psci.items()))
+    output = bytearray(struct.pack('<II', len(records), root.children + len(added)) +
+                       b''.join(records.values()))
+    cursor = root.properties_end
+    for start, end, replacement in sorted(replacements):
+        output += base[cursor:start]
+        output += replacement
+        cursor = end
+    output = bytes(output + base[cursor:] + b''.join(added))
     result = parse_adt(output)
     for path, entry in original.items():
+        if any(path == cpu or path.startswith(cpu + '/') for cpu in old_cpus):
+            continue
         for key, record in entry.records.items():
             if path == '/' and key == 'compatible' and missing:
                 continue
             if result[path].records[key] != record:
                 raise ValueError(f'Apple property changed at {path}/{key}')
-    if len(result) != len(original) + 1 + len(nodes) or any(
+    if any(
             result[f'/{CONTAINER}/{name}'].properties != {'name': name.encode() + b'\0', **props}
             for name, props in nodes.items()):
         raise ValueError('Injected subsystem did not survive ADT round-trip')
+    if any(result[f'/cpus/{name}'].properties != {'name': name.encode() + b'\0', **props}
+           for name, props in cpus.items()):
+        raise ValueError('Dodge CPU topology did not survive ADT round-trip')
     return output
 
 
 def build(base, capture=None):
     nodes, ram, capture_sha = subsystem_properties(capture)
-    result = inject(base, nodes, ram)
+    cpus, psci = cpu_properties()
+    result = inject(base, nodes, ram, cpus, psci)
     return result, {
         'result': 'PASS', 'hardware_tested': False, 'base_model': 'iPad17,3',
         'base_sha256': hashlib.sha256(base).hexdigest(), 'sha256': hashlib.sha256(result).hexdigest(),
         'bytes': len(result), 'capture_sha256': capture_sha, 'installed_ram_bytes': ram,
         'subsystems_injected': len(nodes), 'apple_property_records_preserved': True,
+        'base_cpu_entries_replaced': True,
+        'cpu_nodes': len(cpus), 'psci_method': 'smc', 'psci_cpu_on': '0xc4000003',
+        'cpu_topology': [{'name': name, 'mpidr': hex(struct.unpack('<I', props['reg'])[0]),
+                          'cluster': struct.unpack('<I', props['cluster-id'])[0],
+                          'core_class': 'prime' if props['cluster-type'] == cells([ord('P')]) else 'performance'}
+                         for name, props in cpus.items()],
         'root_compatible_appended_if_missing': True,
         'capture_basis': 'Dodge JSON inventories and their SHA-256-verified runtime FDT',
         'subsystems': {name: {
@@ -338,13 +426,13 @@ def build(base, capture=None):
     }
 
 
-def base_adt(out, seed=None):
+def base_adt(out, seed=None, *, trust=False, addon=False):
     ctx = Context(unixnu_parser().parse_args(
         ['tree', '-D', str(ROOT), '--out', str(out), '-j', '4']))
     if seed is None:
         seed = os.environ.get('UNIXNU_UNIQUE_CHIP_ID') or json.loads(
             (ROOT / '.cache/platform.json').read_text())['unique_chip_id']
-    return generate(compile_hardware(ctx), ctx.board, unique_chip_id=seed)
+    return generate(compile_hardware(ctx), ctx.board, unique_chip_id=seed, trust=trust, addon=addon)
 
 
 def write_private(path, blob):
@@ -374,7 +462,8 @@ def main():
         output, report = build(base, args.runtime_dtb)
         write_private(args.output, output)
         write_report(args.report, report)
-        print(f'PASS: {report["subsystems_injected"]} Dodge subsystems; {len(output):,} ADT bytes')
+        print(f'PASS: {report["cpu_nodes"]} Oryon CPUs; {report["subsystems_injected"]} Dodge subsystems; '
+              f'{len(output):,} ADT bytes')
     except (Error, OSError, ValueError, KeyError, struct.error) as error:
         cli.exit(1, f'ADT build failed: {error}\n')
 

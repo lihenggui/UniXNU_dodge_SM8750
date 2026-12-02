@@ -85,13 +85,18 @@ Node NodeMatch::selected() const {
     return multipleAlternate_ ? nullptr : alternate_;
 }
 
-Result Registry::start(bool enabled, Property root) {
+Result Registry::start(bool enabled, Property root, BootPolicy policy) {
     stop();
     result_.registered = Count;
+    result_.policy = policy;
     result_.board = !enabled ? BoardState::Disabled : isDodge(root) ? BoardState::Present : BoardState::Absent;
     if (!enabled) return result_;
     for (const auto &entry : Table) {
         const uint32_t bit = 1u << static_cast<unsigned>(entry.id);
+        if (entry.id == Subsystem::Ufs && policy.ufs_blocked) {
+            result_.skipped |= UfsSubsystem;
+            continue;
+        }
         Node node = result_.board == BoardState::Present && ops_.find ? ops_.find(ops_.context, entry) : nullptr;
         if (node) {
             if (ops_.attach && ops_.detach && ops_.attach(ops_.context, entry, node))

@@ -25,9 +25,17 @@ struct BootProof {
     uint32_t adtNodesMatched;
     uint32_t adtBytes;
     uint32_t services;
+    uint32_t adtCpusMatched;
 };
-static_assert(sizeof(BootProof) == 48);
+static_assert(sizeof(BootProof) == 60);
 static_assert(sizeof(DodgeAdtAuditLayout) / sizeof(DodgeAdtAuditLayout[0]) == Count);
+
+BootPolicy bootPolicy() {
+    unsigned ufsBlock = 0, usbRoot = 0;
+    PE_parse_boot_argn("dodge-ufs-block", &ufsBlock, sizeof(ufsBlock));
+    PE_parse_boot_argn("dodge-usb-root", &usbRoot, sizeof(usbRoot));
+    return {ufsBlock == 1, usbRoot == 1};
+}
 
 Property property(Node node, const char *name) {
     const void *value = nullptr;
@@ -69,7 +77,7 @@ Node findNode(Node root, const Descriptor &descriptor) {
     return match.selected();
 }
 
-uint32_t auditProductionTree(DTEntry virtualRoot, uint32_t &auditedBytes) {
+uint32_t auditProductionTree(DTEntry virtualRoot, uint32_t &auditedBytes, uint32_t &auditedCpus) {
     if (!containsCompatible(property(virtualRoot, "compatible"), "qemu,virt")) return 0;
     const Property blob = property(virtualRoot, "dodge-production-adt");
     if (!blob.data || blob.size != DodgeAdtAuditBytes) return 0;
@@ -92,6 +100,34 @@ uint32_t auditProductionTree(DTEntry virtualRoot, uint32_t &auditedBytes) {
     if (installed.size != sizeof(ram)) return 0;
     memcpy(&ram, installed.data, sizeof(ram));
     if (ram != (24ull << 30)) return 0;
+
+    DTEntry cpus = nullptr, psci = nullptr;
+    if (SecureDTLookupEntry(productionRoot, "/cpus", &cpus) != kSuccess ||
+        SecureDTLookupEntry(productionRoot, "/psci", &psci) != kSuccess)
+        return 0;
+    const Property cpuOn = property(psci, "cpu-on");
+    uint32_t function = 0;
+    if (cpuOn.size != sizeof(function) || !containsCompatible(property(psci, "method"), "smc")) return 0;
+    memcpy(&function, cpuOn.data, sizeof(function));
+    if (function != 0xc4000003) return 0;
+
+    OpaqueDTEntryIterator children;
+    if (SecureDTInitEntryIterator(cpus, &children) != kSuccess) return 0;
+    DTEntry cpu = nullptr;
+    for (unsigned index = 0; index < sizeof(DodgeAdtAuditCpuAffinities) / sizeof(uint32_t); ++index) {
+        if (SecureDTIterateEntries(&children, &cpu) != kSuccess) return 0;
+        const Property reg = property(cpu, "reg");
+        uint32_t mpidr = 0;
+        if (reg.size != sizeof(mpidr) || !isEnabled(property(cpu, "status")) ||
+            !containsCompatible(property(cpu, "device_type"), "cpu") ||
+            !containsCompatible(property(cpu, "state"), index ? "waiting" : "running") ||
+            !containsCompatible(property(cpu, "enable-method"), "psci"))
+            return 0;
+        memcpy(&mpidr, reg.data, sizeof(mpidr));
+        if (mpidr != DodgeAdtAuditCpuAffinities[index]) return 0;
+        ++auditedCpus;
+    }
+    if (SecureDTIterateEntries(&children, &cpu) != kIterationDone) return 0;
 
     uint32_t matched = 0;
     for (const auto &entry : descriptors()) {
@@ -152,7 +188,7 @@ bool DodgeBoardGlue27::start(IOService *provider) {
         },
         checkAbsent,
     });
-    dodge_board_glue27_boot_proof.result = registry_->start(true, property(root, "compatible"));
+    dodge_board_glue27_boot_proof.result = registry_->start(true, property(root, "compatible"), bootPolicy());
     registerService();
     return true;
 }
@@ -300,12 +336,15 @@ extern "C" void dodge_board_glue27_init() {
     PE_parse_boot_argn("dodge-drivers", &enabled, sizeof(enabled));
     unsigned audit = 0;
     PE_parse_boot_argn("dodge-adt-audit", &audit, sizeof(audit));
+    const auto policy = bootPolicy();
+    if (policy.ufs_blocked)
+        IOLog("DodgeBoardGlue27: internal UFS probe blocked by dodge-ufs-block=1\n");
     DTEntry root = nullptr;
     if (enabled) (void)SecureDTLookupEntry(nullptr, "/", &root);
     const Property compatible = property(root, "compatible");
     if (!enabled || !isDodge(compatible)) {
         Registry registry({nullptr, nullptr, nullptr, nullptr, checkAbsent});
-        proof.result = registry.start(enabled != 0, compatible);
+        proof.result = registry.start(enabled != 0, compatible, policy);
         if (!enabled)
             IOLog("DodgeBoardGlue27: 17/17 subsystems registered; probes disabled\n");
         else if (proof.result.skipped == AllSubsystems)
@@ -313,7 +352,8 @@ extern "C" void dodge_board_glue27_init() {
         else
             IOLog("DodgeBoardGlue27: hardware=absent; failed cold probes=0x%x\n", proof.result.failed);
         if (enabled) {
-            if (audit == 1) proof.adtNodesMatched = auditProductionTree(root, proof.adtBytes);
+            if (audit == 1)
+                proof.adtNodesMatched = auditProductionTree(root, proof.adtBytes, proof.adtCpusMatched);
             proof.services = dodge_user_clients27_register();
         }
         return;
@@ -329,7 +369,10 @@ extern "C" void dodge_board_glue27_init() {
         }
         service->release();
     }
-    if (!started) proof.result = {Count, BoardState::Present, 0, 0, AllSubsystems};
+    if (!started) {
+        const uint32_t guarded = policy.ufs_blocked ? UfsSubsystem : 0;
+        proof.result = {Count, BoardState::Present, guarded, 0, AllSubsystems & ~guarded, policy};
+    }
     IOLog("DodgeBoardGlue27: %u/17 subsystems registered; hardware=present routed=0x%x skipped=0x%x failed=0x%x\n",
           proof.result.registered, proof.result.routed, proof.result.skipped, proof.result.failed);
     proof.services = dodge_user_clients27_register();

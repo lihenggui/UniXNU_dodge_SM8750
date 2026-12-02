@@ -20,7 +20,7 @@ COMPATIBLE = {
     'Baseband27': 'qcom,sun-modem-pas', 'Audio27': 'qcom,sun-adsp-pas',
     'Sensors27': 'oplus,sensor-devinfo', 'Camera27': 'qcom,cam-req-mgr', 'NfcFp27': 'nxp,sn-vbat',
 }
-FIXTURE_SHA256 = '0615accfe2a4c34cd2466107a5bf01e35c9613073aa774fdbdf96dc369ab38ba'
+FIXTURE_SHA256 = 'a4cf7609819faaead118e08a0a2c73402df1134bf69d6b4df65145161df35532'
 
 
 def fixture(*additional):
@@ -42,8 +42,18 @@ class DodgeAdtTest(unittest.TestCase):
         self.assertEqual(hashlib.sha256(merged).hexdigest(), FIXTURE_SHA256)
         self.assertEqual(report['sha256'], FIXTURE_SHA256)
         self.assertEqual(report['subsystems_injected'], 17)
+        self.assertEqual(report['cpu_nodes'], 8)
         self.assertFalse(report['hardware_tested'])
         tree = adt.parse_adt(merged)
+        for index, mpidr in enumerate((0, 0x100, 0x200, 0x300, 0x400, 0x500, 0x10000, 0x10100)):
+            cpu = tree[f'/cpus/cpu{index}'].properties
+            self.assertEqual(struct.unpack('<I', cpu['reg']), (mpidr,))
+            self.assertEqual(struct.unpack('<I', cpu['cluster-id']), (int(index >= 6),))
+            self.assertEqual(cpu['state'], b'running\0' if not index else b'waiting\0')
+            self.assertEqual(cpu['enable-method'], b'psci\0')
+            self.assertEqual(cpu['status'], b'okay\0')
+        self.assertEqual(tree['/psci'].properties['method'], b'smc\0')
+        self.assertEqual(tree['/psci'].properties['cpu-on'], struct.pack('<I', 0xc4000003))
         children = {path.rsplit('/', 1)[1]: entry.properties for path, entry in tree.items()
                     if path.startswith('/dodge-hardware/')}
         self.assertEqual(children.keys(), COMPATIBLE.keys())
@@ -82,6 +92,20 @@ class DodgeAdtTest(unittest.TestCase):
                 if (path, key) != ('/', 'compatible'):
                     self.assertEqual(after[path].records[key], record)
         self.assertEqual(before['/arm-io'].records['opaque'][-1], 0x42)
+
+    def test_replaces_existing_cpu_and_preserves_psci_properties(self):
+        base = node('device-tree', [('model', b'iPad17,3\0'), ('compatible', b'J820AP\0')], [
+            node('psci', [('method', b'smc\0'), ('opaque', b'\xaa')]),
+            node('chosen'), node('arm-io'), node('defaults'),
+            node('cpus', children=[node('cpu0', [('reg', adt.cells([0xffffffff])),
+                                                ('device_type', b'cpu\0')])]),
+        ])
+        before = adt.parse_adt(base)
+        after = adt.parse_adt(adt.inject(base, self.nodes, self.ram))
+        self.assertEqual(after['/cpus'].children, 8)
+        self.assertEqual(after['/cpus/cpu0'].properties['reg'], adt.cells([0]))
+        self.assertEqual(after['/psci'].records['opaque'], before['/psci'].records['opaque'])
+        self.assertEqual(after['/psci'].properties['cpu-on'], adt.cells([0xc4000003]))
 
     def test_malformed_binary(self):
         base = fixture()

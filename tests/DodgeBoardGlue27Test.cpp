@@ -142,6 +142,28 @@ void checkAbsentAndDisabled() {
     assert(coldChecks == 0 && model.lookups == 0 && model.maps == 0 && model.unmaps == 0);
 }
 
+void checkUfsBootPolicy() {
+    Model model;
+    Registry registry(model.ops());
+    auto blocked = registry.start(true, property(Dodge), {1, 1});
+    assert(blocked.registered == Count && blocked.policy.ufs_blocked && blocked.policy.usb_root);
+    assert(blocked.routed == (AllSubsystems & ~UfsSubsystem));
+    assert(blocked.skipped == UfsSubsystem && blocked.failed == 0);
+    assert(model.lookups == Count - 1 && model.maps == Count - 1 && coldChecks == 0);
+    assert(!model.mappings[static_cast<unsigned>(Subsystem::Ufs)]);
+    assert(model.mappings[static_cast<unsigned>(Subsystem::Usb27)]);
+
+    registry.stop();
+    assert(model.unmaps == Count - 1);
+    model.unmaps = 0;
+    const auto unblocked = registry.start(true, property(Dodge), {0, 1});
+    assert(unblocked.registered == Count && !unblocked.policy.ufs_blocked && unblocked.policy.usb_root);
+    assert(unblocked.routed == AllSubsystems && unblocked.skipped == 0 && unblocked.failed == 0);
+    assert(model.lookups == 2 * Count - 1 && model.maps == 2 * Count - 1 && coldChecks == 0);
+    assert(model.mappings[static_cast<unsigned>(Subsystem::Ufs)]);
+    assert(model.mappings[static_cast<unsigned>(Subsystem::Usb27)]);
+}
+
 void checkPartialFailureAndRestart() {
     Model model;
     model.present = 0xf;
@@ -166,6 +188,7 @@ int main() {
     checkMatching();
     checkRouting();
     checkAbsentAndDisabled();
+    checkUfsBootPolicy();
     checkPartialFailureAndRestart();
-    std::puts("PASS 5 board registry suites");
+    std::puts("PASS 6 board registry suites");
 }

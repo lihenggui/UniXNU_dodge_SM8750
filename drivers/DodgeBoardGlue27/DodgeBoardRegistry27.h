@@ -13,6 +13,7 @@ enum class Subsystem : uint8_t {
 };
 constexpr unsigned Count = static_cast<unsigned>(Subsystem::Count);
 constexpr uint32_t AllSubsystems = (1u << Count) - 1;
+constexpr uint32_t UfsSubsystem = 1u << static_cast<unsigned>(Subsystem::Ufs);
 
 struct Property {
     const void *data;
@@ -55,14 +56,20 @@ struct RegistryOps {
 
 enum class BoardState : uint32_t { Disabled, Absent, Present };
 
+struct BootPolicy {
+    uint32_t ufs_blocked = 0;
+    uint32_t usb_root = 0;
+};
+
 struct Result {
     uint32_t registered;
     BoardState board;
     uint32_t skipped;
     uint32_t routed;
     uint32_t failed;
+    BootPolicy policy;
 };
-static_assert(sizeof(Result) == 20);
+static_assert(sizeof(Result) == 28);
 
 class Registry {
 public:
@@ -71,7 +78,7 @@ public:
     Registry &operator=(const Registry &) = delete;
     ~Registry() { stop(); }
 
-    Result start(bool enabled, Property root);
+    Result start(bool enabled, Property root, BootPolicy policy = {});
     void stop();
 
 private:

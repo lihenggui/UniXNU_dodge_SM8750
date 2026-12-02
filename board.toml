@@ -67,17 +67,27 @@ SHIP_MODE = "FALSE"
 volume = "UNIXNU13"
 size_mib = 160
 loader = "firmware"
-title = "OnePlus 13 iPadOS 27"
+title = "Phase 8 USB Boot (8-Core CPU, GPU Accel, USB Root, Internal UFS Blocked)"
 dram_size = "0x100000000"
-kernel_args = ["cpus=1"]
+kernel_args = [
+  "cpus=8", "smp=1", "armcpu-spi-ipi=1", "armcpu-self-ipi=1", "cpufreq=4",
+  "gpu-power=9", "gpu-metal=1", "gpu-dcvs=1", "gpu-addon=1", "fb-gpu=1", "fb-bgra=1",
+  "dpu-scanout=2", "vsync=120", "vsync-fixed=1", "offline-mobile-graphics-load=1",
+  "offline-mobile-graphics-client=1", "offline-legacy-register=1", "offline-legacy-gop=1",
+  "aks=1", "aks-sls=3", "appsync=1", "usb=1", "dodge-usb-root=1", "dodge-ufs-block=1",
+]
 command_line_length = 1024
 timeout = 10
 shutdown = false
 reset_title = "Return to Stock Android / Fastboot fallback"
 
 [payload.diagnostics]
-title = "iPadOS 27 Verbose Diagnostics"
-kernel_args = ["-v", "serial=0", "debug=0x14e"]
+title = "Verbose Safe Diagnostics (8-Core, GOP Only, UFS Blocked)"
+kernel_args = ["-v", "serial=0", "debug=0x14e", "cpus=8", "smp=1", "dodge-ufs-block=1"]
+
+[payload.internal_ufs]
+title = "Internal UFS Boot (8-Core CPU, GPU Accel, Internal UFS Enabled)"
+kernel_args = ["native-ufs-root=1", "dodge-ufs-block=0"]
 
 [payload.adt]
 # The ADT generator parses this string as hexadecimal (T8142, iPad17,3).

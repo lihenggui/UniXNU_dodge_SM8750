@@ -1,0 +1,1033 @@
+{
+  "result": "PASS",
+  "os_profile": "ipados-27.0.1-24A446",
+  "hardware_tested": false,
+  "cases": {
+    "usb-8core-gpu-ufs-blocked": {
+      "boot_args": "cpus=8 smp=1 armcpu-spi-ipi=1 armcpu-self-ipi=1 cpufreq=4 gpu-power=9 gpu-metal=1 gpu-dcvs=1 gpu-addon=1 fb-gpu=1 fb-bgra=1 dpu-scanout=2 vsync=120 vsync-fixed=1 offline-mobile-graphics-load=1 offline-mobile-graphics-client=1 offline-legacy-register=1 offline-legacy-gop=1 aks=1 aks-sls=3 appsync=1 usb=1 dodge-usb-root=1 dodge-ufs-block=1 -v serial=3 debug=0x14e timeouts_are_fatal=0 dodge-qemu-boot-policy=1 armcpu-edge=1 ml-timeout-lock-panic-scale=40",
+      "result": "PASS",
+      "checkpoints": [
+        {
+          "symbol": "_arm_init",
+          "exception_level": 1,
+          "pstate": "0x600003c4",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a251a",
+            "TTBR0_EL1": "0x40dfb000",
+            "TTBR1_EL1": "0x40dfc000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 26,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "_kernel_bootstrap",
+          "exception_level": 1,
+          "pstate": "0x604003c4",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x46424000",
+            "TTBR1_EL1": "0x46425000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "_InitIOKit",
+          "exception_level": 1,
+          "pstate": "0x804003c4",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x46424000",
+            "TTBR1_EL1": "0x46425000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "_dodge_board_glue27_init",
+          "exception_level": 1,
+          "pstate": "0x60400204",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x46424000",
+            "TTBR1_EL1": "0x46425000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "_IOLog",
+          "exception_level": 1,
+          "pstate": "0x60400204",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x46424000",
+            "TTBR1_EL1": "0x46425000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "_IOLog",
+          "exception_level": 1,
+          "pstate": "0x60400204",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x46424000",
+            "TTBR1_EL1": "0x46425000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "board hook returned",
+          "exception_level": 1,
+          "pstate": "0x60400204",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x46424000",
+            "TTBR1_EL1": "0x46425000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "_bsd_init",
+          "exception_level": 1,
+          "pstate": "0x60400204",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x46424000",
+            "TTBR1_EL1": "0x46425000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        }
+      ],
+      "mac_policy_counts": {
+        "AppleImage4": 1,
+        "AMFI": 1,
+        "Sandbox": 1,
+        "vnguard": 1
+      },
+      "user_t0sz": 17,
+      "board": "absent",
+      "registered_count": 17,
+      "cold_skip_count": 16,
+      "mmio_map_attempts": 0,
+      "mmio_reads": 0,
+      "mmio_writes": 0,
+      "boot_hook_runs": 1,
+      "panics": 0,
+      "synchronous_faults": 0,
+      "adt_nodes_matched": 0,
+      "adt_bytes_authenticated": 0,
+      "adt_cpus_matched": 0,
+      "ufs_blocked": true,
+      "usb_root": true,
+      "iokit_services_matched": [
+        "Audio",
+        "Wifi",
+        "Bluetooth",
+        "Gpu",
+        "Security",
+        "NfcFp"
+      ],
+      "log": "DodgeBoardGlue27: 17/17 subsystems registered; hardware=absent (QEMU/virt graceful skip)",
+      "ufs_guard_log": "DodgeBoardGlue27: internal UFS probe blocked by dodge-ufs-block=1",
+      "wifi_control_socket_registered": true,
+      "native_adreno_gpu_published": true,
+      "mobile_graphics_probe": {
+        "load_status": 0,
+        "client_init": 1,
+        "client_released": 1
+      },
+      "usb": {
+        "controller": "qemu-xhci",
+        "device": "usb-storage",
+        "drive": "usbdisk",
+        "gpt": true,
+        "read_only": true,
+        "qemu_attachment_verified": true
+      },
+      "ArmCpu": {
+        "qemu_cpu_count": 8,
+        "requested": 1,
+        "running_secondaries": 7,
+        "startup_steps": [
+          0,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "conduit": 2,
+        "GICv3_ready": 1,
+        "PSCI_CPU_ON_status": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "secondary_mpidrs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "timer_interrupts": [
+          229,
+          28,
+          22,
+          14,
+          1,
+          4,
+          1,
+          1
+        ],
+        "IPI_interrupts": [
+          11,
+          18,
+          9,
+          7,
+          34,
+          8,
+          5,
+          3
+        ],
+        "failures": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "kernel": {
+        "sha256": "d69dd6e891a802c2236026eb37726b809d7fa320aecb35bd2c84990cda130a91"
+      }
+    },
+    "ufs-unblocked-toggle": {
+      "boot_args": "cpus=8 smp=1 armcpu-spi-ipi=1 armcpu-self-ipi=1 cpufreq=4 gpu-power=9 gpu-metal=1 gpu-dcvs=1 gpu-addon=1 fb-gpu=1 fb-bgra=1 dpu-scanout=2 vsync=120 vsync-fixed=1 offline-mobile-graphics-load=1 offline-mobile-graphics-client=1 offline-legacy-register=1 offline-legacy-gop=1 aks=1 aks-sls=3 appsync=1 usb=1 dodge-usb-root=1 dodge-ufs-block=0 -v serial=3 debug=0x14e timeouts_are_fatal=0 dodge-qemu-boot-policy=1 armcpu-edge=1 ml-timeout-lock-panic-scale=40",
+      "result": "PASS",
+      "checkpoints": [
+        {
+          "symbol": "_arm_init",
+          "exception_level": 1,
+          "pstate": "0x600003c4",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a251a",
+            "TTBR0_EL1": "0x40dfb000",
+            "TTBR1_EL1": "0x40dfc000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 26,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "_kernel_bootstrap",
+          "exception_level": 1,
+          "pstate": "0x604003c4",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x46424000",
+            "TTBR1_EL1": "0x46425000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "_InitIOKit",
+          "exception_level": 1,
+          "pstate": "0x804003c4",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x46424000",
+            "TTBR1_EL1": "0x46425000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "_dodge_board_glue27_init",
+          "exception_level": 1,
+          "pstate": "0x60400204",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x46424000",
+            "TTBR1_EL1": "0x46425000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "_IOLog",
+          "exception_level": 1,
+          "pstate": "0x60400204",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x46424000",
+            "TTBR1_EL1": "0x46425000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "board hook returned",
+          "exception_level": 1,
+          "pstate": "0x60400204",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x46424000",
+            "TTBR1_EL1": "0x46425000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "_bsd_init",
+          "exception_level": 1,
+          "pstate": "0x60400204",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x46424000",
+            "TTBR1_EL1": "0x46425000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        }
+      ],
+      "mac_policy_counts": {
+        "AppleImage4": 1,
+        "AMFI": 1,
+        "Sandbox": 1,
+        "vnguard": 1
+      },
+      "user_t0sz": 17,
+      "board": "absent",
+      "registered_count": 17,
+      "cold_skip_count": 17,
+      "mmio_map_attempts": 0,
+      "mmio_reads": 0,
+      "mmio_writes": 0,
+      "boot_hook_runs": 1,
+      "panics": 0,
+      "synchronous_faults": 0,
+      "adt_nodes_matched": 0,
+      "adt_bytes_authenticated": 0,
+      "adt_cpus_matched": 0,
+      "ufs_blocked": false,
+      "usb_root": true,
+      "iokit_services_matched": [
+        "Audio",
+        "Wifi",
+        "Bluetooth",
+        "Gpu",
+        "Security",
+        "NfcFp"
+      ],
+      "log": "DodgeBoardGlue27: 17/17 subsystems registered; hardware=absent (QEMU/virt graceful skip)",
+      "wifi_control_socket_registered": true,
+      "native_adreno_gpu_published": true,
+      "mobile_graphics_probe": {
+        "load_status": 0,
+        "client_init": 1,
+        "client_released": 1
+      },
+      "usb": {
+        "controller": "qemu-xhci",
+        "device": "usb-storage",
+        "drive": "usbdisk",
+        "gpt": true,
+        "read_only": true,
+        "qemu_attachment_verified": true
+      },
+      "ArmCpu": {
+        "qemu_cpu_count": 8,
+        "requested": 1,
+        "running_secondaries": 7,
+        "startup_steps": [
+          0,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "conduit": 2,
+        "GICv3_ready": 1,
+        "PSCI_CPU_ON_status": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "secondary_mpidrs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "timer_interrupts": [
+          1191,
+          112,
+          26,
+          23,
+          9,
+          4,
+          20,
+          1
+        ],
+        "IPI_interrupts": [
+          18,
+          44,
+          18,
+          17,
+          10,
+          8,
+          4,
+          3
+        ],
+        "failures": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "kernel": {
+        "sha256": "d69dd6e891a802c2236026eb37726b809d7fa320aecb35bd2c84990cda130a91"
+      }
+    },
+    "adt-8core-17subsystems-audit": {
+      "boot_args": "cpus=8 smp=1 armcpu-spi-ipi=1 armcpu-self-ipi=1 cpufreq=4 gpu-power=9 gpu-metal=1 gpu-dcvs=1 gpu-addon=1 fb-gpu=1 fb-bgra=1 dpu-scanout=2 vsync=120 vsync-fixed=1 offline-mobile-graphics-load=1 offline-mobile-graphics-client=1 offline-legacy-register=1 offline-legacy-gop=1 aks=1 aks-sls=3 appsync=1 usb=1 dodge-usb-root=1 dodge-ufs-block=1 -v serial=3 debug=0x14e timeouts_are_fatal=0 dodge-qemu-boot-policy=1 armcpu-edge=1 ml-timeout-lock-panic-scale=40 dodge-adt-audit=1",
+      "result": "PASS",
+      "checkpoints": [
+        {
+          "symbol": "_arm_init",
+          "exception_level": 1,
+          "pstate": "0x600003c4",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a251a",
+            "TTBR0_EL1": "0x40dfb000",
+            "TTBR1_EL1": "0x40dfc000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 26,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "_kernel_bootstrap",
+          "exception_level": 1,
+          "pstate": "0x604003c4",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x4642c000",
+            "TTBR1_EL1": "0x4642d000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "_InitIOKit",
+          "exception_level": 1,
+          "pstate": "0x804003c4",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x4642c000",
+            "TTBR1_EL1": "0x4642d000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "_dodge_board_glue27_init",
+          "exception_level": 1,
+          "pstate": "0x60400204",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x4642c000",
+            "TTBR1_EL1": "0x4642d000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "_IOLog",
+          "exception_level": 1,
+          "pstate": "0x60400204",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x4642c000",
+            "TTBR1_EL1": "0x4642d000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "_IOLog",
+          "exception_level": 1,
+          "pstate": "0x60400204",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x4642c000",
+            "TTBR1_EL1": "0x4642d000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "board hook returned",
+          "exception_level": 1,
+          "pstate": "0x60400204",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x4642c000",
+            "TTBR1_EL1": "0x4642d000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        },
+        {
+          "symbol": "_bsd_init",
+          "exception_level": 1,
+          "pstate": "0x60400204",
+          "registers": {
+            "SCTLR_EL1": "0xfc54793d",
+            "TCR_EL1": "0x80022a51a2511",
+            "TTBR0_EL1": "0x4642c000",
+            "TTBR1_EL1": "0x4642d000",
+            "ID_AA64ISAR1_EL1": "0x11211110211502"
+          },
+          "mmu_enabled": true,
+          "tg0_4k": true,
+          "tg1_4k": true,
+          "t0sz": 17,
+          "t1sz": 26,
+          "ttbr0_walks_enabled": true,
+          "pauth_cpu": true,
+          "pac_enable_bits": "0xc8002000",
+          "pac_keys_nonzero": {
+            "APIA": true,
+            "APIB": true,
+            "APDA": true,
+            "APDB": true,
+            "APGA": true
+          }
+        }
+      ],
+      "mac_policy_counts": {
+        "AppleImage4": 1,
+        "AMFI": 1,
+        "Sandbox": 1,
+        "vnguard": 1
+      },
+      "user_t0sz": 17,
+      "board": "absent",
+      "registered_count": 17,
+      "cold_skip_count": 16,
+      "mmio_map_attempts": 0,
+      "mmio_reads": 0,
+      "mmio_writes": 0,
+      "boot_hook_runs": 1,
+      "panics": 0,
+      "synchronous_faults": 0,
+      "adt_nodes_matched": 17,
+      "adt_bytes_authenticated": 29980,
+      "adt_cpus_matched": 8,
+      "ufs_blocked": true,
+      "usb_root": true,
+      "iokit_services_matched": [
+        "Audio",
+        "Wifi",
+        "Bluetooth",
+        "Gpu",
+        "Security",
+        "NfcFp"
+      ],
+      "log": "DodgeBoardGlue27: 17/17 subsystems registered; hardware=absent (QEMU/virt graceful skip)",
+      "packaged_adt_sha256": "707d61e5da4b440f3946ef62d3886319d8f5309e3054d11edbaa2dca76b848a9",
+      "adt_resource_values_verified": true,
+      "ufs_guard_log": "DodgeBoardGlue27: internal UFS probe blocked by dodge-ufs-block=1",
+      "wifi_control_socket_registered": true,
+      "native_adreno_gpu_published": true,
+      "mobile_graphics_probe": {
+        "load_status": 0,
+        "client_init": 1,
+        "client_released": 1
+      },
+      "usb": {
+        "controller": "qemu-xhci",
+        "device": "usb-storage",
+        "drive": "usbdisk",
+        "gpt": true,
+        "read_only": true,
+        "qemu_attachment_verified": true
+      },
+      "ArmCpu": {
+        "qemu_cpu_count": 8,
+        "requested": 1,
+        "running_secondaries": 7,
+        "startup_steps": [
+          0,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "conduit": 2,
+        "GICv3_ready": 1,
+        "PSCI_CPU_ON_status": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "secondary_mpidrs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "timer_interrupts": [
+          1200,
+          155,
+          33,
+          15,
+          21,
+          1,
+          1,
+          1
+        ],
+        "IPI_interrupts": [
+          13,
+          40,
+          25,
+          17,
+          7,
+          8,
+          3,
+          3
+        ],
+        "failures": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "kernel": {
+        "sha256": "d69dd6e891a802c2236026eb37726b809d7fa320aecb35bd2c84990cda130a91"
+      }
+    }
+  },
+  "qemu_version": "QEMU emulator version 9.2.2",
+  "machine": "virt,virtualization=off,secure=off,gic-version=3",
+  "cpu": "max,pauth-impdef=on",
+  "requested_vcpus": 8,
+  "accelerator": "tcg,thread=single",
+  "fault_monitor": "Dodge board glue boot hook",
+  "usb_observation": "QEMU controller and read-only synthetic disk attachment",
+  "gpu_observation": "Boot arguments, IOMobileGraphicsFamily probe and matching IOKit service",
+  "gpu_rendering_verified": false,
+  "usb_root_mount_verified": false,
+  "prelink_regressions": 0,
+  "missing_sites_above_policy": 0,
+  "stubbed_sites_above_policy": 0,
+  "usb_kexts_count": 8,
+  "boot_img_bytes": 42274816,
+  "kernel": {
+    "bytes": 95404032,
+    "sha256": "d69dd6e891a802c2236026eb37726b809d7fa320aecb35bd2c84990cda130a91"
+  },
+  "boot_image": {
+    "bytes": 42274816,
+    "sha256": "1e6c7e623208b0161c7a83ad6bc475dedcc2b970037a236fe8e4fe5e12f8bded"
+  },
+  "production_adt": {
+    "bytes": 29980,
+    "sha256": "707d61e5da4b440f3946ef62d3886319d8f5309e3054d11edbaa2dca76b848a9"
+  },
+  "dodge_drivers_count": 17,
+  "iokit_classes_count": 13,
+  "armcpu_linked": true,
+  "arm_smmu_4k_linked": true,
+  "graphics_payload": {
+    "kernel.macho.gpuaddon": {
+      "bytes": 9462592,
+      "sha256": "37868cffed649bed6befd2f350475779cc18d29346c6317cee9d251286e59413"
+    },
+    "kernel.macho.trustcache": {
+      "bytes": 89228,
+      "sha256": "09851a16dc4e01555ab4f824ab4bee8b962d79301135d6df3ba57545b7878cf8"
+    }
+  },
+  "qemu_smp_cpus_online": 8,
+  "gpu_acceleration_enabled": true,
+  "ufs_runtime_switch_verified": true
+}

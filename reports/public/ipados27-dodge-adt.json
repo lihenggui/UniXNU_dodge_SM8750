@@ -2,13 +2,67 @@
   "result": "PASS",
   "hardware_tested": false,
   "base_model": "iPad17,3",
-  "base_sha256": "0fbcae7e0f98e0cb55f447704f1350f2f4df2bbfd1e886d5e035b80d0e89be70",
-  "sha256": "14de8bbdd3184f1bea6dfce80d70a3bd09b59c3aad0eb7401c95b8b4b295b078",
-  "bytes": 26180,
+  "base_sha256": "8248fd4b2c2c073c2a311d104b1f2fadf2494be2cd1a7444eb8e993b42f811d7",
+  "sha256": "2352a259f4e4d11cf0e2aad4eebf14052ba7d3f9818caa2b86ad68e6aaa30ee7",
+  "bytes": 29876,
   "capture_sha256": "f961f2596c31c51b8db5be7b9e680aa35c86b71694820a7b5844f9829a3e7d11",
   "installed_ram_bytes": 25769803776,
   "subsystems_injected": 17,
   "apple_property_records_preserved": true,
+  "base_cpu_entries_replaced": true,
+  "cpu_nodes": 8,
+  "psci_method": "smc",
+  "psci_cpu_on": "0xc4000003",
+  "cpu_topology": [
+    {
+      "name": "cpu0",
+      "mpidr": "0x0",
+      "cluster": 0,
+      "core_class": "performance"
+    },
+    {
+      "name": "cpu1",
+      "mpidr": "0x100",
+      "cluster": 0,
+      "core_class": "performance"
+    },
+    {
+      "name": "cpu2",
+      "mpidr": "0x200",
+      "cluster": 0,
+      "core_class": "performance"
+    },
+    {
+      "name": "cpu3",
+      "mpidr": "0x300",
+      "cluster": 0,
+      "core_class": "performance"
+    },
+    {
+      "name": "cpu4",
+      "mpidr": "0x400",
+      "cluster": 0,
+      "core_class": "performance"
+    },
+    {
+      "name": "cpu5",
+      "mpidr": "0x500",
+      "cluster": 0,
+      "core_class": "performance"
+    },
+    {
+      "name": "cpu6",
+      "mpidr": "0x10000",
+      "cluster": 1,
+      "core_class": "prime"
+    },
+    {
+      "name": "cpu7",
+      "mpidr": "0x10100",
+      "cluster": 1,
+      "core_class": "prime"
+    }
+  ],
   "root_compatible_appended_if_missing": true,
   "capture_basis": "Dodge JSON inventories and their SHA-256-verified runtime FDT",
   "subsystems": {
