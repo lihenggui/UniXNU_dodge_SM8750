@@ -147,11 +147,15 @@ run the Phase 7.5 production kernel builder.
 ```
 
 The builder verifies the 17 driver archives, then links and audits them with
-XNU/IOKit board glue in `kernel.native` and the 32-entry `kernel.macho`. It
-packages and reads back the Android v4 image on the host. QEMU 9.2.2 boots
-the unified Fileset in its AAVMF fixture with PAC through `bsd_init` using
-the default 17/17 graceful-skip path and `dodge-drivers=0`. The verified image
-is published locally at `build/ipados27-production-kernel/boot.img`.
+13 IOKit classes in the 32-entry `kernel.macho`. Host readback verifies the
+exact `production.adt` bytes in the 32,780,288-byte Android v4 image at
+`build/ipados27-production-kernel/boot.img`. QEMU 9.2.2 boots the unified
+Fileset in its AAVMF fixture with PAC through `bsd_init` in the default,
+`dodge-drivers=0` and ADT audit cases. XNU's live `SecureDT` audit checks
+resources for all 17 packaged Dodge nodes with zero MMIO accesses. The
+default and ADT audit cases register six IOKit services and the Wi-Fi
+control socket.
+[Production ADT report](../reports/public/ipados27-dodge-adt.json),
 [Production kernel integration report](../reports/public/ipados27-production-kernel-integration.json)
 
 ### iPadOS 27 QEMU entry
@@ -1227,7 +1231,7 @@ images and original inputs stay local; no phone operation is part of this phase.
 Build and test scripts write reports under `reports/` and `build/`.
 Published reports in `reports/public/` omit local machine paths. The
 [iPadOS 27 matrix](../README.md#phase-075-build-and-verification-matrix) links
-all 29 Phase 0–7.5 reports. The [iOS 16 index](../reports/public/index.json)
+all 31 Phase 0–7.5 reports. The [iOS 16 index](../reports/public/index.json)
 stores original and published hashes for that target. Dependency hashes
 refer to the original local reports. The index links earlier snapshots.
 Snapshots record the source and host settings of their original run; CI checks
@@ -1240,14 +1244,16 @@ local directories. See [NOTICE.md](../NOTICE.md) for licenses and source credits
 
 ## Phase 8 Real-Device Bring-Up Checklist
 
-Phase 8 is a future device session. The Phase 0–7.5 reports cover host and QEMU
-verification and all record `hardware_tested: false`.
+Phase 8 is a future device session. All 31 Phase 0–7.5 reports cover host or
+QEMU verification and record `hardware_tested: false`.
 
 1. **Run a RAM-only PAC/EL1 probe.** Match the PJZ110 board and CPH2653 firmware
-   to the recorded inputs. Use the unified 17-driver image at
-   `build/ipados27-production-kernel/boot.img`. Verify its size of 32,755,712
-   bytes (31.24 MiB) and its SHA-256 against the published `boot_img` entry.
-   [Production kernel integration report](../reports/public/ipados27-production-kernel-integration.json)
+   to the recorded inputs. Use `build/ipados27-production-kernel/boot.img`,
+   which contains the 17-subsystem `production.adt` and the unified kernel
+   with all 17 drivers and 13 IOKit classes. Verify its size of 32,780,288 B
+   (31.26 MiB) and its SHA-256 against the published `boot_img` entry.
+   [Production ADT report](../reports/public/ipados27-dodge-adt.json),
+   [production kernel integration report](../reports/public/ipados27-production-kernel-integration.json)
 
    Use only `fastboot boot /path/to/boot.img` for the one-shot load. Keep
    storage writes disabled, with no flashing, partition writes or GPT changes.
@@ -1285,11 +1291,14 @@ verification and all record `hardware_tested: false`.
    Bluetooth, audio, camera with flash disabled, modem discovery, then passive
    NFC reader mode. Record each physical result before advancing to the next
    subsystem.
-5. **Qualify the four signed arm64e add-ons as their hardware paths pass.**
-   Use each report's artifacts and Owner TrustCache metadata. The host builds
-   verify 4 KiB code-signing pages and emit `launchd` cache manifests for the
-   Wi-Fi and Bluetooth daemons. Record actual iPadOS loading and operation for
-   each add-on.
+5. **Qualify the unified Data add-on as its hardware paths pass.**
+   Use `build/ipados27-dodge-data-addon/dodge-addon27.bin` and its companion
+   `build/ipados27-dodge-data-addon/stage/owner-trust.bundle`. Verify the image
+   SHA-256 against the published `addon` entry. The host packager verifies
+   4 KiB code-signing pages for six arm64e PAC00 binaries and includes a
+   merged `launchd-cache.plist` for the Wi-Fi and Bluetooth daemons.
+   Record iPadOS loading and operation for each add-on.
+   [Unified Data add-on report](../reports/public/ipados27-dodge-data-addon.json)
 
    - **Metal/Turnip** (`NativeAdrenoMetal.bundle` with
      `libvulkan_freedreno.dylib`). Check bundle loading and render/present.

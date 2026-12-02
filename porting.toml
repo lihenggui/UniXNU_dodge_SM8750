@@ -4,7 +4,7 @@ schema_version = 1
 name = "dodge"
 soc = "SM8750"
 os_profile = "ipados-27.0.1-24A446"
-summary = "OnePlus 13 Dodge (SM8750), PJZ110 hardware with CPH2653 global firmware. The active UniXNU Format 2 target is iPadOS 27.0.1 (24A446) on arm64e, with XNU 12377.121.6 and 4 KiB translation tables. The 29 passing Phase 0–7.5 reports cover offline captures, arm64e builds, host models and QEMU 9.2.2, including the unified 17-driver kernel, signed userspace add-ons and stock firmware staging fixtures. Every report records hardware_tested=false."
+summary = "OnePlus 13 Dodge (SM8750), PJZ110 hardware with CPH2653 global firmware. The active UniXNU Format 2 target is iPadOS 27.0.1 (24A446) on arm64e, with XNU 12377.121.6 and 4 KiB translation tables. The 31 passing Phase 0–7.5 reports cover offline captures, arm64e builds, host models and QEMU 9.2.2, including the production ADT, unified kernel and signed Data add-on. Every report records hardware_tested=false."
 
 # The earlier iOS 16 record is available at aa20f1d:porting.toml.
 # Historical device captures are source inputs. Host-verified statuses apply only to
@@ -480,14 +480,14 @@ result = "The arm64e platform archive and all 32 ASan/UBSan cases passed, includ
 id = "packaging"
 status = "host-verified"
 components = []
-paths = ["scripts/package.sh", "scripts/build_ipados27_payload.py", "board.toml", "configs/**", "patches/xnu-12377/**", "patches/unixnu/**", "scripts/validate_ipados27_kernel.py", "scripts/validate_uefi_artifacts.py", "scripts/check_qemu_ipados27_entry.py", "docs/bring-up.md", "reports/public/ipados27-kernel-prelink.json", "reports/public/ipados27-uefi-payload.json", "reports/public/ipados27-qemu-entry.json", "scripts/build_dodge_production_kernel27.py", "reports/public/ipados27-production-kernel-integration.json"]
-inputs = ["The pinned iPad17,3 restore identity, checked 24A446 IPSW members, the source-built Fileset and validated Dodge firmware."]
-configuration = ["The iPad17,3 J820AP ADT and three menu entries live in a 160 MiB FAT. The final Android v4 container uses UEFI-compressed chunks and a 100,663,296-byte slot limit."]
-procedure = ["Run ./unixnu release --check --no-deps, the kernel validator and the production payload builder. The baseline builder also has an isolated --transport-test fixture. Use scripts/build_dodge_production_kernel27.py to build and verify the unified payload."]
-findings = ["The Phase 1 report records a 32,452,608-byte baseline image and 68,210,688 bytes of slot headroom. Host readback verified the shim, firmware, Dodge DTB, decoded FAT, ADT and Fileset.", "I3 verified the unified 17-driver Android v4 image at build/ipados27-production-kernel/boot.img. It measures 32,755,712 bytes (31.24 MiB) with 67,907,584 bytes of slot headroom."]
-completion = ["The baseline and unified production containers pass host readback with their paired inputs."]
-limits = ["QEMU uses a separate AAVMF/virtual-ADT package. Physical bootloader acceptance, firmware menu and cold reset remain unverified."]
-next_action = ["Verify the unified image digest and size against the I3 report before the future RAM-only hardware run."]
+paths = ["scripts/package.sh", "scripts/build_ipados27_payload.py", "board.toml", "configs/**", "patches/xnu-12377/**", "patches/unixnu/**", "scripts/validate_ipados27_kernel.py", "scripts/validate_uefi_artifacts.py", "scripts/check_qemu_ipados27_entry.py", "docs/bring-up.md", "reports/public/ipados27-kernel-prelink.json", "reports/public/ipados27-uefi-payload.json", "reports/public/ipados27-qemu-entry.json", "scripts/build_dodge_production_kernel27.py", "reports/public/ipados27-production-kernel-integration.json", "scripts/build_dodge_adt27.py", "tests/test_dodge_adt27.py", "reports/public/ipados27-dodge-adt.json", "scripts/build_dodge_data_addon27.py", "tests/test_dodge_data_addon27.py", "reports/public/ipados27-dodge-data-addon.json"]
+inputs = ["The pinned iPad17,3 restore identity, checked 24A446 IPSW members, the source-built Fileset and validated Dodge firmware.", "Dodge hardware inventories and the pinned runtime FDT supply the production ADT resources. The signed Metal/Turnip, Audio HAL, Wi-Fi and Bluetooth builds supply the Data add-on."]
+configuration = ["The baseline uses the iPad17,3 J820AP ADT and three menu entries in a 160 MiB FAT. P1 packages production.adt in the unified Android v4 image, which uses UEFI-compressed chunks and a 100,663,296-byte slot limit.", "P3 packages six signed arm64e PAC00 binaries into build/ipados27-dodge-data-addon/dodge-addon27.bin with one strictly sorted six-entry owner-trust.bundle and one merged two-daemon launchd-cache.plist. The builder supports optional staging for eight stock firmware families."]
+procedure = ["Run ./unixnu release --check --no-deps, the kernel validator and the production payload builder. The baseline builder also has an isolated --transport-test fixture. Use scripts/build_dodge_production_kernel27.py to build and verify the unified payload.", "Run scripts/build_dodge_adt27.py and scripts/build_dodge_data_addon27.py for the standalone ADT and Data add-on builds. Run the respective unittest suites for host fixtures."]
+findings = ["The Phase 1 report records a 32,452,608-byte baseline image and 68,210,688 bytes of slot headroom. Host readback verified the shim, firmware, Dodge DTB, decoded FAT, ADT and Fileset.", "P1 produced a 26,180-byte ADT with 17 Dodge subsystem nodes and 24 GiB of captured RAM. Host readback matched its bytes in build/ipados27-production-kernel/boot.img. The unified image measures 32,780,288 bytes (31.26 MiB) with 67,883,008 bytes of slot headroom.", "P3 verified NGPUADD2 readback, all six code signatures and the merged trust and launchd metadata. All 11 host unit tests passed, including the eight-family firmware staging fixture. The published add-on snapshot excludes optional firmware."]
+completion = ["Host readback passes for the baseline container, unified production image and Data add-on."]
+limits = ["QEMU uses a separate AAVMF package and reads the packaged Dodge subtree in its audit case. Physical bootloader acceptance, firmware menu, cold reset and runtime add-on loading remain unverified."]
+next_action = ["Verify the unified image and Data add-on digests against their published reports before the corresponding Phase 8 checks."]
 
 [[area.evidence]]
 kind = "host"
@@ -527,9 +527,23 @@ result = "Production FAT and Android v4 readback passed with the host-validated 
 [[area.evidence]]
 kind = "host"
 reference = "reports/public/ipados27-production-kernel-integration.json"
-revision = "461f7e8c8c9a0022bc1f10b7648ac63af2a5a321"
+revision = "72fde50db25705694c3d703d16d6631160b7374e"
 command = ".venv-uefi/bin/python scripts/build_dodge_production_kernel27.py"
-result = "Android v4 readback passed for the 32,755,712-byte unified boot image with 67,907,584 bytes of slot headroom."
+result = "Android v4 readback verified the exact production.adt bytes in the 32,780,288-byte unified image, with 67,883,008 bytes of slot headroom."
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-adt.json"
+revision = "72fde50db25705694c3d703d16d6631160b7374e"
+command = ".venv-uefi/bin/python scripts/build_dodge_adt27.py && .venv-uefi/bin/python -m unittest discover -s tests -p test_dodge_adt27.py"
+result = "The 26,180-byte production.adt adds 17 capture-derived subsystem nodes and describes 24 GiB of RAM. Four host unit tests cover exact round-trip and Apple property preservation."
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-data-addon.json"
+revision = "158a5369b5aeaee746be3e34d97d43820a93651b"
+command = ".venv-uefi/bin/python scripts/build_dodge_data_addon27.py && .venv-uefi/bin/python -m unittest discover -s tests -p test_dodge_data_addon27.py"
+result = "The NGPUADD2 snapshot passed host readback with NativeAdrenoMetal, libvulkan_freedreno.dylib, DodgeAudioHAL, dodge-wifid, dodge-btd and DodgeBTAudioHAL. It has six Owner TrustCache entries and two launchd jobs. All 11 unit tests passed. The report records hardware_tested=false."
 
 [[area.evidence]]
 kind = "host"
@@ -545,9 +559,9 @@ components = []
 paths = ["drivers/DodgeDisplay/**", "reports/public/**", "scripts/validate_kernel_artifacts.py", "scripts/check_qemu_ipados27_storage_userspace.py", "scripts/check_qemu_ipados27_desktop.py", "scripts/check_qemu_ipados27_smp.py", "scripts/qemu_entry_observer.py", "scripts/check_qemu_ipados27_entry.py", "scripts/validate_uefi_artifacts.py", "scripts/build_dodge_production_kernel27.py"]
 inputs = ["QEMU serial, GDB checkpoints, QMP, Fileset symbols, and the firmware DXE logger."]
 configuration = ["The entry and storage checkers record serial/GDB observations. Desktop uses GOP/QMP, and SMP collects live ArmCpu and service counters. Production firmware embeds the DXE QR exporter."]
-procedure = ["Run each QEMU checker and inspect serial, checkpoint and refusal data, display captures and independent Data readback. The unified kernel builder also monitors board initialization through bsd_init in both probe modes."]
-findings = ["The reports record EL1 and PAC state, original EL0 service checkpoints, a visible text console and per-core counters. Firmware readback confirms the 2 MiB DXE logger and OneSend exporter.", "I3 observed the board boot hook, live IOLog and bsd_init on QEMU 9.2.2 with PAC active. The virtual board produced 17/17 graceful skips by default. The dodge-drivers=0 run disabled probes. Both runs recorded zero board MMIO operations, panics and synchronous faults."]
-completion = ["The simulator diagnostics reproduce entry, userspace, display and SMP observations and verify unified kernel coexistence with PAC. The firmware exporter passes host readback."]
+procedure = ["Run each QEMU checker and inspect serial, checkpoint and refusal data, display captures and independent Data readback. The unified kernel builder monitors board initialization through bsd_init in the default, dodge-drivers=0 and Dodge ADT audit cases."]
+findings = ["The reports record EL1 and PAC state, original EL0 service checkpoints, a visible text console and per-core counters. Firmware readback confirms the 2 MiB DXE logger and OneSend exporter.", "I3 observed the board boot hook, live IOLog and bsd_init on QEMU 9.2.2 with PAC active. The virtual board produced 17/17 graceful skips by default. The dodge-drivers=0 run disabled probes.", "P1 used live XNU SecureDT to match all 17 packaged Dodge nodes and verify their resource values. P2 observed registration of six IOKit services and the Wi-Fi control socket in the default and ADT audit boots. All three cases recorded zero MMIO map attempts, reads and writes and zero panics and synchronous faults from the board hook through bsd_init."]
+completion = ["The simulator diagnostics reproduce entry, userspace, display and SMP observations. The unified kernel reaches bsd_init with PAC, audits the packaged Dodge nodes and registers its IPC services in QEMU. The firmware exporter passes host readback."]
 limits = ["Physical UART/QR, SEC logs and compositor checkpoints remain open."]
 next_action = ["Correlate the first physical EL1 observation with UART and DXE QR logs."]
 
@@ -589,19 +603,19 @@ result = "Production FAT and Android v4 readback passed with the host-validated 
 [[area.evidence]]
 kind = "host"
 reference = "reports/public/ipados27-production-kernel-integration.json"
-revision = "461f7e8c8c9a0022bc1f10b7648ac63af2a5a321"
+revision = "72fde50db25705694c3d703d16d6631160b7374e"
 command = ".venv-uefi/bin/python scripts/build_dodge_production_kernel27.py"
-result = "The unified Fileset reached bsd_init at EL1 with 4 KiB granules and PAC in QEMU 9.2.2 in both the default hardware-absent and dodge-drivers=0 modes."
+result = "The unified Fileset reached bsd_init at EL1 with 4 KiB granules and PAC in all three QEMU 9.2.2 cases. The SecureDT audit recorded adt_nodes_matched=17 and adt_resource_values_verified=true. Six IOKit services and the Wi-Fi control socket registered in the default and ADT audit cases."
 
 [[area]]
 id = "arm64e-os"
 status = "host-verified"
 components = ["AppleKeyStoreState", "SoftwareAES"]
-paths = ["configs/dodge_ipados27_defconfig", "scripts/validate_ipados27_kernel.py", "patches/xnu-12377/**", "patches/toolchain/**", "patches/armcpu/**", "patches/unixnu/**", "patches/xnuprelink/**", "patches/iig-port/**", "patches/qemu/**", "drivers/DodgeSecurity/**", "hardware/dodge-entropy.json", "drivers/DodgeBoot/**", "scripts/check_qemu_ipados27_entry.py", "scripts/check_qemu_ipados27_storage_userspace.py", "reports/public/ipados27-kernel-prelink.json", "reports/public/ipados27-qemu-entry.json", "reports/public/ipados27-qemu-storage-userspace.json", "drivers/DodgeBoardGlue27/**", "tests/DodgeBoardGlue27Test.cpp", "scripts/build_dodge_production_kernel27.py", "reports/public/ipados27-production-kernel-integration.json"]
+paths = ["configs/dodge_ipados27_defconfig", "scripts/validate_ipados27_kernel.py", "patches/xnu-12377/**", "patches/toolchain/**", "patches/armcpu/**", "patches/unixnu/**", "patches/xnuprelink/**", "patches/iig-port/**", "patches/qemu/**", "drivers/DodgeSecurity/**", "hardware/dodge-entropy.json", "drivers/DodgeBoot/**", "scripts/check_qemu_ipados27_entry.py", "scripts/check_qemu_ipados27_storage_userspace.py", "reports/public/ipados27-kernel-prelink.json", "reports/public/ipados27-qemu-entry.json", "reports/public/ipados27-qemu-storage-userspace.json", "drivers/DodgeBoardGlue27/**", "tests/DodgeBoardGlue27Test.cpp", "tests/DodgeUserClients27Test.cpp", "scripts/build_dodge_production_kernel27.py", "reports/public/ipados27-production-kernel-integration.json"]
 inputs = ["Public XNU 12377.121.6, the pinned 24A446 arm64e kernelcache and trust caches, and the Linux arm64e compiler and LTO reference toolchain."]
-configuration = ["Format 2 builds the source archives, RELEASE reference and DEVELOPMENT kernel. The defconfig selects source crypto and chained fixups. The iPadOS compatibility patches adapt 4 KiB user mappings, dyld fixup pages and Darwin 26 posix_spawn attributes.", "I3 links all 17 Dodge driver archives and DodgeBoardGlue27's XNU/IOKit integration into one arm64e kernel.native and prelinks it into kernel.macho."]
+configuration = ["Format 2 builds the source archives, RELEASE reference and DEVELOPMENT kernel. The defconfig selects source crypto and chained fixups. The iPadOS compatibility patches adapt 4 KiB user mappings, dyld fixup pages and Darwin 26 posix_spawn attributes.", "I3 links all 17 Dodge driver archives and DodgeBoardGlue27's XNU/IOKit integration into one arm64e kernel.native and prelinks it into kernel.macho. P2 adds XNU IOService and IOUserClient IPC classes through DodgeUserClients27."]
 procedure = ["Run ./unixnu kernel -j 4 and the kernel validator, then the entry and storage/userspace QEMU checkers. Run scripts/build_dodge_production_kernel27.py to verify the unified link, Fileset and QEMU boot."]
-findings = ["Host readback verified 357 reviewed function targets, seven data targets and 1,491 chained pointers. The 39-bundle policy reported two missing sites, 19 reporting-trap sites and zero excess sites.", "Baseline QEMU reached bsd_init with PAC and registered AppleImage4, AMFI and Sandbox. Original dyld and launchd ran in EL0 with PAC, followed by keybagd and usermanagerd.", "I3 audited all 17 drivers in the native executable and the 32-entry Fileset. The board glue passed five ASan/UBSan suites, and prelink reported zero regressions."]
+findings = ["Host readback verified 357 reviewed function targets, seven data targets and 1,491 chained pointers. The 39-bundle policy reported two missing sites, 19 reporting-trap sites and zero excess sites.", "Baseline QEMU reached bsd_init with PAC and registered AppleImage4, AMFI and Sandbox. Original dyld and launchd ran in EL0 with PAC, followed by keybagd and usermanagerd.", "P2 used llvm-nm to audit all 17 drivers and 13 IOKit classes in the 32-entry Fileset. Ten host ASan/UBSan/LSan suites passed and prelink reported zero regressions."]
 completion = ["The baseline and unified Filesets pass the pinned 24A446 policy. The baseline fixture reaches the recorded original userspace checkpoints, and the unified Fileset reaches bsd_init in QEMU."]
 limits = ["Physical PAC/EL1, live Dodge driver activation, iPadOS add-on loading, full iPadOS boot and the compositor remain unverified."]
 next_action = ["Verify physical PAC/EL1 first and extend later userspace and compositor checkpoints independently."]
@@ -635,9 +649,9 @@ result = "Original APFS mounted signed OS and SystemOS and writable Data. Origin
 [[area.evidence]]
 kind = "host"
 reference = "reports/public/ipados27-production-kernel-integration.json"
-revision = "461f7e8c8c9a0022bc1f10b7648ac63af2a5a321"
+revision = "72fde50db25705694c3d703d16d6631160b7374e"
 command = ".venv-uefi/bin/python scripts/build_dodge_production_kernel27.py"
-result = "All 17 driver archives and XNU/IOKit board glue linked into kernel.native and the 32-entry kernel.macho. Symbol checks covered every driver, five host sanitizer suites passed and prelink_regressions was zero."
+result = "llvm-nm verified all 17 drivers and 13 IOKit classes in the 32-entry kernel.macho. Five board registry suites and five user-client suites passed with ASan/UBSan/LSan. Prelink regressions were zero."
 
 [[area]]
 id = "video"
@@ -970,4 +984,22 @@ status = "host-verified"
 id = "I3"
 title = "Link the unified 17-driver arm64e kernel and verify the payload and QEMU boot"
 areas = ["arm64e-os", "packaging", "diagnostics"]
+status = "host-verified"
+
+[[task]]
+id = "P1"
+title = "Package the 17-subsystem production ADT and verify its resources with XNU SecureDT in QEMU"
+areas = ["packaging", "diagnostics"]
+status = "host-verified"
+
+[[task]]
+id = "P2"
+title = "Link XNU IOKit services and user clients and verify IPC registration in QEMU"
+areas = ["arm64e-os", "diagnostics"]
+status = "host-verified"
+
+[[task]]
+id = "P3"
+title = "Package six signed arm64e PAC00 binaries with merged Owner TrustCache and launchd metadata"
+areas = ["packaging"]
 status = "host-verified"

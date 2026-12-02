@@ -9,13 +9,12 @@ translation tables.
 Format 2 layers the Dodge defconfig, board device tree, and firmware
 reservations over the pinned architecture, OS profile and source feeds.
 XnuPrelink builds an arm64e Fileset from the source kernel and the matched
-24A446 kernelcache. The Android v4 boot image carries the Fileset, iPad ADT,
-Mu-Silicium and DarwinBoot. QEMU 9.2.2 uses AAVMF and a virtual ADT with VirtIO
-for storage and input. Runtime bindings and verification scope are tracked in
-[porting.toml](porting.toml).
+24A446 kernelcache. The unified Android v4 boot image carries the Fileset,
+the iPad-based production Dodge ADT, Mu-Silicium and DarwinBoot. QEMU 9.2.2
+uses AAVMF and a virtual ADT with VirtIO for storage and input. Runtime
+bindings and verification scope are tracked in [porting.toml](porting.toml).
 
-All 29 Phase 0–7.5 reports pass and record `hardware_tested: false`. Phase 7.5
-adds the following checks.
+All 31 Phase 0–7.5 reports pass and record `hardware_tested: false`.
 
 - **I1** built four signed arm64e PAC00 userspace binaries for Audio HAL, Wi-Fi
   and Bluetooth with 4 KiB signature pages, three Owner TrustCache bundles and
@@ -24,9 +23,22 @@ adds the following checks.
   staging with 22 passing host tests.
 - **I3** linked all 17 driver archives with XNU/IOKit board glue into one
   `kernel.native` and a 32-entry `kernel.macho` Fileset with zero prelink
-  regressions. The unified `boot.img` is 32,755,712 bytes (31.24 MiB). In the
-  QEMU 9.2.2 fixture the Fileset reached `bsd_init` with PAC in both the default
-  17/17 graceful-skip run and the `dodge-drivers=0` run.
+  regressions. In QEMU 9.2.2 the Fileset reached `bsd_init` with PAC in the
+  default 17/17 graceful-skip run and the `dodge-drivers=0` run.
+- **P1** packaged the 26,180-byte `production.adt` with 17 Dodge subsystems
+  and 24 GiB of captured RAM. Host readback matched the ADT byte for byte.
+  XNU's live `SecureDT` audit in QEMU 9.2.2 verified resources for 17/17
+  nodes with zero MMIO accesses. The unified `boot.img` is 32,780,288 bytes
+  (31.26 MiB) and fits the 96 MiB slot.
+- **P2** verified all 17 drivers and 13 IOKit classes in the Fileset with
+  `llvm-nm` and recorded zero prelink regressions. All 10 host
+  ASan/UBSan/LSan suites passed. QEMU registered six IOKit services and
+  the Wi-Fi control socket with zero panics or synchronous faults from
+  the board hook through `bsd_init`.
+- **P3** packaged six signed arm64e PAC00 binaries into
+  `dodge-addon27.bin`, with one sorted six-entry `owner-trust.bundle` and
+  one merged two-daemon `launchd-cache.plist`. All 11 host unit tests passed,
+  including the optional eight-family firmware staging fixture.
 
 The QEMU desktop checkpoint covers the XNU text console and virtual input.
 Full graphical userspace, add-on loading, physical boot and peripheral operation
@@ -97,6 +109,9 @@ py=.venv-uefi/bin/python
 | 7.5 | I1 | Signed `dodge-btd` and `DodgeBTAudioHAL.driver`, Owner TrustCache, `launchd` cache manifest and 9 host sanitizer tests | `$py scripts/build_dodge_bluetooth_userspace27.py` | [Bluetooth userspace](reports/public/ipados27-dodge-bluetooth-userspace.json) |
 | 7.5 | I2 | Eight stock firmware families, five captured pins and 22 fail-closed staging tests | `$py scripts/stage_dodge_firmware27.py --self-test` | [Firmware staging](reports/public/ipados27-dodge-firmware-staging.json) |
 | 7.5 | I3 | Unified 17-driver link and symbol audit, 32-entry Fileset, Android v4 readback and two QEMU PAC boot cases | `$py scripts/build_dodge_production_kernel27.py` | [Production kernel integration](reports/public/ipados27-production-kernel-integration.json) |
+| 7.5 | P1 | 17-subsystem, 24 GiB `production.adt`, exact boot image readback and 17/17 live QEMU `SecureDT` resource checks | `$py scripts/build_dodge_adt27.py` and `$py scripts/build_dodge_production_kernel27.py` | [Production ADT](reports/public/ipados27-dodge-adt.json), [QEMU audit](reports/public/ipados27-production-kernel-integration.json) |
+| 7.5 | P2 | 13 IOKit classes and 17 drivers in the Fileset, 10 host sanitizer suites, six IOKit services and Wi-Fi control socket in QEMU | `$py scripts/build_dodge_production_kernel27.py` | [Production kernel integration](reports/public/ipados27-production-kernel-integration.json) |
+| 7.5 | P3 | NGPUADD2 image with six signed arm64e PAC00 binaries, six sorted trust entries and two launchd jobs. Eleven host unit tests. | `$py scripts/build_dodge_data_addon27.py` and `$py -m unittest discover -s tests -p test_dodge_data_addon27.py` | [Unified Data add-on](reports/public/ipados27-dodge-data-addon.json) |
 
 T11–T28 cover host tests and cross-builds, including explicit hardware-absent
 fixtures where recorded. Native platform callbacks, Apple framework bindings
