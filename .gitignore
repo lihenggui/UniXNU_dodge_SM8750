@@ -276,3 +276,6 @@ Thumbs.db
 !/tests/DodgeBoardGlue27Test.cpp
 !/tests/DodgeUserspaceAddons27Test.cpp
 !/tests/test_stage_dodge_firmware27.py
+!/tests/test_dodge_adt27.py
+!/tests/test_dodge_data_addon27.py
+!/tests/DodgeUserClients27Test.cpp
