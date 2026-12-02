@@ -1,0 +1,85 @@
+{
+  "result": "PASS",
+  "target": "arm64e-apple-ios27.0",
+  "hardware_tested": false,
+  "scope": "Linux HCI discovery, Classic SSP, generation recovery and profile PCM handoff.",
+  "sdk": {
+    "version": "27.0",
+    "settings_sha256": "2227b37c40c85b24d2b9ade62cdf8f6a889f1ff36e79019a2d5136264768f112",
+    "mirror_revision": "4a48e5409f8ea6ac422c44d91b86fa0f8ae010ff"
+  },
+  "linker": "24~++20261117042646+59551e9f844e-1~exp1~20261117042658.3439",
+  "artifacts": "userspace/DodgeBluetoothUserspace27/build/29f5dd4f02f564c139f15d9ca5007f72fadd88cf314ac3dfbf00b096a8e9a2a1",
+  "files": {
+    "DodgeBTAudioHAL.driver/DodgeBTAudioHAL": "1ef50a070a2040c221b99c0aeac6251eac15ccd5593ba53857bfe32a27726679",
+    "DodgeBTAudioHAL.driver/Info.plist": "f18881161567359304b1709dfb8b429d3725227d71f26597967edac59ba0e644",
+    "dodge-btd": "7226591f7420048b242a66284120e67abd8b1a3e71e9c14bf3b0fdc0952b3d24",
+    "launchd-cache.plist": "215c1f4322a3e2677ea43123eb863ac9c5fa5bcc3acebedf1e29d8da4f1615f4",
+    "org.unixnu.dodge.btd.plist": "9dd3380813ba509df05379e4a6781e2c05d237f209f403df557ba508df6401b9",
+    "owner-trust.bundle": "cea706a5a36a182d1856bdf231da613a84bdabbf70e3dffadb3c78fc74280757",
+    "trust.json": "9ce97d0056389a4478e0b437436f61c6a7dc31591f1592c3caa6692e23892a0e"
+  },
+  "arm64e_binaries": {
+    "dodge-btd": {
+      "format": "Mach-O 64-bit arm64e (caps: PAC00) executable",
+      "cdhash": "031fa1d48e34380899c2b93abdf0157430b0f48b",
+      "hash_page_bytes": 4096,
+      "signed_pages": 18,
+      "macho_uuid": "4c4c441155553144a1aead799312e474",
+      "sha256": "7226591f7420048b242a66284120e67abd8b1a3e71e9c14bf3b0fdc0952b3d24",
+      "tamper_control": "rejected"
+    },
+    "DodgeBTAudioHAL.driver/DodgeBTAudioHAL": {
+      "format": "Mach-O 64-bit arm64e (caps: PAC00) bundle",
+      "cdhash": "4a8f32825f0149d59ee2d440abeaa080e55c7e65",
+      "hash_page_bytes": 4096,
+      "signed_pages": 23,
+      "macho_uuid": "4c4c44bb55553144a15b232b87b92407",
+      "sha256": "1ef50a070a2040c221b99c0aeac6251eac15ccd5593ba53857bfe32a27726679",
+      "tamper_control": "rejected",
+      "factory": "DodgeBTAudioPlugInFactory",
+      "info_plist_bound": true
+    }
+  },
+  "owner_trust_cache": {
+    "trust_cache_version": 2,
+    "module_uuid": "dfa74e7c-7c7a-58e0-b588-68f5e2ed4734",
+    "entries": 2,
+    "hash_page_bytes": 4096,
+    "sha256": "cea706a5a36a182d1856bdf231da613a84bdabbf70e3dffadb3c78fc74280757",
+    "cdhashes": {
+      "dodge-btd": "031fa1d48e34380899c2b93abdf0157430b0f48b",
+      "DodgeBTAudioHAL.driver/DodgeBTAudioHAL": "4a8f32825f0149d59ee2d440abeaa080e55c7e65"
+    }
+  },
+  "host_tests": {
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "passed": 9,
+    "total": 9,
+    "cases": [
+      "AudioServerPlugIn factory, IUnknown and Initialize",
+      "CoreAudio format, ownership, controls and size validation",
+      "CoreAudio StartIO, conversion, timestamps and silent fallback",
+      "CoreAudio hardware reconnect, PCM exchange and StopIO",
+      "A2DP, HFP and LE Audio CoreAudio object enumeration",
+      "Bluetooth H4 discovery, peer tracking and owner-approved numeric comparison",
+      "LE discovery commands, advertising reports and scan expiry",
+      "A2DP, HFP and LE Audio session ownership, aligned PCM and ring directionality",
+      "Bluetooth controller generation rollover, reconnect and shutdown"
+    ]
+  },
+  "profiles": [
+    "A2DP",
+    "HFP",
+    "LE Audio"
+  ],
+  "launchd_cache": "launchd-cache.plist",
+  "device_dependencies": [
+    "DodgeBluetooth27 IOKit user-client and HCI/IBS/TLV firmware service",
+    "Bluetooth profile negotiation, media codecs and airborne validation",
+    "iPadOS launchd, XPC and AudioServerPlugIn loading"
+  ]
+}

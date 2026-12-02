@@ -1,0 +1,75 @@
+{
+  "result": "PASS",
+  "target": "arm64e-apple-ios27.0",
+  "hardware_tested": false,
+  "scope": "Linux control-wire, offline WPA handshakes, AWDL peer synchronization and supervisor checks.",
+  "sdk": {
+    "version": "27.0",
+    "settings_sha256": "2227b37c40c85b24d2b9ade62cdf8f6a889f1ff36e79019a2d5136264768f112",
+    "mirror_revision": "4a48e5409f8ea6ac422c44d91b86fa0f8ae010ff"
+  },
+  "linker": "24~++20261117042646+59551e9f844e-1~exp1~20261117042658.3439",
+  "artifacts": "userspace/DodgeWifiUserspace27/build/d794726d54fd4f9bb6d65ed0d7563ff4cf72096f01006d8a82c19929e742c63d",
+  "files": {
+    "dodge-wifid": "c1d88bfda4ce81e94e493d37e06323f5a33f0f478eeeedf51e66a58f53f68e56",
+    "launchd-cache.plist": "4a4a75fcba8fb08551a2dca295189347b5671ddc7158b6f0ceaf9e0bf2241e58",
+    "org.unixnu.dodge.wifid.plist": "3d9f2c1e7851cc5fc642ea512127467c00775143f4667ee55a8407d16170a5e1",
+    "owner-trust.bundle": "3dc514bb742abe4c6882107273ac470655ab946dc1c22736a7c5f8050293020d",
+    "trust.json": "2e5d183d1e9063d4365e1652007c4b112a20e8a27aad9f3b27356e15eb8ab75b"
+  },
+  "arm64e_binaries": {
+    "dodge-wifid": {
+      "format": "Mach-O 64-bit arm64e (caps: PAC00) executable",
+      "cdhash": "27d44d481540b044ff6ff5458732d3c75859914d",
+      "hash_page_bytes": 4096,
+      "signed_pages": 174,
+      "macho_uuid": "4c4c448055553144a18451bbee65baaf",
+      "sha256": "c1d88bfda4ce81e94e493d37e06323f5a33f0f478eeeedf51e66a58f53f68e56",
+      "tamper_control": "rejected"
+    }
+  },
+  "owner_trust_cache": {
+    "trust_cache_version": 2,
+    "module_uuid": "f28b2c34-f359-560a-bb89-170c921a6245",
+    "entries": 1,
+    "hash_page_bytes": 4096,
+    "sha256": "3dc514bb742abe4c6882107273ac470655ab946dc1c22736a7c5f8050293020d",
+    "cdhashes": {
+      "dodge-wifid": "27d44d481540b044ff6ff5458732d3c75859914d"
+    },
+    "cdhash": "27d44d481540b044ff6ff5458732d3c75859914d"
+  },
+  "host_tests": {
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "passed": 8,
+    "total": 8,
+    "cases": [
+      "nw_control scan and association RPCs, session isolation, queued events and malformed framing",
+      "WPA2-CCMP, SAE mandatory PMF and explicit WPA1-TKIP policy",
+      "AWDL synchronization, slot transition, truncated TLV rejection and peer expiry",
+      "bounded reconnect backoff and SIGTERM worker shutdown and reap",
+      "Upstream supplicant and Dodge policy against offline AP: scan",
+      "Upstream supplicant and Dodge policy against offline AP: wpa2",
+      "Upstream supplicant and Dodge policy against offline AP: wpa3-sae",
+      "Upstream supplicant and Dodge policy against offline AP: wpa1-tkip"
+    ]
+  },
+  "engines": {
+    "wpa_supplicant": "2.12",
+    "archive_sha256": "08e23937e16d0155e55cab2b51f51fbe10d80a1aa91c4e15442645059b737ef6",
+    "ath12k_wifi": "61c3fac122ccfdc54c4adc70eae93c545918928c"
+  },
+  "launchd_cache": "launchd-cache.plist",
+  "legacy_tkip": {
+    "default": false,
+    "daemon_argument": "--legacy-tkip",
+    "join_wpa_versions": 1
+  },
+  "device_dependencies": [
+    "Dodge nw_control kernel endpoint and native station event provider",
+    "Kernel AWDL channel scheduling and radio validation"
+  ]
+}

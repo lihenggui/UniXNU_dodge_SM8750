@@ -1,0 +1,67 @@
+{
+  "result": "PASS",
+  "target": "arm64e-apple-ios27.0",
+  "hardware_tested": false,
+  "scope": "Linux AudioServerPlugIn lifecycle, native PCM, controls and absent-service fallback.",
+  "sdk": {
+    "version": "27.0",
+    "settings_sha256": "2227b37c40c85b24d2b9ade62cdf8f6a889f1ff36e79019a2d5136264768f112",
+    "mirror_revision": "4a48e5409f8ea6ac422c44d91b86fa0f8ae010ff"
+  },
+  "linker": "24~++20261117042646+59551e9f844e-1~exp1~20261117042658.3439",
+  "artifacts": "userspace/DodgeAudioHal27/build/988e1befed7879e9acd9d07e1964ead4dd4d6fcc7c6ba1656709a096d2be26a8",
+  "files": {
+    "DodgeAudioHAL.driver/DodgeAudioHAL": "fc53aad1eb9b36d43ebf00aa67f9f48a37cef8615917280c9750d8b255b47ce6",
+    "DodgeAudioHAL.driver/Info.plist": "8cd73cc6676de5962f56a3fb70aecd8f5cfdc54c07f2e072e97218e44cee623b",
+    "owner-trust.bundle": "f1bdc31696e5e3b02ca634458ce1e22997b531073dd31eee29fd55d17c9fcbb4",
+    "trust.json": "1c733e783449876491d90d561c8b9e669cda3f791cb2c64c50b983afb2f1b898"
+  },
+  "arm64e_binaries": {
+    "DodgeAudioHAL.driver/DodgeAudioHAL": {
+      "format": "Mach-O 64-bit arm64e (caps: PAC00) bundle",
+      "cdhash": "527308f4b530e50421f30c702d1f38ed8f57e912",
+      "hash_page_bytes": 4096,
+      "signed_pages": 23,
+      "macho_uuid": "4c4c44e255553144a1fc902d0bb7de8d",
+      "sha256": "fc53aad1eb9b36d43ebf00aa67f9f48a37cef8615917280c9750d8b255b47ce6",
+      "tamper_control": "rejected",
+      "factory": "DodgeAudioPlugInFactory",
+      "info_plist_bound": true
+    }
+  },
+  "owner_trust_cache": {
+    "trust_cache_version": 2,
+    "module_uuid": "2a3e455e-92bb-5dcd-9821-bcde7254c2ca",
+    "entries": 1,
+    "hash_page_bytes": 4096,
+    "sha256": "f1bdc31696e5e3b02ca634458ce1e22997b531073dd31eee29fd55d17c9fcbb4",
+    "cdhashes": {
+      "DodgeAudioHAL.driver/DodgeAudioHAL": "527308f4b530e50421f30c702d1f38ed8f57e912"
+    },
+    "cdhash": "527308f4b530e50421f30c702d1f38ed8f57e912"
+  },
+  "host_tests": {
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "passed": 4,
+    "total": 4,
+    "cases": [
+      "AudioServerPlugIn factory, IUnknown and Initialize",
+      "CoreAudio format, ownership, controls and size validation",
+      "CoreAudio StartIO, conversion, timestamps and silent fallback",
+      "CoreAudio hardware reconnect, PCM exchange and StopIO"
+    ]
+  },
+  "pcm": {
+    "sample_rate": 48000,
+    "bits": 24,
+    "playback_channels": 2,
+    "capture_channels": 4
+  },
+  "device_dependencies": [
+    "DodgeAudio27 IOKit selector binding and USB-C route validation",
+    "iPadOS AudioServerPlugIn loading and physical audio validation"
+  ]
+}
