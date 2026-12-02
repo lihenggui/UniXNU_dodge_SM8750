@@ -1,12 +1,24 @@
 # OnePlus 13 iPadOS port
 
-Device configuration, drivers and build scripts for the OnePlus 13
-(`dodge`, SM8750, PJZ110 hardware with CPH2653 global firmware).
+The active UniXNU Format 2 target on `main` pairs iPadOS 27.0.1
+(`ipados-27.0.1-24A446`, `iPad17,3` restore identity) with the OnePlus 13
+(`dodge`, SM8750, PJZ110 CN hardware with CPH2653 global firmware). The source
+kernel uses `xnu-12377.121.6`, the `arm64e-apple-ios27.0` target and 4 KiB
+translation tables.
 
-`main` targets UniXNU Format 2 with iPadOS 27.0.1 (`ipados-27.0.1-24A446`,
-`iPad17,3`), `arm64e`, 4 KiB translation tables and `xnu-12377.121.6`.
-Development uses a Linux host and the QEMU 9 simulator. The active profile's
-coverage and verification results are recorded in [porting.toml](porting.toml).
+Format 2 layers the Dodge defconfig, board device tree, and firmware
+reservations over the pinned architecture, OS profile and source feeds.
+XnuPrelink builds an arm64e Fileset from the source kernel and the matched
+24A446 kernelcache. The Android v4 boot image carries the Fileset, iPad ADT,
+Mu-Silicium and DarwinBoot. QEMU 9.2.2 uses AAVMF and a virtual ADT with VirtIO
+for storage and input. The board drivers and userspace adapters have separate
+arm64e builds and host fixtures. Their runtime bindings and verification scope
+are tracked in [porting.toml](porting.toml).
+
+All 24 Phase 0–7 reports pass and record `hardware_tested: false`. The QEMU
+desktop checkpoint covers the XNU text console and virtual input. Full graphical
+userspace, physical boot and peripheral operation remain unverified. See the
+[Phase 8 checklist](docs/bring-up.md#phase-8-real-device-bring-up-checklist).
 
 ## Getting started
 
@@ -23,6 +35,54 @@ cp local.toml.example local.toml
 ```
 
 Builds use four jobs by default and inherit the host's resource limits.
+
+## Phase 0–7 build and verification matrix
+
+Run commands from the repository root. In the table, `$py` refers to
+`.venv-uefi/bin/python`. The build guide covers the local inputs for the
+[Fileset and firmware](docs/bring-up.md#build-and-validate-the-production-payload)
+and the [patched QEMU 9.2.2 emulator](docs/bring-up.md#ipados-27-qemu-entry).
+
+```sh
+py=.venv-uefi/bin/python
+"$py" sources/UniXNU/scripts/porting-record.py check --device .
+```
+
+| Phase | Task | Verified scope | Build or test command | Evidence |
+| --- | --- | --- | --- | --- |
+| 0 | T00 | Pinned workspace and source feeds | `./unixnu fetch` | [Host setup](docs/bring-up.md#host-setup) |
+| 0 | T01 | Linux arm64e and QEMU toolchains | `./unixnu release --check --no-deps` | [Toolchain setup](docs/bring-up.md#linux-arm64e-compiler-and-lto) |
+| 0 | T02 | Offline PJZ110/CPH2653 hardware inventories | `$py scripts/extract_dodge_hardware_inventory.py --check` | [Hardware inventories](hardware/) |
+| 1 | T03 | Format 2 profile and Dodge defconfig | `./unixnu defconfig dodge_ipados27_defconfig` and `./unixnu status --json` | [Board configuration](board.toml) |
+| 1 | T04 | Paired OSS and verified IPSW members | `./unixnu fetch` and [`./unixnu ipsw fetch …`](docs/bring-up.md#ipados-27-inputs) | [Input verification](docs/bring-up.md#ipados-27-inputs) |
+| 1 | T05, T05b | arm64e Fileset, RELEASE reference, PAC fixups and prelink policy | `./unixnu kernel -j 4` and `$py scripts/validate_ipados27_kernel.py` | [Kernel prelink](reports/public/ipados27-kernel-prelink.json) |
+| 1 | T06 | Mu-Silicium, DarwinBoot ABI and Android v4 payload readback | `$py scripts/build_uefi.py --with-unixnu-menu`, [firmware readback](docs/bring-up.md#ipados-27-qemu-entry), then `$py scripts/build_ipados27_payload.py` | [UEFI payload](reports/public/ipados27-uefi-payload.json) |
+| 2 | T07 | QEMU handoff to XNU EL1 with PAC and three refusal controls | `$py scripts/check_qemu_ipados27_entry.py` | [QEMU entry](reports/public/ipados27-qemu-entry.json) |
+| 2 | T08, T08b, T08c | QEMU signed OS/SystemOS, original EL0 services and Data marker recovery | `$py scripts/check_qemu_ipados27_storage_userspace.py` | [QEMU storage/userspace](reports/public/ipados27-qemu-storage-userspace.json) |
+| 2 | T09 | QEMU GOP text console, keyboard and tablet | `$py scripts/check_qemu_ipados27_desktop.py` | [QEMU desktop](reports/public/ipados27-qemu-desktop.json) |
+| 2 | T10 | Two QEMU vCPUs with single-thread TCG, timers, IPIs and guest security services. AppSync policy tested on the host. | `$py scripts/check_qemu_ipados27_smp.py` | [QEMU SMP](reports/public/ipados27-qemu-smp.json) |
+| 3 | T11 | SM8750 clocks, RPMh, SMEM/GLINK, TLMM/SPMI and 4 KiB SMMU | `$py scripts/build_sm8750_platform.py` | [SM8750 platform](reports/public/ipados27-sm8750-platform.json) |
+| 3 | T12 | UFS 4.0/MCQ, RPMB and VerifiedRoot windows | `$py scripts/build_dodge_ufs.py` | [UFS](reports/public/ipados27-dodge-ufs.json) |
+| 3 | T13 | PMGR, battery, charging, thermal policy and sleep | `$py scripts/build_dodge_power.py` | [Power](reports/public/ipados27-dodge-power.json) |
+| 3 | T14 | TRNG, RPMB rollback, seed sync and AES/KeyStore policy | `$py scripts/build_dodge_security27.py` | [Security](reports/public/ipados27-dodge-security.json) |
+| 4 | T15 | AA569 panel, DPU scanout and 24A446 Legacy display ABI | `$py scripts/build_dodge_display27.py` | [Display](reports/public/ipados27-dodge-display.json) |
+| 4 | T16 | Adreno 830 board, SMMU, submission and recovery | `$py scripts/build_dodge_gpu27.py` | [GPU](reports/public/ipados27-dodge-gpu.json) |
+| 4 | T17 | Metal/Turnip add-on cross-build, offline shader and cache tests | `$py scripts/build_dodge_metal27.py` | [Metal](reports/public/ipados27-dodge-metal.json) |
+| 4 | T18 | Iris VPU35 HFI and VideoToolbox bridge | `$py scripts/build_dodge_video27.py` | [Video](reports/public/ipados27-dodge-video.json) |
+| 5 | T19 | S3910 touch, GENI SPI and iPadOS 27 HID lifecycle | `$py scripts/build_dodge_input27.py` | [Input](reports/public/ipados27-dodge-input.json) |
+| 5 | T20 | Buttons, alert slider, PMIH010x haptics and Kookong IR | `$py scripts/build_dodge_haptics_ir27.py` | [Haptics/IR](reports/public/ipados27-dodge-haptics-ir.json) |
+| 6 | T21 | USB PHY and roles, DP Alt Mode, usbmux/Lockdown | `$py scripts/build_dodge_usb27.py` | [USB](reports/public/ipados27-dodge-usb.json) |
+| 6 | T22 | Peach Wi-Fi board and station policy, AWDL scheduling | `$py scripts/build_dodge_wifi27.py` | [Wi-Fi](reports/public/ipados27-dodge-wifi.json) |
+| 6 | T23 | Peach Bluetooth UART, HCI and profile/PCM IPC | `$py scripts/build_dodge_bluetooth27.py` | [Bluetooth](reports/public/ipados27-dodge-bluetooth.json) |
+| 6 | T24 | Dual-SIM baseband, IPA/QMAP and QMI LOC GNSS | `$py scripts/build_dodge_baseband27.py` | [Baseband](reports/public/ipados27-dodge-baseband.json) |
+| 7 | T25 | AudioReach, SoundWire/Awinic and Core Audio HAL | `$py scripts/build_dodge_audio27.py` | [Audio](reports/public/ipados27-dodge-audio.json) |
+| 7 | T26 | SSC sensors, fusion and Core Motion HID | `$py scripts/build_dodge_sensors27.py` | [Sensors](reports/public/ipados27-dodge-sensors.json) |
+| 7 | T27 | Four camera paths, PM8550 flash and AVCapture bridge | `$py scripts/build_dodge_camera27.py` | [Camera](reports/public/ipados27-dodge-camera.json) |
+| 7 | T28 | SN220T NFC reader and diagnostic ultrasonic fingerprint transport | `$py scripts/build_dodge_nfc_fp27.py` | [NFC/fingerprint](reports/public/ipados27-dodge-nfc-fp.json) |
+
+T11–T28 cover host tests and cross-builds, including explicit hardware-absent
+fixtures where recorded. Native platform callbacks, Apple framework bindings
+and peripheral behavior still require their own verification.
 
 ## Earlier iOS 16 work
 
@@ -83,8 +143,9 @@ Firmware, Apple system files, phone backups, private keys, build outputs and
 toolchains stay in ignored local directories. Setup scripts fetch the pinned
 sources into `sources/` and `uefi/`; builds write to `build/`.
 
-The [report index](reports/public/index.json) records the original and published
-hashes. See [report handling](docs/bring-up.md#reports) for details.
+The [iOS 16 report index](reports/public/index.json) records original and published
+hashes for the earlier port. The iPadOS 27 reports are linked in the matrix
+above. See [report handling](docs/bring-up.md#reports) for details.
 
 ## License
 

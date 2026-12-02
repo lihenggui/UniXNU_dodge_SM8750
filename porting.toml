@@ -4,25 +4,24 @@ schema_version = 1
 name = "dodge"
 soc = "SM8750"
 os_profile = "ipados-27.0.1-24A446"
-summary = "OnePlus 13 PJZ110 with CPH2653 global firmware. The active Format 2 port targets iPadOS 27.0.1 on arm64e with 4 KiB translation tables. Evidence covers source preparation, offline captures, host checks and QEMU entry, userspace, storage, display and SMP."
+summary = "OnePlus 13 Dodge (SM8750), PJZ110 hardware with CPH2653 global firmware. The active UniXNU Format 2 target is iPadOS 27.0.1 (24A446) on arm64e, with XNU 12377.121.6 and 4 KiB translation tables. Phase 0–7 evidence covers offline captures, arm64e builds, host models and QEMU 9.2.2. All published iPadOS 27 reports record hardware_tested=false."
 
 # The earlier iOS 16 record is available at aa20f1d:porting.toml.
-# Area statuses describe iPadOS 27. Historical device captures are source inputs.
-# Updated QEMU report evidence uses 500961b as its base revision; these results
-# were generated from the current uncommitted worktree.
+# Historical device captures are source inputs. Host-verified statuses apply only to
+# the stated host/model or QEMU scope. A report revision identifies its published snapshot.
 
 [[area]]
 id = "configuration"
 status = "host-verified"
 components = ["XnuPrelink"]
-paths = ["board.toml", "feeds.toml", "local.toml.example", "unixnu", "unixnu.lock", "configs/**", "patches/unixnu/**", "hardware/*.json", "scripts/extract_dodge_hardware_inventory.py"]
-inputs = ["Dodge inventories, UniXNU 47657585, the SM8750 feed, and the iPadOS 27 OS and arm64e architecture profiles."]
-configuration = ["dodge_ipados27_defconfig applies after the architecture and OS configuration fragments. The launcher verifies and applies the locked UniXNU overlays."]
-procedure = ["Run ./unixnu defconfig dodge_ipados27_defconfig, ./unixnu status --json and ./unixnu fetch."]
-findings = ["The layered configuration resolves nine selected components and the seven OSS feeds. The local SM8750, Mu_Basecore and XNU revisions match the configured pins. The Linux compiler wrapper selects arm64e-apple-ios27.0. The RELEASE reference inherits the four-job build limit."]
-completion = ["The selected profile, feeds, components, archives and patch order resolve from the pinned sources."]
-limits = ["A local override can point to a different revision. Check its effective HEAD against the recorded pin."]
-next_action = ["Use the pinned workspace inputs for repeatable kernel and payload builds."]
+paths = ["board.toml", "feeds.toml", "local.toml.example", "unixnu", "unixnu.lock", "configs/**", "patches/unixnu/**", "hardware/*.json", "scripts/extract_dodge_hardware_inventory.py", "drivers/DodgeSm8750Platform/**", "tests/DodgeSm8750PlatformTest.cpp", "scripts/build_sm8750_platform.py", "docs/bring-up.md", "hardware/dodge-platform-memory.json", "reports/public/ipados27-sm8750-platform.json"]
+inputs = ["CPH2653 stock and PJZ110 runtime captures, the pinned UniXNU Format 2 workspace, SM8750 feed and iPadOS 27 arm64e profiles."]
+configuration = ["dodge_ipados27_defconfig layers the Dodge configuration after architecture and OS fragments. The launcher verifies and applies the locked overlays."]
+procedure = ["Resolve the configuration with ./unixnu defconfig dodge_ipados27_defconfig, ./unixnu status --json and ./unixnu fetch. Check offline captures and build the SM8750 platform archive."]
+findings = ["The configuration resolves nine components and seven OSS feeds with a four-job build default. The capture-derived board map feeds the arm64e platform archive and passes host range and resource checks."]
+completion = ["The pinned workspace resolves and the offline inventory reproduces the committed board inputs."]
+limits = ["Local overrides can select another source revision. Physical resource ownership still needs device observations."]
+next_action = ["Check the effective source pins and board map when preparing the Phase 8 RAM probe."]
 
 [[area.evidence]]
 kind = "host"
@@ -43,18 +42,32 @@ kind = "source"
 reference = "hardware/dodge-platform-memory.json"
 result = "T02 derives Dodge hardware inputs from existing captures. The raw captures are local."
 
+[[area.evidence]]
+kind = "host"
+reference = "scripts/extract_dodge_hardware_inventory.py"
+revision = "aa20f1d8a37bcab2b632596ae2ea54604a2c0237"
+command = ".venv-uefi/bin/python scripts/extract_dodge_hardware_inventory.py --check"
+result = "Regenerated inventory content from the local captures and compared it with the committed sanitized JSON without writing the inventories."
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-sm8750-platform.json"
+revision = "500961b0210c394517b624bac1faea3bdffc7c4f"
+command = ".venv-uefi/bin/python scripts/build_sm8750_platform.py"
+result = "The arm64e platform archive and all 32 ASan/UBSan cases passed, including offline capture-range comparisons."
+
 [[area]]
 id = "firmware"
 status = "host-verified"
 components = ["DarwinBoot"]
-paths = ["patches/mu-silicium/**", "scripts/apply_uefi_patch.py", "scripts/build_uefi.py", "hardware/dodge-stock-uefi.json"]
-inputs = ["CPH2653_16.0.1.304(EX01), the Mu-Silicium Dodge platform and pinned Mu_Basecore."]
-configuration = ["The firmware DSC is Platforms/OnePlus/dodgePkg/dodge.dsc. Firmware preflight applies the pinned CPH2653 memory reservation patch to Mu-Silicium."]
-procedure = ["Run scripts/build_uefi.py --with-unixnu-menu and scripts/validate_uefi_artifacts.py against the pinned Mu-Silicium tree."]
-findings = ["The DEBUG Dodge firmware built with four jobs and passed host container readback. The six checked AArch64 modules are byte-identical to their copies in FVMAIN. DarwinBoot 98f528dd matches 13 xnu-12377 boot_args fields and the 1024-byte command line. The CPH2653 reservation patch, 2 MiB DXE Advanced Logger and OneSend QR exporter are present."]
-completion = ["The firmware build preserves each reserved range and hands the simulator a consistent boot payload."]
-limits = ["QEMU uses AAVMF with the verified UniXNU and DarwinBoot modules. Dodge firmware menu interaction and cold reset behavior remain pending."]
-next_action = ["Qualify the QEMU storage handoff, then test the remaining firmware behaviors in their own fixtures."]
+paths = ["patches/mu-silicium/**", "scripts/apply_uefi_patch.py", "scripts/build_uefi.py", "hardware/dodge-stock-uefi.json", "scripts/validate_uefi_artifacts.py", "scripts/build_ipados27_payload.py", "scripts/check_qemu_ipados27_entry.py", "reports/public/ipados27-uefi-payload.json", "reports/public/ipados27-qemu-entry.json"]
+inputs = ["CPH2653_16.0.1.304(EX01) reservations, Mu-Silicium Dodge, pinned Mu_Basecore and DarwinBoot."]
+configuration = ["The Dodge DSC builds with the pinned CPH2653 memory reservation patch, a 2 MiB DXE logger and OneSend QR export."]
+procedure = ["Build with scripts/build_uefi.py --with-unixnu-menu, validate with scripts/validate_uefi_artifacts.py and check the DarwinBoot handoff with the QEMU entry suite."]
+findings = ["Host readback verified 54 EFI images and six embedded modules against FVMAIN. DarwinBoot 98f528dd matches 13 XNU boot_args fields and the 1024-byte command line. The separate QEMU fixture uses AAVMF with the verified modules."]
+completion = ["The patched firmware and production payload pass host readback. DarwinBoot reaches XNU with the QEMU ADT."]
+limits = ["Physical Dodge firmware entry, menu, logger export and cold reset remain unverified. The DXE buffer excludes SEC logs."]
+next_action = ["Collect Phase 8 firmware and EL1 checkpoints from the RAM-only probe."]
 
 [[area.evidence]]
 kind = "host"
@@ -66,29 +79,36 @@ result = "The existing reservation patch is present in the local firmware checko
 [[area.evidence]]
 kind = "host"
 reference = "reports/public/ipados27-uefi-payload.json"
-revision = "500961b0210c394517b624bac1faea3bdffc7c4f"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
 command = ".venv-uefi/bin/python scripts/build_uefi.py --with-unixnu-menu && .venv-uefi/bin/python scripts/validate_uefi_artifacts.py --output build/ipados27-uefi --report reports/ipados27-uefi-build.json"
-result = "SILICIUM_UEFI.fd and the firmware-only Android v4 image passed readback. EDK II verified 54 EFI images."
+result = "Host firmware readback verified 54 EFI images, six embedded modules, the DarwinBoot boot_args layout and the DXE logger and QR exporter."
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-uefi-payload.json"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
+command = ".venv-uefi/bin/python scripts/build_ipados27_payload.py"
+result = "Production FAT and Android v4 readback passed with the host-validated Dodge firmware, 24A446 Fileset and iPad17,3 ADT."
 
 [[area.evidence]]
 kind = "host"
 reference = "reports/public/ipados27-qemu-entry.json"
-revision = "500961b0210c394517b624bac1faea3bdffc7c4f"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
 command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_entry.py"
-result = "QEMU TCG with AAVMF and the rebuilt DarwinBoot refreshed entropy through EFI RNG and handed off to XNU. Each missing-input control was refused before ExitBootServices."
+result = "QEMU 9.2.2 reached bsd_init in EL1 with the MMU, 4 KiB granules and all five PAC keys active. DarwinBoot refreshed EFI RNG and rejected three missing-input controls before ExitBootServices."
 
 [[area]]
 id = "cpu"
 status = "host-verified"
 components = ["ArmCpu", "ArmDTPlatform"]
-paths = ["dts/**", "hardware/dodge-platform-memory.json", "drivers/DodgePlatform/**", "patches/armcpu/**", "scripts/build_dodge_qemu_storage.py", "scripts/check_qemu_ipados27_smp.py"]
-inputs = ["SM8750 CPU topology, GIC, timer and PSCI entries in the captured FDT."]
-configuration = ["The storage fixture boots one CPU by default. The SMP fixture describes both QEMU FDT affinities and its PSCI conduit in the guest ADT. The QEMU ArmCpu build reserves GIC SPIs 272–279 within the virtual distributor capacity. QEMU runs both vCPUs with one round-robin TCG execution thread."]
-procedure = ["Run .venv-uefi/bin/python scripts/check_qemu_ipados27_smp.py. Read the per-core live ArmCpu counters and the QMP CPU enumeration as separate checks."]
-findings = ["QEMU enumerated two vCPUs. PSCI CPU_ON via HVC returned zero and ArmCpu observed MPIDR 1 online. Both vCPUs handled architectural timers and IPIs through the GICv3 configuration."]
-completion = ["Annotated logs show EL1 entry, timer and interrupt delivery and repeatable secondary startup."]
-limits = ["Multi-threaded TCG reached secondary startup but hit an XNU scheduler ticket-lock timeout before the service tests. Physical CPU startup requires its own qualification."]
-next_action = ["Trace the XNU scheduler locks under multi-threaded TCG and qualify physical CPU startup separately."]
+paths = ["dts/**", "hardware/dodge-platform-memory.json", "drivers/DodgePlatform/**", "patches/armcpu/**", "scripts/build_dodge_qemu_storage.py", "scripts/check_qemu_ipados27_smp.py", "scripts/check_qemu_ipados27_entry.py", "reports/public/ipados27-qemu-entry.json", "reports/public/ipados27-qemu-smp.json"]
+inputs = ["Captured SM8750 topology, GIC, timer and PSCI data, plus the virtual GICv3 and PSCI topology."]
+configuration = ["The storage fixture boots one CPU by default. The SMP ADT describes both affinities and the PSCI HVC conduit. Its ArmCpu build reserves GIC SPIs 272–279 and runs two vCPUs on one round-robin TCG thread."]
+procedure = ["Run the QEMU entry and SMP checkers and compare QMP CPU enumeration with live per-core ArmCpu counters."]
+findings = ["QEMU observed EL1 entry, a successful PSCI CPU_ON and secondary MPIDR 1. Both vCPUs received architectural timer interrupts and IPIs. The portable ArmCpu test covers optional platform-sleep registration."]
+completion = ["The emulator reaches both CPU and service checkpoints with per-core timer and IPI delivery."]
+limits = ["Multi-threaded TCG reached secondary startup and timed out on an XNU scheduler ticket lock before services. Physical PAC, PSCI, timer, GIC and SMP behavior remain unverified."]
+next_action = ["Observe the single-core hardware PAC/EL1 probe before qualifying physical interrupts or SMP."]
 
 [[area.evidence]]
 kind = "host"
@@ -99,225 +119,347 @@ result = "The portable ArmCpu fixture passed 1,038 checks. The arm64e archive pa
 
 [[area.evidence]]
 kind = "host"
-reference = "reports/public/ipados27-qemu-smp.json"
-revision = "500961b0210c394517b624bac1faea3bdffc7c4f"
-command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_smp.py"
-result = "QEMU 9.2.2 verified two online vCPUs with GICv3, PSCI CPU_ON, per-core timers and IPIs under round-robin TCG."
+reference = "reports/public/ipados27-qemu-entry.json"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
+command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_entry.py"
+result = "QEMU 9.2.2 reached bsd_init in EL1 with the MMU, 4 KiB granules and all five PAC keys active. DarwinBoot refreshed EFI RNG and rejected three missing-input controls before ExitBootServices."
 
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-qemu-smp.json"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
+command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_smp.py"
+result = "QEMU 9.2.2 round-robin TCG observed both vCPUs, PSCI CPU_ON, GICv3, per-core timers and IPIs. Guest AES and KeyStore checks and a separate host AppSync policy test passed."
 
 [[area]]
 id = "memory"
-status = "planned"
+status = "host-verified"
 components = []
-paths = ["dts/**", "hardware/dodge-platform-memory.json", "patches/xnu-12377/**", "scripts/check_uefi_memory.py"]
-inputs = ["Captured DRAM ranges, reserved regions, the UEFI memory map and simulator RAM placement."]
-configuration = ["The arm64e profile declares 4096-byte pages. Dodge retains its DTS and firmware reservations."]
-procedure = ["Check physical aliases, reservations and stage-1 page mappings before exercising DMA mappings."]
-findings = ["The inventory records runtime translations and unmerged overlay nodes with separate provenance.", "In QEMU, the emitted Fileset places the native __TEXT inside outer __PRELINK_TEXT. XNU initially added contiguous hints to the inner range, then arm_vm_prot_finalize tried to clear them on active leaf entries during lockdown. The fix keeps the overlapping text unhinted while retaining its final protections."]
-completion = ["QEMU shows 4 KiB mappings without overlap between owned RAM, reserved ranges and MMIO."]
-limits = ["QEMU entry observes EL1 and 4 KiB TG0 and TG1 through bsd_init. Full DMA and reservation boundary tests remain pending."]
-next_action = ["Add host checks for the simulated boot memory ranges and carveouts."]
+paths = ["dts/**", "hardware/dodge-platform-memory.json", "patches/xnu-12377/**", "scripts/check_uefi_memory.py", "drivers/DodgeSm8750Platform/**", "tests/DodgeSm8750PlatformTest.cpp", "scripts/build_sm8750_platform.py", "scripts/check_qemu_ipados27_entry.py", "reports/public/ipados27-sm8750-platform.json", "reports/public/ipados27-qemu-entry.json"]
+inputs = ["Captured DRAM and carveouts, the UEFI reservation patch, QEMU RAM and SM8750 Apps SMMU resources."]
+configuration = ["The arm64e profile uses 4 KiB translation tables. Dodge keeps the captured reservations and the platform archive implements a 4 KiB SMMU mapping path."]
+procedure = ["Run the SM8750 platform builder and QEMU entry. Check carveout collisions, stream isolation, table exhaustion, TLB timeout and EL1 granules."]
+findings = ["Host fixtures passed captured range, reservation and DMA mapping checks with modeled hardware. In QEMU, keeping overlapping __TEXT and __PRELINK_TEXT unhinted preserved the final XNU lockdown protections."]
+completion = ["Capture-derived range checks and modeled SMMU mappings pass. QEMU observes 4 KiB TG0 and TG1 through bsd_init."]
+limits = ["Live carveout ownership, DMA/cache visibility, stream attachment and SMMU behavior remain unverified."]
+next_action = ["Compare the physical probe memory map with the captured reservations before enabling DMA."]
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-sm8750-platform.json"
+revision = "500961b0210c394517b624bac1faea3bdffc7c4f"
+command = ".venv-uefi/bin/python scripts/build_sm8750_platform.py"
+result = "The arm64e platform archive and all 32 ASan/UBSan cases passed, including offline capture-range comparisons."
 
 [[area.evidence]]
 kind = "host"
 reference = "reports/public/ipados27-qemu-entry.json"
-revision = "500961b0210c394517b624bac1faea3bdffc7c4f"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
 command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_entry.py"
-result = "QEMU TCG reaches bsd_init with the repaired mapping, MMU enabled and 4 KiB translation granules."
+result = "QEMU 9.2.2 reached bsd_init in EL1 with the MMU, 4 KiB granules and all five PAC keys active. DarwinBoot refreshed EFI RNG and rejected three missing-input controls before ExitBootServices."
 
 [[area]]
 id = "storage"
 status = "host-verified"
 components = ["RamBlock", "VirtioMmioBlock", "VerifiedRoot"]
-paths = ["drivers/DodgeStorage/**", "hardware/dodge-boot-storage.json", "hardware/dodge-ufs.json", "patches/virtio-mmio-block/**", "scripts/build_dodge_qemu_storage.py", "scripts/check_qemu_ipados27_storage_userspace.py"]
-inputs = ["The pinned IOStorageFamily-337.100.1 source, 24A446 OS and SystemOS images, VirtIO MMIO, owner RSA policies and an APFS Data seed."]
-configuration = ["The separate Dodge QEMU archive compiles the public IOBlockStorageDevice implementation. It registers UniXNUBlockStorageDevice under the original metaclass and keeps the original APFS and IOStorageFamily in the Fileset."]
-procedure = ["Run .venv-uefi/bin/python scripts/check_qemu_ipados27_storage_userspace.py with the pinned QEMU 9.2.2 host toolchain and verified local inputs."]
-findings = ["The arm64e archive defines all 11 IOBlockStorageDevice imports. Its transport matches the original 144-byte instance and PAC metadata for all 190 vtable slots. The QEMU Fileset links with zero regressions against the existing 24A446 prelink policy.", "Host VerifiedRoot checked both owner signatures and all 3,815,936 blocks. An independent APFS reader verified the 18-entry seed. QEMU used original APFS for read-only OS, read-only union SystemOS and writable Data at /private/var.", "Fresh and cold resumed QEMU guests reached original launchd, keybagd and usermanagerd in EL0. The first VM was stopped with SIGKILL after 69 Data pages were saved; the second reopened the same overlay and read the guest marker. Independent APFS snapshots matched its content in both VMs."]
-completion = ["The original APFS mounts verified OS and union SystemOS. Writable Data persists across two QEMU processes and independent APFS readback matches the guest marker payload."]
-limits = ["This is a QEMU VirtIO Data overlay. Physical UFS and hardware Data protection remain unverified. The report confirms marker persistence; it does not establish persona-state equality across VMs."]
-next_action = ["Qualify physical UFS and hardware Data protection separately, then extend the persistent persona-state check."]
+paths = ["drivers/DodgeStorage/**", "hardware/dodge-boot-storage.json", "hardware/dodge-ufs.json", "patches/virtio-mmio-block/**", "scripts/build_dodge_qemu_storage.py", "scripts/check_qemu_ipados27_storage_userspace.py", "drivers/DodgeUfs/**", "tests/DodgeUfsTest.cpp", "tests/DodgeQemuStorageTest.cpp", "scripts/build_dodge_ufs.py", "reports/public/ipados27-qemu-storage-userspace.json", "reports/public/ipados27-dodge-ufs.json"]
+inputs = ["Pinned IOStorageFamily, signed 24A446 OS and SystemOS, APFS Data seed and six captured UFS GPT tables."]
+configuration = ["QEMU uses the source IOBlockStorageDevice class and VirtIO. The separate UFS archive provides UFSHCI legacy and MCQ, SCSI, RPMB and VerifiedRoot windows with injected platform callbacks."]
+procedure = ["Run the UFS builder for host controller and window checks. Run the QEMU storage/userspace checker with the pinned emulator and local inputs."]
+findings = ["The QEMU arm64e transport supplied 11 IOBlockStorageDevice imports and checked the original instance size and 190 PAC vtable entries. The signed roots and independent APFS readback passed. A second VM read the same marker after SIGKILL of the first VM.", "UFS host fixtures passed 4 KiB PRDT, legacy/MCQ, flush/FUA, reset and DMA quarantine, authenticated RPMB frames and GPT/window checks."]
+completion = ["Both virtual APFS persistence and capture-derived UFS transport/window contracts have scoped verification."]
+limits = ["The QEMU test establishes marker persistence. Persona-state equality, physical UFS, RPMB and hardware Data protection remain unverified."]
+next_action = ["Bind the UFS callbacks and qualify read-only UFS discovery before enabling persistent Data or RPMB operations."]
 
 [[area.evidence]]
 kind = "host"
 reference = "reports/public/ipados27-qemu-storage-userspace.json"
-revision = "500961b0210c394517b624bac1faea3bdffc7c4f"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
 command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_storage_userspace.py"
-result = "In the uncommitted worktree, QEMU 9.2.2 storage/userspace and all refusal controls passed with zero prelink regressions. SIGKILL recovery preserved 69 guest pages and the independently read marker."
+result = "Original APFS mounted signed OS and SystemOS and writable Data. Original dyld, launchd, keybagd and usermanagerd ran in EL0. Three refusal controls passed and cold resume read the marker after SIGKILL."
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-ufs.json"
+revision = "500961b0210c394517b624bac1faea3bdffc7c4f"
+command = ".venv-uefi/bin/python scripts/build_dodge_ufs.py"
+result = "The arm64e archive, all nine ASan/UBSan suites and offline checks of six captured GPT tables passed."
 
 [[area]]
 id = "security"
 status = "host-verified"
 components = ["VerifiedRoot", "AppleKeyStoreState", "SoftwareAES"]
-paths = ["drivers/DodgeSecurity/**", "drivers/DodgeStorage/DodgeQemuRootPolicies.cpp", "scripts/image4_boot_policy.py", "scripts/check_qemu_ipados27_storage_userspace.py"]
-inputs = ["Owner RSA-3072 signed block manifests, the pinned 24A446 trust caches and the XNU crypto provider."]
-configuration = ["The QEMU storage build compiles the trust anchor into the kernel. DarwinBoot passes the signed policy bundle and XNU verifies each root transport against the anchor."]
-procedure = ["Check both root manifests and run the UUID, block integrity and foreign overlay controls. Verify live software AES and keystore initialization when the guest reaches the original services."]
-findings = ["The guest verified both root transports and the owner boot-set digest and retained the DarwinBoot manifest identity. Wrong UUID, tampered block and foreign overlay controls were refused. SoftwareAES e060206f matched all 181 original authenticated vtable slots, ran its known-answer tests and published in QEMU. AppleKeyStoreState 309cf585 is bound to the VM identity and unprotected Data fixture.", "Original keybagd and usermanagerd ran in EL0 in both QEMU boots. SoftwareAES registered and passed its KAT; AppleKeyStoreState was opened and handled three calls per guest. Lazy code-signature validation reported no bad, error or unready blocks."]
-completion = ["The guest demonstrates owner authorization of each read-only mount and initializes original keybagd with qualified AES and key-store services."]
-limits = ["The AppSync trust policy test runs on the host with a mocked trust-cache runtime under ASan/UBSan. Physical key protection and persistent persona-state equality require separate qualification."]
-next_action = ["Qualify live AppSync userspace and hardware key protection separately."]
+paths = ["drivers/DodgeSecurity/**", "drivers/DodgeStorage/DodgeQemuRootPolicies.cpp", "scripts/image4_boot_policy.py", "scripts/check_qemu_ipados27_storage_userspace.py", "drivers/DodgeSecurity27/**", "tests/DodgeSecurity27Test.cpp", "scripts/build_dodge_security27.py", "scripts/check_qemu_ipados27_smp.py", "reports/public/ipados27-qemu-storage-userspace.json", "reports/public/ipados27-qemu-smp.json", "reports/public/ipados27-dodge-security.json"]
+inputs = ["Owner RSA-3072 root manifests, pinned 24A446 trust caches, XNU crypto and the captured Qualcomm TRNG."]
+configuration = ["The QEMU trust anchor authenticates its virtual roots. The arm64e security archive takes board-owned TRNG I/O and RPMB authentication and binds selected XNU, AES and KeyStore APIs."]
+procedure = ["Run the Security27 builder and the QEMU storage/userspace and SMP checkers."]
+findings = ["QEMU checked authorized roots and refusal controls, original keybagd and usermanagerd, AES KAT/0x899 operations and KeyStore per-user refusal. AppSync policy runs on the host with a mocked trust-cache runtime.", "Security27 host tests cover TRNG failures, authenticated generation and nonce updates, seed replacement and crash recovery, and scheduler identity and POST gates."]
+completion = ["Virtual security services and modeled board security policy pass their respective checks."]
+limits = ["TRNG rate qualification, physical RPMB, hardware key protection, live AppSync userspace and persistent persona equality remain open."]
+next_action = ["Bind board-owned TRNG and RPMB I/O and collect physical evidence before enabling secure persistence."]
 
 [[area.evidence]]
 kind = "host"
 reference = "reports/public/ipados27-qemu-storage-userspace.json"
-revision = "500961b0210c394517b624bac1faea3bdffc7c4f"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
 command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_storage_userspace.py"
-result = "In the uncommitted worktree, both signed roots and refusal controls passed; original keybagd and usermanagerd ran with live SoftwareAES and AppleKeyStoreState checks."
+result = "Original APFS mounted signed OS and SystemOS and writable Data. Original dyld, launchd, keybagd and usermanagerd ran in EL0. Three refusal controls passed and cold resume read the marker after SIGKILL."
 
 [[area.evidence]]
 kind = "host"
 reference = "reports/public/ipados27-qemu-smp.json"
-revision = "500961b0210c394517b624bac1faea3bdffc7c4f"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
 command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_smp.py"
-result = "The two-vCPU QEMU guest passed SoftwareAES KAT and a 0x899 encrypt/decrypt round trip. AppleKeyStoreState returned kIOReturnNotFound for per-user selectors 17 and 35. The AppSync policy and trust checks passed under host ASan/UBSan."
+result = "QEMU 9.2.2 round-robin TCG observed both vCPUs, PSCI CPU_ON, GICv3, per-core timers and IPIs. Guest AES and KeyStore checks and a separate host AppSync policy test passed."
 
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-security.json"
+revision = "500961b0210c394517b624bac1faea3bdffc7c4f"
+command = ".venv-uefi/bin/python scripts/build_dodge_security27.py"
+result = "The arm64e archive and all 17 ASan/UBSan cases passed for TRNG health, RPMB rollback, atomic seed publication and AES/KeyStore gates."
 
 [[area]]
 id = "display"
 status = "host-verified"
 components = ["GopFramebuffer"]
-paths = ["drivers/DodgeDisplay/**", "scripts/check_qemu_ipados27_desktop.py", "scripts/build_dodge_qemu_storage.py", "dts/**", "hardware/dodge-peripherals.json", "hardware/dodge-gpu.json"]
-inputs = ["Simulated framebuffer handoff and captured Dodge panel and scanout data."]
-configuration = ["The QEMU kernel binds GopFramebuffer 96c18349 to the firmware ramfb handoff and renders the XNU text console. VirtIO MMIO split event queues receive keyboard and tablet reports."]
-procedure = ["Run .venv-uefi/bin/python scripts/check_qemu_ipados27_desktop.py and compare the QMP screendumps across guest display startup. Inject keyboard down/up and two absolute tablet axes through QMP."]
-findings = ["The 800×600 screendump with 3,200-byte stride had 23 colors and 3,328 changed pixels. The guest queues received one key down, one key up and one tablet frame with both requested coordinates. Fileset prelink reported zero regressions."]
-completion = ["QMP captures an XNU-rendered frame and confirms keyboard and tablet delivery from live guest event queues."]
-limits = ["WindowServer, SpringBoard, the physical panel and hardware scanout remain pending."]
-next_action = ["Qualify compositor startup and physical scanout separately."]
+paths = ["drivers/DodgeDisplay/**", "scripts/check_qemu_ipados27_desktop.py", "scripts/build_dodge_qemu_storage.py", "dts/**", "hardware/dodge-peripherals.json", "hardware/dodge-gpu.json", "drivers/DodgeDisplay27/**", "tests/DodgeDisplay27Test.cpp", "tests/DodgeDiagnosticConsoleTest.cpp", "scripts/build_dodge_display27.py", "reports/public/ipados27-qemu-desktop.json", "reports/public/ipados27-dodge-display.json"]
+inputs = ["Captured AA569 panel and DPU data, the 24A446 Legacy framebuffer contract and firmware GOP."]
+configuration = ["The QEMU kernel presents the XNU text console through GOP ramfb. The separate Display27 archive contains AA569 power/DCS, DPU scanout, fences and Legacy frame swap."]
+procedure = ["Run the Display27 builder for modeled panel/DPU and ABI checks and the QEMU desktop checker for QMP screendumps."]
+findings = ["Display27 passed power, TE/IOVA, PLL drift, GPU fence, fault and timed-presentation tests. QEMU captured an 800×600 console frame with 23 colors and 3,328 changed pixels."]
+completion = ["The host verifies the modeled panel/scanout contracts and QEMU shows an XNU-rendered frame."]
+limits = ["Physical panel enable and scanout, native Legacy binding, WindowServer and SpringBoard remain unverified."]
+next_action = ["Verify static physical scanout with board-owned panel power and DMA before connecting the compositor."]
 
 [[area.evidence]]
 kind = "host"
 reference = "reports/public/ipados27-qemu-desktop.json"
-revision = "500961b0210c394517b624bac1faea3bdffc7c4f"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
 command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_desktop.py"
-result = "QEMU 9.2.2 captured an 800×600 XNU console frame with 23 colors and 3,328 changed pixels. QMP inputs reached both guest VirtIO queues."
+result = "QEMU 9.2.2 captured the XNU console over GOP ramfb and injected a key down/up pair and one absolute tablet frame through the guest VirtIO queues."
 
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-display.json"
+revision = "0ede01387a802a46531293edd010e92e92486003"
+command = ".venv-uefi/bin/python scripts/build_dodge_display27.py"
+result = "The arm64e archive, 24A446 Legacy ABI fixture and all seven ASan/UBSan cases with simulated panel and scanout peers passed."
 
 [[area]]
 id = "input"
-status = "planned"
+status = "host-verified"
 components = []
-paths = ["drivers/DodgeInput/**", "hardware/dodge-input.json", "hardware/dodge-spi-firmware.json", "hardware/dodge-touch-clock.json"]
-inputs = ["Captured touch, GENI SPI, PMIC GPIO, clock and button data."]
-configuration = ["The Dodge ADT describes hold, voldown and volup buttons."]
-procedure = ["Qualify the iPadOS 27 HID ABI with host lifecycle tests and then inject touch and button events in QEMU."]
-findings = ["The preserved iOS 16 sources contain a separately tested HID lifecycle and transport model."]
-completion = ["Touch and button events reach userspace with correct ordering, release and teardown behavior."]
-limits = ["iPadOS 27 HID binding and QEMU injection are pending."]
-next_action = ["Determine the iPadOS 27 IOHIDEventDriver class and interface requirements."]
-evidence = []
+paths = ["drivers/DodgeInput/**", "hardware/dodge-input.json", "hardware/dodge-spi-firmware.json", "hardware/dodge-touch-clock.json", "drivers/DodgeInput27/**", "drivers/DodgeHapticsIr27/**", "tests/DodgeInput27Test.cpp", "tests/DodgeHapticsIr27Test.cpp", "scripts/build_dodge_input27.py", "scripts/build_dodge_haptics_ir27.py", "scripts/check_qemu_ipados27_desktop.py", "reports/public/ipados27-dodge-input.json", "reports/public/ipados27-dodge-haptics-ir.json", "reports/public/ipados27-qemu-desktop.json"]
+inputs = ["Captured S3910 touch, GENI SPI, PMIC GPIO, clock, button and Hall-slider resources, plus the 24A446 HID ABI."]
+configuration = ["The Input27 archive implements TouchComm, GENI recovery and HID lifecycle handling. The HapticsIr27 archive models button and slider input. QEMU desktop consumes virtual keyboard and tablet reports through VirtIO."]
+procedure = ["Run the input and haptics/IR builders for the hardware transport models and the QEMU desktop checker for virtual event delivery."]
+findings = ["Host tests passed contact/rotation, reset/DMA ownership, reentrant lifecycle and teardown checks. Buttons and Hall slider have separate modeled event tests. QMP injected both absolute axes in one delivered tablet frame."]
+completion = ["Touch transport and lifecycle pass host checks, and QEMU virtual input reaches the guest queues."]
+limits = ["Native HID personality registration, board clocks/DMA and physical touch/button events are pending."]
+next_action = ["Qualify touch geometry and IRQs, then button and slider ordering on the physical device."]
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-input.json"
+revision = "b36ac34d27263e3ccdbc0100566b7427042c23a0"
+command = ".venv-uefi/bin/python scripts/build_dodge_input27.py"
+result = "The arm64e archive and all 12 sanitizer cases passed. The 24A446 HID fixture checked 207 device slots, the EventDriver slot signature and three partial-init free layouts."
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-haptics-ir.json"
+revision = "b36ac34d27263e3ccdbc0100566b7427042c23a0"
+command = ".venv-uefi/bin/python scripts/build_dodge_haptics_ir27.py"
+result = "The arm64e archive and all eight sanitizer cases passed for buttons, Hall-sensor slider, haptics and IR using modeled transports."
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-qemu-desktop.json"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
+command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_desktop.py"
+result = "QEMU 9.2.2 captured the XNU console over GOP ramfb and injected a key down/up pair and one absolute tablet frame through the guest VirtIO queues."
 
 [[area]]
 id = "keyboard"
-status = "planned"
+status = "host-verified"
 components = []
-paths = ["drivers/DodgeInput/**", "hardware/dodge-usb.json", "hardware/dodge-bluetooth.json"]
-inputs = ["Simulator keyboard events and the USB and Bluetooth HID paths."]
-configuration = ["Keyboard integration follows the iPadOS 27 HID path."]
-procedure = ["Exercise key down, key up, repeat and disconnect in a virtual keyboard session."]
-findings = ["Dodge's recorded input inventory supplies button and touch resources. Keyboard support is an external HID path."]
-completion = ["Keyboard input reaches the simulated desktop and clears state on disconnect."]
-limits = ["USB and Bluetooth keyboard transports depend on their own integration."]
-next_action = ["Add a QEMU keyboard fixture for basic HID reports."]
-evidence = []
+paths = ["drivers/DodgeInput/**", "hardware/dodge-usb.json", "hardware/dodge-bluetooth.json", "drivers/DodgeDisplay/DodgeQemuDesktop.cpp", "drivers/DodgeUsb27/**", "drivers/DodgeBluetooth27/**", "tests/DodgeUsb27Test.cpp", "tests/DodgeBluetooth27Test.cpp", "scripts/build_dodge_usb27.py", "scripts/build_dodge_bluetooth27.py", "scripts/check_qemu_ipados27_desktop.py", "reports/public/ipados27-qemu-desktop.json", "reports/public/ipados27-dodge-usb.json", "reports/public/ipados27-dodge-bluetooth.json"]
+inputs = ["QMP keyboard events and the USB and Bluetooth transport models."]
+configuration = ["The QEMU desktop fixture delivers a virtual keyboard through a VirtIO event queue."]
+procedure = ["Run the desktop checker and verify guest-observed key-down and key-up counts."]
+findings = ["One key down and one key up reached the live guest queue with zero reported input errors. USB and Bluetooth archives cover their underlying transports in separate host fixtures."]
+completion = ["Basic simulated keyboard delivery passes."]
+limits = ["Repeat, disconnect and native USB or Bluetooth HID keyboard delivery are outside this QEMU check."]
+next_action = ["Qualify external HID keyboards after the native USB and Bluetooth transport bindings are ready."]
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-qemu-desktop.json"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
+command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_desktop.py"
+result = "QEMU 9.2.2 captured the XNU console over GOP ramfb and injected a key down/up pair and one absolute tablet frame through the guest VirtIO queues."
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-usb.json"
+revision = "e6aca90f4e4895d667688606edf996740a1fc43a"
+command = ".venv-uefi/bin/python scripts/build_dodge_usb27.py"
+result = "The arm64e archive, 24A446 ABI checks and all ten ASan/UBSan cases for PHY, role switching, DP Alt Mode, USB and usbmux/Lockdown passed."
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-bluetooth.json"
+revision = "e6aca90f4e4895d667688606edf996740a1fc43a"
+command = ".venv-uefi/bin/python scripts/build_dodge_bluetooth27.py"
+result = "The arm64e archive and all eight ASan/UBSan cases passed for board power, Peach UART/IBS/HCI and userspace profile/PCM IPC models."
 
 [[area]]
 id = "gpu"
-status = "planned"
+status = "host-verified"
 components = []
-paths = ["drivers/DodgeGpu/**", "patches/adreno830/**", "hardware/dodge-gpu.json", "hardware/dodge-gpu-firmware.json", "hardware/dodge-native-a830.json"]
-inputs = ["Adreno 830 register, SMMU, GMU, firmware and power inventories."]
-configuration = ["The initial profile uses GOP for the display path."]
-procedure = ["Qualify the iPadOS 27 IOSurface and IOGPU interfaces before bringing up A830 memory, firmware and submission."]
-findings = ["The existing A830 source and host tests were written against iOS 16."]
-completion = ["The new ABI passes host tests for resource ownership, submission, retirement and recovery."]
-limits = ["GPU integration and native presentation are pending."]
-next_action = ["Establish the iPadOS 27 graphics ABI and a host-side surface lifetime fixture."]
-evidence = []
+paths = ["drivers/DodgeGpu/**", "patches/adreno830/**", "hardware/dodge-gpu.json", "hardware/dodge-gpu-firmware.json", "hardware/dodge-native-a830.json", "drivers/DodgeGpu27/**", "tests/DodgeGpu27Test.cpp", "tests/DodgeTurnipCacheTest.cpp", "scripts/build_dodge_gpu27.py", "scripts/build_dodge_metal27.py", "scripts/check_native_a830_cache.py", "patches/adreno-metal/**", "reports/public/ipados27-dodge-gpu.json", "reports/public/ipados27-dodge-metal.json"]
+inputs = ["Captured A830 registers, clocks, GMU firmware digests and the pinned Metal, Turnip and shader translation sources."]
+configuration = ["The A830 arm64e archive contains board sequencing, SMMU, submission and recovery paths. The separate Metal builder emits an arm64e userspace add-on and trust-cache metadata."]
+procedure = ["Run the GPU builder for simulated MMIO/DMA and resource lifecycle. Run the Metal builder for offline translation, cache and cross-build checks."]
+findings = ["Host checks passed A830 isolation, submission/fence ownership and recovery. Metal validated offline shader pipelines, cache/retirement behavior and the packaged add-on with 4 KiB hash pages."]
+completion = ["The A830 archive and Metal/Turnip add-on build for arm64e and pass the scoped host checks."]
+limits = ["Native GPU service linking, iPadOS add-on loading, real rendering, Objective-C callback execution and IOSurface scanout remain unverified."]
+next_action = ["Bind the native GPU platform callbacks and service, then qualify one controlled render/present path."]
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-gpu.json"
+revision = "0ede01387a802a46531293edd010e92e92486003"
+command = ".venv-uefi/bin/python scripts/build_dodge_gpu27.py"
+result = "The arm64e archive and all 12 ASan/UBSan cases passed for A830 board sequencing, SMMU, submission, fences and recovery."
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-metal.json"
+revision = "0ede01387a802a46531293edd010e92e92486003"
+command = ".venv-uefi/bin/python scripts/build_dodge_metal27.py"
+result = "The arm64e Metal/Turnip add-on cross-build, seven offline shader pipelines, five refusal controls and 19 host pipeline-cache cases passed."
 
 [[area]]
 id = "bluetooth"
-status = "planned"
+status = "host-verified"
 components = []
-paths = ["hardware/dodge-bluetooth.json", "dts/**", "proprietary-files.txt"]
-inputs = ["Captured Bluetooth bus, GPIO, regulators and firmware references."]
-configuration = ["Bluetooth remains outside the initial component set."]
-procedure = ["Model transport startup, HCI exchanges, disconnect and recovery before connecting iPadOS services."]
-findings = ["The inventory identifies the CPH2653 controller resources and stock firmware inputs."]
-completion = ["HCI commands and event handling pass deterministic tests before pairing and HID checks."]
-limits = ["Transport, firmware bring-up and userland integration are pending."]
-next_action = ["Define the simulator HCI interface and message fixtures."]
-evidence = []
+paths = ["hardware/dodge-bluetooth.json", "dts/**", "proprietary-files.txt", "drivers/DodgeBluetooth27/**", "tests/DodgeBluetooth27Test.cpp", "scripts/build_dodge_bluetooth27.py", "reports/public/ipados27-dodge-bluetooth.json"]
+inputs = ["Captured Peach Bluetooth power, shared WLAN rails, GENI UART candidate and firmware metadata."]
+configuration = ["The arm64e archive contains board power, HCI and firmware/IBS transport and a userspace profile/PCM bridge."]
+procedure = ["Run the Bluetooth builder with modeled regulators, GENI UART, firmware replies and IPC."]
+findings = ["The host suite passed shared rail ownership and rollback, H4 ACL/SCO/LE ISO framing, IBS recovery and btaudiohal profile/PCM checks."]
+completion = ["Peach transport and userspace IPC contracts pass the host fixtures."]
+limits = ["Real firmware startup, radio pairing, audio and HID delivery require native regulator, GENI and daemon bindings."]
+next_action = ["Qualify the board UART and Bluetooth pairing after Wi-Fi/shared-rail ownership is established."]
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-bluetooth.json"
+revision = "e6aca90f4e4895d667688606edf996740a1fc43a"
+command = ".venv-uefi/bin/python scripts/build_dodge_bluetooth27.py"
+result = "The arm64e archive and all eight ASan/UBSan cases passed for board power, Peach UART/IBS/HCI and userspace profile/PCM IPC models."
 
 [[area]]
 id = "usb"
-status = "planned"
+status = "host-verified"
 components = []
-paths = ["hardware/dodge-usb.json", "dts/**"]
-inputs = ["Captured DWC3 controller, USB PHY, regulators and role-switch resources."]
-configuration = ["USB remains outside the initial component set."]
-procedure = ["Test role transitions, interrupt and DMA ownership, then enumerate virtual host and gadget traffic."]
-findings = ["The stock capture gives the starting point for Qualcomm controller and PHY resources."]
-completion = ["Host and gadget test devices enumerate and transfer with repeatable reset and disconnect results."]
-limits = ["iPadOS USB-family bindings and board PHY bring-up are pending."]
-next_action = ["Resolve the relevant iPadOS 27 USB class dependencies."]
-evidence = []
+paths = ["hardware/dodge-usb.json", "dts/**", "drivers/DodgeUsb27/**", "tests/DodgeUsb27Test.cpp", "scripts/build_dodge_usb27.py", "reports/public/ipados27-dodge-usb.json"]
+inputs = ["Captured DWC3, M31 eUSB2 and QMP PHY resources, UCSI/GLINK data and the 24A446 xDCI/xHCI ABI fixture."]
+configuration = ["The arm64e archive implements modeled role/PHY sequencing, DP Alt Mode, control and bulk transfer and usbmux/Lockdown framing."]
+procedure = ["Run the USB builder to validate the observed ABI and modeled Type-C, DMA and USB control/data paths."]
+findings = ["Host tests passed DRP/host/device transitions, two/four-lane DP and HPD, EP0, TRB recovery, Apple descriptors and bulk/plist framing."]
+completion = ["USB protocol and PHY ownership contracts pass the offline test peers."]
+limits = ["Native Apple stack, GLINK, DMA and display callbacks plus physical enumeration and DP/link behavior remain unverified."]
+next_action = ["Qualify board PHY and role transitions before connecting Apple USB clients or DP output."]
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-usb.json"
+revision = "e6aca90f4e4895d667688606edf996740a1fc43a"
+command = ".venv-uefi/bin/python scripts/build_dodge_usb27.py"
+result = "The arm64e archive, 24A446 ABI checks and all ten ASan/UBSan cases for PHY, role switching, DP Alt Mode, USB and usbmux/Lockdown passed."
 
 [[area]]
 id = "network"
-status = "planned"
+status = "host-verified"
 components = []
-paths = ["drivers/DodgeWifi/**", "hardware/dodge-wifi.json", "proprietary-files.txt"]
-inputs = ["Captured WLAN PCIe, firmware, power rails and DMA resources."]
-configuration = ["The Dodge WLAN source is available for later iPadOS 27 integration."]
-procedure = ["Model the six-rail sequence, transport and firmware ownership before association and packet transfer."]
-findings = ["The earlier Wi-Fi transport archive and host tests cover the iOS 16 reference implementation."]
-completion = ["Host transport tests pass and the simulator can exchange traffic through the selected networking interface."]
-limits = ["iPadOS 27 network ABI and on-device WLAN remain pending."]
-next_action = ["Define the virtual network fixture and qualify the WLAN client interfaces."]
-evidence = []
+paths = ["drivers/DodgeWifi/**", "hardware/dodge-wifi.json", "proprietary-files.txt", "drivers/DodgeWifi27/**", "tests/DodgeWifi27Test.cpp", "scripts/build_dodge_wifi27.py", "reports/public/ipados27-dodge-wifi.json"]
+inputs = ["Captured Peach WLAN PCIe0, six rails, eight pins, PHY sequence and firmware/BDF references."]
+configuration = ["The arm64e archive models board/link ownership, MHI/CE DMA, MSI and firmware staging, plus station, supplicant and AWDL policy."]
+procedure = ["Run the Wi-Fi builder against the captured invariants and modeled PCIe, station and peer scheduling fixtures."]
+findings = ["The host suite passed the 128 PHY writes, S7I protection, link recovery, regulatory and association policy, control framing and AWDL discovery/windows."]
+completion = ["The board and wireless control paths pass offline checks."]
+limits = ["Real radio firmware, native network registration, supplicant service installation and AWDL interoperability remain unverified."]
+next_action = ["Bring up PCIe and firmware with board DMA/MSI ownership, then qualify basic Wi-Fi association before AWDL."]
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-wifi.json"
+revision = "e6aca90f4e4895d667688606edf996740a1fc43a"
+command = ".venv-uefi/bin/python scripts/build_dodge_wifi27.py"
+result = "The arm64e archive and all ten ASan/UBSan cases passed for PCIe bring-up, firmware staging, DMA, station policy and AWDL scheduling."
 
 [[area]]
 id = "audio"
-status = "planned"
+status = "host-verified"
 components = []
-paths = ["hardware/dodge-audio.json", "dts/**", "proprietary-files.txt"]
-inputs = ["Captured DSP, codec, clocks, audio topology and firmware references."]
-configuration = ["Audio remains outside the initial component set."]
-procedure = ["Identify routes and DSP transport before validating playback and capture with a modeled endpoint."]
-findings = ["The T02 inventory supplies stock audio resource and topology data."]
-completion = ["Host checks cover DSP message ownership and the simulator completes playback and capture."]
-limits = ["DSP, codec and AudioHAL integration are pending."]
-next_action = ["Extract the resource and route requirements from the recorded topology."]
-evidence = []
+paths = ["hardware/dodge-audio.json", "dts/**", "proprietary-files.txt", "drivers/DodgeAudio27/**", "tests/DodgeAudio27Test.cpp", "scripts/build_dodge_audio27.py", "reports/public/ipados27-dodge-audio.json"]
+inputs = ["Captured ADSP, LPASS SoundWire, Awinic amp, four DMIC and audio topology references."]
+configuration = ["The arm64e archive provides AudioReach, SoundWire/amp, capture and Core Audio HAL control and ring adapters with injected platform peers."]
+procedure = ["Run the audio builder for graph lifecycle, DMA rings, SoundWire, clock/timestamp and HAL handoff tests."]
+findings = ["Host tests passed ADSP restart replay, playback/capture DMA, amp limiter/ramp, four-DMIC processing and USB handoff/rollback. A host fixture covers absent hardware behavior."]
+completion = ["Audio transport and HAL contracts pass the modeled playback and capture checks."]
+limits = ["ADSP PAS/GLINK, live SoundWire and amps, DMA and AudioServerPlugIn registration still need platform binding and device checks."]
+next_action = ["Bind ADSP and SoundWire, then verify bounded playback and capture before HAL and USB handoff."]
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-audio.json"
+revision = "f19b12befccacb45c3206e848f80da3147db5873"
+command = ".venv-uefi/bin/python scripts/build_dodge_audio27.py"
+result = "The arm64e archive and all nine ASan/UBSan cases passed with injected AudioReach, DMA, SoundWire, amp and Core Audio HAL peers."
 
 [[area]]
 id = "power"
-status = "planned"
+status = "host-verified"
 components = []
-paths = ["hardware/dodge-power.json", "dts/**"]
-inputs = ["Captured regulators, clocks, battery and charger resources and IRQs."]
-configuration = ["The Dodge ADT sets sleep-disabled=1 during initial bring-up."]
-procedure = ["Model regulator dependencies, apply safe clock transitions and check battery units and sleep sequencing."]
-findings = ["The shared boot-progress patch originally carried a trace hunk for the Sheng PMGR call. The Dodge workspace removes that hunk via a source compatibility patch."]
-completion = ["Power transitions have deterministic resource ownership and explicit failure paths."]
-limits = ["Dodge power management, thermal behavior and suspend are pending."]
-next_action = ["Build regulator, clock and power-state models from the captured resources."]
-evidence = []
+paths = ["hardware/dodge-power.json", "dts/**", "drivers/DodgePower/**", "tests/DodgePowerTest.cpp", "scripts/build_dodge_power.py", "drivers/DodgeSm8750Platform/**", "scripts/build_sm8750_platform.py", "reports/public/ipados27-dodge-power.json", "reports/public/ipados27-sm8750-platform.json"]
+inputs = ["Captured SPMI, RPMh, thermal, battery, charger and UFS retention resources."]
+configuration = ["DodgePower models PMGR/security state with physical readback hooks, battery and wired/wireless charging, thermal/cpufreq and PSCI sleep. The initial ADT disables sleep."]
+procedure = ["Run power and platform builders for modeled power, readback/refusal, calibration and retention checks."]
+findings = ["Host cases covered PMGR votes, battery/charger contracts, thermal and CPUCP policy, suspend/resume and the UFS retention lease. The advertised CPU frequencies come from runtime SCMI tables."]
+completion = ["The arm64e archive and modeled power transitions pass all six host suites."]
+limits = ["The report marks runtime binding false. Security authority, charging/thermal calibration, warm resume and physical retention remain unverified."]
+next_action = ["Establish board-owned readback, temperature and retention observations before enabling charging changes or sleep."]
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-power.json"
+revision = "500961b0210c394517b624bac1faea3bdffc7c4f"
+command = ".venv-uefi/bin/python scripts/build_dodge_power.py"
+result = "The arm64e archive and 190 checks in six ASan/UBSan suites passed. The report records 77 captured thermal zones and runtime CPUCP SCMI table discovery."
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-sm8750-platform.json"
+revision = "500961b0210c394517b624bac1faea3bdffc7c4f"
+command = ".venv-uefi/bin/python scripts/build_sm8750_platform.py"
+result = "The arm64e platform archive and all 32 ASan/UBSan cases passed, including offline capture-range comparisons."
 
 [[area]]
 id = "packaging"
 status = "host-verified"
 components = []
-paths = ["scripts/package.sh", "scripts/build_ipados27_payload.py", "board.toml", "configs/**", "patches/xnu-12377/**", "patches/unixnu/**"]
-inputs = ["The iPad17,3 restore identity, XNU source, ordered archive recipes and pinned IPSW components."]
-configuration = ["The ADT uses the iPad17,3 J820AP identity and chip ID 0x8142. The default, diagnostics and cold reset entries use the firmware loader. The 160 MiB FAT is packed as UEFI-compressed chunks and the final Android v4 image is capped at 100663296 bytes."]
-procedure = ["Run ./unixnu release --check --no-deps and scripts/build_ipados27_payload.py. The production packager requires scripts/validate_ipados27_kernel.py to pass. The --transport-test option exercises the container pipeline with an isolated fixture."]
-findings = ["Production packaging verified the source-built arm64e Fileset and iPad17,3 ADT inside the FAT. Android v4 readback verified the shim, SILICIUM_UEFI.fd, Dodge DTB and full decoded FAT. The boot image was 32448512 bytes with 68214784 bytes of slot headroom."]
-completion = ["The kernel, prelinked payload and simulator package build reproducibly from their recorded inputs."]
-limits = ["Host readback covers the production payload. QEMU uses the verified kernel and firmware modules with a virtual ADT. Menu interaction and cold reset remain pending."]
-next_action = ["Build a separate verified storage and userspace payload using the same entry path."]
+paths = ["scripts/package.sh", "scripts/build_ipados27_payload.py", "board.toml", "configs/**", "patches/xnu-12377/**", "patches/unixnu/**", "scripts/validate_ipados27_kernel.py", "scripts/validate_uefi_artifacts.py", "scripts/check_qemu_ipados27_entry.py", "docs/bring-up.md", "reports/public/ipados27-kernel-prelink.json", "reports/public/ipados27-uefi-payload.json", "reports/public/ipados27-qemu-entry.json"]
+inputs = ["The pinned iPad17,3 restore identity, checked 24A446 IPSW members, the source-built Fileset and validated Dodge firmware."]
+configuration = ["The iPad17,3 J820AP ADT and three menu entries live in a 160 MiB FAT. The final Android v4 container uses UEFI-compressed chunks and a 100,663,296-byte slot limit."]
+procedure = ["Run ./unixnu release --check --no-deps, the kernel validator and the production payload builder. The builder also has an isolated --transport-test fixture."]
+findings = ["The published report records a 32,452,608-byte production image and 68,210,688 bytes of slot headroom. Host readback verified the shim, firmware, Dodge DTB, decoded FAT, ADT and Fileset."]
+completion = ["The production container passes full host round-trip verification with the paired inputs."]
+limits = ["QEMU uses a separate AAVMF/virtual-ADT package. Physical bootloader acceptance, firmware menu and cold reset remain unverified."]
+next_action = ["Verify the recorded image digest and size before the future RAM-only hardware run."]
 
 [[area.evidence]]
 kind = "host"
@@ -342,43 +484,85 @@ result = "The isolated 80 MiB transport fixture round-tripped through the three 
 
 [[area.evidence]]
 kind = "host"
+reference = "reports/public/ipados27-kernel-prelink.json"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
+command = ".venv-uefi/bin/python scripts/validate_ipados27_kernel.py"
+result = "The host validator checked the production 24A446 Fileset, 4 KiB alignment, the native and relocated corecrypto POST HMACs, 1,491 reviewed chained pointers and zero prelink regressions."
+
+[[area.evidence]]
+kind = "host"
 reference = "reports/public/ipados27-uefi-payload.json"
-revision = "500961b0210c394517b624bac1faea3bdffc7c4f"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
 command = ".venv-uefi/bin/python scripts/build_ipados27_payload.py"
-result = "Production packaging and full readback passed with the pinned DarwinBoot firmware, 24A446 Fileset and iPad17,3 ADT."
+result = "Production FAT and Android v4 readback passed with the host-validated Dodge firmware, 24A446 Fileset and iPad17,3 ADT."
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-qemu-entry.json"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
+command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_entry.py"
+result = "QEMU 9.2.2 reached bsd_init in EL1 with the MMU, 4 KiB granules and all five PAC keys active. DarwinBoot refreshed EFI RNG and rejected three missing-input controls before ExitBootServices."
 
 [[area]]
 id = "diagnostics"
 status = "host-verified"
 components = []
-paths = ["drivers/DodgeDisplay/**", "reports/public/**", "scripts/validate_kernel_artifacts.py", "scripts/check_qemu_ipados27_storage_userspace.py", "scripts/check_qemu_ipados27_desktop.py", "scripts/check_qemu_ipados27_smp.py"]
-inputs = ["QEMU 9.2.2 serial, GDB checkpoints and emitted Fileset symbols."]
-configuration = ["The storage fixture uses AAVMF and DarwinBoot, with QEMU TCG and macOS-style implementation-defined PAC for the arm64e guest."]
-procedure = ["Run the storage checker and inspect each VM's serial log, breakpoint observations and independent Data snapshot readback."]
-findings = ["QEMU GDB observed original dyld and launchd main in EL0 with PAC enabled and a successful shared-region mapping syscall. The first executable fetch at launchd main required a normal guest page fault before GDB could read the page. Original keybagd and usermanagerd reached EL0 checkpoints in fresh and resumed VMs. QMP captured the XNU console and injected VirtIO input."]
-completion = ["The simulator records early boot and original userspace execution, and independent readback verifies the Data marker after a forced stop and cold resume."]
-limits = ["The observations are QEMU TCG evidence. Compositor startup and physical hardware behavior have not reached a verification checkpoint."]
-next_action = ["Observe compositor startup and extend the guest diagnostics to later userspace services."]
+paths = ["drivers/DodgeDisplay/**", "reports/public/**", "scripts/validate_kernel_artifacts.py", "scripts/check_qemu_ipados27_storage_userspace.py", "scripts/check_qemu_ipados27_desktop.py", "scripts/check_qemu_ipados27_smp.py", "scripts/qemu_entry_observer.py", "scripts/check_qemu_ipados27_entry.py", "scripts/validate_uefi_artifacts.py"]
+inputs = ["QEMU serial, GDB checkpoints, QMP, Fileset symbols, and the firmware DXE logger."]
+configuration = ["The entry and storage checkers record serial/GDB observations. Desktop uses GOP/QMP, and SMP collects live ArmCpu and service counters. Production firmware embeds the DXE QR exporter."]
+procedure = ["Run each QEMU checker and inspect serial, checkpoint and refusal data, display captures and independent Data readback."]
+findings = ["The reports record EL1 and PAC state, original EL0 service checkpoints, a visible text console and per-core counters. Firmware readback confirms the 2 MiB DXE logger and OneSend exporter."]
+completion = ["The simulator diagnostics reproduce entry, userspace, display and SMP observations. The firmware exporter passes host readback."]
+limits = ["Physical UART/QR, SEC logs and compositor checkpoints remain open."]
+next_action = ["Correlate the first physical EL1 observation with UART and DXE QR logs."]
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-qemu-entry.json"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
+command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_entry.py"
+result = "QEMU 9.2.2 reached bsd_init in EL1 with the MMU, 4 KiB granules and all five PAC keys active. DarwinBoot refreshed EFI RNG and rejected three missing-input controls before ExitBootServices."
 
 [[area.evidence]]
 kind = "host"
 reference = "reports/public/ipados27-qemu-storage-userspace.json"
-revision = "500961b0210c394517b624bac1faea3bdffc7c4f"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
 command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_storage_userspace.py"
-result = "In the uncommitted worktree, QEMU captured original dyld, launchd, keybagd and usermanagerd in EL0, and independent APFS readback matched the persisted marker."
+result = "Original APFS mounted signed OS and SystemOS and writable Data. Original dyld, launchd, keybagd and usermanagerd ran in EL0. Three refusal controls passed and cold resume read the marker after SIGKILL."
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-qemu-desktop.json"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
+command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_desktop.py"
+result = "QEMU 9.2.2 captured the XNU console over GOP ramfb and injected a key down/up pair and one absolute tablet frame through the guest VirtIO queues."
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-qemu-smp.json"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
+command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_smp.py"
+result = "QEMU 9.2.2 round-robin TCG observed both vCPUs, PSCI CPU_ON, GICv3, per-core timers and IPIs. Guest AES and KeyStore checks and a separate host AppSync policy test passed."
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-uefi-payload.json"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
+command = ".venv-uefi/bin/python scripts/build_ipados27_payload.py"
+result = "Production FAT and Android v4 readback passed with the host-validated Dodge firmware, 24A446 Fileset and iPad17,3 ADT."
 
 [[area]]
 id = "arm64e-os"
 status = "host-verified"
 components = ["AppleKeyStoreState", "SoftwareAES"]
-paths = ["configs/dodge_ipados27_defconfig", "scripts/validate_ipados27_kernel.py", "patches/xnu-12377/**", "patches/toolchain/**", "patches/armcpu/**", "patches/unixnu/**", "patches/xnuprelink/**", "drivers/DodgeSecurity/**", "hardware/dodge-entropy.json"]
-inputs = ["XNU 12377.121.6, iPadOS 24A446 fileset kernelcache, trust caches and the arm64e cross compiler."]
-configuration = ["The architecture and iPadOS fragments select source archive builds. The defconfig selects the source crypto bootstrap and chained fixups."]
-procedure = ["Run ./unixnu kernel and scripts/validate_ipados27_kernel.py. Qualify PAC, trust-cache consumption and crypto bindings in the simulator after the host prelink gate passes."]
-findings = ["The pinned 24A446 donor uses XNU 13432 RELEASE code, which differs from the Linux-built XNU 12377 comparison and DEVELOPMENT code. The donor-pinned overlay identifies 357 functions and seven data objects by their native symbols. The validator read back 1491 chained pointers with matching targets and PAC metadata. The original AMFI stack-shift binding and native and relocated corecrypto POST checks passed.", "The iPadOS 27 compatibility patch uses T0SZ_USER=17 for a 47-bit 4 KiB user pmap, assembles 16 KiB dyld fixup pages from 4 KiB source pages, and converts the Darwin 26 posix_spawn attribute layout. QEMU reached original launchd main and the keybagd and usermanagerd service checkpoints with all five PAC keys active."]
-completion = ["The simulator runs the expected arm64e kernel and system services with verified trust and crypto behavior."]
-limits = ["The separate 39-bundle QEMU Fileset retains the pinned prelink baseline with two missing sites, 19 reporting-trap sites and zero regressions. The QEMU user and service results do not qualify the physical device, compositor or full iPadOS boot."]
-next_action = ["Extend QEMU userspace qualification to the compositor and then verify hardware PAC, storage and security separately."]
+paths = ["configs/dodge_ipados27_defconfig", "scripts/validate_ipados27_kernel.py", "patches/xnu-12377/**", "patches/toolchain/**", "patches/armcpu/**", "patches/unixnu/**", "patches/xnuprelink/**", "patches/iig-port/**", "patches/qemu/**", "drivers/DodgeSecurity/**", "hardware/dodge-entropy.json", "drivers/DodgeBoot/**", "scripts/check_qemu_ipados27_entry.py", "scripts/check_qemu_ipados27_storage_userspace.py", "reports/public/ipados27-kernel-prelink.json", "reports/public/ipados27-qemu-entry.json", "reports/public/ipados27-qemu-storage-userspace.json"]
+inputs = ["Public XNU 12377.121.6, the pinned 24A446 arm64e kernelcache and trust caches, and the Linux arm64e compiler and LTO reference toolchain."]
+configuration = ["Format 2 builds the source archives, RELEASE reference and DEVELOPMENT kernel. The defconfig selects source crypto and chained fixups. The iPadOS compatibility patches adapt 4 KiB user mappings, dyld fixup pages and Darwin 26 posix_spawn attributes."]
+procedure = ["Run ./unixnu kernel -j 4 and the kernel validator, then the entry and storage/userspace QEMU checkers."]
+findings = ["Host readback verified 357 reviewed function targets, seven data targets and 1,491 chained pointers. The 39-bundle policy reported two missing sites, 19 reporting-trap sites and zero excess sites.", "QEMU reached bsd_init with PAC and registered AppleImage4, AMFI and Sandbox. Original dyld and launchd ran in EL0 with PAC, followed by keybagd and usermanagerd."]
+completion = ["The source Fileset passes the pinned 24A446 policy and the emulator reaches the recorded kernel and original userspace checkpoints."]
+limits = ["Physical PAC/EL1, full iPadOS boot and the compositor remain unverified."]
+next_action = ["Verify physical PAC/EL1 first and extend later userspace and compositor checkpoints independently."]
 
 [[area.evidence]]
 kind = "source"
@@ -388,116 +572,146 @@ result = "Selects the iPadOS 27 source-built platform baseline and chained fixup
 [[area.evidence]]
 kind = "host"
 reference = "reports/public/ipados27-kernel-prelink.json"
-revision = "500961b0210c394517b624bac1faea3bdffc7c4f"
-command = "./unixnu kernel -j 4"
-result = "The Linux build produced the arm64e DEVELOPMENT executable and RELEASE LTO reference. XnuPrelink passed the pinned 24A446 policy and published the 95125504-byte production Fileset."
-
-[[area.evidence]]
-kind = "host"
-reference = "reports/public/ipados27-kernel-prelink.json"
-revision = "500961b0210c394517b624bac1faea3bdffc7c4f"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
 command = ".venv-uefi/bin/python scripts/validate_ipados27_kernel.py"
-result = "The validator confirmed the production Fileset digest, 4 KiB alignment, source crypto POST HMAC, reviewed bindings and zero sites exceeding the pinned baseline."
+result = "The host validator checked the production 24A446 Fileset, 4 KiB alignment, the native and relocated corecrypto POST HMACs, 1,491 reviewed chained pointers and zero prelink regressions."
 
 [[area.evidence]]
 kind = "host"
 reference = "reports/public/ipados27-qemu-entry.json"
-revision = "500961b0210c394517b624bac1faea3bdffc7c4f"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
 command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_entry.py"
-result = "At bsd_init, QEMU TCG shows SCTLR_EL1 0xfc54793d, all five PAC keys nonzero and one live registration each for AppleImage4, AMFI and Sandbox."
+result = "QEMU 9.2.2 reached bsd_init in EL1 with the MMU, 4 KiB granules and all five PAC keys active. DarwinBoot refreshed EFI RNG and rejected three missing-input controls before ExitBootServices."
 
 [[area.evidence]]
 kind = "host"
 reference = "reports/public/ipados27-qemu-storage-userspace.json"
-revision = "500961b0210c394517b624bac1faea3bdffc7c4f"
+revision = "d3b305f892e9b326db6b536d95feb2e78e5d66dc"
 command = ".venv-uefi/bin/python scripts/check_qemu_ipados27_storage_userspace.py"
-result = "In the uncommitted worktree, original dyld and launchd main ran in EL0 with PAC enable bits 0xc8002000 and T0SZ_USER=17; keybagd and usermanagerd started and lazy code-signature checks had zero errors."
+result = "Original APFS mounted signed OS and SystemOS and writable Data. Original dyld, launchd, keybagd and usermanagerd ran in EL0. Three refusal controls passed and cold resume read the marker after SIGKILL."
 
 [[area]]
 id = "video"
-status = "planned"
+status = "host-verified"
 components = []
-paths = ["hardware/dodge-video.json", "dts/**", "proprietary-files.txt"]
-inputs = ["Captured codec accelerator resources, firmware references and DMA constraints."]
-configuration = ["Hardware video remains outside the initial component set."]
-procedure = ["Qualify buffers, session lifetimes and codec error handling with a host model."]
-findings = ["The stock video capture identifies the accelerator resources for later integration."]
-completion = ["Known clips validate decode, flush and teardown before hardware scheduling is enabled."]
-limits = ["No iPadOS 27 media adapter is selected."]
-next_action = ["Trace the iPadOS 27 media buffer and VideoToolbox interfaces."]
-evidence = []
+paths = ["hardware/dodge-video.json", "dts/**", "proprietary-files.txt", "drivers/DodgeVideo27/**", "tests/DodgeVideo27Test.cpp", "scripts/build_dodge_video27.py", "reports/public/ipados27-dodge-video.json"]
+inputs = ["Captured Iris VPU35 resources, firmware references and IOSurface/DMA constraints."]
+configuration = ["The freestanding arm64e archive supplies Gen2 HFI and a VideoToolbox-facing bridge with platform-owned PAS, SMMU and workloop callbacks."]
+procedure = ["Run the video builder for modeled HFI/firmware, buffer layout, codec parameters, EOS and fault recovery."]
+findings = ["Host fixtures exercised H.264, HEVC and AV1 parameters, ring wraparound, encode and teardown, and reset recovery."]
+completion = ["Iris and media adapter host contracts pass the modeled firmware checks."]
+limits = ["Runtime binding, firmware scheduling, IOSurface on hardware and live VideoToolbox decode/encode remain unverified."]
+next_action = ["Bind Iris hardware ownership and qualify a known clip after DMA and display are stable."]
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-video.json"
+revision = "0ede01387a802a46531293edd010e92e92486003"
+command = ".venv-uefi/bin/python scripts/build_dodge_video27.py"
+result = "The arm64e archive and 732 checks in six ASan/UBSan suites passed for modeled Iris HFI, codecs, IOSurface buffers and recovery."
 
 [[area]]
 id = "cellular"
-status = "planned"
+status = "host-verified"
 components = []
-paths = ["hardware/dodge-modem-gnss.json", "dts/**", "proprietary-files.txt"]
-inputs = ["Stock modem and GNSS resources, firmware metadata, SMEM/GLINK and private factory data."]
-configuration = ["Cellular and GNSS remain outside the initial component set."]
-procedure = ["Model QRTR/QMI messages and reset first, then qualify SIM, registration and data separately."]
-findings = ["The offline inventory records modem and GNSS dependencies."]
-completion = ["Transport and service lifetimes pass host tests before cellular or GNSS integration."]
-limits = ["Modem startup, CommCenter and GNSS are pending."]
-next_action = ["Define deterministic modem message fixtures without using live credentials."]
-evidence = []
+paths = ["hardware/dodge-modem-gnss.json", "dts/**", "proprietary-files.txt", "drivers/DodgeBaseband27/**", "tests/DodgeBaseband27Test.cpp", "scripts/build_dodge_baseband27.py", "reports/public/ipados27-dodge-baseband.json"]
+inputs = ["Captured modem/IPA resources and PJZ110 dual-SIM topology. GNSS is a runtime QMI LOC service on modem QRTR."]
+configuration = ["The arm64e archive provides modeled PAS/SMP2P, GLINK/QRTR, dual-SIM QMI, IPA/QMAP and GNSS event bridges."]
+procedure = ["Run the baseband builder for modem restart, SIM, bearer and QMI LOC fixtures without live credentials."]
+findings = ["Tests passed in-flight restart recovery, QMUX, UIM/NAS/DMS, IPv4/IPv6 bearer rollback, IPA queues and GNSS/Core Location event modeling."]
+completion = ["Modem and location transport/service contracts pass in the host model."]
+limits = ["Native PAS, SMEM/GLINK, IPA/GSI, CommCenter and Core Location integration, live SIM and GNSS remain open."]
+next_action = ["Verify modem discovery and restart before enabling cellular registration, traffic or GNSS."]
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-baseband.json"
+revision = "e6aca90f4e4895d667688606edf996740a1fc43a"
+command = ".venv-uefi/bin/python scripts/build_dodge_baseband27.py"
+result = "The arm64e archive and all eight ASan/UBSan cases passed for modeled modem restart, QRTR/QMI, dual-SIM, IPA/QMAP and QMI LOC."
 
 [[area]]
 id = "sensors"
-status = "planned"
+status = "host-verified"
 components = []
-paths = ["hardware/dodge-sensors.json", "dts/**"]
-inputs = ["Stock accelerometer, gyroscope, ambient and proximity sensor inventory."]
-configuration = ["Sensor services remain outside the initial component set."]
-procedure = ["Model sample units, axis transforms and event delivery with recorded inputs."]
-findings = ["The capture supplies bus, sensor and sensor-hub metadata."]
-completion = ["Sensor events preserve timestamps, units and orientation in the simulator."]
-limits = ["Sensor transport and iPadOS service binding are pending."]
-next_action = ["Identify the stock sensor-hub protocol and the iPadOS event interface."]
-evidence = []
+paths = ["hardware/dodge-sensors.json", "dts/**", "drivers/DodgeSensors27/**", "tests/DodgeSensors27Test.cpp", "scripts/build_dodge_sensors27.py", "reports/public/ipados27-dodge-sensors.json"]
+inputs = ["Captured AP sensor resources plus modeled SLPI SSC messages and QTimer correlation."]
+configuration = ["The arm64e archive supplies SSC QMI/QRTR, sensor fusion and Core Motion HID event serialization."]
+procedure = ["Run the sensors builder for service/SUID discovery, malformed packets, restart, calibration and event delivery."]
+findings = ["The host suite covered eight sensor types, timestamp and orientation transforms, FIFO overflow, late generations and local Hall wake."]
+completion = ["Modeled sensor timestamps, units and orientation pass host serialization checks."]
+limits = ["Live SLPI discovery, clock correlation, board Hall/flicker data and IOHIDEventService binding remain open."]
+next_action = ["Qualify the native clock and sample sources before exposing motion events to iPadOS clients."]
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-sensors.json"
+revision = "f19b12befccacb45c3206e848f80da3147db5873"
+command = ".venv-uefi/bin/python scripts/build_dodge_sensors27.py"
+result = "The arm64e archive and all seven ASan/UBSan cases passed with injected SSC, fusion and Core Motion HID peers."
 
 [[area]]
 id = "camera"
-status = "planned"
+status = "host-verified"
 components = []
-paths = ["hardware/dodge-camera-flash.json", "dts/**", "proprietary-files.txt"]
-inputs = ["Captured camera sensors, CSI resources, clocks, calibration references and flash topology."]
-configuration = ["Camera and flash remain outside the initial component set."]
-procedure = ["Model sensor discovery and streaming buffer ownership with an offline camera fixture."]
-findings = ["The offline capture documents resources required by each camera path."]
-completion = ["Host fixtures establish format, timing and buffer lifecycle before physical capture."]
-limits = ["Camera ISP, HAL and flash control are pending."]
-next_action = ["Map camera resources and define an iPadOS 27 virtual capture fixture."]
-evidence = []
+paths = ["hardware/dodge-camera-flash.json", "dts/**", "proprietary-files.txt", "drivers/DodgeCamera27/**", "tests/DodgeCamera27Test.cpp", "scripts/build_dodge_camera27.py", "reports/public/ipados27-dodge-camera.json"]
+inputs = ["Captured four-slot camera, CCI/CSI resources, calibration references and PM8550 flash topology."]
+configuration = ["The arm64e archive models CAMSS CCI, CSIPHY/CSID/IFE ownership, flash/torch and an AVCapture adapter with injected bindings."]
+procedure = ["Run the camera builder for power sequence, CCI errors, frame formats and queues, flash safety and asynchronous capture leases."]
+findings = ["Host tests covered all four camera paths, NV12/RAW buffers, teardown/recovery and modeled flash current, timer and thermal limits."]
+completion = ["Camera and flash sequencing and userspace capture contracts pass with host peers."]
+limits = ["Live camera IDs, calibrated power/thermal limits, native ISP/DMA and AVFoundation registration remain unverified."]
+next_action = ["Qualify one camera at a time with flash disabled before testing bounded torch or flash."]
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-camera.json"
+revision = "f19b12befccacb45c3206e848f80da3147db5873"
+command = ".venv-uefi/bin/python scripts/build_dodge_camera27.py"
+result = "The arm64e archive and all nine ASan/UBSan cases passed with modeled camera, flash and capture-framework peers."
 
 [[area]]
 id = "nfc-fingerprint"
-status = "planned"
+status = "host-verified"
 components = []
-paths = ["hardware/dodge-haptics-nfc-fp.json", "dts/**"]
-inputs = ["Captured NFC and fingerprint buses, IRQs, regulators and firmware references."]
-configuration = ["NFC and fingerprint remain outside the initial component set."]
-procedure = ["Verify transport, error handling and ownership in isolated host fixtures."]
-findings = ["The stock capture identifies the peripheral resources."]
-completion = ["Transport tests validate reset, malformed messages and service teardown."]
-limits = ["Secure enrollment and credential handling are pending."]
-next_action = ["Identify the NFC transport interface and fingerprint ownership boundary."]
-evidence = []
+paths = ["hardware/dodge-haptics-nfc-fp.json", "dts/**", "drivers/DodgeNfcFp27/**", "tests/DodgeNfcFp27Test.cpp", "scripts/build_dodge_nfc_fp27.py", "reports/public/ipados27-dodge-nfc-fp.json"]
+inputs = ["Captured SN220T I2C/GPIO and fingerprint SPI/IRQ/power resources."]
+configuration = ["The arm64e archive implements reader-mode NCI and a Core NFC adapter contract, plus an ultrasonic diagnostic capture path."]
+procedure = ["Run the NFC/fingerprint builder for NCI A/B/F, Type 4 NDEF, SPI/IRQ capture, zeroization and authorization refusal cases."]
+findings = ["The host suite passed discovery and tag I/O, transport faults, diagnostic capture and rejection of every Apple biometric or payment claim."]
+completion = ["Modeled transport and reader/capture contracts pass. Apple authorization remains denied."]
+limits = ["Physical RF, native Core NFC and sensor calibration remain unverified. Apple SEP keys and its authenticated sensor channel are outside the diagnostic path."]
+next_action = ["Qualify passive NFC reader mode. Keep fingerprint capture diagnostic-only and preserve the SEP/BiometricKit refusal boundary."]
+
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-nfc-fp.json"
+revision = "f19b12befccacb45c3206e848f80da3147db5873"
+command = ".venv-uefi/bin/python scripts/build_dodge_nfc_fp27.py"
+result = "The arm64e archive and all 11 ASan/UBSan cases passed for modeled NFC and fingerprint transports, including rejection of Apple biometric and payment claims."
 
 [[area]]
 id = "haptics-ir"
-status = "planned"
+status = "host-verified"
 components = []
-paths = ["hardware/dodge-haptics-nfc-fp.json", "hardware/dodge-peripherals.json", "dts/**"]
-inputs = ["Captured vibration controller and IR peripheral resources."]
-configuration = ["Haptics and IR remain outside the initial component set."]
-procedure = ["Test timing, bounds and stop behavior in host models."]
-findings = ["The capture supplies peripheral bus and control data."]
-completion = ["The service admits valid sequences and stops on cancellation or error."]
-limits = ["iPadOS service binding and peripheral operation are pending."]
-next_action = ["Define timing and resource fixtures for the vibration and IR controllers."]
-evidence = []
+paths = ["hardware/dodge-haptics-nfc-fp.json", "hardware/dodge-peripherals.json", "dts/**", "drivers/DodgeHapticsIr27/**", "tests/DodgeHapticsIr27Test.cpp", "scripts/build_dodge_haptics_ir27.py", "hardware/dodge-input.json", "reports/public/ipados27-dodge-haptics-ir.json"]
+inputs = ["Captured button GPIO, Hall slider, PMIH010x haptics and Kookong IR controller data."]
+configuration = ["The arm64e archive supplies button and alert-slider event logic, PMIH010x actuator control and Kookong IR framing."]
+procedure = ["Run the haptics/IR builder with modeled SPMI, Hall I2C and SPI peers."]
+findings = ["Host tests passed debounce and hysteresis, FIFO/refill, thermal and overdrive limits, IR framing, duty-cycle limits and stop/recovery."]
+completion = ["Modeled event, actuator and IR timing and failure bounds pass."]
+limits = ["Live Hall centers, actuator electrical limits, IR output and iPadOS service bindings require board qualification."]
+next_action = ["Validate board calibration and transport before enabling physical haptics or IR transmission."]
 
-# T02-T04 follow the supplied task IDs. The other IDs use this local roadmap.
+[[area.evidence]]
+kind = "host"
+reference = "reports/public/ipados27-dodge-haptics-ir.json"
+revision = "b36ac34d27263e3ccdbc0100566b7427042c23a0"
+command = ".venv-uefi/bin/python scripts/build_dodge_haptics_ir27.py"
+result = "The arm64e archive and all eight sanitizer cases passed for buttons, Hall-sensor slider, haptics and IR using modeled transports."
+
+# Phase 0–7 task IDs follow the integration commits. T05b, T08b and T08c
+# record intermediate milestones within the corresponding numbered tasks.
 
 [[task]]
 id = "T00"
@@ -556,25 +770,25 @@ status = "host-verified"
 [[task]]
 id = "T08"
 title = "Verify authenticated storage, persistent Data and iPadOS userspace in QEMU"
-areas = ["storage", "arm64e-os"]
-status = "planned"
+areas = ["storage", "security", "arm64e-os", "diagnostics"]
+status = "host-verified"
 
 [[task]]
 id = "T08b"
-title = "Link the source storage class and verify the full QEMU storage boot"
+title = "Link the source storage class and verify the QEMU storage boot"
 areas = ["storage", "security", "arm64e-os", "diagnostics"]
-status = "implemented"
+status = "host-verified"
 
 [[task]]
 id = "T08c"
 title = "Verify original iPadOS userspace and durable guest Data writes in QEMU"
 areas = ["storage", "security", "arm64e-os", "diagnostics"]
-status = "implemented"
+status = "host-verified"
 
 [[task]]
 id = "T09"
-title = "Verify QEMU GOP presentation and virtual keyboard and tablet event delivery"
-areas = ["display", "input", "diagnostics"]
+title = "Verify QEMU GOP console and virtual keyboard and tablet delivery"
+areas = ["display", "input", "keyboard", "diagnostics"]
 status = "host-verified"
 
 [[task]]
@@ -585,126 +799,108 @@ status = "host-verified"
 
 [[task]]
 id = "T11"
-title = "Bring up timer, GIC and SMP in QEMU"
-areas = ["cpu"]
-status = "planned"
+title = "Integrate SM8750 clocks, RPMh, SMEM/GLINK, TLMM/SPMI and 4 KiB SMMU"
+areas = ["configuration", "memory"]
+status = "host-verified"
 
 [[task]]
 id = "T12"
-title = "Capture serial boot and panic diagnostics"
-areas = ["diagnostics"]
-status = "planned"
+title = "Integrate UFS 4.0, RPMB transport and VerifiedRoot windows"
+areas = ["storage"]
+status = "host-verified"
 
 [[task]]
 id = "T13"
-title = "Qualify RAM and VirtIO block transports"
-areas = ["storage"]
-status = "planned"
+title = "Integrate PMGR, battery, charging, thermal policy and sleep"
+areas = ["power"]
+status = "host-verified"
 
 [[task]]
 id = "T14"
-title = "Authenticate and mount OS and SystemOS"
-areas = ["storage"]
-status = "planned"
+title = "Integrate TRNG, RPMB rollback, seed sync and AES/KeyStore policy"
+areas = ["security"]
+status = "host-verified"
 
 [[task]]
 id = "T15"
-title = "Bring up persistent Data in QEMU"
-areas = ["storage"]
-status = "planned"
+title = "Integrate AA569 panel, DPU scanout and Legacy display"
+areas = ["display"]
+status = "host-verified"
 
 [[task]]
 id = "T16"
-title = "Validate AES, KeyStore, entropy and trust behavior"
-areas = ["arm64e-os"]
-status = "planned"
+title = "Integrate Adreno 830 board, SMMU, submission and recovery"
+areas = ["gpu"]
+status = "host-verified"
 
 [[task]]
 id = "T17"
-title = "Start launchd and graphical userspace in QEMU"
-areas = ["packaging"]
-status = "planned"
+title = "Build the arm64e Metal/Turnip add-on and verify offline shader/cache behavior"
+areas = ["gpu"]
+status = "host-verified"
 
 [[task]]
 id = "T18"
-title = "Qualify GOP framebuffer and display handoff"
-areas = ["display"]
-status = "planned"
+title = "Integrate Iris VPU35 HFI and the VideoToolbox bridge"
+areas = ["video"]
+status = "host-verified"
 
 [[task]]
 id = "T19"
-title = "Qualify touch and buttons"
+title = "Integrate S3910 touch, GENI and the iPadOS 27 HID lifecycle"
 areas = ["input"]
-status = "planned"
+status = "host-verified"
 
 [[task]]
 id = "T20"
-title = "Qualify external keyboard input"
-areas = ["keyboard"]
-status = "planned"
+title = "Integrate buttons, alert slider, PMIH010x haptics and Kookong IR"
+areas = ["input", "haptics-ir"]
+status = "host-verified"
 
 [[task]]
 id = "T21"
-title = "Integrate Adreno 830 and graphics interfaces"
-areas = ["gpu"]
-status = "planned"
+title = "Integrate USB, DP Alt Mode and usbmux/Lockdown contracts"
+areas = ["usb"]
+status = "host-verified"
 
 [[task]]
 id = "T22"
-title = "Integrate USB transport and roles"
-areas = ["usb"]
-status = "planned"
+title = "Integrate Peach Wi-Fi and AWDL policy"
+areas = ["network"]
+status = "host-verified"
 
 [[task]]
 id = "T23"
-title = "Integrate networking and Wi-Fi"
-areas = ["network"]
-status = "planned"
+title = "Integrate Peach Bluetooth HCI and userspace IPC"
+areas = ["bluetooth"]
+status = "host-verified"
 
 [[task]]
 id = "T24"
-title = "Integrate Bluetooth transport and services"
-areas = ["bluetooth"]
-status = "planned"
+title = "Integrate dual-SIM baseband, IPA/QMAP and QMI LOC GNSS"
+areas = ["cellular"]
+status = "host-verified"
 
 [[task]]
 id = "T25"
-title = "Integrate audio playback and capture"
+title = "Integrate AudioReach, SoundWire and the Core Audio HAL bridge"
 areas = ["audio"]
-status = "planned"
+status = "host-verified"
 
 [[task]]
 id = "T26"
-title = "Model power, clocks, thermal and suspend"
-areas = ["power"]
-status = "planned"
+title = "Integrate SSC sensors and the Core Motion HID bridge"
+areas = ["sensors"]
+status = "host-verified"
 
 [[task]]
 id = "T27"
-title = "Integrate video codec interfaces"
-areas = ["video"]
-status = "planned"
+title = "Integrate four camera paths, the PM8550 flash and AVCapture bridge"
+areas = ["camera"]
+status = "host-verified"
 
 [[task]]
 id = "T28"
-title = "Model cellular and GNSS transport"
-areas = ["cellular"]
-status = "planned"
-
-[[task]]
-id = "T29"
-title = "Integrate sensor services"
-areas = ["sensors"]
-status = "planned"
-
-[[task]]
-id = "T30"
-title = "Integrate camera and flash"
-areas = ["camera"]
-status = "planned"
-
-[[task]]
-id = "T31"
-title = "Qualify NFC, fingerprint, haptics and IR transports"
-areas = ["nfc-fingerprint", "haptics-ir"]
-status = "planned"
+title = "Integrate SN220T NFC and diagnostic ultrasonic fingerprint transport"
+areas = ["nfc-fingerprint"]
+status = "host-verified"

@@ -125,11 +125,11 @@ AMFI/CoreEntitlements binding. XNU derives it from the allocation size
 including the guard pages.
 
 The shared regression policy names two branches used by the Sheng Legacy
-framebuffer and HID adapters. Dodge declares those adapters inactive in
+framebuffer and HID adapters. Dodge declares those branches inactive in
 `board.toml`, and the regression check rejects their presence in this build.
-The GopFramebuffer recipe from Sheng also builds board-specific input, power
-and other peripherals. Dodge leaves that recipe out pending its own Legacy
-display binding. The production payload uses firmware GOP for the boot menu.
+The production menu uses firmware GOP. The Dodge Display27 and Input27
+archives have separate builds and host fixtures. Native registration remains
+open.
 
 The packager reads the validated `build/ipados27-uefi/SILICIUM_UEFI.fd` with
 DarwinBoot `98f528dd` and the local platform seed. Its FAT readback checks the
@@ -170,8 +170,14 @@ their final protections without changing an active PTE's contiguous bit.
 
 The storage checker verifies the signed OS and SystemOS images and the
 APFS seed on the host. A run without `--prepare-only` also compiles the
-verified transport and crypto provider. Guest storage, EL0, and crash
-recovery require the 24A446 storage kernel.
+verified transport and crypto provider and boots the 24A446 QEMU storage
+kernel. The published run mounted both signed roots, executed the original
+dyld, launchd, keybagd and usermanagerd in EL0, and recovered a Data marker
+after SIGKILL and cold resume. The desktop checker captures the XNU text
+console over GOP and injects VirtIO keyboard and tablet events. The SMP checker
+observes two online vCPUs with single-thread TCG, PSCI, GICv3, timers and IPIs.
+See the [Phase 0–7 matrix](../README.md#phase-07-build-and-verification-matrix)
+for commands and published reports.
 
 ### 24A446 import identities
 
@@ -261,10 +267,11 @@ Mach-O entries account for 1,876 of those original chained import targets,
 of which 1,856 were named. The validator read back all 1,491 retained chained
 pointers to the 364 newly reviewed targets and verified their PAC metadata.
 
-`kernel.macho` is 95,125,504 bytes. The Android v4 `boot.img` is 32,448,512
-bytes with 68,214,784 bytes of slot headroom. Production FAT and Android
+`kernel.macho` is 95,125,504 bytes. The published Android v4 `boot.img` is
+32,452,608 bytes with 68,210,688 bytes of slot headroom. Production FAT and Android
 readback passed with the source-built Fileset, iPad17,3 ADT and pinned
-`SILICIUM_UEFI.fd`. QEMU handoff and device runtime qualification are pending.
+`SILICIUM_UEFI.fd`. The separate QEMU package passed DarwinBoot handoff.
+Device runtime qualification is pending.
 [Kernel report](../reports/public/ipados27-kernel-prelink.json)
 [Payload report](../reports/public/ipados27-uefi-payload.json)
 
@@ -1165,9 +1172,9 @@ mtools, without captured firmware or a native SDK.
 
 ## Remaining source integration
 
-The source preparation phase still has implementation work. A local PASS does
-not turn the following gaps into hardware-only tests. Finish the relevant
-source integration and local checks before asking for device testing.
+The following gaps describe the earlier iOS 16 source preparation. For iPadOS
+27, see the scoped evidence and remaining bindings in
+[porting.toml](../porting.toml).
 
 | Area | Work still needed |
 | --- | --- |
@@ -1202,11 +1209,12 @@ images and original inputs stay local; no phone operation is part of this phase.
 
 ## Reports
 
-Build scripts write local reports to `reports/*.json`. Published copies in
-`reports/public/` omit local machine paths. The
-[index](../reports/public/index.json) stores original and published hashes.
-Dependency hashes inside a report refer to the original local reports. Earlier
-versions remain available through the previous index linked from the current one.
+Build and test scripts write reports under `reports/` and `build/`.
+Published reports in `reports/public/` omit local machine paths. The
+[iPadOS 27 matrix](../README.md#phase-07-build-and-verification-matrix) links
+all 24 Phase 0–7 reports. The [iOS 16 index](../reports/public/index.json)
+stores original and published hashes for that target. Dependency hashes
+refer to the original local reports. The index links earlier snapshots.
 Snapshots record the source and host settings of their original run; CI checks
 the current source tree.
 `retained_public_snapshot` marks older published evidence whose local candidate
@@ -1214,3 +1222,38 @@ has been retired; its original digest stays in the index.
 
 Sources, firmware, backups, keys, environments and build outputs stay in ignored
 local directories. See [NOTICE.md](../NOTICE.md) for licenses and source credits.
+
+## Phase 8 Real-Device Bring-Up Checklist
+
+Phase 8 is a future device session. The Phase 0–7 reports cover host and QEMU
+verification and all record `hardware_tested: false`.
+
+1. **Run a RAM-only PAC/EL1 probe.** Match the PJZ110 board and CPH2653 firmware
+   to the recorded inputs. Use the validated local `boot.img` from
+   `build/ipados27-payload/<boot-image-sha256>/` and verify its size and SHA-256
+   against the [payload report](../reports/public/ipados27-uefi-payload.json).
+   The recorded image is 32,452,608 bytes (about 32.45 MB or 30.95 MiB).
+   Use only `fastboot boot /path/to/boot.img` for the one-shot load. Keep
+   storage writes disabled, with no flashing, partition writes or GPT changes.
+   Keep the probe single-core and stop at the earliest checkpoint that can
+   confirm EL1, 4 KiB translation granules and hardware PAC. If RAM boot is
+   rejected or a checkpoint fails, stop and return to the stock boot path.
+2. **Collect UART and QR diagnostics.** Have the board UART capture ready
+   before the RAM boot if available. Select **iPadOS 27 Verbose Diagnostics**
+   and record what the firmware, DarwinBoot and XNU actually reach. Where the
+   firmware menu is reachable, use **Tools > Advanced Logger** to capture the
+   DXE buffer via OneSend QR. Record the image digest and first failure or last
+   passing checkpoint, then verify a cold return to stock. Sanitize logs before
+   publishing them.
+3. **Enable one hardware path at a time.** After the RAM probe and recovery
+   pass, check static display scanout, touch IRQs and geometry, then read-only
+   UFS discovery with the GPT untouched. Verify GPU submission and recovery
+   after scanout and DMA ownership are stable. Continue in order with Wi-Fi,
+   Bluetooth, audio, camera with flash disabled, modem discovery, then passive
+   NFC reader mode. Record each physical result before advancing to the next
+   subsystem.
+4. **Preserve the SEP/BiometricKit boundary.** Ultrasonic fingerprint capture
+   is diagnostic only. Keep enrollment and Apple biometric authorization
+   disabled. BiometricKit, device unlock and Apple Pay require Apple's
+   authenticated sensor-to-SEP path and hardware keys. The Dodge adapter
+   rejects those requests and publishes no authentication event or token.
