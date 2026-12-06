@@ -18,7 +18,7 @@ TEST = ROOT / "tests/DodgeDisplay27Test.cpp"
 OUT = ROOT / "build/ipados27-dodge-display"
 REPORT = ROOT / "reports/public/ipados27-dodge-display.json"
 TOOLCHAIN = Path(".toolchains/xnu-linux/llvm/bin/clang")
-GOP_REVISION = "96c183498769aadd9af774ee71588570afb9b5e3"
+GOP_REVISION = "2bb3503f0d6206a14011abe5104448e82700f19d"
 TARGET = "arm64e-apple-ios27.0"
 TESTS = (
     "aa569_power_dcs_backlight",

@@ -13,7 +13,7 @@
   "os_build": "24A446",
   "xnu": "xnu-12377.121.6",
   "target": "arm64e-apple-ios27.0",
-  "gop_framebuffer_revision": "96c183498769aadd9af774ee71588570afb9b5e3",
+  "gop_framebuffer_revision": "2bb3503f0d6206a14011abe5104448e82700f19d",
   "legacy_abi_sha256": "3cc258a11b527975fd1901cdee9b667b9b671df502e6a58774c7a1df4dd33d6e",
   "archive": {
     "path": "build/ipados27-dodge-display/libDodgeDisplay27.a",
@@ -59,6 +59,6 @@
     "drivers/DodgeDisplay27/DodgeDpuScanout.h": "9d4a5644cea9c0c7ca1a0319d79dfa1fe44f711c469a8f78e0c09301bafcb716",
     "drivers/DodgeDisplay27/DodgeLegacyDisplay27.h": "08ee2518c3f2040a105b547b47a67945351f19e88559f0164cbe096ae1da2836",
     "tests/DodgeDisplay27Test.cpp": "91747826ee1fbb5719c29ed1b474867af35c607dea1d73ae17442dcf14d21f63",
-    "scripts/build_dodge_display27.py": "94c8a5a7059e248d287ccca6cafeedfdd4014c4be0de0d73a4d588dfa07d4b92"
+    "scripts/build_dodge_display27.py": "57cee7c57b7f1c74dbe6304685506ba2d8ec9a83ac5fa06fa4e598e726c29384"
   }
 }

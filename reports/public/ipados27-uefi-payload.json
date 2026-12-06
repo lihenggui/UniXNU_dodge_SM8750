@@ -6,18 +6,18 @@
   "phone_operations": "none",
   "firmware": {
     "target": "DEBUG",
-    "darwinboot_revision": "98f528dd3c367c22de8635254494b52a0d67e343",
-    "unixnu_revision": "137740473de6ce9026484f69eb3c5d1703cf77ee",
+    "darwinboot_revision": "59fcf5d493a579d1a8a81b758a06686ff23f3910",
+    "unixnu_revision": "f383c9fad229bee0e9b2161fd05c6eaf78bc858e",
     "artifacts": [
       {
         "path": "build/cph2653-uefi-menu/SILICIUM_UEFI.fd",
         "bytes": 3145728,
-        "sha256": "1150e7fa1274f02d7e4c3ab20effef916df24d743e7a0e01d2c42d54c23d68e5"
+        "sha256": "0f2fdf8c5281cd2b50a093c7352adc57f44de030cd80dee8a2723270173b4ab3"
       },
       {
         "path": "build/cph2653-uefi-menu/Mu-dodge.img",
-        "bytes": 2101248,
-        "sha256": "8a54f6659f99a075f26858e8acad5e6ff27ed267dcc46d86755ca785de6fb1e4"
+        "bytes": 2105344,
+        "sha256": "4ae4fb33043bff76d038c0737cfc15e8a778ddbd6b36ceea6b5f8907477d9968"
       }
     ],
     "embedded_modules": [
@@ -54,8 +54,8 @@
       {
         "name": "DarwinBoot",
         "file_guid": "1B64AF87-8415-4B57-9B16-680D70913B9F",
-        "bytes": 36352,
-        "sha256": "1da60eeb7ac2ca2aed4a6539608a6e4062c0f8c5395570ceab0ce7c5b1c73611"
+        "bytes": 47616,
+        "sha256": "390d6c190bf835130ff921c5fada661856cf82cf134ac102bd034397aeae300d"
       }
     ],
     "efi_images_verified": 54,
@@ -83,15 +83,15 @@
     "memory_patch_sha256": "c6309b6e609c0de4ef374660a7df5d82d8e2352a7c36e36b27ce9bb5f23e029b",
     "container_readback": "PASS: header, sizes, gzip, shim, FD, DTB and ramdisk match"
   },
-  "output": "build/ipados27-payload/7b4082eb88352852963015488b786306de6abeb48984d46e8b58f2618dfa5fd8",
+  "output": "build/ipados27-payload/f48e1485418e0a1aaa9ae01c6dc3b9449a71314300b1caf8ec53235f9e2fb54f",
   "payload": {
     "kernel": {
       "bytes": 95125504,
-      "sha256": "df465ec28261db2066bac177446cfeadccd1b39fb95f263911c9998722c4a247"
+      "sha256": "59f032070fbb8ed84a6115e5c3136003eab5a7531c86bcdbceb2a0fa951bdacb"
     },
     "fat": {
       "bytes": 167772160,
-      "sha256": "de46d18e0642d431dec82089b25943681840eb6e64585b4fee1f80ad7bcbc4fb"
+      "sha256": "fd3e0ba4f9728e1a99b5292b2711be5b7c7647a8efa06c4a4b28c7e568c785b3"
     },
     "boot_image": {
       "header_version": 4,
@@ -99,15 +99,15 @@
       "ramdisk_encoding": "uefi-chunks",
       "ramdisk_bytes": 0,
       "embed_payload": true,
-      "embedded_payload_bytes": 29643016,
+      "embedded_payload_bytes": 29645152,
       "slot_capacity_bytes": 100663296,
-      "slot_headroom_bytes": 69238784,
-      "bytes": 31424512,
-      "sha256": "7b4082eb88352852963015488b786306de6abeb48984d46e8b58f2618dfa5fd8"
+      "slot_headroom_bytes": 69230592,
+      "bytes": 31432704,
+      "sha256": "f48e1485418e0a1aaa9ae01c6dc3b9449a71314300b1caf8ec53235f9e2fb54f"
     },
     "adt": {
       "bytes": 11384,
-      "sha256": "40ea8b9a7a34a5c3a3bac9c42926412eb99494faf92c5309fcce294bef53ae9f"
+      "sha256": "2c851ee1ab438dc847fe5984251c1e1f074969b5d4bfd43fdd64ab3c41158671"
     },
     "product": "iPad17,3",
     "default": "xnu",

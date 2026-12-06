@@ -143,11 +143,11 @@
   },
   "arm64e_binaries": {
     "NativeAdrenoMetal": {
-      "cdhash": "a431aa38eb8326fd568488f3ab909a5d3d268eae",
+      "cdhash": "6becca9b0bd5cfbc1ee2d3f0b53d5907d1298439",
       "hash_page_bytes": 4096,
       "signed_pages": 3448,
       "macho_uuid": "4c4c449e55553144a185fd8b610a7a11",
-      "sha256": "f8f0961a5dabc2cda5da571db9d1210a2b280427c30e367ed0031dec335b8047",
+      "sha256": "176a9d01c90b874ae41f2a831d811d010a4835963ee7ada3dde40b3c310ca7de",
       "tamper_control": "rejected"
     },
     "libvulkan_freedreno.dylib": {
@@ -162,7 +162,7 @@
   "rust_bridge_sha256": "316fe351a1d4bf6420426b378ec676c9532ac71048ed790b5917febec9a01507",
   "addon": {
     "format": "NGPUADD2",
-    "sha256": "e6c3d6c5ec2b32a0601755e2f68dbaeb2b0c00ae3b07a8d6c368bf39e332cdb9",
+    "sha256": "f79702982e9c4f6aef4109be7ef9e4fc48c1fd91eb28095b206afc0e914d0ae0",
     "files": {
       "addons/NativeAdrenoMetal.bundle/Info.plist": {
         "mode": 420,
@@ -172,7 +172,7 @@
       "addons/NativeAdrenoMetal.bundle/NativeAdrenoMetal": {
         "mode": 493,
         "bytes": 14233008,
-        "sha256": "f8f0961a5dabc2cda5da571db9d1210a2b280427c30e367ed0031dec335b8047"
+        "sha256": "176a9d01c90b874ae41f2a831d811d010a4835963ee7ada3dde40b3c310ca7de"
       },
       "addons/NativeAdrenoMetal.bundle/gpu-build.json": {
         "mode": 420,
@@ -191,14 +191,14 @@
       }
     },
     "trust_cache": {
-      "cdhash": "a431aa38eb8326fd568488f3ab909a5d3d268eae",
+      "cdhash": "6becca9b0bd5cfbc1ee2d3f0b53d5907d1298439",
       "turnip_cdhash": "25a52f693ec557159d6fdf0d54c71a8fe06f51d1",
       "bundle": "NativeAdrenoMetal.bundle",
       "trust_cache_version": 2,
       "hash_page_bytes": 4096,
       "modules": 1,
       "entries": 2,
-      "sha256": "35f19451956374f9dc088a29b1b3797b092a2809164efe9c21751038d8a024d1"
+      "sha256": "147511fcff50ed9ce80b62b99e0b740b46431fd96d6d616b04d68dc85ce1abdc"
     }
   },
   "architecture_comparison": "AdrenoMetal uses metal2vulkan and Turnip. NativeMetal on Sheng lowers AIR directly to Mesa NIR/IR3 and emits Adreno PM4."

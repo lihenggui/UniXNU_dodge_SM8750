@@ -339,7 +339,7 @@ def prepare_archive(directory, policy_dir, profile):
                     '-DNATIVE_VERIFIED_BLOCK_VIRTIO_ONLY=1', '-DNATIVE_VERIFIED_POLICY_HANDOFF=1']
     anchor = bundle_policies(directory, policy_dir, profile)
     components = {name: component(name, revision) for name, revision in SECURITY_REVISIONS.items()}
-    components['GopFramebuffer'] = component('GopFramebuffer', '96c18349')
+    components['GopFramebuffer'] = component('GopFramebuffer', '2bb3503f')
     aes = components['SoftwareAES'][0] / 'NativeAES.cpp'
     key_store = components['AppleKeyStoreState'][0] / 'NativeKeyStoreEvents.cpp'
     gop_source = components['GopFramebuffer'][0] / 'NativeGOPPresenter.cpp'

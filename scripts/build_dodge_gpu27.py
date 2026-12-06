@@ -17,7 +17,7 @@ XNU_TAG = "xnu-12377.121.6"
 BUILD = ROOT / "build/ipados27-dodge-gpu"
 REPORT = ROOT / "reports/public/ipados27-dodge-gpu.json"
 PINS = {
-    "Adreno740": "18384cb4f5ed73538c05c16ee5e66b8015f39028",
+    "Adreno740": "a8a41de8c65c903887083ad7e02ef2b69ab8cbde",
     "AdrenoMetal": "bfb49d4e7230e03898a51dea0d51c2ba79e69645",
     "ArmSmmu4K": "83969cd874503e65997ff7639f7dcf3d0a92cd17",
     "Adreno830-native": "1a1321056ffc5428ae925f4680093718b46ca7c2",

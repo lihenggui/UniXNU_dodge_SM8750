@@ -22,16 +22,16 @@
   ],
   "artifacts": {
     "native": {
-      "bytes": 23718880,
-      "sha256": "f9c02e306bfffa4ba94f51fe8042959e91e04c9e2abc0c8bdd155c30de39dfbf"
+      "bytes": 23720016,
+      "sha256": "cd4f4fe503b6fedacba31b4b8d9f64b809c59d84181b1932125cf369a54856b8"
     },
     "release_reference": {
-      "bytes": 17205040,
-      "sha256": "75356f2e00cfde504c2a9d4217c4b070ab45a315a88c6d83aada07bb9b839580"
+      "bytes": 17227688,
+      "sha256": "6999c3d4f4f5cf9e1be91d7f787c62c4ba14289ad808109bb4eaebe2d521ee77"
     },
     "prelinked": {
       "bytes": 95125504,
-      "sha256": "df465ec28261db2066bac177446cfeadccd1b39fb95f263911c9998722c4a247"
+      "sha256": "59f032070fbb8ed84a6115e5c3136003eab5a7531c86bcdbceb2a0fa951bdacb"
     }
   },
   "architecture": "arm64e",
@@ -62,7 +62,7 @@
     "com.apple.security.Image4",
     "com.apple.security.sandbox"
   ],
-  "kext_targets_named": 2615,
+  "kext_targets_named": 2614,
   "kext_targets_in_donor": 3046,
   "matcher_signature": "638c44b4611da5b68a0d3acf25f38ec41b1da85121c39e6e15f579b30291da3e",
   "reviewed_site_bindings": 1,

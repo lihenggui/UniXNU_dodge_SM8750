@@ -214,6 +214,12 @@
       "original_sha256": "83b3eba437e531be690c6964286423c0ed96dd67452561016d454cd0135b1213"
     },
     {
+      "original": "0xfffffe000b465c64",
+      "native_symbol": "__ZN9IOService18requireMaxBusStallEj",
+      "evidence": "Previous validated 24A446 build reference-order binding for IOUSBMassStorageDriver call target __ZN9IOService18requireMaxBusStallEj",
+      "original_sha256": "ebe90a1c907abdb091166458dc6e1f6efdd377b1718d944ee539a4feab7d6cf8"
+    },
+    {
       "original": "0xfffffe000b470204",
       "native_symbol": "__ZN9IOService16registerInterestEPK8OSSymbolU13block_pointerFijPS_PvmE",
       "evidence": "same kext GOT section and slot, unique stock checked shape at comparison address 0xfffffe000b302a5c",

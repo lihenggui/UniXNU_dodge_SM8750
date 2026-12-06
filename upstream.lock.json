@@ -19,7 +19,7 @@
   },
   "unixnu": {
     "repository": "https://github.com/UniXNU/UniXNU",
-    "revision": "137740473de6ce9026484f69eb3c5d1703cf77ee",
+    "revision": "f383c9fad229bee0e9b2161fd05c6eaf78bc858e",
     "path": "sources/UniXNU",
     "patches": [
       {
@@ -57,6 +57,10 @@
       {
         "path": "patches/unixnu/0010-embed-payload-and-ramdisk-handoff.patch",
         "sha256": "6ecc5c5801247868809ec16e716faed7ee2fed183a313b5d5b5b1f0e2a7b417e"
+      },
+      {
+        "path": "patches/unixnu/0011-rust-pac-outlined-callee-saved-tail-call.patch",
+        "sha256": "c06f558f296a2c723be0226d6a520d868e0b662c033238b732773871cfaad03c"
       }
     ]
   },
@@ -87,17 +91,17 @@
   },
   "darwinboot": {
     "repository": "https://github.com/UniXNU/DarwinBoot.git",
-    "revision": "98f528dd3c367c22de8635254494b52a0d67e343",
+    "revision": "59fcf5d493a579d1a8a81b758a06686ff23f3910",
     "path": "sources/UniXNU/drivers/DarwinBoot",
     "patches": [
       {
         "path": "patches/darwinboot/0003-refresh-ipados27-fixture-entropy.patch",
-        "sha256": "ab646831d734935ffb469caa9f2a37789f8e34ea4e834f8df65086d79a7cdaed"
+        "sha256": "57c3e1b333d4bace330b317be6002d987aff1d2e29a2ad80f76fd96edfd0ccd9"
       }
     ],
     "fixture_entropy_files": {
-      "DarwinBoot.c": "159b9c3b0bdd60fecd2c131f33687eb51978f9aec2ab5d8398ea727b3e683a46",
-      "DarwinBoot.inf": "d04657345e4be09fd15ab27fad123a5c20f7ba72805602dc2416aecddcf727f5"
+      "DarwinBoot.c": "05b58b7cf8c496900ddea765f438c92060694f7e82ec239e272c790c94da4ead",
+      "DarwinBoot.inf": "e96d4bc5b2426edb99d480f57b80b11b25fb087785304a36e09a08097f800f1d"
     }
   },
   "unifdef": {
@@ -1694,7 +1698,7 @@
   "armcpu": {
     "repository": "https://github.com/UniXNU/ArmCpu.git",
     "path": "sources/UniXNU/drivers/ArmCpu",
-    "revision": "5f3702697ed80fd2e98594de1af7e32b4b77b08b",
+    "revision": "7620b6517dd101e13467d1bf7eb27602ea6b2d2a",
     "patches": [
       {
         "path": "patches/armcpu/0001-gate-optional-platform-sleep-hook.patch",

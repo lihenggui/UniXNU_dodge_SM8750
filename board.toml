@@ -68,7 +68,7 @@ volume = "UNIXNU13"
 size_mib = 160
 loader = "firmware"
 title = "Phase 8 USB Boot (8-Core CPU, GPU Accel, USB Root, Internal UFS Blocked)"
-dram_size = "0x200000000"
+dram_size = "0x300000000"
 kernel_args = [
   "cpus=8", "smp=1", "armcpu-spi-ipi=1", "armcpu-self-ipi=1", "cpufreq=4",
   "gpu-power=9", "gpu-metal=1", "gpu-dcvs=1", "gpu-addon=1", "fb-gpu=1", "fb-bgra=1",
@@ -93,7 +93,7 @@ kernel_args = ["native-ufs-root=1", "dodge-ufs-block=0"]
 # The ADT generator parses this string as hexadecimal (T8142, iPad17,3).
 chip_id = "8142"
 unique_chip_id = "required"
-owned_memory_size = "0x200000000"
+owned_memory_size = "0x300000000"
 
 [bootimg]
 # OnePlus 13 ABL replaces the Android v4 ramdisk field with init_boot on fastboot boot.
