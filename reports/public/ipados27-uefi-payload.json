@@ -83,15 +83,15 @@
     "memory_patch_sha256": "c6309b6e609c0de4ef374660a7df5d82d8e2352a7c36e36b27ce9bb5f23e029b",
     "container_readback": "PASS: header, sizes, gzip, shim, FD, DTB and ramdisk match"
   },
-  "output": "build/ipados27-payload/255ea68da16c7a5fe2844a682a09bf0c6d1b3ba2e380cb591e330c811efb870f",
+  "output": "build/ipados27-payload/a2ef9830b93797a7dc8a66220ca2bbed5faebfe601487992ef29951b9879887c",
   "payload": {
     "kernel": {
       "bytes": 95125504,
-      "sha256": "7bfa8e04fe66741de8388a31db953941de7fb0676a192820a96e7cb28bf4c425"
+      "sha256": "eb23123f637e425b2b0555d875246712a1432162d787def9d9693e2a22dc4949"
     },
     "fat": {
       "bytes": 167772160,
-      "sha256": "c8b3704749c84ced72330b5eae67508af10039c5fcd51fe53cb6a5672a90b01b"
+      "sha256": "7ba768055034edd69faff0bc1570acd9d52a96bc9c2fdc72132588f309b087d8"
     },
     "boot_image": {
       "header_version": 4,
@@ -99,15 +99,15 @@
       "ramdisk_encoding": "uefi-chunks",
       "ramdisk_bytes": 0,
       "embed_payload": true,
-      "embedded_payload_bytes": 29631744,
+      "embedded_payload_bytes": 29632120,
       "slot_capacity_bytes": 100663296,
       "slot_headroom_bytes": 69246976,
       "bytes": 31416320,
-      "sha256": "255ea68da16c7a5fe2844a682a09bf0c6d1b3ba2e380cb591e330c811efb870f"
+      "sha256": "a2ef9830b93797a7dc8a66220ca2bbed5faebfe601487992ef29951b9879887c"
     },
     "adt": {
       "bytes": 11384,
-      "sha256": "4d5f36ab0f665210fab32d3ef3b9d4a8c554a79330be91d8c08b845708514fb6"
+      "sha256": "60120161e5649774d272b284d12427226d2294cb2671d1533c6b97cbe3889b77"
     },
     "product": "iPad17,3",
     "default": "xnu",
@@ -117,14 +117,14 @@
         "title": "Phase 8 USB Boot (8-Core CPU, GPU Accel, USB Root, Internal UFS Blocked)",
         "type": "xnu",
         "path": "Payloads/kernel.macho",
-        "args": "-v cpus=8 smp=1 armcpu-spi-ipi=1 armcpu-self-ipi=1 cpufreq=4 gpu-power=9 gpu-metal=1 gpu-dcvs=1 gpu-addon=1 fb-gpu=1 fb-bgra=1 dpu-scanout=2 vsync=120 vsync-fixed=1 offline-mobile-graphics-load=1 offline-mobile-graphics-client=1 offline-legacy-register=1 offline-legacy-gop=1 aks=1 aks-sls=3 appsync=1 usb=1 dodge-usb-root=1 dodge-ufs-block=1"
+        "args": "-v serial=0 dodge-gop-console=1 cpus=8 smp=1 armcpu-spi-ipi=1 armcpu-self-ipi=1 cpufreq=4 gpu-power=9 gpu-metal=1 gpu-dcvs=1 gpu-addon=1 fb-gpu=1 fb-bgra=1 dpu-scanout=2 vsync=120 vsync-fixed=1 offline-mobile-graphics-load=1 offline-mobile-graphics-client=1 offline-legacy-register=1 offline-legacy-gop=1 aks=1 aks-sls=3 appsync=1 usb=1 dodge-usb-root=1 dodge-ufs-block=1"
       },
       {
         "id": "internal-ufs",
         "title": "Internal UFS Boot (8-Core CPU, GPU Accel, Internal UFS Enabled)",
         "type": "xnu",
         "path": "Payloads/kernel.macho",
-        "args": "-v cpus=8 smp=1 armcpu-spi-ipi=1 armcpu-self-ipi=1 cpufreq=4 gpu-power=9 gpu-metal=1 gpu-dcvs=1 gpu-addon=1 fb-gpu=1 fb-bgra=1 dpu-scanout=2 vsync=120 vsync-fixed=1 offline-mobile-graphics-load=1 offline-mobile-graphics-client=1 offline-legacy-register=1 offline-legacy-gop=1 aks=1 aks-sls=3 appsync=1 usb=1 native-ufs-root=1 dodge-ufs-block=0"
+        "args": "-v serial=0 dodge-gop-console=1 cpus=8 smp=1 armcpu-spi-ipi=1 armcpu-self-ipi=1 cpufreq=4 gpu-power=9 gpu-metal=1 gpu-dcvs=1 gpu-addon=1 fb-gpu=1 fb-bgra=1 dpu-scanout=2 vsync=120 vsync-fixed=1 offline-mobile-graphics-load=1 offline-mobile-graphics-client=1 offline-legacy-register=1 offline-legacy-gop=1 aks=1 aks-sls=3 appsync=1 usb=1 native-ufs-root=1 dodge-ufs-block=0"
       },
       {
         "id": "diagnostics",

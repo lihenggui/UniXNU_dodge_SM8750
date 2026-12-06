@@ -1,0 +1,112 @@
+Enable UEFI GOP text console via dodge-gop-console=1, add SM8750 Aff2 MPIDR mask (0xFFFFFF), and paint Slot 1 cyan marker at Lbootstrap_tables_ready.
+
+--- a/pexpert/arm/pe_init.c
++++ b/pexpert/arm/pe_init.c
+@@ -555,6 +555,16 @@
+ void
+ PE_create_console(void)
+ {
++	int dodge_gop_console = 0;
++	PE_parse_boot_argn("dodge-gop-console", &dodge_gop_console, sizeof(dodge_gop_console));
++	if (dodge_gop_console && PE_state.video.v_baseAddr) {
++		extern void PE_dodge_enable_gop_kprintf(void);
++		PE_state.video.v_baseAddr |= 1;
++		PE_initialize_console(&PE_state.video, kPETextMode);
++		PE_dodge_enable_gop_kprintf();
++		return;
++	}
++
+ 	/*
+ 	 * Check the head of VRAM for a panic log saved on last panic.
+ 	 * Do this before the VRAM is trashed.
+--- a/pexpert/arm/pe_kprintf.c
++++ b/pexpert/arm/pe_kprintf.c
+@@ -31,6 +31,14 @@
+ 
+ static void serial_putc_crlf(char c);
+ 
++void
++PE_dodge_enable_gop_kprintf(void)
++{
++	disable_serial_output = false;
++	disable_kprintf_output = false;
++	PE_kputc = console_write_unbuffered;
++}
++
+ __startup_func
+ static void
+ PE_init_kprintf_config(void)
+@@ -62,6 +70,12 @@
+ static void
+ PE_init_kprintf(void)
+ {
++	int dodge_gop_console = 0;
++	PE_parse_boot_argn("dodge-gop-console", &dodge_gop_console, sizeof(dodge_gop_console));
++	if (dodge_gop_console && PE_state.video.v_baseAddr) {
++		PE_dodge_enable_gop_kprintf();
++		return;
++	}
+ 	if (boot_progress_active()) { PE_kputc = boot_progress_putc; return; }
+ 	if (serial_init()) {
+ 		PE_kputc = serial_putc_crlf;
+--- a/osfmk/arm64/machine_routines.c
++++ b/osfmk/arm64/machine_routines.c
+@@ -1414,7 +1414,8 @@
+ int
+ ml_get_cpu_number(uint32_t phys_id)
+ {
+-	phys_id &= MPIDR_AFF1_MASK | MPIDR_AFF0_MASK;
++	/* SM8750 Oryon Prime cores use Aff2=1 (0x10000, 0x10100); keep Aff0/Aff1 for QEMU. */
++	phys_id &= MPIDR_AFF2_MASK | MPIDR_AFF1_MASK | MPIDR_AFF0_MASK;
+ 
+ 	for (unsigned i = 0; i < topology_info.num_cpus; i++) {
+ 		if (topology_info.cpus[i].phys_id == phys_id) {
+--- a/osfmk/arm64/start.s
++++ b/osfmk/arm64/start.s
+@@ -145,7 +145,9 @@
+ 	adrp	x19, EXT(ResetHandlerData)@page			// Get address of the reset handler data
+ 	add		x19, x19, EXT(ResetHandlerData)@pageoff
+ 	mrs		x15, MPIDR_EL1						// Load MPIDR to get CPU number
+-#if HAS_CLUSTER
++#if 1 /* SM8750: cores are distinguished up to Affinity2, matching ml_get_cpu_number */
++	and		x0, x15, #0xFFFFFF
++#elif HAS_CLUSTER
+ 	and		x0, x15, #0xFFFF					// CPU number in Affinity0, cluster ID in Affinity1
+ #else
+ 	and		x0, x15, #0xFF						// CPU number is in MPIDR Affinity Level 0
+@@ -633,6 +635,34 @@
+ 	b Lbootstrap_tables_exhausted
+ Lbootstrap_tables_ready:
+ 	/* Ensure TTEs are visible */
+ 	dsb		ish
++
++	/* Slot 1 (cyan 0xFF00FFFF, x=width-84, y=height-48): XNU start_first_cpu reached Lbootstrap_tables_ready (MMU still off). */
++	ldr		x8, [x20, #0x28]
++	cbz		x8, Lslot1_done
++	ldr		x9, [x20, #0x38]
++	cbz		x9, Lslot1_done
++	ldr		x10, [x20, #0x40]
++	ldr		x11, [x20, #0x48]
++	subs		x10, x10, #84
++	b.lo		Lslot1_done
++	subs		x11, x11, #48
++	b.lo		Lslot1_done
++	madd		x11, x11, x9, x8
++	add		x11, x11, x10, lsl #2
++	mov		w12, #0xFFFF
++	movk		w12, #0xFF00, lsl #16
++	mov		x10, #24
++Lslot1_row:
++	mov		x13, #96
++Lslot1_col:
++	subs		x13, x13, #4
++	str		w12, [x11, x13]
++	b.ne		Lslot1_col
++	add		x11, x11, x9
++	subs		x10, x10, #1
++	b.ne		Lslot1_row
++	dsb		sy
++Lslot1_done:
+ 
+ 
+ 	b		common_start
