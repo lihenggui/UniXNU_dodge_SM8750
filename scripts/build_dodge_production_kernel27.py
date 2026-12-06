@@ -260,7 +260,7 @@ def compile_graphics_probe(directory):
                                           ['-iquote', str(original.parent)], directory, kernel_source=True)
 
 
-def link_kernel(directory, archives, *, armcpu=None):
+def link_kernel(directory, archives, *, armcpu=None, extra_objects=()):
     objdir = storage.OBJECTS
     records = objdir / (PRELINK + '.link')
     arguments = shlex.split((records / (PRELINK + '.linkarguments')).read_text())
@@ -288,7 +288,7 @@ def link_kernel(directory, archives, *, armcpu=None):
                f'-Wl,-sectcreate,__LINKINFO,__symbolsets,{objdir / "symbolsets.plist"}',
                '-Wl,-segprot,__LINKINFO,r--,r--', '-filelist', filelist,
                'lastkerneldataconst.o', 'lastkernelconstructor.o', 'nonlto.o', 'version.o',
-               *base_archives, *(f'-Wl,-force_load,{archive}' for archive in archives), '-o', native]
+               *base_archives, *(f'-Wl,-force_load,{archive}' for archive in archives), *extra_objects, '-o', native]
     write_json(directory / 'link.command.json', list(map(str, command)))
     with (directory / 'link.log').open('w') as log:
         run(*command, cwd=objdir, stdout=log, stderr=log)
@@ -617,7 +617,7 @@ def boot_qemu(directory, kernel, board, names, timeout):
     return evidence
 
 
-def build_fileset(directory, board, profile, report, *, armcpu=None, prelink_tool=None):
+def build_fileset(directory, board, profile, report, *, armcpu=None, prelink_tool=None, extra_objects=()):
     ar = storage.llvm_tool('llvm-ar', 'llvm-ar-18', 'llvm-ar-14')
     nm = storage.llvm_tool('llvm-nm', 'llvm-nm-18', 'llvm-nm-14')
     inputs = archive_records()
@@ -636,7 +636,7 @@ def build_fileset(directory, board, profile, report, *, armcpu=None, prelink_too
     support_dir = directory / 'storage'
     support_dir.mkdir()
     support, _ = storage.prepare_archive(support_dir, policy, profile)
-    native = link_kernel(directory, [*archives.values(), glue, support], armcpu=armcpu)
+    native = link_kernel(directory, [*archives.values(), glue, support], armcpu=armcpu, extra_objects=extra_objects)
     print('Linked native XNU kernel', flush=True)
 
     kernel, counts = storage.prelink(directory, native, profile, tool=prelink_tool)

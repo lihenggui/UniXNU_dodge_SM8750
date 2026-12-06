@@ -326,6 +326,8 @@ sm8750::Status DodgeBoardGlue27::gpio(sm8750::Tlmm &controller, unsigned pin, bo
 
 } // namespace dodge::board27
 
+extern "C" void dodge_usb_xhci_probe(void) __attribute__((weak));
+
 extern "C" void dodge_board_glue27_init() {
     using namespace dodge::board27;
     auto &proof = dodge_board_glue27_boot_proof;
@@ -376,4 +378,5 @@ extern "C" void dodge_board_glue27_init() {
     IOLog("DodgeBoardGlue27: %u/17 subsystems registered; hardware=present routed=0x%x skipped=0x%x failed=0x%x\n",
           proof.result.registered, proof.result.routed, proof.result.skipped, proof.result.failed);
     proof.services = dodge_user_clients27_register();
+    if (policy.usb_root && dodge_usb_xhci_probe) dodge_usb_xhci_probe();
 }

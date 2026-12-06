@@ -374,6 +374,13 @@ def inject(base, nodes, ram_bytes, cpus=None, psci=None):
                 b''.join(node(name, props.items()) for name, props in cpus.items()) +
                 b''.join(other_children))
     replacements = [(cpu_root.start, cpu_root.end, cpu_tree)]
+    chosen = original.get('/chosen')
+    if chosen and 'kernel-ctrr-to-be-enabled' not in chosen.records:
+        chosen_record = (struct.pack('<II', len(chosen.records) + 1, chosen.children) +
+                         b''.join(chosen.records.values()) +
+                         property_record('kernel-ctrr-to-be-enabled', cells([0])) +
+                         base[chosen.properties_end:chosen.end])
+        replacements.append((chosen.start, chosen.end, chosen_record))
     if intc and intc_phandle and 'AAPL,phandle' not in intc.records:
         if intc.children:
             raise ValueError('Expected /arm-io/intc to be a leaf node')
