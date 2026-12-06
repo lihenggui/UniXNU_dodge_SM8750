@@ -4,7 +4,7 @@
   "hardware_tested": false,
   "cases": {
     "usb-8core-gpu-ufs-blocked": {
-      "boot_args": "cpus=8 smp=1 armcpu-spi-ipi=1 armcpu-self-ipi=1 cpufreq=4 gpu-power=9 gpu-metal=1 gpu-dcvs=1 gpu-addon=1 fb-gpu=1 fb-bgra=1 dpu-scanout=2 vsync=120 vsync-fixed=1 offline-mobile-graphics-load=1 offline-mobile-graphics-client=1 offline-legacy-register=1 offline-legacy-gop=1 aks=1 aks-sls=3 appsync=1 usb=1 dodge-usb-root=1 dodge-ufs-block=1 -v serial=3 debug=0x14e timeouts_are_fatal=0 dodge-qemu-boot-policy=1 armcpu-edge=1 ml-timeout-lock-panic-scale=40",
+      "boot_args": "-v cpus=8 smp=1 armcpu-spi-ipi=1 armcpu-self-ipi=1 cpufreq=4 gpu-power=9 gpu-metal=1 gpu-dcvs=1 gpu-addon=1 fb-gpu=1 fb-bgra=1 dpu-scanout=2 vsync=120 vsync-fixed=1 offline-mobile-graphics-load=1 offline-mobile-graphics-client=1 offline-legacy-register=1 offline-legacy-gop=1 aks=1 aks-sls=3 appsync=1 usb=1 dodge-usb-root=1 dodge-ufs-block=1 -v serial=3 debug=0x14e timeouts_are_fatal=0 dodge-qemu-boot-policy=1 armcpu-edge=1 ml-timeout-lock-panic-scale=40",
       "result": "PASS",
       "checkpoints": [
         {
@@ -305,24 +305,24 @@
           7
         ],
         "timer_interrupts": [
-          248,
-          46,
-          31,
-          5,
-          6,
-          5,
+          1274,
+          155,
+          35,
+          15,
+          20,
           1,
-          4
+          1,
+          1
         ],
         "IPI_interrupts": [
+          13,
+          40,
           11,
-          17,
-          28,
-          25,
-          17,
+          19,
           9,
           8,
-          6
+          6,
+          5
         ],
         "failures": [
           0,
@@ -336,11 +336,11 @@
         ]
       },
       "kernel": {
-        "sha256": "dc306afdd0b306006c7e15390f2d0afa0fb53563c06218cae9bb37f521f25a41"
+        "sha256": "8c76677d8f957e4889305096128de36d68389dd99e1462f1b7f33f99ba25ed17"
       }
     },
     "ufs-unblocked-toggle": {
-      "boot_args": "cpus=8 smp=1 armcpu-spi-ipi=1 armcpu-self-ipi=1 cpufreq=4 gpu-power=9 gpu-metal=1 gpu-dcvs=1 gpu-addon=1 fb-gpu=1 fb-bgra=1 dpu-scanout=2 vsync=120 vsync-fixed=1 offline-mobile-graphics-load=1 offline-mobile-graphics-client=1 offline-legacy-register=1 offline-legacy-gop=1 aks=1 aks-sls=3 appsync=1 usb=1 dodge-usb-root=1 dodge-ufs-block=0 -v serial=3 debug=0x14e timeouts_are_fatal=0 dodge-qemu-boot-policy=1 armcpu-edge=1 ml-timeout-lock-panic-scale=40",
+      "boot_args": "-v cpus=8 smp=1 armcpu-spi-ipi=1 armcpu-self-ipi=1 cpufreq=4 gpu-power=9 gpu-metal=1 gpu-dcvs=1 gpu-addon=1 fb-gpu=1 fb-bgra=1 dpu-scanout=2 vsync=120 vsync-fixed=1 offline-mobile-graphics-load=1 offline-mobile-graphics-client=1 offline-legacy-register=1 offline-legacy-gop=1 aks=1 aks-sls=3 appsync=1 usb=1 dodge-usb-root=1 dodge-ufs-block=0 -v serial=3 debug=0x14e timeouts_are_fatal=0 dodge-qemu-boot-policy=1 armcpu-edge=1 ml-timeout-lock-panic-scale=40",
       "result": "PASS",
       "checkpoints": [
         {
@@ -613,24 +613,24 @@
           7
         ],
         "timer_interrupts": [
-          1282,
-          183,
-          38,
-          21,
-          10,
-          8,
-          1,
-          1
+          250,
+          37,
+          56,
+          51,
+          31,
+          31,
+          2,
+          4
         ],
         "IPI_interrupts": [
-          18,
-          36,
-          19,
-          15,
-          15,
-          16,
+          21,
+          48,
+          12,
+          7,
+          13,
+          4,
           3,
-          2
+          3
         ],
         "failures": [
           0,
@@ -644,11 +644,11 @@
         ]
       },
       "kernel": {
-        "sha256": "dc306afdd0b306006c7e15390f2d0afa0fb53563c06218cae9bb37f521f25a41"
+        "sha256": "8c76677d8f957e4889305096128de36d68389dd99e1462f1b7f33f99ba25ed17"
       }
     },
     "adt-8core-17subsystems-audit": {
-      "boot_args": "cpus=8 smp=1 armcpu-spi-ipi=1 armcpu-self-ipi=1 cpufreq=4 gpu-power=9 gpu-metal=1 gpu-dcvs=1 gpu-addon=1 fb-gpu=1 fb-bgra=1 dpu-scanout=2 vsync=120 vsync-fixed=1 offline-mobile-graphics-load=1 offline-mobile-graphics-client=1 offline-legacy-register=1 offline-legacy-gop=1 aks=1 aks-sls=3 appsync=1 usb=1 dodge-usb-root=1 dodge-ufs-block=1 -v serial=3 debug=0x14e timeouts_are_fatal=0 dodge-qemu-boot-policy=1 armcpu-edge=1 ml-timeout-lock-panic-scale=40 dodge-adt-audit=1",
+      "boot_args": "-v cpus=8 smp=1 armcpu-spi-ipi=1 armcpu-self-ipi=1 cpufreq=4 gpu-power=9 gpu-metal=1 gpu-dcvs=1 gpu-addon=1 fb-gpu=1 fb-bgra=1 dpu-scanout=2 vsync=120 vsync-fixed=1 offline-mobile-graphics-load=1 offline-mobile-graphics-client=1 offline-legacy-register=1 offline-legacy-gop=1 aks=1 aks-sls=3 appsync=1 usb=1 dodge-usb-root=1 dodge-ufs-block=1 -v serial=3 debug=0x14e timeouts_are_fatal=0 dodge-qemu-boot-policy=1 armcpu-edge=1 ml-timeout-lock-panic-scale=40 dodge-adt-audit=1",
       "result": "PASS",
       "checkpoints": [
         {
@@ -898,7 +898,7 @@
         "NfcFp"
       ],
       "log": "DodgeBoardGlue27: 17/17 subsystems registered; hardware=absent (QEMU/virt graceful skip)",
-      "packaged_adt_sha256": "1fd67529a96d62403116dcf2b95683f59bccf51381d7f3d68943f4579cdbb311",
+      "packaged_adt_sha256": "1b86745fbeec3eb1d96aeaf62e69807fd433e4c91543c315d523e1aa4db5c23e",
       "adt_resource_values_verified": true,
       "ufs_guard_log": "DodgeBoardGlue27: internal UFS probe blocked by dodge-ufs-block=1",
       "wifi_control_socket_registered": true,
@@ -951,24 +951,24 @@
           7
         ],
         "timer_interrupts": [
-          1277,
-          172,
-          31,
-          22,
-          10,
-          1,
+          1271,
+          129,
+          58,
+          20,
+          28,
+          13,
           5,
           1
         ],
         "IPI_interrupts": [
-          16,
-          37,
-          11,
-          18,
-          12,
+          9,
+          32,
+          26,
+          21,
           6,
+          15,
           4,
-          2
+          1
         ],
         "failures": [
           0,
@@ -982,7 +982,7 @@
         ]
       },
       "kernel": {
-        "sha256": "dc306afdd0b306006c7e15390f2d0afa0fb53563c06218cae9bb37f521f25a41"
+        "sha256": "8c76677d8f957e4889305096128de36d68389dd99e1462f1b7f33f99ba25ed17"
       }
     }
   },
@@ -1000,18 +1000,18 @@
   "missing_sites_above_policy": 0,
   "stubbed_sites_above_policy": 0,
   "usb_kexts_count": 8,
-  "boot_img_bytes": 41242624,
+  "boot_img_bytes": 41226240,
   "kernel": {
     "bytes": 95404032,
-    "sha256": "dc306afdd0b306006c7e15390f2d0afa0fb53563c06218cae9bb37f521f25a41"
+    "sha256": "8c76677d8f957e4889305096128de36d68389dd99e1462f1b7f33f99ba25ed17"
   },
   "boot_image": {
-    "bytes": 41242624,
-    "sha256": "c47d659abdeeb65326f6f05c6bb1a8e14b1a47bd6285c2006eb11e869e1b8d43"
+    "bytes": 41226240,
+    "sha256": "156c7e01f10ced2509dc0aa861ed508d0bd04c62705a650154811d1a10a6e817"
   },
   "production_adt": {
     "bytes": 30060,
-    "sha256": "1fd67529a96d62403116dcf2b95683f59bccf51381d7f3d68943f4579cdbb311"
+    "sha256": "1b86745fbeec3eb1d96aeaf62e69807fd433e4c91543c315d523e1aa4db5c23e"
   },
   "dodge_drivers_count": 17,
   "iokit_classes_count": 13,
