@@ -1,0 +1,42 @@
+Keep all non-IOCommandGate IOEventSource subclasses active on arm64e IOWorkLoop.
+
+On arm64e with ptrauth_member_function_pointer_type_discrimination,
+OSMemberFunctionCast(obj, &IOEventSource::checkForWork) returns the same
+virtual thunk for every subclass, causing eventSourcePerformsWork() to mark
+IOPMRequestQueue, IOPMWorkQueue, IOPMCompletionQueue, IOPMPowerStateQueue,
+and other non-kActive event sources as passive and stalling the entire IOPM
+power-management subsystem (IOPMrootDomain stuck at state 0, AppleUSBXHCI
+stuck at power state 0).
+
+--- a/iokit/Kernel/IOWorkLoop.cpp
++++ b/iokit/Kernel/IOWorkLoop.cpp
+@@ -706,12 +706,18 @@
+ 	} else if (IOEventSource::kActive & inEventSource->flags) {
+ 		result = true;
+ #if __has_feature(ptrauth_member_function_pointer_type_discrimination)
+-	} else if (OSDynamicCast(IOInterruptEventSource, inEventSource) ||
+-	    inEventSource->metaCast("AppleUSBRequestCompleter")) {
+-		result = true;
+-#endif
++	} else {
++		/* On arm64e with member-function PAC discrimination, &IOEventSource::checkForWork
++		 * is a virtual thunk so OSMemberFunctionCast(obj, &checkForWork) returns the same
++		 * thunk for every subclass, falsely classifying IOPMRequestQueue, IOPMWorkQueue,
++		 * IOPMCompletionQueue, IOPMPowerStateQueue, etc. as passive. Only IOCommandGate
++		 * (and sources flagged kPassive) are passive; calling no-op base checkForWork()
++		 * safely returns false. */
++		result = (OSDynamicCast(IOCommandGate, inEventSource) == NULL);
++	}
++#else
+ 	} else if (controlG) {
+ 		void *  ptr1;
+ 		void *  ptr2;
+@@ -721,6 +727,7 @@
+ 		if (ptr1 == ptr2) {
+ 			result = false;
+ 		}
+ 	}
++#endif
+ 
+ 	return result;
+ }
