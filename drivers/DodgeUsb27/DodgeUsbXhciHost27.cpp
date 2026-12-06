@@ -203,13 +203,16 @@ void repeaterHostMode() {
 bool setupSmmuIdentity() {
     if (!gSmmu.open(kSmmuBase, kSmmuBytes)) return false;
     const uint32_t scr0 = gSmmu.rd(0), idr0 = gSmmu.rd(0x20), idr1 = gSmmu.rd(0x24), idr2 = gSmmu.rd(0x28);
-    const unsigned groups = idr0 & 0xffu;
+    unsigned groups = idr0 & 0xffu;
+    if (groups > 128u) groups = 128u;
     const unsigned banks = idr1 & 0xffu;
     const unsigned pages = 1u << (((idr1 >> 28) & 7u) + 1u);
-    if (!(idr0 & (1u << 30)) || !(idr2 & (1u << 12)) || (scr0 & 8u) ||
-        !groups || groups > 128 || banks < 2 || banks > 128 || pages > 128 ||
-        static_cast<uint64_t>(pages + banks) * 4096u > kSmmuBytes) {
-        IOLog("DodgeUsbXhci: unsupported SMMU geometry idr0=%#x idr1=%#x idr2=%#x\n", idr0, idr1, idr2);
+    const unsigned pageSize = (idr1 >> 31) ? 65536u : 4096u;
+    IOLog("DodgeUsbXhci: SMMU scr0=%#x idr0=%#x idr1=%#x idr2=%#x g=%u b=%u p=%u ps=%u\n",
+          scr0, idr0, idr1, idr2, groups, banks, pages, pageSize);
+    if (!(idr0 & (1u << 30)) || !groups || banks < 2 || banks > 128 || pages > 128 ||
+        pageSize != 4096u || static_cast<uint64_t>(pages + banks) * pageSize > kSmmuBytes) {
+        IOLog("DodgeUsbXhci: unsupported SMMU geometry\n");
         return false;
     }
 
@@ -237,9 +240,9 @@ bool setupSmmuIdentity() {
         return false;
     }
 
-    // Pick an unused context bank (highest index down to 1).
+    // Skip bank (banks - 1), which is Qualcomm's shared bypass bank; pick highest unused bank >= 1.
     unsigned bank = ~0u;
-    for (unsigned b = banks - 1; b >= 1; --b) {
+    for (unsigned b = banks - 1; b-- > 1;) {
         if ((usedBanks[b / 64] >> (b % 64)) & 1ull) continue;
         const uint32_t cb = (pages + b) * 4096u;
         if (gSmmu.rd(cb) & 1u) continue;
@@ -270,7 +273,6 @@ bool setupSmmuIdentity() {
     for (uint64_t gib = 2; gib < 64; ++gib) {
         entries[gib] = (gib << 30) | 0x741ull;
     }
-    // Clean data cache lines to Point of Coherency for the SMMU hardware table walker.
     for (uint32_t off = 0; off < 4096; off += 64) {
         __asm__ volatile("dc cvac, %0" :: "r"(reinterpret_cast<uintptr_t>(entries) + off) : "memory");
     }
@@ -278,9 +280,11 @@ bool setupSmmuIdentity() {
 
     const uint32_t cb = (pages + bank) * 4096u;
     const uint32_t asid = bank;
+    uint32_t oas = (idr2 >> 4) & 7u;
+    if (oas > 2u) oas = 2u;
     gSmmu.wr(0x1800 + 4 * bank, 1u);                  // CBA2R: AArch64
     gSmmu.wr(0x1000 + 4 * bank, 0x1f300u);            // CBAR: Stage-1, WBWA/IS
-    gSmmu.wr(cb + 0x10, 0x38001u);                    // TCR2: SEP=7, AS=1, PASize=36b
+    gSmmu.wr(cb + 0x10, oas | (7u << 15));            // TCR2: SEP=7, PASize=oas (36/40b)
     gSmmu.wr(cb + 0x30, 0x80351cu);                   // TCR: T0SZ=28 (36b), EPD1=1, WBWA/IS, 4K
     gSmmu.wr(cb + 0x20, static_cast<uint32_t>(ptPhys));
     gSmmu.wr(cb + 0x24, static_cast<uint32_t>(ptPhys >> 32) | (asid << 16));
@@ -289,22 +293,19 @@ bool setupSmmuIdentity() {
     gSmmu.wr(cb + 0x34, 0u);                          // CONTEXTIDR
     gSmmu.wr(cb + 0x38, 0xffu);                       // MAIR0[0] = Normal WBWA
     gSmmu.wr(cb + 0x3c, 0u);
-    gSmmu.wr(cb + 0x58, 0xffffffffu);                 // Clear FSR
-    gSmmu.wr(cb + 0x00, 0x1027u);                     // SCTLR: M=1, AFE=1, CFRE=1, CFCFG=1, ASIDPNE=1
-    gSmmu.wr(cb + 0x618, 0xffffffffu);                // CB TLBIALL
-    gSmmu.wr(cb + 0x7f0, 0xffffffffu);                // CB TLBSYNC
+    gSmmu.wr(cb + 0x610, asid);                       // CB TLBIASID (non-secure safe)
+    gSmmu.wr(cb + 0x7f0, 0u);                         // CB TLBSYNC
     waitBits(gSmmu, cb + 0x7f4, 1u, 0u, 5000, 10);
+    gSmmu.wr(cb + 0x58, gSmmu.rd(cb + 0x58));         // Clear FSR
+    gSmmu.wr(cb + 0x00, 0x1027u);                     // SCTLR: M=1, TRE=1, AFE=1, CFRE=1, ASIDPNE=1
 
     // Point SID 0x40 -> Stage-1 context bank.
     gSmmu.wr(0xc00 + 4 * slot, bank);                 // S2CR: TYPE=0 (Translation), CBNDX=bank
     gSmmu.wr(0x800 + 4 * slot, 0x80000000u | kUsbSid);// SMR: VALID=1, MASK=0, ID=0x40
-    gSmmu.wr(0x60, 0xffffffffu);                      // STLBIALL
-    gSmmu.wr(0x70, 0xffffffffu);                      // STLBGSYNC
-    waitBits(gSmmu, 0x74, 1u, 0u, 5000, 10);
 
-    IOLog("DodgeUsbXhci: SMMU SID 0x40 -> slot=%u bank=%u pt=%#llx (2..64GiB WB-IS)\n",
-          slot, bank, ptPhys);
-    return true;
+    IOLog("DodgeUsbXhci: SMMU SID 0x40 -> slot=%u bank=%u sctlr=%#x pt=%#llx (2..64GiB WB-IS)\n",
+          slot, bank, gSmmu.rd(cb), ptPhys);
+    return (gSmmu.rd(cb) & 1u) != 0;
 }
 
 bool switchDwc3ToHost() {
