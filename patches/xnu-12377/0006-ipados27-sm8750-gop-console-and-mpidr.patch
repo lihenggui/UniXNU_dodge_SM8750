@@ -1,4 +1,4 @@
-Enable UEFI GOP text console (3x scaled font, safe rounded-corner margins, single-char panic) via dodge-gop-console=1, add SM8750 Aff2 MPIDR mask (0xFFFFFF), and paint Slot 1 cyan marker at Lbootstrap_tables_ready.
+Enable UEFI GOP text console (fast 2x paged 16x32 font, safe rounded-corner margins, SMP-safe VCPUTC_LOCK output) via dodge-gop-console=1, add SM8750 Aff2 MPIDR mask (0xFFFFFF), and paint Slot 1 cyan marker at Lbootstrap_tables_ready.
 
 --- a/pexpert/arm/pe_init.c
 +++ b/pexpert/arm/pe_init.c
@@ -78,9 +78,9 @@ Enable UEFI GOP text console (3x scaled font, safe rounded-corner margins, singl
 +void
 +PE_dodge_enable_gop_kprintf(void)
 +{
-+	disable_serial_output = false;
-+	disable_kprintf_output = false;
-+	PE_kputc = PE_dodge_gop_kputc;
++	/* Keep kprintf silent on GOP console to avoid unlocked SMP races with VCPUTC_LOCK;
++	 * printf(), IOLog(), and panic() still render cleanly via kPETextMode. */
++	(void)PE_dodge_gop_kputc;
 +}
 +
  __startup_func
@@ -106,7 +106,63 @@ Enable UEFI GOP text console (3x scaled font, safe rounded-corner margins, singl
  /*
   * Copyright (c) 2000-2020 Apple Inc. All rights reserved.
   *
-@@ -1230,6 +1231,7 @@
+@@ -261,6 +262,7 @@
+ static void gc_reset_vt100(void);
+ static void gc_scroll_down(int num, unsigned int top, unsigned int bottom);
+ static void gc_scroll_up(int num, unsigned int top, unsigned int bottom);
++static unsigned int dodge_vc_scale = 1;
+ static void gc_set_tab_stop(unsigned int column, boolean_t enabled);
+ static void gc_show_cursor(unsigned int xx, unsigned int yy);
+ static void gc_update_color(int color, boolean_t fore);
+@@ -633,8 +635,13 @@
+ 	case 'D':               /* Line feed		 */
+ 	case 'E':
+ 		if (gc_y >= gc_scrreg_bottom - 1) {
+-			gc_scroll_up(1, gc_scrreg_top, gc_scrreg_bottom);
+-			gc_y = gc_scrreg_bottom - 1;
++			if (dodge_vc_scale > 1) {
++				gc_clear_screen(0, 0, gc_scrreg_top, gc_scrreg_bottom, 2);
++				gc_y = gc_scrreg_top;
++			} else {
++				gc_scroll_up(1, gc_scrreg_top, gc_scrreg_bottom);
++				gc_y = gc_scrreg_bottom - 1;
++			}
+ 		} else {
+ 			gc_y++;
+ 		}
+@@ -888,8 +895,13 @@
+ 	case 0x0c:
+ 	case '\n':              /* Line feed		 */
+ 		if (gc_y >= gc_scrreg_bottom - 1) {
+-			gc_scroll_up(1, gc_scrreg_top, gc_scrreg_bottom);
+-			gc_y = gc_scrreg_bottom - 1;
++			if (dodge_vc_scale > 1) {
++				gc_clear_screen(0, 0, gc_scrreg_top, gc_scrreg_bottom, 2);
++				gc_y = gc_scrreg_top;
++			} else {
++				gc_scroll_up(1, gc_scrreg_top, gc_scrreg_bottom);
++				gc_y = gc_scrreg_bottom - 1;
++			}
+ 		} else {
+ 			gc_y++;
+ 		}
+@@ -917,8 +929,13 @@
+ 			if (gc_hanging_cursor) {
+ 				gc_x = 0;
+ 				if (gc_y >= gc_scrreg_bottom - 1) {
+-					gc_scroll_up(1, gc_scrreg_top, gc_scrreg_bottom);
+-					gc_y = gc_scrreg_bottom - 1;
++					if (dodge_vc_scale > 1) {
++						gc_clear_screen(0, 0, gc_scrreg_top, gc_scrreg_bottom, 2);
++						gc_y = gc_scrreg_top;
++					} else {
++						gc_scroll_up(1, gc_scrreg_top, gc_scrreg_bottom);
++						gc_y = gc_scrreg_bottom - 1;
++					}
+ 				} else {
+ 					gc_y++;
+ 				}
+@@ -1230,6 +1247,7 @@
  void
  vcputc_options(char c, __unused bool poll)
  {
@@ -114,18 +170,17 @@ Enable UEFI GOP text console (3x scaled font, safe rounded-corner margins, singl
  	if (gc_initialized && gc_enabled) {
  		VCPUTC_LOCK_LOCK();
  		if (gc_enabled) {
-@@ -1324,6 +1326,10 @@
+@@ -1324,6 +1342,9 @@
  
  static int vc_acquire_delay = kProgressAcquireDelay;
  
-+static unsigned int dodge_vc_scale = 1;
 +static unsigned int dodge_vc_xoff = 0;
 +static unsigned int dodge_vc_yoff = 0;
 +
  static void
  vc_clear_screen(unsigned int xx, unsigned int yy, unsigned int scrreg_top,
      unsigned int scrreg_bottom, int which)
-@@ -1336,12 +1342,12 @@
+@@ -1336,12 +1357,12 @@
  		return;
  	}
  
@@ -141,7 +196,7 @@ Enable UEFI GOP text console (3x scaled font, safe rounded-corner margins, singl
  
  	switch (which) {
  	case 0:         /* To end of screen	 */
-@@ -1359,10 +1365,11 @@
+@@ -1359,10 +1380,11 @@
  		}
  		break;
  	case 2:         /* Whole screen		 */
@@ -156,7 +211,7 @@ Enable UEFI GOP text console (3x scaled font, safe rounded-corner margins, singl
  			endp += scrreg_bottom * linelongs;
  		}
  		break;
-@@ -1564,10 +1571,34 @@
+@@ -1564,10 +1586,34 @@
  		theCharPrevious = NULL;
  	}
  	where = (uint32_t*)(vinfo.v_baseaddr +
@@ -194,7 +249,7 @@ Enable UEFI GOP text console (3x scaled font, safe rounded-corner margins, singl
  		for (i = 0; i < ISO_CHAR_HEIGHT; i++) {         /* No attrs ? FLY ! */
  			uint32_t *store = where;
  			int x;
-@@ -1708,9 +1739,9 @@
+@@ -1708,9 +1754,9 @@
  	}
  
  	where = (uint32_t*)(vinfo.v_baseaddr +
@@ -207,7 +262,7 @@ Enable UEFI GOP text console (3x scaled font, safe rounded-corner margins, singl
  		switch (vinfo.v_depth) {
  		case 8:
  			where[0] = ~where[0];
-@@ -1721,8 +1752,9 @@
+@@ -1721,8 +1767,9 @@
  				where[col] = ~where[col];
  			}
  			break;
@@ -218,7 +273,7 @@ Enable UEFI GOP text console (3x scaled font, safe rounded-corner margins, singl
  				where[col] = ~where[col];
  			}
  			break;
-@@ -1740,18 +1772,19 @@
+@@ -1740,18 +1787,19 @@
  		return;
  	}
  
@@ -241,7 +296,7 @@ Enable UEFI GOP text console (3x scaled font, safe rounded-corner margins, singl
  			/*
  			 * Only copy what is displayed
  			 */
-@@ -1774,17 +1807,18 @@
+@@ -1774,17 +1822,18 @@
  		return;
  	}
  
@@ -263,7 +318,7 @@ Enable UEFI GOP text console (3x scaled font, safe rounded-corner margins, singl
  			/*
  			 * Only copy what is displayed
  			 */
-@@ -2782,8 +2816,21 @@
+@@ -2782,8 +2831,21 @@
  static void
  vc_initialize(__unused struct vc_info * vinfo_p)
  {
@@ -273,7 +328,7 @@ Enable UEFI GOP text console (3x scaled font, safe rounded-corner margins, singl
 +		int gop_console = 0;
 +		PE_parse_boot_argn("dodge-gop-console", &gop_console, sizeof(gop_console));
 +		if (gop_console && vinfo.v_depth >= 30 && vinfo.v_width >= 1080 && vinfo.v_height >= 1600) {
-+			dodge_vc_scale = 3;
++			dodge_vc_scale = 2;
 +			dodge_vc_xoff = 48;
 +			dodge_vc_yoff = 120;
 +		} else {
@@ -287,7 +342,7 @@ Enable UEFI GOP text console (3x scaled font, safe rounded-corner margins, singl
  	vinfo.v_rowscanbytes = ((vinfo.v_depth + 7) / 8) * vinfo.v_width;
  	vc_uiscale = vinfo.v_scale;
  	if (vc_uiscale > kMaxProgressData) {
-@@ -2896,6 +2943,9 @@
+@@ -2896,6 +2958,9 @@
  			vinfo = new_vinfo;
  		}
  
@@ -297,7 +352,7 @@ Enable UEFI GOP text console (3x scaled font, safe rounded-corner margins, singl
  		// If we changed the virtual address, remove the old mapping
  		if (newVideoVirt != 0) {
  			if (lastVideoVirt && lastVideoMapSize) {                                                /* Was the framebuffer mapped before? */
-@@ -3048,6 +3098,10 @@
+@@ -3048,6 +3113,10 @@
  	}
  #endif
  	}
