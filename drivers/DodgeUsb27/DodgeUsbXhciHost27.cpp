@@ -462,7 +462,6 @@ public:
 OSDefineMetaClassAndStructors(DodgeUsbXhci, AppleUSBXHCI)
 
 namespace {
-DodgeUsbXhciNub *gHostNub = nullptr;
 DodgeUsbXhci *gHostCtrl = nullptr;
 } // namespace
 
@@ -490,11 +489,35 @@ extern "C" bool dodge_usb_xhci_bring_up(void) {
 
 extern "C" bool dodge_usb_xhci_publish(void) {
     if (!gBroughtUp) return false;
+    // Wait briefly for AppleUSBHostResources and IOPMrootDomain before starting AppleUSBXHCI.
+    IOService *res = nullptr;
+    if (OSDictionary *match = IOService::serviceMatching("AppleUSBHostResources")) {
+        res = IOService::waitForMatchingService(match, 5ull * kSecondScale);
+        match->release();
+    }
+    const bool hasPmRoot = IOService::getPMRootDomain() != nullptr;
+    IOLog("DodgeUsbXhci: stack res=%d pmRoot=%d\n", res != nullptr, hasPmRoot);
+    OSSafeReleaseNULL(res);
+
     DodgeUsbXhciNub *nub = OSTypeAlloc(DodgeUsbXhciNub);
     IODeviceMemory *range = IODeviceMemory::withRange(kDwc3Base, kXhciBytes);
     const OSObject *rangeObj = range;
     OSArray *ranges = range ? OSArray::withObjects(&rangeObj, 1) : nullptr;
     OSData *zero = OSData::withBytes("\0\0\0\0", 4);
+    OSDictionary *table = OSDictionary::withCapacity(4);
+    if (table) {
+        const char *const pairs[3][2] = {
+            {"IOClass", "DodgeUsbXhci"},
+            {"IOProviderClass", "DodgeUsbXhciNub"},
+            {"CFBundleIdentifier", "com.apple.driver.usb.AppleUSBXHCI"},
+        };
+        for (const auto &pair : pairs) {
+            if (const OSSymbol *val = OSSymbol::withCStringNoCopy(pair[1])) {
+                table->setObject(pair[0], val);
+                val->release();
+            }
+        }
+    }
     bool started = false;
     if (nub && nub->init() && ranges && zero) {
         nub->setDeviceMemory(ranges);
@@ -506,23 +529,33 @@ extern "C" bool dodge_usb_xhci_publish(void) {
             gActiveNub = nub;
             __asm__ volatile("dmb ish" ::: "memory");
             DodgeUsbXhci *host = OSTypeAlloc(DodgeUsbXhci);
-            if (host && host->init() && host->attach(nub)) {
+            if (host && host->init(table) && host->attach(nub)) {
                 started = host->start(nub);
                 if (!started) host->detach(nub);
                 else {
                     gHostCtrl = host;
                     host->retain();
+                    host->registerService();
                 }
             }
             OSSafeReleaseNULL(host);
         }
     }
+    OSSafeReleaseNULL(table);
     OSSafeReleaseNULL(ranges);
     OSSafeReleaseNULL(range);
     OSSafeReleaseNULL(zero);
     if (started) {
-        gHostNub = nub;
-        IOLog("DodgeUsbXhci: AppleUSBXHCI started on usb-host0 (SPI 133 -> INTID 165)\n");
+        IOSleep(250);
+        unsigned long pwr = gHostCtrl->getPowerState();
+        IOReturn pwrRc = kIOReturnSuccess;
+        if (pwr < 3) {
+            pwrRc = gHostCtrl->changePowerStateTo(3);
+            IOSleep(250);
+            pwr = gHostCtrl->getPowerState();
+        }
+        IOLog("DodgeUsbXhci: started+registered pwr=%lu pwrRc=%#x (SPI 133 -> INTID 165)\n",
+              pwr, static_cast<unsigned>(pwrRc));
     } else {
         IOLog("DodgeUsbXhci: AppleUSBXHCI start FAILED\n");
         if (nub) {
@@ -539,12 +572,21 @@ extern "C" void dodge_usb_xhci_log_status(void) {
     const uint32_t cap = gDwc3.rd(0) & 0xffu;
     const uint32_t cmd = gDwc3.rd(cap + 0x00);
     const uint32_t sts = gDwc3.rd(cap + 0x04);
+    const uint64_t dcbaap = static_cast<uint64_t>(gDwc3.rd(cap + 0x30)) |
+                            (static_cast<uint64_t>(gDwc3.rd(cap + 0x34)) << 32);
     const uint32_t p1 = gDwc3.rd(cap + 0x400);
     const uint32_t p2 = gDwc3.rd(cap + 0x410);
-    uint32_t usbDevs = 0, mediaCount = 0;
+    uint32_t usbDevs = 0, mediaCount = 0, lastVidPid = 0;
     if (OSDictionary *m = IOService::serviceMatching("IOUSBHostDevice")) {
         if (OSIterator *it = IOService::getMatchingServices(m)) {
-            while (it->getNextObject()) ++usbDevs;
+            while (OSObject *o = it->getNextObject()) {
+                ++usbDevs;
+                if (IORegistryEntry *e = OSDynamicCast(IORegistryEntry, o)) {
+                    OSNumber *vid = OSDynamicCast(OSNumber, e->getProperty("idVendor"));
+                    OSNumber *pid = OSDynamicCast(OSNumber, e->getProperty("idProduct"));
+                    if (vid && pid) lastVidPid = (vid->unsigned32BitValue() << 16) | (pid->unsigned32BitValue() & 0xffffu);
+                }
+            }
             it->release();
         }
         m->release();
@@ -557,6 +599,6 @@ extern "C" void dodge_usb_xhci_log_status(void) {
         m->release();
     }
     const unsigned pwr = gHostCtrl ? static_cast<unsigned>(gHostCtrl->getPowerState()) : 0u;
-    IOLog("DodgeUsbXhci: nub=%d pwr=%u cmd=%#x sts=%#x p1=%#x p2=%#x irqs=%u usbDevs=%u media=%u\n",
-          gHostNub != nullptr, pwr, cmd, sts, p1, p2, gIrqCount, usbDevs, mediaCount);
+    IOLog("DodgeUsbXhci: pwr=%u cmd=%#x sts=%#x dcba=%#llx p1=%#x p2=%#x irq=%u usb=%u(%04x:%04x) med=%u\n",
+          pwr, cmd, sts, dcbaap, p1, p2, gIrqCount, usbDevs, lastVidPid >> 16, lastVidPid & 0xffffu, mediaCount);
 }

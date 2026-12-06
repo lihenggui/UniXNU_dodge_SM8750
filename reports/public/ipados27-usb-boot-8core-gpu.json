@@ -305,24 +305,24 @@
           7
         ],
         "timer_interrupts": [
-          1204,
-          160,
-          33,
-          77,
-          5,
-          2,
+          794,
+          80,
+          696,
+          12,
+          9,
           1,
-          4
+          1,
+          5
         ],
         "IPI_interrupts": [
-          20,
-          37,
-          44,
+          21,
+          49,
           12,
-          12,
-          8,
-          4,
-          2
+          17,
+          9,
+          3,
+          2,
+          3
         ],
         "failures": [
           0,
@@ -336,7 +336,7 @@
         ]
       },
       "kernel": {
-        "sha256": "88aa343c02b829e0f22043c7049235495cea868f77b45a60b9b50bbf6e681c42"
+        "sha256": "5a8538976d70fe5da4c8a2ca34df87b78b6fed582606d6b85eb1d12381ab2932"
       }
     },
     "ufs-unblocked-toggle": {
@@ -613,24 +613,24 @@
           7
         ],
         "timer_interrupts": [
-          1237,
-          213,
-          59,
-          5,
-          4,
+          1197,
+          174,
+          68,
+          20,
+          11,
+          3,
           1,
-          1,
-          3
+          1
         ],
         "IPI_interrupts": [
-          16,
-          31,
-          40,
-          12,
+          23,
+          21,
+          34,
+          14,
+          14,
           8,
-          4,
-          2,
-          7
+          6,
+          5
         ],
         "failures": [
           0,
@@ -644,7 +644,7 @@
         ]
       },
       "kernel": {
-        "sha256": "88aa343c02b829e0f22043c7049235495cea868f77b45a60b9b50bbf6e681c42"
+        "sha256": "5a8538976d70fe5da4c8a2ca34df87b78b6fed582606d6b85eb1d12381ab2932"
       }
     },
     "adt-8core-17subsystems-audit": {
@@ -898,7 +898,7 @@
         "NfcFp"
       ],
       "log": "DodgeBoardGlue27: 17/17 subsystems registered; hardware=absent (QEMU/virt graceful skip)",
-      "packaged_adt_sha256": "9b97fd478df1ff238cc85ef8ff57e8ef8f45afcac87165ce28637cc3d5932122",
+      "packaged_adt_sha256": "a09c57ceca499229524df86e53a22acfe20220a386e9c83dce1c995f2c3b03ac",
       "adt_resource_values_verified": true,
       "ufs_guard_log": "DodgeBoardGlue27: internal UFS probe blocked by dodge-ufs-block=1",
       "wifi_control_socket_registered": true,
@@ -951,24 +951,24 @@
           7
         ],
         "timer_interrupts": [
-          470,
-          149,
-          174,
-          147,
-          105,
-          105,
-          155,
-          24
+          1341,
+          230,
+          15,
+          1,
+          1,
+          1,
+          1,
+          1
         ],
         "IPI_interrupts": [
-          42,
-          53,
-          37,
-          32,
-          47,
-          22,
-          15,
-          14
+          7,
+          40,
+          33,
+          25,
+          8,
+          2,
+          1,
+          1
         ],
         "failures": [
           0,
@@ -982,7 +982,7 @@
         ]
       },
       "kernel": {
-        "sha256": "88aa343c02b829e0f22043c7049235495cea868f77b45a60b9b50bbf6e681c42"
+        "sha256": "5a8538976d70fe5da4c8a2ca34df87b78b6fed582606d6b85eb1d12381ab2932"
       }
     }
   },
@@ -1000,18 +1000,18 @@
   "missing_sites_above_policy": 0,
   "stubbed_sites_above_policy": 0,
   "usb_kexts_count": 8,
-  "boot_img_bytes": 41242624,
+  "boot_img_bytes": 41246720,
   "kernel": {
     "bytes": 95436800,
-    "sha256": "88aa343c02b829e0f22043c7049235495cea868f77b45a60b9b50bbf6e681c42"
+    "sha256": "5a8538976d70fe5da4c8a2ca34df87b78b6fed582606d6b85eb1d12381ab2932"
   },
   "boot_image": {
-    "bytes": 41242624,
-    "sha256": "477c2ae529447dbfd1f6369b6efe9e0cb38a86cecc7cf7a08495503a55ba19cc"
+    "bytes": 41246720,
+    "sha256": "8f8a0181ce31c24558888cd99848c75709f668c7b9e0f39813e7e216dd0ebceb"
   },
   "production_adt": {
     "bytes": 30780,
-    "sha256": "9b97fd478df1ff238cc85ef8ff57e8ef8f45afcac87165ce28637cc3d5932122"
+    "sha256": "a09c57ceca499229524df86e53a22acfe20220a386e9c83dce1c995f2c3b03ac"
   },
   "dodge_drivers_count": 17,
   "iokit_classes_count": 13,
