@@ -305,24 +305,24 @@
           7
         ],
         "timer_interrupts": [
-          1281,
-          186,
-          28,
-          6,
+          1361,
+          230,
+          13,
+          77,
+          5,
           1,
           1,
-          1,
-          1
+          5
         ],
         "IPI_interrupts": [
-          20,
-          41,
-          23,
-          13,
-          7,
-          2,
-          1,
-          1
+          14,
+          37,
+          55,
+          5,
+          10,
+          3,
+          3,
+          3
         ],
         "failures": [
           0,
@@ -336,7 +336,7 @@
         ]
       },
       "kernel": {
-        "sha256": "f94ed07829306144af75e862d25afb1270bc76a5cbcdbce831a74c9620747ef2"
+        "sha256": "53007c998a8e33601ab5498285ab384bd5f4159af68015ff80dd1b6684050e0a"
       }
     },
     "ufs-unblocked-toggle": {
@@ -613,24 +613,24 @@
           7
         ],
         "timer_interrupts": [
-          310,
-          71,
-          22,
-          113,
-          6,
-          1,
-          1,
-          16
+          334,
+          48,
+          30,
+          21,
+          25,
+          12,
+          57,
+          8
         ],
         "IPI_interrupts": [
-          26,
-          48,
-          18,
+          16,
+          33,
+          41,
+          16,
+          9,
           5,
-          12,
-          7,
-          5,
-          4
+          3,
+          9
         ],
         "failures": [
           0,
@@ -644,7 +644,7 @@
         ]
       },
       "kernel": {
-        "sha256": "f94ed07829306144af75e862d25afb1270bc76a5cbcdbce831a74c9620747ef2"
+        "sha256": "53007c998a8e33601ab5498285ab384bd5f4159af68015ff80dd1b6684050e0a"
       }
     },
     "adt-8core-17subsystems-audit": {
@@ -885,7 +885,7 @@
       "panics": 0,
       "synchronous_faults": 0,
       "adt_nodes_matched": 17,
-      "adt_bytes_authenticated": 30060,
+      "adt_bytes_authenticated": 30740,
       "adt_cpus_matched": 8,
       "ufs_blocked": true,
       "usb_root": true,
@@ -898,7 +898,7 @@
         "NfcFp"
       ],
       "log": "DodgeBoardGlue27: 17/17 subsystems registered; hardware=absent (QEMU/virt graceful skip)",
-      "packaged_adt_sha256": "7cb2292299af3f98ffe0b943e36c54436afdbfa8d05398e6289fe95418113bf1",
+      "packaged_adt_sha256": "19538fbc6e21858d19dec9c97720fd5da6d3412a0a09e7de5846d98f510c083a",
       "adt_resource_values_verified": true,
       "ufs_guard_log": "DodgeBoardGlue27: internal UFS probe blocked by dodge-ufs-block=1",
       "wifi_control_socket_registered": true,
@@ -951,24 +951,24 @@
           7
         ],
         "timer_interrupts": [
-          378,
-          46,
-          70,
-          81,
-          129,
-          20,
-          39,
-          62
+          1276,
+          244,
+          114,
+          5,
+          1,
+          1,
+          1,
+          10
         ],
         "IPI_interrupts": [
-          26,
-          30,
-          35,
-          35,
           27,
-          12,
-          15,
-          13
+          53,
+          8,
+          14,
+          6,
+          2,
+          3,
+          2
         ],
         "failures": [
           0,
@@ -982,7 +982,7 @@
         ]
       },
       "kernel": {
-        "sha256": "f94ed07829306144af75e862d25afb1270bc76a5cbcdbce831a74c9620747ef2"
+        "sha256": "53007c998a8e33601ab5498285ab384bd5f4159af68015ff80dd1b6684050e0a"
       }
     }
   },
@@ -1003,15 +1003,15 @@
   "boot_img_bytes": 41230336,
   "kernel": {
     "bytes": 95404032,
-    "sha256": "f94ed07829306144af75e862d25afb1270bc76a5cbcdbce831a74c9620747ef2"
+    "sha256": "53007c998a8e33601ab5498285ab384bd5f4159af68015ff80dd1b6684050e0a"
   },
   "boot_image": {
     "bytes": 41230336,
-    "sha256": "82b56a5fdcbbc7cf0d4130a4e517c9304b5ff1bdbdcea74ffe04dbec565550ec"
+    "sha256": "f4f912e8bab53a35660ae67ba87a9bd5327e53e2fdae896a388d7a7cfe3ed755"
   },
   "production_adt": {
-    "bytes": 30060,
-    "sha256": "7cb2292299af3f98ffe0b943e36c54436afdbfa8d05398e6289fe95418113bf1"
+    "bytes": 30740,
+    "sha256": "19538fbc6e21858d19dec9c97720fd5da6d3412a0a09e7de5846d98f510c083a"
   },
   "dodge_drivers_count": 17,
   "iokit_classes_count": 13,

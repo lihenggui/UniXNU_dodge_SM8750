@@ -343,12 +343,24 @@ def inject(base, nodes, ram_bytes, cpus=None, psci=None):
                                  value + bytes(-len(value) % 4))
     ram = struct.pack('<Q', ram_bytes)
     records['dodge-installed-ram'] = property_record('dodge-installed-ram', ram)
-    board = node(CONTAINER, [
+    intc = original.get('/arm-io/intc')
+    intc_phandle = (intc.properties.get('AAPL,phandle') or intc.properties.get('phandle')) if intc else None
+    injected_nodes = {
+        name: ({**props, 'interrupt-parent': intc_phandle}
+               if (intc_phandle and 'interrupts' in props and 'interrupt-parent' not in props)
+               else props)
+        for name, props in nodes.items()
+    }
+    board_props = [
         ('compatible', string_list(key.decode() for key in IDENTITY)),
         ('#address-cells', cells([2])), ('#size-cells', cells([2])),
         ('dodge-installed-ram', ram), ('hardware-model', b'PJZ110\0'),
         ('firmware-model', b'CPH2653\0'),
-    ], [node(name, props.items()) for name, props in nodes.items()])
+    ]
+    if intc_phandle:
+        board_props.append(('interrupt-parent', intc_phandle))
+    board = node(CONTAINER, board_props,
+                 [node(name, props.items()) for name, props in injected_nodes.items()])
     if cpus is None:
         cpus, psci = cpu_properties()
     cpu_root = original['/cpus']
@@ -362,6 +374,13 @@ def inject(base, nodes, ram_bytes, cpus=None, psci=None):
                 b''.join(node(name, props.items()) for name, props in cpus.items()) +
                 b''.join(other_children))
     replacements = [(cpu_root.start, cpu_root.end, cpu_tree)]
+    if intc and intc_phandle and 'AAPL,phandle' not in intc.records:
+        if intc.children:
+            raise ValueError('Expected /arm-io/intc to be a leaf node')
+        intc_record = (struct.pack('<II', len(intc.records) + 1, 0) +
+                       b''.join(intc.records.values()) +
+                       property_record('AAPL,phandle', intc_phandle))
+        replacements.append((intc.start, intc.end, intc_record))
     added = [board]
     if old_psci := original.get('/psci'):
         if old_psci.children or any(key in old_psci.properties and old_psci.properties[key] != value
@@ -392,7 +411,7 @@ def inject(base, nodes, ram_bytes, cpus=None, psci=None):
                 raise ValueError(f'Apple property changed at {path}/{key}')
     if any(
             result[f'/{CONTAINER}/{name}'].properties != {'name': name.encode() + b'\0', **props}
-            for name, props in nodes.items()):
+            for name, props in injected_nodes.items()):
         raise ValueError('Injected subsystem did not survive ADT round-trip')
     if any(result[f'/cpus/{name}'].properties != {'name': name.encode() + b'\0', **props}
            for name, props in cpus.items()):
