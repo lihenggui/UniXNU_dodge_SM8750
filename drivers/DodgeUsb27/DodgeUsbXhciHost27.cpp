@@ -442,21 +442,55 @@ public:
 };
 OSDefineMetaClassAndStructors(DodgeUsbXhciNub, IOService)
 
+namespace {
+volatile uint32_t gDesCalls = 0, gR64Calls = 0, gW64Calls = 0;
+volatile uint32_t gSpCalls = 0, gSpLastState = 0, gSpLastRc = 0;
+volatile uint32_t gMcCalls = 0, gMcLastDom = 0, gMcLastRet = 0;
+volatile uint32_t gIpCalls = 0, gIpLastDom = 0, gIpLastRet = 0;
+volatile uint32_t gResFound = 0, gPwrRc = 0, gUsableRc = 0;
+} // namespace
+
 class DodgeUsbXhci : public AppleUSBXHCI {
     OSDeclareDefaultStructors(DodgeUsbXhci)
 public:
-    uint32_t XHCI_DESIRED_POWER() override { return 3; }
+    uint32_t XHCI_DESIRED_POWER() override {
+        __atomic_add_fetch(&gDesCalls, 1, __ATOMIC_RELAXED);
+        return 3;
+    }
     uint64_t XHCI_READ64(void *base, uint32_t offset) override {
+        __atomic_add_fetch(&gR64Calls, 1, __ATOMIC_RELAXED);
         volatile uint32_t *at = reinterpret_cast<volatile uint32_t *>(static_cast<uint8_t *>(base) + offset);
         const uint64_t low = at[0];
         return low | (static_cast<uint64_t>(at[1]) << 32);
     }
     void XHCI_WRITE64(void *base, uint32_t offset, uint64_t value) override {
+        __atomic_add_fetch(&gW64Calls, 1, __ATOMIC_RELAXED);
         volatile uint32_t *at = reinterpret_cast<volatile uint32_t *>(static_cast<uint8_t *>(base) + offset);
         at[1] = static_cast<uint32_t>(value >> 32);
         barrier();
         at[0] = static_cast<uint32_t>(value);
         barrier();
+    }
+    IOReturn setPowerState(unsigned long state, IOService *what) override {
+        const IOReturn rc = AppleUSBXHCI::setPowerState(state, what);
+        gSpLastState = static_cast<uint32_t>(state);
+        gSpLastRc = static_cast<uint32_t>(rc);
+        __atomic_add_fetch(&gSpCalls, 1, __ATOMIC_RELAXED);
+        return rc;
+    }
+    unsigned long maxCapabilityForDomainState(IOPMPowerFlags dom) override {
+        const unsigned long ret = AppleUSBXHCI::maxCapabilityForDomainState(dom);
+        gMcLastDom = static_cast<uint32_t>(dom);
+        gMcLastRet = static_cast<uint32_t>(ret);
+        __atomic_add_fetch(&gMcCalls, 1, __ATOMIC_RELAXED);
+        return ret;
+    }
+    unsigned long initialPowerStateForDomainState(IOPMPowerFlags dom) override {
+        const unsigned long ret = AppleUSBXHCI::initialPowerStateForDomainState(dom);
+        gIpLastDom = static_cast<uint32_t>(dom);
+        gIpLastRet = static_cast<uint32_t>(ret);
+        __atomic_add_fetch(&gIpCalls, 1, __ATOMIC_RELAXED);
+        return ret;
     }
 };
 OSDefineMetaClassAndStructors(DodgeUsbXhci, AppleUSBXHCI)
@@ -495,6 +529,7 @@ extern "C" bool dodge_usb_xhci_publish(void) {
         res = IOService::waitForMatchingService(match, 5ull * kSecondScale);
         match->release();
     }
+    gResFound = res != nullptr ? 1u : 0u;
     const bool hasPmRoot = IOService::getPMRootDomain() != nullptr;
     IOLog("DodgeUsbXhci: stack res=%d pmRoot=%d\n", res != nullptr, hasPmRoot);
     OSSafeReleaseNULL(res);
@@ -550,12 +585,14 @@ extern "C" bool dodge_usb_xhci_publish(void) {
         unsigned long pwr = gHostCtrl->getPowerState();
         IOReturn pwrRc = kIOReturnSuccess;
         if (pwr < 3) {
+            gUsableRc = static_cast<uint32_t>(gHostCtrl->makeUsable());
             pwrRc = gHostCtrl->changePowerStateTo(3);
+            gPwrRc = static_cast<uint32_t>(pwrRc);
             IOSleep(250);
             pwr = gHostCtrl->getPowerState();
         }
-        IOLog("DodgeUsbXhci: started+registered pwr=%lu pwrRc=%#x (SPI 133 -> INTID 165)\n",
-              pwr, static_cast<unsigned>(pwrRc));
+        IOLog("DodgeUsbXhci: started+registered pwr=%lu pwrRc=%#x use=%#x (SPI 133 -> INTID 165)\n",
+              pwr, static_cast<unsigned>(pwrRc), gUsableRc);
     } else {
         IOLog("DodgeUsbXhci: AppleUSBXHCI start FAILED\n");
         if (nub) {
@@ -599,6 +636,15 @@ extern "C" void dodge_usb_xhci_log_status(void) {
         m->release();
     }
     const unsigned pwr = gHostCtrl ? static_cast<unsigned>(gHostCtrl->getPowerState()) : 0u;
+    IOService *pmRoot = reinterpret_cast<IOService *>(IOService::getPMRootDomain());
+    const unsigned pmSt = pmRoot ? static_cast<unsigned>(pmRoot->getPowerState()) : 99u;
+    const unsigned nubOpen = (gActiveNub && gHostCtrl) ? (gActiveNub->isOpen(gHostCtrl) ? 1u : 0u) : 0u;
+    IOLog("DodgeUsbXhci: res=%u pm=%u open=%u rc=%#x/%#x sp=%u(%u->%#x) mc=%u(%#x->%u) ip=%u(%#x->%u) des=%u rw=%u/%u\n",
+          gResFound, pmSt, nubOpen, gPwrRc, gUsableRc,
+          gSpCalls, gSpLastState, gSpLastRc,
+          gMcCalls, gMcLastDom, gMcLastRet,
+          gIpCalls, gIpLastDom, gIpLastRet,
+          gDesCalls, gR64Calls, gW64Calls);
     IOLog("DodgeUsbXhci: pwr=%u cmd=%#x sts=%#x dcba=%#llx p1=%#x p2=%#x irq=%u usb=%u(%04x:%04x) med=%u\n",
           pwr, cmd, sts, dcbaap, p1, p2, gIrqCount, usbDevs, lastVidPid >> 16, lastVidPid & 0xffffu, mediaCount);
 }

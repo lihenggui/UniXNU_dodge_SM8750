@@ -41,8 +41,8 @@
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
             "TCR_EL1": "0x80022a51a2511",
-            "TTBR0_EL1": "0x4642c000",
-            "TTBR1_EL1": "0x4642d000",
+            "TTBR0_EL1": "0x46430000",
+            "TTBR1_EL1": "0x46431000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
           },
           "mmu_enabled": true,
@@ -68,8 +68,8 @@
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
             "TCR_EL1": "0x80022a51a2511",
-            "TTBR0_EL1": "0x4642c000",
-            "TTBR1_EL1": "0x4642d000",
+            "TTBR0_EL1": "0x46430000",
+            "TTBR1_EL1": "0x46431000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
           },
           "mmu_enabled": true,
@@ -95,8 +95,8 @@
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
             "TCR_EL1": "0x80022a51a2511",
-            "TTBR0_EL1": "0x4642c000",
-            "TTBR1_EL1": "0x4642d000",
+            "TTBR0_EL1": "0x46430000",
+            "TTBR1_EL1": "0x46431000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
           },
           "mmu_enabled": true,
@@ -122,8 +122,8 @@
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
             "TCR_EL1": "0x80022a51a2511",
-            "TTBR0_EL1": "0x4642c000",
-            "TTBR1_EL1": "0x4642d000",
+            "TTBR0_EL1": "0x46430000",
+            "TTBR1_EL1": "0x46431000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
           },
           "mmu_enabled": true,
@@ -149,8 +149,8 @@
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
             "TCR_EL1": "0x80022a51a2511",
-            "TTBR0_EL1": "0x4642c000",
-            "TTBR1_EL1": "0x4642d000",
+            "TTBR0_EL1": "0x46430000",
+            "TTBR1_EL1": "0x46431000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
           },
           "mmu_enabled": true,
@@ -176,8 +176,8 @@
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
             "TCR_EL1": "0x80022a51a2511",
-            "TTBR0_EL1": "0x4642c000",
-            "TTBR1_EL1": "0x4642d000",
+            "TTBR0_EL1": "0x46430000",
+            "TTBR1_EL1": "0x46431000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
           },
           "mmu_enabled": true,
@@ -203,8 +203,8 @@
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
             "TCR_EL1": "0x80022a51a2511",
-            "TTBR0_EL1": "0x4642c000",
-            "TTBR1_EL1": "0x4642d000",
+            "TTBR0_EL1": "0x46430000",
+            "TTBR1_EL1": "0x46431000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
           },
           "mmu_enabled": true,
@@ -305,24 +305,24 @@
           7
         ],
         "timer_interrupts": [
-          461,
-          156,
-          188,
-          140,
-          157,
-          111,
-          42,
-          52
+          1230,
+          145,
+          72,
+          11,
+          13,
+          17,
+          1,
+          1
         ],
         "IPI_interrupts": [
-          54,
-          86,
-          48,
-          23,
-          20,
-          25,
+          18,
+          47,
+          13,
           17,
-          22
+          13,
+          4,
+          4,
+          4
         ],
         "failures": [
           0,
@@ -336,7 +336,7 @@
         ]
       },
       "kernel": {
-        "sha256": "f1bc52405bc4752464298384b84ba2103687277231cb30ab714b13eba85eb2aa"
+        "sha256": "4955b4e3f5449cd29f718b620f9d5afd21bf7fe439691e7c1388e0676728d942"
       }
     },
     "ufs-unblocked-toggle": {
@@ -377,8 +377,8 @@
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
             "TCR_EL1": "0x80022a51a2511",
-            "TTBR0_EL1": "0x4642c000",
-            "TTBR1_EL1": "0x4642d000",
+            "TTBR0_EL1": "0x46430000",
+            "TTBR1_EL1": "0x46431000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
           },
           "mmu_enabled": true,
@@ -404,8 +404,8 @@
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
             "TCR_EL1": "0x80022a51a2511",
-            "TTBR0_EL1": "0x4642c000",
-            "TTBR1_EL1": "0x4642d000",
+            "TTBR0_EL1": "0x46430000",
+            "TTBR1_EL1": "0x46431000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
           },
           "mmu_enabled": true,
@@ -431,8 +431,8 @@
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
             "TCR_EL1": "0x80022a51a2511",
-            "TTBR0_EL1": "0x4642c000",
-            "TTBR1_EL1": "0x4642d000",
+            "TTBR0_EL1": "0x46430000",
+            "TTBR1_EL1": "0x46431000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
           },
           "mmu_enabled": true,
@@ -458,8 +458,8 @@
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
             "TCR_EL1": "0x80022a51a2511",
-            "TTBR0_EL1": "0x4642c000",
-            "TTBR1_EL1": "0x4642d000",
+            "TTBR0_EL1": "0x46430000",
+            "TTBR1_EL1": "0x46431000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
           },
           "mmu_enabled": true,
@@ -485,8 +485,8 @@
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
             "TCR_EL1": "0x80022a51a2511",
-            "TTBR0_EL1": "0x4642c000",
-            "TTBR1_EL1": "0x4642d000",
+            "TTBR0_EL1": "0x46430000",
+            "TTBR1_EL1": "0x46431000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
           },
           "mmu_enabled": true,
@@ -512,8 +512,8 @@
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
             "TCR_EL1": "0x80022a51a2511",
-            "TTBR0_EL1": "0x4642c000",
-            "TTBR1_EL1": "0x4642d000",
+            "TTBR0_EL1": "0x46430000",
+            "TTBR1_EL1": "0x46431000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
           },
           "mmu_enabled": true,
@@ -613,24 +613,24 @@
           7
         ],
         "timer_interrupts": [
-          503,
-          174,
-          140,
-          183,
+          1253,
+          166,
           66,
-          126,
-          158,
-          98
+          19,
+          49,
+          1,
+          1,
+          1
         ],
         "IPI_interrupts": [
-          38,
-          80,
-          43,
-          20,
-          36,
-          28,
-          23,
-          15
+          16,
+          46,
+          18,
+          18,
+          9,
+          5,
+          4,
+          3
         ],
         "failures": [
           0,
@@ -644,7 +644,7 @@
         ]
       },
       "kernel": {
-        "sha256": "f1bc52405bc4752464298384b84ba2103687277231cb30ab714b13eba85eb2aa"
+        "sha256": "4955b4e3f5449cd29f718b620f9d5afd21bf7fe439691e7c1388e0676728d942"
       }
     },
     "adt-8core-17subsystems-audit": {
@@ -685,8 +685,8 @@
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
             "TCR_EL1": "0x80022a51a2511",
-            "TTBR0_EL1": "0x46434000",
-            "TTBR1_EL1": "0x46435000",
+            "TTBR0_EL1": "0x46438000",
+            "TTBR1_EL1": "0x46439000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
           },
           "mmu_enabled": true,
@@ -712,8 +712,8 @@
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
             "TCR_EL1": "0x80022a51a2511",
-            "TTBR0_EL1": "0x46434000",
-            "TTBR1_EL1": "0x46435000",
+            "TTBR0_EL1": "0x46438000",
+            "TTBR1_EL1": "0x46439000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
           },
           "mmu_enabled": true,
@@ -739,8 +739,8 @@
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
             "TCR_EL1": "0x80022a51a2511",
-            "TTBR0_EL1": "0x46434000",
-            "TTBR1_EL1": "0x46435000",
+            "TTBR0_EL1": "0x46438000",
+            "TTBR1_EL1": "0x46439000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
           },
           "mmu_enabled": true,
@@ -766,8 +766,8 @@
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
             "TCR_EL1": "0x80022a51a2511",
-            "TTBR0_EL1": "0x46434000",
-            "TTBR1_EL1": "0x46435000",
+            "TTBR0_EL1": "0x46438000",
+            "TTBR1_EL1": "0x46439000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
           },
           "mmu_enabled": true,
@@ -793,8 +793,8 @@
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
             "TCR_EL1": "0x80022a51a2511",
-            "TTBR0_EL1": "0x46434000",
-            "TTBR1_EL1": "0x46435000",
+            "TTBR0_EL1": "0x46438000",
+            "TTBR1_EL1": "0x46439000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
           },
           "mmu_enabled": true,
@@ -820,8 +820,8 @@
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
             "TCR_EL1": "0x80022a51a2511",
-            "TTBR0_EL1": "0x46434000",
-            "TTBR1_EL1": "0x46435000",
+            "TTBR0_EL1": "0x46438000",
+            "TTBR1_EL1": "0x46439000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
           },
           "mmu_enabled": true,
@@ -847,8 +847,8 @@
           "registers": {
             "SCTLR_EL1": "0xfc54793d",
             "TCR_EL1": "0x80022a51a2511",
-            "TTBR0_EL1": "0x46434000",
-            "TTBR1_EL1": "0x46435000",
+            "TTBR0_EL1": "0x46438000",
+            "TTBR1_EL1": "0x46439000",
             "ID_AA64ISAR1_EL1": "0x11211110211502"
           },
           "mmu_enabled": true,
@@ -898,7 +898,7 @@
         "NfcFp"
       ],
       "log": "DodgeBoardGlue27: 17/17 subsystems registered; hardware=absent (QEMU/virt graceful skip)",
-      "packaged_adt_sha256": "6814d856cbfca4bc9756124f5f48f92b66f47974bcf81bb12d1a7332a37699f1",
+      "packaged_adt_sha256": "33289b8388d4058c92cb756a72399b9d42ac70e3f25fb1af897a3446a47a232a",
       "adt_resource_values_verified": true,
       "ufs_guard_log": "DodgeBoardGlue27: internal UFS probe blocked by dodge-ufs-block=1",
       "wifi_control_socket_registered": true,
@@ -951,24 +951,24 @@
           7
         ],
         "timer_interrupts": [
-          1090,
-          189,
-          56,
+          1244,
+          163,
+          72,
           34,
-          79,
-          20,
+          5,
+          7,
           1,
-          1
+          7
         ],
         "IPI_interrupts": [
-          19,
-          32,
-          21,
-          17,
-          30,
-          6,
-          3,
-          2
+          18,
+          39,
+          28,
+          7,
+          13,
+          2,
+          2,
+          1
         ],
         "failures": [
           0,
@@ -982,7 +982,7 @@
         ]
       },
       "kernel": {
-        "sha256": "f1bc52405bc4752464298384b84ba2103687277231cb30ab714b13eba85eb2aa"
+        "sha256": "4955b4e3f5449cd29f718b620f9d5afd21bf7fe439691e7c1388e0676728d942"
       }
     }
   },
@@ -1002,16 +1002,16 @@
   "usb_kexts_count": 8,
   "boot_img_bytes": 41242624,
   "kernel": {
-    "bytes": 95436800,
-    "sha256": "f1bc52405bc4752464298384b84ba2103687277231cb30ab714b13eba85eb2aa"
+    "bytes": 95453184,
+    "sha256": "4955b4e3f5449cd29f718b620f9d5afd21bf7fe439691e7c1388e0676728d942"
   },
   "boot_image": {
     "bytes": 41242624,
-    "sha256": "8eac6744aea4f98538716724b266485638889a332d8752ccbeb90da8d3fc0a0a"
+    "sha256": "526e5cc3493d04f1aa6980851c3a845cc91dc3153c914e5863eeb991f5cd65e4"
   },
   "production_adt": {
     "bytes": 30780,
-    "sha256": "6814d856cbfca4bc9756124f5f48f92b66f47974bcf81bb12d1a7332a37699f1"
+    "sha256": "33289b8388d4058c92cb756a72399b9d42ac70e3f25fb1af897a3446a47a232a"
   },
   "dodge_drivers_count": 17,
   "iokit_classes_count": 13,
