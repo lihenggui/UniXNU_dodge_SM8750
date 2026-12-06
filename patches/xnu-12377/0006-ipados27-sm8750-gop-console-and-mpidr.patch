@@ -1,8 +1,48 @@
-Enable UEFI GOP text console via dodge-gop-console=1, add SM8750 Aff2 MPIDR mask (0xFFFFFF), and paint Slot 1 cyan marker at Lbootstrap_tables_ready.
+Enable UEFI GOP text console (3x scaled font, safe rounded-corner margins, single-char panic) via dodge-gop-console=1, add SM8750 Aff2 MPIDR mask (0xFFFFFF), and paint Slot 1 cyan marker at Lbootstrap_tables_ready.
 
 --- a/pexpert/arm/pe_init.c
 +++ b/pexpert/arm/pe_init.c
-@@ -555,6 +555,16 @@
+@@ -128,7 +128,7 @@
+ static void
+ check_for_panic_log(void)
+ {
+-#ifdef PLATFORM_PANIC_LOG_PADDR
++#if defined(PLATFORM_PANIC_LOG_PADDR) && !(defined(XNU_DT_PANIC_REGION) && XNU_DT_PANIC_REGION)
+ 	gPanicBase = ml_io_map_wcomb(PLATFORM_PANIC_LOG_PADDR, PLATFORM_PANIC_LOG_SIZE);
+ 	panic_text_len = PLATFORM_PANIC_LOG_SIZE - sizeof(struct embedded_panic_header);
+ 	gPanicSize = PLATFORM_PANIC_LOG_SIZE;
+@@ -158,7 +158,10 @@
+ 		return;
+ 	}
+ 
+-	if (kSuccess != SecureDTGetProperty(entry, "reg", (void const **)&reg_prop, &size)) {
++	if (kSuccess != SecureDTGetProperty(entry, "reg", (void const **)&reg_prop, &size) ||
++	    size != 2 * sizeof(*reg_prop) || !reg_prop[0] ||
++	    reg_prop[1] < sizeof(struct embedded_panic_header) ||
++	    reg_prop[0] > UINTPTR_MAX - reg_prop[1]) {
+ 		return;
+ 	}
+ 
+@@ -166,11 +169,17 @@
+ 		return;
+ 	}
+ 
+-	if (kSuccess != SecureDTGetProperty(chosen, "embedded-panic-log-size", (void const **) &panic_region_length, &size)) {
++	if (kSuccess != SecureDTGetProperty(chosen, "embedded-panic-log-size", (void const **) &panic_region_length, &size) ||
++	    size != sizeof(*panic_region_length) ||
++	    panic_region_length[0] < sizeof(struct embedded_panic_header) ||
++	    panic_region_length[0] > reg_prop[1]) {
+ 		return;
+ 	}
+ 
+ 	gPanicBase = ml_io_map_wcomb(reg_prop[0], panic_region_length[0]);
++	if (!gPanicBase) {
++		return;
++	}
+ 
+ 	/* Deduct the size of the panic header from the panic region size */
+ 	panic_text_len = panic_region_length[0] - sizeof(struct embedded_panic_header);
+@@ -546,6 +555,16 @@
  void
  PE_create_console(void)
  {
@@ -21,16 +61,26 @@ Enable UEFI GOP text console via dodge-gop-console=1, add SM8750 Aff2 MPIDR mask
  	 * Do this before the VRAM is trashed.
 --- a/pexpert/arm/pe_kprintf.c
 +++ b/pexpert/arm/pe_kprintf.c
-@@ -31,6 +31,14 @@
+@@ -31,6 +31,24 @@
  
  static void serial_putc_crlf(char c);
  
++static void
++PE_dodge_gop_kputc(char c)
++{
++	extern unsigned panic_active(void);
++	if (panic_active()) {
++		return;
++	}
++	console_write_unbuffered(c);
++}
++
 +void
 +PE_dodge_enable_gop_kprintf(void)
 +{
 +	disable_serial_output = false;
 +	disable_kprintf_output = false;
-+	PE_kputc = console_write_unbuffered;
++	PE_kputc = PE_dodge_gop_kputc;
 +}
 +
  __startup_func
@@ -49,6 +99,215 @@ Enable UEFI GOP text console via dodge-gop-console=1, add SM8750 Aff2 MPIDR mask
  	if (boot_progress_active()) { PE_kputc = boot_progress_putc; return; }
  	if (serial_init()) {
  		PE_kputc = serial_putc_crlf;
+--- a/osfmk/console/video_console.c
++++ b/osfmk/console/video_console.c
+@@ -1,3 +1,4 @@
++#include <kern/boot_progress.h>
+ /*
+  * Copyright (c) 2000-2020 Apple Inc. All rights reserved.
+  *
+@@ -1230,6 +1231,7 @@
+ void
+ vcputc_options(char c, __unused bool poll)
+ {
++	if (boot_progress_active()) { boot_progress_putc(c); return; }
+ 	if (gc_initialized && gc_enabled) {
+ 		VCPUTC_LOCK_LOCK();
+ 		if (gc_enabled) {
+@@ -1324,6 +1326,10 @@
+ 
+ static int vc_acquire_delay = kProgressAcquireDelay;
+ 
++static unsigned int dodge_vc_scale = 1;
++static unsigned int dodge_vc_xoff = 0;
++static unsigned int dodge_vc_yoff = 0;
++
+ static void
+ vc_clear_screen(unsigned int xx, unsigned int yy, unsigned int scrreg_top,
+     unsigned int scrreg_bottom, int which)
+@@ -1336,12 +1342,12 @@
+ 		return;
+ 	}
+ 
+-	linelongs = vinfo.v_rowbytes * (ISO_CHAR_HEIGHT >> 2);
++	linelongs = vinfo.v_rowbytes * ((ISO_CHAR_HEIGHT * dodge_vc_scale) >> 2);
+ 	rowline = vinfo.v_rowscanbytes >> 2;
+ 	rowlongs = vinfo.v_rowbytes >> 2;
+ 
+-	p = (uint32_t*) vinfo.v_baseaddr;
+-	endp = (uint32_t*) vinfo.v_baseaddr;
++	p = (uint32_t*) (vinfo.v_baseaddr + dodge_vc_yoff * vinfo.v_rowbytes);
++	endp = p;
+ 
+ 	switch (which) {
+ 	case 0:         /* To end of screen	 */
+@@ -1359,10 +1365,11 @@
+ 		}
+ 		break;
+ 	case 2:         /* Whole screen		 */
+-		p += scrreg_top * linelongs;
+-		if (scrreg_bottom == vinfo.v_rows) {
+-			endp += rowlongs * vinfo.v_height;
++		if (scrreg_top == 0 && scrreg_bottom == vinfo.v_rows) {
++			p = (uint32_t*) vinfo.v_baseaddr;
++			endp = p + rowlongs * vinfo.v_height;
+ 		} else {
++			p += scrreg_top * linelongs;
+ 			endp += scrreg_bottom * linelongs;
+ 		}
+ 		break;
+@@ -1564,10 +1571,34 @@
+ 		theCharPrevious = NULL;
+ 	}
+ 	where = (uint32_t*)(vinfo.v_baseaddr +
+-	    (yy * ISO_CHAR_HEIGHT * vinfo.v_rowbytes) +
+-	    (xx * ISO_CHAR_WIDTH * 4));
++	    ((dodge_vc_yoff + yy * ISO_CHAR_HEIGHT * dodge_vc_scale) * vinfo.v_rowbytes) +
++	    ((dodge_vc_xoff + xx * ISO_CHAR_WIDTH * dodge_vc_scale) * 4));
+ 
+-	if (!attrs) {
++	if (dodge_vc_scale > 1) {
++		const unsigned int sc = dodge_vc_scale;
++		for (i = 0; i < ISO_CHAR_HEIGHT; i++) {
++			uint32_t row_pixels[8];
++			uint32_t lastpixel = 0;
++			for (int x = 0; x < 8; x++) {
++				uint32_t val = *theChar++, save = val;
++				if (attrs & ATTR_BOLD) {
++					if (lastpixel && !save) val = 0xFFFFFFFF;
++				}
++				if (attrs & ATTR_REVERSE) val = ~val;
++				if ((attrs & ATTR_UNDER) && i == ISO_CHAR_HEIGHT - 1) val = ~val;
++				row_pixels[x] = (vc_color_back & ~val) | (vc_color_fore & val);
++				lastpixel = save;
++			}
++			for (unsigned int sy = 0; sy < sc; sy++) {
++				uint32_t *store = where;
++				for (int x = 0; x < 8; x++) {
++					uint32_t px = row_pixels[x];
++					for (unsigned int sx = 0; sx < sc; sx++) *store++ = px;
++				}
++				where = (uint32_t*)(((unsigned char*)where) + vinfo.v_rowbytes);
++			}
++		}
++	} else if (!attrs) {
+ 		for (i = 0; i < ISO_CHAR_HEIGHT; i++) {         /* No attrs ? FLY ! */
+ 			uint32_t *store = where;
+ 			int x;
+@@ -1708,9 +1739,9 @@
+ 	}
+ 
+ 	where = (uint32_t*)(vinfo.v_baseaddr +
+-	    (yy * ISO_CHAR_HEIGHT * vinfo.v_rowbytes) +
+-	    (xx /** ISO_CHAR_WIDTH*/ * vinfo.v_depth));
+-	for (line = 0; line < ISO_CHAR_HEIGHT; line++) {
++	    ((dodge_vc_yoff + yy * ISO_CHAR_HEIGHT * dodge_vc_scale) * vinfo.v_rowbytes) +
++	    ((dodge_vc_xoff + xx * ISO_CHAR_WIDTH * dodge_vc_scale) * ((vinfo.v_depth + 7) / 8)));
++	for (line = 0; line < ISO_CHAR_HEIGHT * dodge_vc_scale; line++) {
+ 		switch (vinfo.v_depth) {
+ 		case 8:
+ 			where[0] = ~where[0];
+@@ -1721,8 +1752,9 @@
+ 				where[col] = ~where[col];
+ 			}
+ 			break;
++		case 30:
+ 		case 32:
+-			for (col = 0; col < 8; col++) {
++			for (col = 0; col < 8 * dodge_vc_scale; col++) {
+ 				where[col] = ~where[col];
+ 			}
+ 			break;
+@@ -1740,18 +1772,19 @@
+ 		return;
+ 	}
+ 
+-	linelongs = vinfo.v_rowbytes * (ISO_CHAR_HEIGHT >> 2);
++	const unsigned int char_h = ISO_CHAR_HEIGHT * dodge_vc_scale;
++	linelongs = vinfo.v_rowbytes * (char_h >> 2);
+ 	rowline = vinfo.v_rowbytes >> 2;
+ 	rowscanline = vinfo.v_rowscanbytes >> 2;
+ 
+-	to = (uint32_t *) vinfo.v_baseaddr + (linelongs * scrreg_bottom)
++	to = (uint32_t *) (vinfo.v_baseaddr + dodge_vc_yoff * vinfo.v_rowbytes) + (linelongs * scrreg_bottom)
+ 	    - (rowline - rowscanline);
+ 	from = to - (linelongs * num);  /* handle multiple line scroll (Michel Pollet) */
+ 
+ 	i = (scrreg_bottom - scrreg_top) - num;
+ 
+ 	while (i-- > 0) {
+-		for (line = 0; line < ISO_CHAR_HEIGHT; line++) {
++		for (line = 0; line < char_h; line++) {
+ 			/*
+ 			 * Only copy what is displayed
+ 			 */
+@@ -1774,17 +1807,18 @@
+ 		return;
+ 	}
+ 
+-	linelongs = vinfo.v_rowbytes * (ISO_CHAR_HEIGHT >> 2);
++	const unsigned int char_h = ISO_CHAR_HEIGHT * dodge_vc_scale;
++	linelongs = vinfo.v_rowbytes * (char_h >> 2);
+ 	rowline = vinfo.v_rowbytes >> 2;
+ 	rowscanline = vinfo.v_rowscanbytes >> 2;
+ 
+-	to = (uint32_t *) vinfo.v_baseaddr + (scrreg_top * linelongs);
++	to = (uint32_t *) (vinfo.v_baseaddr + dodge_vc_yoff * vinfo.v_rowbytes) + (scrreg_top * linelongs);
+ 	from = to + (linelongs * num);  /* handle multiple line scroll (Michel Pollet) */
+ 
+ 	i = (scrreg_bottom - scrreg_top) - num;
+ 
+ 	while (i-- > 0) {
+-		for (line = 0; line < ISO_CHAR_HEIGHT; line++) {
++		for (line = 0; line < char_h; line++) {
+ 			/*
+ 			 * Only copy what is displayed
+ 			 */
+@@ -2782,8 +2816,21 @@
+ static void
+ vc_initialize(__unused struct vc_info * vinfo_p)
+ {
+-	vinfo.v_rows = vinfo.v_height / ISO_CHAR_HEIGHT;
+-	vinfo.v_columns = vinfo.v_width / ISO_CHAR_WIDTH;
++	{
++		int gop_console = 0;
++		PE_parse_boot_argn("dodge-gop-console", &gop_console, sizeof(gop_console));
++		if (gop_console && vinfo.v_depth >= 30 && vinfo.v_width >= 1080 && vinfo.v_height >= 1600) {
++			dodge_vc_scale = 3;
++			dodge_vc_xoff = 48;
++			dodge_vc_yoff = 120;
++		} else {
++			dodge_vc_scale = 1;
++			dodge_vc_xoff = 0;
++			dodge_vc_yoff = 0;
++		}
++	}
++	vinfo.v_rows = (vinfo.v_height - 2 * dodge_vc_yoff) / (ISO_CHAR_HEIGHT * dodge_vc_scale);
++	vinfo.v_columns = (vinfo.v_width - 2 * dodge_vc_xoff) / (ISO_CHAR_WIDTH * dodge_vc_scale);
+ 	vinfo.v_rowscanbytes = ((vinfo.v_depth + 7) / 8) * vinfo.v_width;
+ 	vc_uiscale = vinfo.v_scale;
+ 	if (vc_uiscale > kMaxProgressData) {
+@@ -2896,6 +2943,9 @@
+ 			vinfo = new_vinfo;
+ 		}
+ 
++		boot_progress_bind(vinfo.v_baseaddr, vinfo.v_width, vinfo.v_height,
++		    vinfo.v_rowbytes, vinfo.v_depth);
++
+ 		// If we changed the virtual address, remove the old mapping
+ 		if (newVideoVirt != 0) {
+ 			if (lastVideoVirt && lastVideoMapSize) {                                                /* Was the framebuffer mapped before? */
+@@ -3048,6 +3098,10 @@
+ 	}
+ #endif
+ 	}
++
++	/* Console initialization/acquisition may clear the existing mapping. */
++	boot_progress_bind(vinfo.v_baseaddr, vinfo.v_width, vinfo.v_height,
++	    vinfo.v_rowbytes, vinfo.v_depth);
+ }
+ 
+ void vcattach(void); /* XXX gcc 4 warning cleanup */
 --- a/osfmk/arm64/machine_routines.c
 +++ b/osfmk/arm64/machine_routines.c
 @@ -1414,7 +1414,8 @@

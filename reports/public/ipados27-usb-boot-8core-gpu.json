@@ -305,24 +305,24 @@
           7
         ],
         "timer_interrupts": [
-          466,
-          130,
-          93,
-          133,
-          74,
-          129,
-          86,
-          175
+          1204,
+          160,
+          33,
+          77,
+          5,
+          2,
+          1,
+          4
         ],
         "IPI_interrupts": [
-          33,
+          20,
+          37,
           44,
-          45,
-          45,
-          28,
-          25,
-          16,
-          15
+          12,
+          12,
+          8,
+          4,
+          2
         ],
         "failures": [
           0,
@@ -336,7 +336,7 @@
         ]
       },
       "kernel": {
-        "sha256": "808bba4554eb8ec0598ad429247a00c980e6a8131dffcb5eee0d372359cf3b2c"
+        "sha256": "88aa343c02b829e0f22043c7049235495cea868f77b45a60b9b50bbf6e681c42"
       }
     },
     "ufs-unblocked-toggle": {
@@ -613,24 +613,24 @@
           7
         ],
         "timer_interrupts": [
-          432,
-          88,
-          113,
-          90,
-          73,
-          78,
-          69,
-          41
+          1237,
+          213,
+          59,
+          5,
+          4,
+          1,
+          1,
+          3
         ],
         "IPI_interrupts": [
-          26,
-          49,
-          23,
-          30,
-          20,
-          24,
-          15,
-          10
+          16,
+          31,
+          40,
+          12,
+          8,
+          4,
+          2,
+          7
         ],
         "failures": [
           0,
@@ -644,7 +644,7 @@
         ]
       },
       "kernel": {
-        "sha256": "808bba4554eb8ec0598ad429247a00c980e6a8131dffcb5eee0d372359cf3b2c"
+        "sha256": "88aa343c02b829e0f22043c7049235495cea868f77b45a60b9b50bbf6e681c42"
       }
     },
     "adt-8core-17subsystems-audit": {
@@ -898,7 +898,7 @@
         "NfcFp"
       ],
       "log": "DodgeBoardGlue27: 17/17 subsystems registered; hardware=absent (QEMU/virt graceful skip)",
-      "packaged_adt_sha256": "80b548431d7ee723508dfac3fa4bbfac1349990a5251eabf967c2228ae9a76c4",
+      "packaged_adt_sha256": "9b97fd478df1ff238cc85ef8ff57e8ef8f45afcac87165ce28637cc3d5932122",
       "adt_resource_values_verified": true,
       "ufs_guard_log": "DodgeBoardGlue27: internal UFS probe blocked by dodge-ufs-block=1",
       "wifi_control_socket_registered": true,
@@ -951,24 +951,24 @@
           7
         ],
         "timer_interrupts": [
-          1212,
+          470,
+          149,
           174,
-          23,
-          42,
-          4,
-          57,
-          1,
-          3
+          147,
+          105,
+          105,
+          155,
+          24
         ],
         "IPI_interrupts": [
-          21,
-          31,
-          38,
-          12,
-          9,
-          4,
-          2,
-          7
+          42,
+          53,
+          37,
+          32,
+          47,
+          22,
+          15,
+          14
         ],
         "failures": [
           0,
@@ -982,7 +982,7 @@
         ]
       },
       "kernel": {
-        "sha256": "808bba4554eb8ec0598ad429247a00c980e6a8131dffcb5eee0d372359cf3b2c"
+        "sha256": "88aa343c02b829e0f22043c7049235495cea868f77b45a60b9b50bbf6e681c42"
       }
     }
   },
@@ -1003,15 +1003,15 @@
   "boot_img_bytes": 41242624,
   "kernel": {
     "bytes": 95436800,
-    "sha256": "808bba4554eb8ec0598ad429247a00c980e6a8131dffcb5eee0d372359cf3b2c"
+    "sha256": "88aa343c02b829e0f22043c7049235495cea868f77b45a60b9b50bbf6e681c42"
   },
   "boot_image": {
     "bytes": 41242624,
-    "sha256": "9e204a62f64d44c1bed016f0f428a1ca5507565bf0c06865a0ed2147689eaee0"
+    "sha256": "477c2ae529447dbfd1f6369b6efe9e0cb38a86cecc7cf7a08495503a55ba19cc"
   },
   "production_adt": {
     "bytes": 30780,
-    "sha256": "80b548431d7ee723508dfac3fa4bbfac1349990a5251eabf967c2228ae9a76c4"
+    "sha256": "9b97fd478df1ff238cc85ef8ff57e8ef8f45afcac87165ce28637cc3d5932122"
   },
   "dodge_drivers_count": 17,
   "iokit_classes_count": 13,
