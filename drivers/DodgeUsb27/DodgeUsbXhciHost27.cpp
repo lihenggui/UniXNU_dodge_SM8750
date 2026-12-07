@@ -114,6 +114,7 @@ inline void barrier() { __asm__ volatile("dsb sy" ::: "memory"); }
 Region gGcc, gDwc3, gQscratch, gSmmu;
 IOBufferMemoryDescriptor *gSmmuTable = nullptr;
 bool gBroughtUp = false;
+uint32_t gSmmuCbOff = 0;
 
 bool waitBits(const Region &r, uint32_t off, uint32_t mask, uint32_t want, uint32_t timeoutUs, uint32_t stepUs) {
     for (uint32_t t = 0;; t += stepUs) {
@@ -279,6 +280,7 @@ bool setupSmmuIdentity() {
     barrier();
 
     const uint32_t cb = (pages + bank) * 4096u;
+    gSmmuCbOff = cb;
     const uint32_t asid = bank;
     uint32_t oas = (idr2 >> 4) & 7u;
     if (oas > 2u) oas = 2u;
@@ -558,6 +560,45 @@ extern "C" bool dodge_usb_xhci_publish(void) {
         nub->setDeviceMemory(ranges);
         nub->setName("usb-host0");
         nub->setProperty("bus-number", zero);
+        // IOUSBHostController::createPorts reads 4-byte LE OSData "port-count" and "ports" dictionary
+        // from the provider/parent chain; without port-count it creates 0 root ports.
+        const uint32_t portCountVal = 2u;
+        if (OSData *pc = OSData::withBytes(&portCountVal, sizeof(portCountVal))) {
+            nub->setProperty("port-count", pc);
+            pc->release();
+        }
+        if (OSDictionary *ports = OSDictionary::withCapacity(2)) {
+            auto makePort = [](uint32_t num, uint32_t type) -> OSDictionary * {
+                OSDictionary *d = OSDictionary::withCapacity(4);
+                if (!d) return nullptr;
+                if (OSData *n = OSData::withBytes(&num, sizeof(num))) {
+                    d->setObject("usb-port-number", n);
+                    n->release();
+                }
+                if (OSData *ty = OSData::withBytes(&type, sizeof(type))) {
+                    d->setObject("usb-port-type", ty);
+                    ty->release();
+                }
+                if (OSNumber *lim = OSNumber::withNumber(1500ull, 32)) {
+                    d->setObject("usb-port-current-limit", lim);
+                    d->setObject("usb-port-current-wake-limit", lim);
+                    d->setObject("usb-port-current-sleep-limit", lim);
+                    lim->release();
+                }
+                return d;
+            };
+            if (OSDictionary *p1 = makePort(1u, 0u)) { ports->setObject("PRT1", p1); p1->release(); }
+            if (OSDictionary *p2 = makePort(2u, 3u)) { ports->setObject("PRT2", p2); p2->release(); }
+            nub->setProperty("ports", ports);
+            ports->release();
+        }
+        nub->setProperty("usb-port-current-limit", 1500ull, 32);
+        nub->setProperty("usb-port-current-wake-limit", 1500ull, 32);
+        nub->setProperty("usb-port-current-sleep-limit", 1500ull, 32);
+        nub->setProperty("kUSBWakePortCurrentLimit", 1500ull, 32);
+        nub->setProperty("kUSBSleepPortCurrentLimit", 1500ull, 32);
+        nub->setProperty("kUSBWakePowerSupply", 3000ull, 32);
+        nub->setProperty("kUSBSleepPowerSupply", 3000ull, 32);
         IOService *platform = IOService::getPlatform();
         if (platform && nub->attach(platform)) {
             nub->registerService();
@@ -635,16 +676,21 @@ extern "C" void dodge_usb_xhci_log_status(void) {
         }
         m->release();
     }
+    uint32_t portCount = 0;
+    if (OSDictionary *m = IOService::serviceMatching("AppleUSBHostPort")) {
+        if (OSIterator *it = IOService::getMatchingServices(m)) {
+            while (it->getNextObject()) ++portCount;
+            it->release();
+        }
+        m->release();
+    }
+    const uint32_t smmuFsr = (gSmmu.va && gSmmuCbOff) ? gSmmu.rd(gSmmuCbOff + 0x58) : 0u;
     const unsigned pwr = gHostCtrl ? static_cast<unsigned>(gHostCtrl->getPowerState()) : 0u;
     IOService *pmRoot = reinterpret_cast<IOService *>(IOService::getPMRootDomain());
     const unsigned pmSt = pmRoot ? static_cast<unsigned>(pmRoot->getPowerState()) : 99u;
     const unsigned nubOpen = (gActiveNub && gHostCtrl) ? (gActiveNub->isOpen(gHostCtrl) ? 1u : 0u) : 0u;
-    IOLog("DodgeUsbXhci: res=%u pm=%u open=%u rc=%#x/%#x sp=%u(%u->%#x) mc=%u(%#x->%u) ip=%u(%#x->%u) des=%u rw=%u/%u\n",
-          gResFound, pmSt, nubOpen, gPwrRc, gUsableRc,
-          gSpCalls, gSpLastState, gSpLastRc,
-          gMcCalls, gMcLastDom, gMcLastRet,
-          gIpCalls, gIpLastDom, gIpLastRet,
-          gDesCalls, gR64Calls, gW64Calls);
+    IOLog("DodgeUsbXhci: pm=%u open=%u ports=%u fsr=%#x rw=%u/%u\n",
+          pmSt, nubOpen, portCount, smmuFsr, gR64Calls, gW64Calls);
     IOLog("DodgeUsbXhci: pwr=%u cmd=%#x sts=%#x dcba=%#llx p1=%#x p2=%#x irq=%u usb=%u(%04x:%04x) med=%u\n",
           pwr, cmd, sts, dcbaap, p1, p2, gIrqCount, usbDevs, lastVidPid >> 16, lastVidPid & 0xffffu, mediaCount);
 }
